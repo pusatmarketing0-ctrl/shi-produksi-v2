@@ -8226,6 +8226,434 @@
     @media (max-width: 640px) {
       .att-map-info-bar { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ===== Modern 1-Screen Bento Dashboard (#homeStaff & #homeKaryawan) ===== */
+    .home-cmd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .home-cmd-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .home-cmd-title-row h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      text-wrap: balance;
+    }
+    .home-cmd-meta {
+      margin: 0.2rem 0 0;
+      font-size: 0.79rem;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .home-cmd-meta strong { color: #0f766e; font-weight: 600; }
+    .home-cmd-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .home-cmd-controls select,
+    .home-cmd-controls .btn {
+      min-height: 36px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .home-top-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 0.75rem;
+      align-items: stretch;
+      margin-bottom: 0.85rem;
+    }
+    .home-top-strip.is-single {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 980px) {
+      .home-top-strip { grid-template-columns: 1fr; }
+    }
+    .home-top-strip .att-quick-bar {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 900px) {
+      .home-top-strip.is-single .att-quick-bar {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        align-items: stretch;
+      }
+      .home-top-strip.is-single .att-home-banner {
+        border-radius: 16px 0 0 16px;
+        padding: 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .home-top-strip.is-single .att-home-card {
+        margin: 0;
+        border-radius: 0 16px 16px 0;
+        border-left: 0;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+    .home-top-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .home-alert-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      height: 100%;
+    }
+    .home-alert-card.is-sup {
+      background: #f8fafc;
+      border-color: #c7d2fe;
+    }
+    .home-alert-card.is-eta {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease;
+    }
+    .home-alert-card.is-eta:hover { transform: translateY(-1px); border-color: #f59e0b; }
+
+    .home-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (max-width: 1080px) {
+      .home-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .home-bento-grid { grid-template-columns: 1fr; }
+    }
+    .home-kpi-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease;
+    }
+    .home-kpi-card.is-clickable { cursor: pointer; }
+    .home-kpi-card.is-clickable:hover {
+      transform: translateY(-1px);
+      border-color: #94a3b8;
+    }
+    .home-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .home-kpi-main {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-kpi-val {
+      font-size: 1.58rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-kpi-subval {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f766e;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-kpi-sublbl {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .home-kpi-hint {
+      font-size: 0.73rem;
+      color: #64748b;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-kpi-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      overflow: hidden;
+      margin-top: 0.2rem;
+    }
+    .home-kpi-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: #0d9f6e;
+    }
+
+    .home-bento-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: stretch;
+      margin-bottom: 0.85rem;
+    }
+    @media (max-width: 1024px) {
+      .home-bento-split { grid-template-columns: 1fr; }
+    }
+    .home-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .home-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .home-panel-head h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .home-panel-sub {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 0.1rem;
+    }
+    .home-pulse-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      flex: 1;
+    }
+    @media (max-width: 680px) {
+      .home-pulse-cols { grid-template-columns: 1fr; }
+    }
+    .home-pulse-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .home-pulse-block-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .home-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+    .home-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+    .home-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-bar-meta strong { font-weight: 600; color: #0f172a; }
+    .home-bar-track {
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .home-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #0d9f6e;
+    }
+    .home-donut-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .home-donut-svg {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+    .home-legend-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      color: #334155;
+    }
+    .home-legend-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+    .home-legend-sw {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .home-spark-wrap {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    .home-spark-svg {
+      width: 100%;
+      height: 62px;
+      display: block;
+    }
+    .home-inbox-scroll {
+      flex: 1;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 0.15rem;
+    }
+    .home-feed-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #f1f5f9;
+      padding: 0.24rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .home-feed-tabs::-webkit-scrollbar { display: none; }
+    .home-feed-tab {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .home-feed-tab:hover { color: #0f172a; }
+    .home-feed-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .home-feed-pane { display: none; }
+    .home-feed-pane.active { display: block; }
+
+    /* Karyawan 7-day mini strip & Supervisor team live status */
+    .kar-week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (max-width: 520px) {
+      .kar-week-strip { gap: 0.25rem; }
+    }
+    .kar-day-cell {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.4rem 0.25rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .kar-day-cell.is-today {
+      border-color: #0d9f6e;
+      background: #ecfdf5;
+    }
+    .kar-day-name { font-size: 0.66rem; color: #64748b; font-weight: 600; }
+    .kar-day-num { font-size: 0.85rem; font-weight: 700; color: #0f172a; margin: 0.08rem 0; }
+    .kar-day-st { font-size: 0.63rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kar-team-today-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .kar-team-member {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+    }
+    .kar-team-member strong {
+      font-weight: 600;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     </style>
 </head>
 <body>
@@ -8451,83 +8879,254 @@
         <section id="page-home" class="page">
           <!-- Staff home -->
           <div id="homeStaff">
-            <div class="page-head">
-              <div><h1 id="greet">Selamat datang</h1><p id="homeSub">Pantau plan dan laporan harian.</p></div>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="loadHomeDaily()">Refresh</button>
-            </div>
-            <div id="attHomeWidgetStaff" class="att-quick-bar" style="display:none"></div>
-            <div id="homeEtaCard" class="kpi" style="display:none;max-width:420px;margin-bottom:0.75rem;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74" onclick="openPurchasingEta()">
-              <div class="label" style="color:#9a3412">⚠ Perlu ETA sisa (Purchasing)</div>
-              <div class="value" id="homeEtaCount" style="font-size:1.8rem;color:#c2410c">0</div>
-              <div class="hint" id="homeEtaHint" style="color:#9a3412">Baris PO menunggu ETA vendor setelah datang sebagian</div>
-            </div>
-            <div class="grid-kpi" id="homeDailyKpi" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.75rem">
-              <div class="kpi">
-                <div class="label">Plan & laporan hari ini</div>
-                <div style="display:flex;align-items:baseline;gap:1.25rem;flex-wrap:wrap;margin:0.35rem 0 0.2rem">
-                  <div><div class="value" id="hdPlan" style="font-size:1.8rem">—</div><div class="hint">Plan</div></div>
-                  <div><div class="value" id="hdDone" style="font-size:1.8rem;color:#059669">—</div><div class="hint">Sudah laporan</div></div>
-                  <div><div class="value" id="hdPct" style="font-size:1.8rem;color:#0d9f6e">—</div><div class="hint">Pencapaian</div></div>
+            <div class="home-cmd-bar">
+              <div>
+                <div class="home-cmd-title-row">
+                  <h1 id="greet">Selamat datang</h1>
                 </div>
-                <div class="hint" id="hdPendingHint">Belum laporan: —</div>
-              </div>
-              <div class="kpi" style="background:linear-gradient(145deg,#ecfdf5,#f0fdf4);border:1px solid #bbf7d0">
-                <div class="label" style="color:#047857">Output FG kemarin</div>
-                <div style="display:flex;align-items:baseline;gap:1.25rem;flex-wrap:wrap;margin:0.35rem 0 0.2rem">
-                  <div><div class="value" id="hdFgYestQty" style="font-size:1.8rem;color:#047857">—</div><div class="hint">Qty packing MB</div></div>
-                  <div><div class="value" id="hdFgYestSku" style="font-size:1.8rem;color:#0f766e">—</div><div class="hint">SKU</div></div>
+                <div class="home-cmd-meta">
+                  <strong id="homeRoleText">Staf</strong>
+                  <span aria-hidden="true">·</span>
+                  <span id="homeDateText">Hari ini</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="homeSub">Pantau operasional harian.</span>
                 </div>
-                <div class="hint" id="hdFgYestHint">—</div>
+              </div>
+              <div class="home-cmd-controls">
+                <select id="homeCompanyFilter" aria-label="Filter Perusahaan" style="display:none" onchange="onHomeCompanyChange()">
+                  <option value="">Semua Perusahaan</option>
+                  <option value="PT Sentra Herbal Internasional">PT Sentra Herbal Internasional</option>
+                  <option value="Sentra Digital Marketing">Sentra Digital Marketing</option>
+                </select>
+                <div id="homeRoleActions" style="display:flex;gap:0.4rem;flex-wrap:wrap"></div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="loadHomeDashboard(true)">Refresh</button>
               </div>
             </div>
-            <div class="card" id="homeFgYestCard" style="margin-top:0.75rem;padding:0.85rem 1rem">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem">
-                <h3 style="margin:0;font-size:0.92rem;font-weight:700">Detail FG kemarin</h3>
-                <span id="hdFgYestLabel" style="font-size:0.78rem;color:var(--text-muted)"></span>
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Produk</th><th>Actual FG</th><th>Korlap</th><th>Selisih</th><th>Status</th><th>No SO</th><th>Permintaan kirim</th></tr></thead>
-                  <tbody id="hdFgYestBody"><tr><td colspan="7" class="empty">Memuat…</td></tr></tbody>
-                </table>
+
+            <div class="home-top-strip is-single" id="homeTopStrip">
+              <div id="attHomeWidgetStaff" class="att-quick-bar" style="display:none"></div>
+              <div class="home-top-aside" id="homeTopAside" style="display:none">
+                <div id="homeSupBannerStaff" class="home-alert-card is-sup" style="display:none">
+                  <div>
+                    <div style="font-weight:700;font-size:0.88rem;color:#1e1b4b" id="homeSupBannerTitle">Persetujuan Tim Divisi</div>
+                    <div style="font-size:0.76rem;color:#4338ca;margin-top:0.2rem" id="homeSupBannerSub">Ada pengajuan bawahan menunggu ACC Anda.</div>
+                  </div>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm" style="background:#4f46e5;border-color:#4f46e5;color:#fff" onclick="goPage('absences');setTimeout(function(){if(typeof setAttTab==='function')setAttTab('team');},120)">Buka Persetujuan Tim</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="attOpenDayOffModal(true)">+ Liburkan Bawahan</button>
+                  </div>
+                </div>
+                <div id="homeEtaCard" class="home-alert-card is-eta" style="display:none" onclick="openPurchasingEta()">
+                  <div style="font-size:0.76rem;font-weight:700;color:#9a3412">Perlu ETA Sisa (Purchasing)</div>
+                  <div class="home-kpi-val" id="homeEtaCount" style="color:#c2410c;font-variant-numeric:tabular-nums">0</div>
+                  <div style="font-size:0.73rem;color:#9a3412" id="homeEtaHint">Baris PO menunggu ETA vendor setelah datang sebagian</div>
+                </div>
               </div>
             </div>
-            <div class="toolbar" style="margin-top:0.75rem;flex-wrap:wrap">
-              <input type="date" id="hdDate" onchange="loadHomeDaily()" />
-              <select id="hdShift" onchange="hdPage=1;renderHomeDaily()">
-                <option value="">Semua shift</option>
-                <option value="1">Shift 1</option>
-                <option value="2">Shift 2</option>
-                <option value="3">Shift 3</option>
-              </select>
-              <select id="hdProcess" onchange="hdPage=1;renderHomeDaily()"><option value="">Semua proses</option></select>
-              <select id="hdStatus" onchange="hdPage=1;renderHomeDaily()">
-                <option value="">Semua status</option>
-                <option value="done">Sudah laporan</option>
-                <option value="pending">Belum laporan</option>
-              </select>
-              <input type="search" id="hdSearch" placeholder="Cari produk / operator / SO…" oninput="hdPage=1;renderHomeDaily()" />
-            </div>
-            <div class="card" style="margin-top:0.65rem;padding:0;overflow:hidden">
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th class="sort-th" onclick="hdSort('shift')">Shift</th>
-                      <th class="sort-th" onclick="hdSort('machine')">Proses</th>
-                      <th class="sort-th" onclick="hdSort('product')">Produk</th>
-                      <th class="sort-th" onclick="hdSort('so')">SO</th>
-                      <th class="sort-th" onclick="hdSort('op')">Operator</th>
-                      <th class="sort-th" onclick="hdSort('target')">Target</th>
-                      <th class="sort-th" onclick="hdSort('actual')">Actual</th>
-                      <th class="sort-th" onclick="hdSort('status')">Status</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody id="hdBody"><tr><td colspan="9" class="empty">Memuat…</td></tr></tbody>
-                </table>
+
+            <!-- 4 Bento KPI: Produksi / Admin -->
+            <div class="home-bento-grid" id="homeBentoKpisProd">
+              <div class="home-kpi-card is-clickable" onclick="setHomeFeedTab('plan')">
+                <div class="home-kpi-head">
+                  <span>Plan &amp; Laporan Hari Ini</span>
+                  <span style="color:#0d9f6e;font-weight:700" id="hdPct">—</span>
+                </div>
+                <div class="home-kpi-main">
+                  <div><div class="home-kpi-val" id="hdPlan">—</div><div class="home-kpi-sublbl">Plan</div></div>
+                  <div><div class="home-kpi-subval" id="hdDone" style="color:#059669">—</div><div class="home-kpi-sublbl">Sudah lapor</div></div>
+                </div>
+                <div class="home-kpi-bar"><span id="hdPctBar" style="width:0%"></span></div>
+                <div class="home-kpi-hint" id="hdPendingHint">Belum laporan: —</div>
               </div>
-              <div id="hdPager" class="pg-bar"></div>
+
+              <div class="home-kpi-card is-clickable" onclick="setHomeFeedTab('fgyest')">
+                <div class="home-kpi-head">
+                  <span>Output FG Kemarin</span>
+                  <span style="color:#0f766e">Packing MB</span>
+                </div>
+                <div class="home-kpi-main">
+                  <div><div class="home-kpi-val" id="hdFgYestQty" style="color:#047857">—</div><div class="home-kpi-sublbl">Qty FG</div></div>
+                  <div><div class="home-kpi-subval" id="hdFgYestSku">—</div><div class="home-kpi-sublbl">SKU</div></div>
+                </div>
+                <div class="home-kpi-hint" id="hdFgYestHint">Memuat output kemarin…</div>
+              </div>
+
+              <div class="home-kpi-card is-clickable" id="homeAdmOrderCard" onclick="setHomeFeedTab('orders')">
+                <div class="home-kpi-head">
+                  <span>Order &amp; Pengiriman</span>
+                  <span style="color:#2563eb" id="homeOrdKpiTag">Aktif</span>
+                </div>
+                <div class="home-kpi-main">
+                  <div><div class="home-kpi-val" id="homeOrdKpiMain">—</div><div class="home-kpi-sublbl" id="homeOrdKpiLbl">OT / SO Aktif</div></div>
+                  <div><div class="home-kpi-subval" id="homeOrdKpiSub" style="color:#2563eb">—</div><div class="home-kpi-sublbl">DO Berjalan</div></div>
+                </div>
+                <div class="home-kpi-hint" id="homeOrdKpiHint">Memuat status Order &amp; DO…</div>
+              </div>
+
+              <div class="home-kpi-card is-clickable" id="homeAdmSdmCard" onclick="setHomeFeedTab('sdm')">
+                <div class="home-kpi-head">
+                  <span>Kehadiran &amp; Approval</span>
+                  <span style="color:#0f766e" id="homeSdmKpiPct">—</span>
+                </div>
+                <div class="home-kpi-main">
+                  <div><div class="home-kpi-val" id="homeSdmKpiMain">—</div><div class="home-kpi-sublbl">Hadir hari ini</div></div>
+                  <div><div class="home-kpi-subval" id="homeSdmKpiSub" style="color:#b45309">—</div><div class="home-kpi-sublbl">ACC pending</div></div>
+                </div>
+                <div class="home-kpi-bar"><span id="homeSdmKpiBar" style="width:0%;background:#0284c7"></span></div>
+                <div class="home-kpi-hint" id="homeSdmKpiHint">PT SHI &amp; Sentra Digital Marketing</div>
+              </div>
+            </div>
+
+            <!-- 4 Bento KPI: Role Non-Produksi (Marketing, Trading, Purchasing, Gudang, QC) -->
+            <div class="home-bento-grid" id="homeBentoKpisRole" style="display:none"></div>
+
+            <!-- Split Panel: Visual Pulse (Kiri) + Antrian Prioritas (Kanan) -->
+            <div class="home-bento-split">
+              <div class="home-panel" id="homePulseCard">
+                <div class="home-panel-head">
+                  <div>
+                    <h3 id="homePulseTitle">Ringkasan Visual Operasional</h3>
+                    <div class="home-panel-sub" id="homePulseSub">Progres lintas divisi secara real-time</div>
+                  </div>
+                  <div id="homePulseAction"></div>
+                </div>
+                <div id="homePulseBody">
+                  <div style="font-size:0.8rem;color:#64748b;padding:1rem 0">Memuat ringkasan visual…</div>
+                </div>
+              </div>
+
+              <div class="home-panel" id="homeActionCard">
+                <div class="home-panel-head">
+                  <div>
+                    <h3>Antrian Prioritas</h3>
+                    <div class="home-panel-sub" id="homeActionMeta">Tugas tindak lanjut sesuai role Anda</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleNotif()">Semua</button>
+                </div>
+                <div id="homeQuickPendingAtt" style="display:none;margin-bottom:0.55rem"></div>
+                <div class="home-inbox-scroll">
+                  <div id="homeInboxList" class="home-inbox-tree">
+                    <div style="font-size:0.78rem;color:#64748b;padding:0.75rem 0">Memuat antrian…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Tabbed Detail Feed -->
+            <div class="home-panel" id="homeFeedCard">
+              <div class="home-panel-head" style="margin-bottom:0.65rem">
+                <div class="home-feed-tabs" id="homeFeedTabs" role="tablist" aria-label="Detail Beranda">
+                  <button type="button" class="home-feed-tab active" data-htab="plan" onclick="setHomeFeedTab('plan')">Plan Hari Ini</button>
+                  <button type="button" class="home-feed-tab" data-htab="fgyest" onclick="setHomeFeedTab('fgyest')">FG Kemarin</button>
+                  <button type="button" class="home-feed-tab" data-htab="sdm" onclick="setHomeFeedTab('sdm')">SDM &amp; Pengajuan</button>
+                  <button type="button" class="home-feed-tab" data-htab="orders" onclick="setHomeFeedTab('orders')">Order &amp; DO</button>
+                  <button type="button" class="home-feed-tab" data-htab="supply" onclick="setHomeFeedTab('supply')">Pengadaan &amp; Gudang</button>
+                </div>
+                <div id="homeFeedRightNote" style="font-size:0.75rem;color:#64748b"></div>
+              </div>
+
+              <!-- Pane: Plan Hari Ini -->
+              <div class="home-feed-pane active" id="homePanePlan">
+                <div class="toolbar" style="margin-top:0;flex-wrap:wrap">
+                  <input type="date" id="hdDate" onchange="loadHomeDaily()" />
+                  <select id="hdShift" onchange="hdPage=1;renderHomeDaily()">
+                    <option value="">Semua shift</option>
+                    <option value="1">Shift 1</option>
+                    <option value="2">Shift 2</option>
+                    <option value="3">Shift 3</option>
+                  </select>
+                  <select id="hdProcess" onchange="hdPage=1;renderHomeDaily()"><option value="">Semua proses</option></select>
+                  <select id="hdStatus" onchange="hdPage=1;renderHomeDaily()">
+                    <option value="">Semua status</option>
+                    <option value="done">Sudah laporan</option>
+                    <option value="pending">Belum laporan</option>
+                  </select>
+                  <input type="search" id="hdSearch" placeholder="Cari produk / operator / SO…" oninput="hdPage=1;renderHomeDaily()" />
+                </div>
+                <div style="margin-top:0.5rem;overflow:hidden">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th class="sort-th" onclick="hdSort('shift')">Shift</th>
+                          <th class="sort-th" onclick="hdSort('machine')">Proses</th>
+                          <th class="sort-th" onclick="hdSort('product')">Produk</th>
+                          <th class="sort-th" onclick="hdSort('so')">SO</th>
+                          <th class="sort-th" onclick="hdSort('op')">Operator</th>
+                          <th class="sort-th" onclick="hdSort('target')">Target</th>
+                          <th class="sort-th" onclick="hdSort('actual')">Actual</th>
+                          <th class="sort-th" onclick="hdSort('status')">Status</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody id="hdBody"><tr><td colspan="9" class="empty">Memuat…</td></tr></tbody>
+                    </table>
+                  </div>
+                  <div id="hdPager" class="pg-bar"></div>
+                </div>
+              </div>
+
+              <!-- Pane: FG Kemarin -->
+              <div class="home-feed-pane" id="homePaneFgYest">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <span style="font-size:0.82rem;font-weight:700;color:#0f172a">Detail Output Packing MB Kemarin</span>
+                  <span id="hdFgYestLabel" style="font-size:0.78rem;color:#64748b"></span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Produk</th><th>Actual FG</th><th>Korlap</th><th>Selisih</th><th>Status</th><th>No SO</th><th>Permintaan kirim</th></tr></thead>
+                    <tbody id="hdFgYestBody"><tr><td colspan="7" class="empty">Memuat…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Pane: SDM & Pengajuan -->
+              <div class="home-feed-pane" id="homePaneSdm">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <span id="homeSdmSummaryLine" style="font-size:0.78rem;color:#475569">Rekap absensi hari ini &amp; pengajuan aktif</span>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="goPage('absences')">Buka Menu Absensi</button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Karyawan</th><th>Perusahaan</th><th>Divisi</th><th>Masuk / Pulang</th><th>Status</th><th>Pengajuan</th></tr></thead>
+                    <tbody id="homeSdmBody"><tr><td colspan="6" class="empty">Memuat data SDM…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Pane: Order & DO -->
+              <div class="home-feed-pane" id="homePaneOrders">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <span id="homeOrdersSummaryLine" style="font-size:0.78rem;color:#475569">Order Trading &amp; Delivery Order aktif</span>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="goPage('order-trading')">Order Trading</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="goPage('delivery')">Delivery Order</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Referensi</th><th>Tipe</th><th>Customer</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody id="homeOrdersBody"><tr><td colspan="6" class="empty">Memuat Order &amp; DO…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Pane: Pengadaan & Gudang -->
+              <div class="home-feed-pane" id="homePaneSupply">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem">
+                  <span id="homeSupplySummaryLine" style="font-size:0.78rem;color:#475569">Antrian PR, PO, QC &amp; Pick Gudang</span>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="goPage('purchasing')">Purchasing</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="goPage('gudang')">Gudang</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Dokumen</th><th>Tahap</th><th>Detail / Vendor</th><th>Tanggal / ETA</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody id="homeSupplyBody"><tr><td colspan="6" class="empty">Memuat antrian pengadaan…</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Operator home (phone-first) -->
@@ -8607,6 +9206,16 @@
                 <button type="button" class="btn btn-ghost btn-sm" onclick="attOpenDayOffModal(true)">+ Liburkan Bawahan</button>
               </div>
             </div>
+            <div class="card" id="karTeamTodayWrap" style="display:none;margin-bottom:0.85rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+                <div>
+                  <h3 style="margin:0;font-size:0.92rem">Kehadiran Tim Hari Ini</h3>
+                  <p style="margin:0.15rem 0 0;font-size:0.75rem;color:var(--text-muted)" id="karTeamTodayMeta">Status live bawahan divisi Anda</p>
+                </div>
+                <span style="font-size:0.75rem;font-weight:700;color:#0f766e" id="karTeamTodayRatio">—</span>
+              </div>
+              <div class="kar-team-today-list" id="karTeamTodayList"></div>
+            </div>
             <div class="card" style="margin-bottom:0.85rem">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;gap:0.5rem;flex-wrap:wrap">
                 <div>
@@ -8663,6 +9272,8 @@
                   <div class="lbl">Menunggu ACC</div>
                 </div>
               </div>
+              <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:0.35rem">Rekam 7 Hari Terakhir</div>
+              <div class="kar-week-strip" id="karWeekStrip"></div>
               <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.45rem">Absensi Terakhir</div>
               <div id="karRecentList" class="mobile-cards">
                 <div class="m-card"><div class="m-sub" style="margin:0;text-align:center">Memuat riwayat…</div></div>
@@ -25281,49 +25892,187 @@ function fillOperatorList(selectedEmail) {
         if ($("kpiGdDone")) $("kpiGdDone").textContent = formatNum(doneish);
       } catch (e) { console.warn(e); }
     }
+    var __homeActiveFeedTab = "";
+    var __homeFgYestLoaded = false;
+
+    function syncHomeTopLayout() {
+      var strip = $("homeTopStrip");
+      var aside = $("homeTopAside");
+      var sup = $("homeSupBannerStaff");
+      var eta = $("homeEtaCard");
+      if (!strip || !aside) return;
+      var supOn = !!(sup && sup.style.display !== "none");
+      var etaOn = !!(eta && eta.style.display !== "none");
+      var hasAside = supOn || etaOn;
+      aside.style.display = hasAside ? "flex" : "none";
+      strip.classList.toggle("is-single", !hasAside);
+    }
+
+    function setHomeFeedTab(tab, skipLazy) {
+      var tabsWrap = $("homeFeedTabs");
+      if (!tabsWrap) return;
+      var btns = Array.prototype.slice.call(tabsWrap.querySelectorAll(".home-feed-tab"));
+      var btn = btns.find(function(b) { return b.getAttribute("data-htab") === tab && b.style.display !== "none"; });
+      if (!btn) {
+        btn = btns.find(function(b) { return b.style.display !== "none"; });
+      }
+      if (!btn) return;
+      tab = btn.getAttribute("data-htab");
+      __homeActiveFeedTab = tab;
+      btns.forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-htab") === tab);
+      });
+      var panes = {
+        plan: $("homePanePlan"),
+        fgyest: $("homePaneFgYest"),
+        sdm: $("homePaneSdm"),
+        orders: $("homePaneOrders"),
+        supply: $("homePaneSupply")
+      };
+      Object.keys(panes).forEach(function(k) {
+        if (panes[k]) panes[k].classList.toggle("active", k === tab);
+      });
+      if (!skipLazy && tab === "fgyest" && !__homeFgYestLoaded && typeof loadHomeFgYesterday === "function") {
+        __homeFgYestLoaded = true;
+        loadHomeFgYesterday();
+      }
+    }
+
+    function onHomeCompanyChange() {
+      if (typeof renderHomeAdminSdmSnapshot === "function") {
+        renderHomeAdminSdmSnapshot();
+      } else {
+        loadHomeDashboard(false);
+      }
+    }
+
+    function loadHomeDashboard(force) {
+      var role = (typeof currentRole === "function") ? currentRole() : "";
+      if (role === "operator") {
+        if (typeof loadOperatorHome === "function") return loadOperatorHome();
+      } else if (role === "karyawan") {
+        if (typeof loadKaryawanHome === "function") return loadKaryawanHome();
+      } else {
+        if (force) {
+          __homeFgYestLoaded = false;
+          try { if (typeof loadInboxNotifs === "function") loadInboxNotifs(true); } catch (eIn) {}
+        }
+        if (typeof loadHomeDaily === "function") return loadHomeDaily(force);
+      }
+    }
+
     function applyHomeByRole() {
       var role = currentRole();
-      var ops = $("homeKpiOps");
-      var pur = $("homeKpiPurchase");
-      var gud = $("homeKpiGudang");
       var sub = $("homeSub");
+      var roleTxt = $("homeRoleText");
+      var dateTxt = $("homeDateText");
       var act = $("homeRoleActions");
-      if (ops) ops.style.display = (role === "purchasing" || role === "gudang") ? "none" : "";
-      if (pur) pur.style.display = (role === "purchasing" || role === "admin" || role === "ppic") ? "" : "none";
-      if (gud) gud.style.display = (role === "gudang" || role === "admin" || role === "ppic") ? "" : "none";
-      // for admin show ops + both; adjust
-      if (role === "admin" || role === "ppic") {
-        if (ops) ops.style.display = "";
+      var compSel = $("homeCompanyFilter");
+      var kpiProd = $("homeBentoKpisProd");
+      var kpiRole = $("homeBentoKpisRole");
+
+      var email = (currentUser && currentUser.email) ? String(currentUser.email).trim().toLowerCase() : "";
+      var subs = (typeof attGetSubordinates === "function" && email) ? attGetSubordinates(email) : [];
+      var isSup = subs.length > 0;
+
+      var roleTitles = {
+        admin: "Executive Admin",
+        ppic: "PPIC & Produksi",
+        korlap: "Korlap Produksi",
+        marketing: "Marketing",
+        trading: "Trading",
+        purchasing: "Purchasing",
+        gudang: "Gudang & Logistik",
+        qc: "Quality Control",
+        karyawan: "Karyawan"
+      };
+      if (roleTxt) roleTxt.textContent = (roleTitles[role] || role || "Staf") + (isSup && role !== "admin" ? " · Supervisor" : "");
+      if (dateTxt) {
+        try {
+          dateTxt.textContent = (typeof attFmtDateLongWib === "function" && typeof attWibParts === "function")
+            ? attFmtDateLongWib(attWibParts().ymd)
+            : (typeof todayStr === "function" ? todayStr() : "Hari ini");
+        } catch (eD) {}
       }
+      if (compSel) compSel.style.display = (role === "admin") ? "" : "none";
+
+      var isProdRole = (role === "admin" || role === "ppic" || role === "korlap");
+      if (kpiProd) kpiProd.style.display = isProdRole ? "" : "none";
+      if (kpiRole) kpiRole.style.display = isProdRole ? "none" : "";
+
       if (role === "purchasing") {
-        if (sub) sub.textContent = "Dashboard Purchasing — PO & follow-up vendor.";
-        if (act) act.innerHTML = '<button type="button" class="btn btn-primary" onclick="goPage(\'purchasing\')">Buka Purchasing</button>' +
-          '<button type="button" class="btn btn-ghost" onclick="openPoModal()">+ PO baru</button>';
-        loadPurchaseDash();
+        if (sub) sub.textContent = "Kontrol PR, PO aktif & follow-up ETA vendor.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'purchasing\')">Buka Purchasing</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'purchasing\');setTimeout(function(){if(typeof openPoModal===\'function\')openPoModal();},180)">+ PO Baru</button>';
       } else if (role === "gudang") {
-        if (sub) sub.textContent = "Dashboard Gudang — penerimaan qty (QC oleh role QC).";
-        if (act) act.innerHTML = '<button type="button" class="btn btn-primary" onclick="goPage(\'gudang\')">Buka Gudang</button>';
-        loadGudangDash();
+        if (sub) sub.textContent = "Penerimaan PO, pick komponen, serah terima FG & DO.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'gudang\')">Buka Gudang</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'delivery\')">Delivery Order</button>';
       } else if (role === "qc") {
-        if (ops) ops.style.display = "none";
-        if (pur) pur.style.display = "none";
-        if (gud) gud.style.display = "none";
-        if (sub) sub.textContent = "Dashboard QC — inspeksi bahan setelah gudang terima.";
-        if (act) act.innerHTML = '<button type="button" class="btn btn-primary" onclick="goPage(\'qc\')">Buka inbox QC</button>';
+        if (sub) sub.textContent = "Inspeksi kualitas bahan datang sebelum masuk stok gudang.";
+        if (act) act.innerHTML = '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'qc\')">Buka Inbox QC</button>';
+      } else if (role === "marketing") {
+        if (sub) sub.textContent = "Order Trading, stok FG siap kirim & pengiriman customer.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'order-trading\')">Order Trading</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'marketing\')">Instruksi Kirim</button>';
+      } else if (role === "trading") {
+        if (sub) sub.textContent = "Order Trading, verifikasi DP & penerbitan invoice DO.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'order-trading\')">Order Trading</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'delivery\')">Delivery Order</button>';
+      } else if (role === "ppic") {
+        if (sub) sub.textContent = "Keseimbangan plan produksi, kebutuhan bahan & pengiriman SO.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'plans\')">Kelola Plan</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'pr-ppic\')">Permintaan Beli</button>';
+      } else if (role === "korlap") {
+        if (sub) sub.textContent = "Pencapaian line shift, output korlap & pergerakan WIP.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'korlap\')">Input Korlap</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'wip\')">Stok WIP</button>';
       } else if (role === "karyawan") {
-        if (ops) ops.style.display = "none";
-        if (pur) pur.style.display = "none";
-        if (gud) gud.style.display = "none";
         if (sub) sub.textContent = "Portal absensi & pengajuan ijin karyawan.";
         if (act) act.innerHTML = "";
       } else {
-        if (sub) sub.textContent = "Ringkasan operasional dari Supabase.";
-        if (act) act.innerHTML = "";
-        if (role === "admin" || role === "ppic") {
-          loadPurchaseDash();
-          loadGudangDash();
-        }
+        if (sub) sub.textContent = "Control tower operasional, penjualan & SDM PT SHI / SDM.";
+        if (act) act.innerHTML =
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goPage(\'plans\')">Menu Plan</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'order-trading\')">Order Trading</button>';
       }
+
+      // Atur visibilitas tab bawah sesuai role
+      var allowedTabs = {
+        plan: isProdRole,
+        fgyest: isProdRole || role === "marketing" || role === "gudang",
+        sdm: role === "admin" || isSup,
+        orders: role === "admin" || role === "ppic" || role === "marketing" || role === "trading" || role === "gudang",
+        supply: role === "admin" || role === "ppic" || role === "purchasing" || role === "gudang" || role === "qc"
+      };
+      var tabsWrap = $("homeFeedTabs");
+      if (tabsWrap) {
+        tabsWrap.querySelectorAll(".home-feed-tab").forEach(function(b) {
+          var k = b.getAttribute("data-htab");
+          b.style.display = allowedTabs[k] ? "" : "none";
+        });
+      }
+      var defaultTab = isProdRole ? "plan" : (role === "marketing" || role === "trading" ? "orders" : "supply");
+      var nextTab = (__homeActiveFeedTab && allowedTabs[__homeActiveFeedTab]) ? __homeActiveFeedTab : defaultTab;
+      setHomeFeedTab(nextTab, true);
+
+      if ($("homeAdmOrderCard")) {
+        $("homeAdmOrderCard").style.display = (role === "admin" || role === "ppic" || role === "korlap") ? "" : "none";
+      }
+      if ($("homeAdmSdmCard")) {
+        var headLbl = $("homeAdmSdmCard").querySelector(".home-kpi-head span");
+        if (headLbl) headLbl.textContent = (role === "admin") ? "Kehadiran & Approval" : (isSup ? "Tim Divisi & Approval" : "Status Revisi & WIP");
+      }
+
+      if (role === "purchasing" || role === "admin" || role === "ppic") loadPurchaseDash();
+      if (role === "gudang" || role === "admin" || role === "ppic") loadGudangDash();
+      syncHomeTopLayout();
     }
 
     var deliveryList = [];
@@ -30490,6 +31239,7 @@ function fillOperatorList(selectedEmail) {
         } else if (card) {
           card.style.display = "none";
         }
+        try { if (typeof syncHomeTopLayout === "function") syncHomeTopLayout(); } catch (eL) {}
       }
       try { renderPoKpi(); } catch (eK) {}
     }
@@ -34524,6 +35274,11 @@ function fillOperatorList(selectedEmail) {
         $("homeInboxList").innerHTML = buildNotifTreeHtml(_notifGroupsCache, false);
       }
       setNotifBadge(total);
+      if ($("homeActionMeta")) {
+        $("homeActionMeta").textContent = total > 0
+          ? (total + " item aktif · " + urgentTotal + " prioritas")
+          : "Semua antrian selesai";
+      }
       var upd = $("notifUpdatedAt");
       if (upd) {
         var now = new Date();
@@ -35486,11 +36241,17 @@ function fillOperatorList(selectedEmail) {
     }
 
 
-    async function loadHomeDaily() {
+    async function loadHomeDaily(force) {
       try { if (typeof loadAttendanceHomeWidget === "function") loadAttendanceHomeWidget(); } catch (eAt) {}
+      try { if (typeof syncHomeSupervisorBanner === "function") syncHomeSupervisorBanner(); } catch (eSup) {}
+      var role = (typeof currentRole === "function") ? currentRole() : "";
       if (!sb) {
         var b0 = $("hdBody");
         if (b0) b0.innerHTML = '<tr><td colspan="9" class="empty">Supabase belum siap</td></tr>';
+        return;
+      }
+      if (role === "marketing" || role === "trading" || role === "purchasing" || role === "gudang" || role === "qc") {
+        try { await loadHomeRoleDashboard(role); } catch (eRd) { console.warn("loadHomeRoleDashboard", eRd); }
         return;
       }
       var dateEl = $("hdDate");
@@ -35577,8 +36338,12 @@ function fillOperatorList(selectedEmail) {
         procSel.innerHTML = opts;
         procSel.value = cur;
       }
-      try { await loadHomeFgYesterday(); } catch (eFg) { console.warn(eFg); }
+      try {
+        await loadHomeFgYesterday();
+        __homeFgYestLoaded = true;
+      } catch (eFg) { console.warn(eFg); }
       renderHomeDaily();
+      try { await loadHomeAdminPillars(role, date); } catch (ePil) { console.warn("loadHomeAdminPillars", ePil); }
       } catch (eAll) {
         console.warn("loadHomeDaily", eAll);
         if (body) body.innerHTML = '<tr><td colspan="9" class="empty">Gagal muat: ' + esc(eAll.message || eAll) + '</td></tr>';
@@ -35754,10 +36519,12 @@ function fillOperatorList(selectedEmail) {
       });
       var done = (homeDailyRows || []).filter(function(r) { return r.reported; }).length;
       var total = (homeDailyRows || []).length;
+      var pctVal = total ? Math.round((done / total) * 100) : 0;
       if ($("hdPlan")) $("hdPlan").textContent = formatNum(total);
       if ($("hdDone")) $("hdDone").textContent = formatNum(done);
       if ($("hdPendingHint")) $("hdPendingHint").textContent = "Belum laporan: " + formatNum(total - done);
-      if ($("hdPct")) $("hdPct").textContent = total ? Math.round((done / total) * 100) + "%" : "—";
+      if ($("hdPct")) $("hdPct").textContent = total ? pctVal + "%" : "—";
+      if ($("hdPctBar")) $("hdPctBar").style.width = Math.min(100, pctVal) + "%";
       list.sort(function(a, b) {
         function val(r) {
           if (hdSortKey === "shift") return Number(r.shift) || 0;
@@ -35823,6 +36590,803 @@ function fillOperatorList(selectedEmail) {
           if (typeof openReportModal === "function") openReportModal(planId, null);
         } catch (e) { toast("Buka menu Laporan", false); }
       }, 400);
+    }
+
+    // ===== Role-Aware Bento Control Tower Helpers (Pure CSS / SVG) =====
+    var __homeSdmCache = { logs: [], reqs: [], abs: [], profiles: [], today: "" };
+
+    function buildHomeBarListHtml(items) {
+      if (!items || !items.length) {
+        return '<div style="font-size:0.78rem;color:#64748b;padding:0.4rem 0">Belum ada data pada periode ini.</div>';
+      }
+      return '<div class="home-bar-list">' + items.map(function(it) {
+        var pct = Math.max(0, Math.min(100, Number(it.pct) || 0));
+        var col = it.color || "#0d9f6e";
+        return '<div class="home-bar-row">' +
+          '<div class="home-bar-meta"><span>' + esc(it.label) + '</span><strong>' + esc(it.valueText) + '</strong></div>' +
+          '<div class="home-bar-track"><div class="home-bar-fill" style="width:' + pct + '%;background:' + col + '"></div></div>' +
+        '</div>';
+      }).join("") + '</div>';
+    }
+
+    function buildHomeDonutSvg(segments, centerTop, centerSub) {
+      var total = segments.reduce(function(s, x) { return s + (Number(x.value) || 0); }, 0);
+      var r = 32;
+      var c = 2 * Math.PI * r;
+      var offset = 0;
+      var arcs = "";
+      if (total > 0) {
+        segments.forEach(function(seg) {
+          var v = Number(seg.value) || 0;
+          if (v <= 0) return;
+          var len = (v / total) * c;
+          arcs += '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="' + seg.color + '" stroke-width="10" ' +
+            'stroke-dasharray="' + len.toFixed(2) + ' ' + c.toFixed(2) + '" ' +
+            'stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 42 42)"></circle>';
+          offset += len;
+        });
+      }
+      var svg = '<svg class="home-donut-svg" viewBox="0 0 84 84" aria-hidden="true">' +
+        '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="#f1f5f9" stroke-width="10"></circle>' +
+        arcs +
+        '<text x="42" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">' + esc(centerTop) + '</text>' +
+        '<text x="42" y="52" text-anchor="middle" font-size="7.5" fill="#64748b">' + esc(centerSub) + '</text>' +
+      '</svg>';
+      var leg = '<div class="home-legend-list">' + segments.map(function(seg) {
+        return '<div class="home-legend-item">' +
+          '<span class="home-legend-lbl"><span class="home-legend-sw" style="background:' + seg.color + '"></span>' + esc(seg.label) + '</span>' +
+          '<strong>' + formatNum(seg.value || 0) + '</strong>' +
+        '</div>';
+      }).join("") + '</div>';
+      return '<div class="home-donut-row">' + svg + leg + '</div>';
+    }
+
+    function buildHomeSparkSvg(points) {
+      if (!points || !points.length) return "";
+      var maxV = Math.max.apply(null, points.map(function(p) { return Number(p.value) || 0; }).concat([1]));
+      var w = 420;
+      var h = 58;
+      var n = points.length;
+      var colW = w / n;
+      var barW = Math.min(28, Math.max(12, colW * 0.48));
+      var bars = points.map(function(p, idx) {
+        var val = Number(p.value) || 0;
+        var bh = val > 0 ? Math.max(4, Math.round((val / maxV) * 34)) : 2;
+        var x = idx * colW + (colW - barW) / 2;
+        var y = 38 - bh;
+        var fill = idx === n - 1 ? "#0d9f6e" : (val > 0 ? "#6ee7b7" : "#e2e8f0");
+        return '<g>' +
+          '<title>' + esc(p.label + ": " + formatNum(val)) + '</title>' +
+          '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '"></rect>' +
+          '<text x="' + (x + barW / 2).toFixed(1) + '" y="52" text-anchor="middle" font-size="8.5" fill="#64748b">' + esc(p.short) + '</text>' +
+        '</g>';
+      }).join("");
+      return '<svg class="home-spark-svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="Tren 7 hari">' + bars + '</svg>';
+    }
+
+    function renderHomeRoleKpiCards(cards) {
+      var host = $("homeBentoKpisRole");
+      if (!host) return;
+      host.innerHTML = (cards || []).map(function(c) {
+        var clickAttr = c.onclick ? ' onclick="' + c.onclick + '"' : '';
+        var cls = "home-kpi-card" + (c.onclick ? " is-clickable" : "");
+        var barHtml = (c.pct != null)
+          ? '<div class="home-kpi-bar"><span style="width:' + Math.max(0, Math.min(100, c.pct)) + '%;background:' + (c.barColor || "#0d9f6e") + '"></span></div>'
+          : '';
+        return '<div class="' + cls + '"' + clickAttr + '>' +
+          '<div class="home-kpi-head"><span>' + esc(c.title) + '</span><span style="color:' + (c.tagColor || "#0f766e") + '">' + esc(c.tag || "") + '</span></div>' +
+          '<div class="home-kpi-main">' +
+            '<div><div class="home-kpi-val" style="color:' + (c.valColor || "#0f172a") + '">' + esc(c.value) + '</div><div class="home-kpi-sublbl">' + esc(c.sublbl || "") + '</div></div>' +
+            (c.subval != null ? '<div><div class="home-kpi-subval" style="color:' + (c.subColor || "#0f766e") + '">' + esc(c.subval) + '</div><div class="home-kpi-sublbl">' + esc(c.sublbl2 || "") + '</div></div>' : '') +
+          '</div>' +
+          barHtml +
+          '<div class="home-kpi-hint">' + esc(c.hint || "") + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    async function syncHomeSupervisorBanner() {
+      var banner = $("homeSupBannerStaff");
+      var quickStrip = $("homeQuickPendingAtt");
+      if (!sb || !currentUser || !currentUser.email) return;
+      try {
+        if (typeof attEnsureProfiles === "function") await attEnsureProfiles();
+        var email = String(currentUser.email || "").trim().toLowerCase();
+        var subs = (typeof attGetSubordinates === "function") ? attGetSubordinates(email) : [];
+        if (!subs.length) {
+          if (banner) banner.style.display = "none";
+          if (quickStrip) quickStrip.style.display = "none";
+          syncHomeTopLayout();
+          return;
+        }
+        var subSet = {};
+        subs.forEach(function(s) { if (s.email) subSet[String(s.email).trim().toLowerCase()] = true; });
+        var monthStart = (typeof todayStr === "function" ? todayStr().slice(0, 7) : new Date().toISOString().slice(0, 7)) + "-01";
+        var pair = await Promise.all([
+          typeof attFetchRequests === "function" ? attFetchRequests({ supervisor: true }) : Promise.resolve([]),
+          sb.from("absences").select("*").gte("absence_date", monthStart).limit(200),
+          typeof absLoadApprovalMap === "function" ? absLoadApprovalMap() : Promise.resolve({})
+        ]);
+        var reqs = pair[0] || [];
+        var absRows = (pair[1] && !pair[1].error && pair[1].data) ? pair[1].data : [];
+        var pReq = reqs.filter(function(r) {
+          var em = String(r.user_email || "").trim().toLowerCase();
+          return subSet[em] && (typeof attNormReqStatus === "function" ? attNormReqStatus(r.status) === "pending_supervisor" : r.status === "pending_supervisor");
+        }).length;
+        var pAbs = absRows.filter(function(a) {
+          var em = String(a.operator_email || "").trim().toLowerCase();
+          if (!subSet[em]) return false;
+          return (typeof absEffectiveStage === "function") ? absEffectiveStage(a) === "pending_supervisor" : (a.status || "pending") === "pending";
+        }).length;
+        var tot = pReq + pAbs;
+        if (banner) {
+          banner.style.display = "flex";
+          if ($("homeSupBannerTitle")) $("homeSupBannerTitle").textContent = "Tim Divisi (" + subs.length + " Bawahan)";
+          if ($("homeSupBannerSub")) {
+            $("homeSupBannerSub").textContent = tot > 0
+              ? (tot + " pengajuan bawahan menunggu ACC Anda (Lupa Absen / Lembur / Day Off / Ijin).")
+              : "Semua pengajuan bawahan selesai diproses. Anda dapat menjadwalkan Day Off tim.";
+          }
+        }
+        if (quickStrip) {
+          if (tot > 0) {
+            quickStrip.style.display = "block";
+            quickStrip.innerHTML =
+              '<button type="button" class="att-tl-corr-bar" style="margin-top:0;background:#eef2ff;border-color:#c7d2fe;color:#312e81" ' +
+              'onclick="goPage(\'absences\');setTimeout(function(){if(typeof setAttTab===\'function\')setAttTab(\'team\');},120)">' +
+                '<span>Approval Tim Divisi (' + tot + ' menunggu ACC)</span>' +
+                '<span style="font-weight:700;color:#4f46e5">Review &rarr;</span>' +
+              '</button>';
+          } else {
+            quickStrip.style.display = "none";
+          }
+        }
+        syncHomeTopLayout();
+      } catch (e) {
+        console.warn("syncHomeSupervisorBanner", e);
+      }
+    }
+
+    function renderHomeAdminSdmSnapshot() {
+      var role = (typeof currentRole === "function") ? currentRole() : "";
+      if (role !== "admin" && !($("homeSdmBody"))) return;
+      var compFilter = ($("homeCompanyFilter") && $("homeCompanyFilter").value) || "";
+      var logs = __homeSdmCache.logs || [];
+      var reqs = __homeSdmCache.reqs || [];
+      var absRows = __homeSdmCache.abs || [];
+      var profs = (__homeSdmCache.profiles || []).filter(function(p) {
+        if (!p || p.status === "inactive" || p.is_active === false) return false;
+        if (compFilter && String(p.company || "") !== compFilter) return false;
+        return true;
+      });
+      var emailMap = {};
+      profs.forEach(function(p) {
+        if (p.email) emailMap[String(p.email).trim().toLowerCase()] = p;
+      });
+      var logByEmail = {};
+      logs.forEach(function(l) {
+        var em = String(l.user_email || "").trim().toLowerCase();
+        if (em) logByEmail[em] = l;
+      });
+      var hadirCount = 0, lateCount = 0, onTimeCount = 0, offCount = 0;
+      var compCounts = { shiHadir: 0, shiTotal: 0, sdmHadir: 0, sdmTotal: 0 };
+      var today = __homeSdmCache.today || (typeof attWibParts === "function" ? attWibParts().ymd : todayStr());
+      var approvedOff = {};
+      reqs.forEach(function(r) {
+        if (r.req_type === "day_off" && String(r.att_date || "") === today && (typeof attNormReqStatus === "function" ? attNormReqStatus(r.status) === "approved" : r.status === "approved")) {
+          approvedOff[String(r.user_email || "").trim().toLowerCase()] = true;
+        }
+      });
+      absRows.forEach(function(a) {
+        if (String(a.absence_date || "") === today && String(a.status || "") === "approved") {
+          approvedOff[String(a.operator_email || "").trim().toLowerCase()] = true;
+        }
+      });
+
+      profs.forEach(function(p) {
+        var em = String(p.email || "").trim().toLowerCase();
+        var comp = String(p.company || "");
+        var isSdm = comp.toLowerCase().indexOf("digital") >= 0;
+        if (isSdm) compCounts.sdmTotal++; else compCounts.shiTotal++;
+        var l = logByEmail[em];
+        if (l && (l.clock_in_at || l.clock_out_at)) {
+          hadirCount++;
+          if (isSdm) compCounts.sdmHadir++; else compCounts.shiHadir++;
+          if (Number(l.late_minutes) > 0) lateCount++;
+          else onTimeCount++;
+        } else if (approvedOff[em]) {
+          offCount++;
+        }
+      });
+
+      var totalEmp = profs.length;
+      var belumCount = Math.max(0, totalEmp - hadirCount - offCount);
+      var pendReqs = reqs.filter(function(r) {
+        var em = String(r.user_email || "").trim().toLowerCase();
+        if (compFilter && !emailMap[em]) return false;
+        var st = (typeof attNormReqStatus === "function") ? attNormReqStatus(r.status) : r.status;
+        return st === "pending_supervisor" || st === "pending_admin";
+      }).length;
+      var pendAbs = absRows.filter(function(a) {
+        var em = String(a.operator_email || "").trim().toLowerCase();
+        if (compFilter && !emailMap[em]) return false;
+        return String(a.status || "pending") === "pending";
+      }).length;
+      var pendTotal = pendReqs + pendAbs;
+      var hadirPct = totalEmp > 0 ? Math.round((hadirCount / totalEmp) * 100) : 0;
+
+      if (role === "admin") {
+        if ($("homeSdmKpiMain")) $("homeSdmKpiMain").textContent = formatNum(hadirCount) + "/" + formatNum(totalEmp);
+        if ($("homeSdmKpiSub")) $("homeSdmKpiSub").textContent = formatNum(pendTotal);
+        if ($("homeSdmKpiPct")) $("homeSdmKpiPct").textContent = totalEmp ? (hadirPct + "%") : "—";
+        if ($("homeSdmKpiBar")) $("homeSdmKpiBar").style.width = hadirPct + "%";
+        if ($("homeSdmKpiHint")) {
+          $("homeSdmKpiHint").textContent = compFilter
+            ? (compFilter + " · Terlambat: " + lateCount)
+            : ("PT SHI: " + compCounts.shiHadir + "/" + compCounts.shiTotal + " · SDM: " + compCounts.sdmHadir + "/" + compCounts.sdmTotal);
+        }
+      }
+
+      // Render SDM table in bottom pane
+      var sdmBody = $("homeSdmBody");
+      if (sdmBody) {
+        if ($("homeSdmSummaryLine")) {
+          $("homeSdmSummaryLine").textContent = "Hadir " + hadirCount + " dari " + totalEmp + " pegawai aktif · Terlambat " + lateCount + " · Pending ACC " + pendTotal;
+        }
+        var reqByEmail = {};
+        reqs.forEach(function(r) {
+          var em = String(r.user_email || "").trim().toLowerCase();
+          var st = (typeof attNormReqStatus === "function") ? attNormReqStatus(r.status) : r.status;
+          if (st === "pending_supervisor" || st === "pending_admin") {
+            reqByEmail[em] = (reqByEmail[em] || 0) + 1;
+          }
+        });
+        var sorted = profs.slice().sort(function(a, b) {
+          var la = logByEmail[String(a.email || "").trim().toLowerCase()];
+          var lb = logByEmail[String(b.email || "").trim().toLowerCase()];
+          var sa = la && la.clock_in_at ? 0 : 1;
+          var sb2 = lb && lb.clock_in_at ? 0 : 1;
+          if (sa !== sb2) return sa - sb2;
+          return String(a.name || "").localeCompare(String(b.name || ""));
+        }).slice(0, 25);
+        if (!sorted.length) {
+          sdmBody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada data pegawai aktif</td></tr>';
+        } else {
+          sdmBody.innerHTML = sorted.map(function(p) {
+            var em = String(p.email || "").trim().toLowerCase();
+            var l = logByEmail[em];
+            var inHm = (l && l.clock_in_at && typeof attWibParts === "function") ? attWibParts(l.clock_in_at).hm : "—";
+            var outHm = (l && l.clock_out_at && typeof attWibParts === "function") ? attWibParts(l.clock_out_at).hm : "—";
+            var stTxt = "Belum Absen";
+            var stCol = "#64748b";
+            if (l && (l.clock_in_at || l.clock_out_at)) {
+              if (Number(l.late_minutes) > 0) {
+                stTxt = "Telat " + l.late_minutes + " mnt";
+                stCol = "#b45309";
+              } else {
+                stTxt = "Hadir";
+                stCol = "#047857";
+              }
+            } else if (approvedOff[em]) {
+              stTxt = "Day Off / Ijin";
+              stCol = "#1d4ed8";
+            }
+            var pCnt = reqByEmail[em] || 0;
+            return "<tr>" +
+              "<td><strong>" + esc(p.name || p.email || "—") + "</strong></td>" +
+              "<td style='font-size:0.78rem'>" + esc(p.company || "—") + "</td>" +
+              "<td style='font-size:0.78rem'>" + esc(p.division || p.role || "—") + "</td>" +
+              "<td style='font-variant-numeric:tabular-nums'>" + esc(inHm + " / " + outHm) + "</td>" +
+              "<td style='font-weight:700;color:" + stCol + "'>" + esc(stTxt) + "</td>" +
+              "<td>" + (pCnt > 0 ? '<button type="button" class="btn btn-sm btn-ghost" onclick="goPage(\'absences\')">' + pCnt + ' pending</button>' : '<span style="color:#94a3b8">—</span>') + "</td>" +
+            "</tr>";
+          }).join("");
+        }
+      }
+
+      // If admin, refresh SDM Donut inside Pulse when already rendered
+      if (role === "admin" && $("homeAdminSdmDonutHost")) {
+        $("homeAdminSdmDonutHost").innerHTML = buildHomeDonutSvg([
+          { label: "Tepat Waktu", value: onTimeCount, color: "#0d9f6e" },
+          { label: "Terlambat", value: lateCount, color: "#d97706" },
+          { label: "Off / Belum", value: offCount + belumCount, color: "#cbd5e1" }
+        ], hadirCount + "/" + totalEmp, "Hadir");
+      }
+    }
+
+    function renderHomeOrdersPane(ots, dos) {
+      var body = $("homeOrdersBody");
+      if (!body) return;
+      var combined = [];
+      (ots || []).slice(0, 12).forEach(function(o) {
+        var st = (typeof otStatusLabel === "function") ? otStatusLabel(o.status) : (o.status || "—");
+        combined.push({
+          ref: o.so_trading_no || o.ot_id || o.no_so || "—",
+          type: "Order Trading",
+          cust: o.customer_name || "—",
+          dt: o.updated_at ? String(o.updated_at).slice(0, 10) : "—",
+          status: st,
+          action: "goPage('order-trading')"
+        });
+      });
+      (dos || []).slice(0, 12).forEach(function(d) {
+        combined.push({
+          ref: d.delivery_id || d.no_so || "—",
+          type: "Delivery Order",
+          cust: d.customer_name || "—",
+          dt: d.delivery_date ? String(d.delivery_date).slice(0, 10) : "—",
+          status: d.status || "draft",
+          action: "goPage('delivery')"
+        });
+      });
+      if (!combined.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">Belum ada Order Trading atau DO aktif</td></tr>';
+        return;
+      }
+      body.innerHTML = combined.slice(0, 18).map(function(row) {
+        return "<tr>" +
+          "<td><strong>" + esc(row.ref) + "</strong></td>" +
+          "<td style='font-size:0.78rem;color:#475569'>" + esc(row.type) + "</td>" +
+          "<td>" + esc(row.cust) + "</td>" +
+          "<td style='font-variant-numeric:tabular-nums'>" + esc(row.dt) + "</td>" +
+          "<td><strong>" + esc(row.status) + "</strong></td>" +
+          "<td><button type='button' class='btn btn-sm btn-ghost' onclick=\"" + row.action + "\">Buka</button></td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function renderHomeSupplyPane(prs, pos, picks) {
+      var body = $("homeSupplyBody");
+      if (!body) return;
+      var rows = [];
+      (prs || []).slice(0, 8).forEach(function(pr) {
+        rows.push({
+          doc: pr.pr_id || "—",
+          stage: "PR (Permintaan Beli)",
+          detail: pr.no_so ? ("SO " + pr.no_so) : "Kebutuhan produksi",
+          dt: pr.created_at ? String(pr.created_at).slice(0, 10) : "—",
+          status: pr.status || "open",
+          action: "goPage('purchasing')"
+        });
+      });
+      (pos || []).slice(0, 10).forEach(function(po) {
+        var lnCnt = (po.purchase_lines || []).length;
+        rows.push({
+          doc: po.po_id || "—",
+          stage: "PO Purchasing",
+          detail: (po.supplier_name || "Vendor") + " · " + lnCnt + " item",
+          dt: po.po_date ? String(po.po_date).slice(0, 10) : "—",
+          status: po.status || "draft",
+          action: "goPage('purchasing')"
+        });
+      });
+      (picks || []).slice(0, 8).forEach(function(pk) {
+        rows.push({
+          doc: pk.pick_id || "—",
+          stage: "Pick Bahan",
+          detail: pk.no_so ? ("SO " + pk.no_so) : "Gudang → Produksi",
+          dt: pk.created_at ? String(pk.created_at).slice(0, 10) : "—",
+          status: pk.status || "requested",
+          action: "goPage('pick-wh')"
+        });
+      });
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">Tidak ada antrian PR, PO, atau Pick aktif</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.slice(0, 18).map(function(row) {
+        return "<tr>" +
+          "<td><strong>" + esc(row.doc) + "</strong></td>" +
+          "<td style='font-size:0.78rem;color:#475569'>" + esc(row.stage) + "</td>" +
+          "<td>" + esc(row.detail) + "</td>" +
+          "<td style='font-variant-numeric:tabular-nums'>" + esc(row.dt) + "</td>" +
+          "<td><strong>" + esc(row.status) + "</strong></td>" +
+          "<td><button type='button' class='btn btn-sm btn-ghost' onclick=\"" + row.action + "\">Buka</button></td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    async function loadHomeAdminPillars(role, focusDate) {
+      if (!sb) return;
+      var pulseBody = $("homePulseBody");
+      if ($("homePulseTitle")) {
+        $("homePulseTitle").textContent = role === "admin"
+          ? "Kontrol 3 Pilar · Produksi, SDM & Tren Output"
+          : "Progres Proses Produksi & Pipeline Order";
+      }
+      if ($("homePulseSub")) {
+        $("homePulseSub").textContent = role === "admin"
+          ? "Keseimbangan realisasi mesin, kehadiran PT SHI & Sentra Digital Marketing, serta tren FG 7 hari"
+          : "Pantau capaian setiap mesin shift hari ini serta antrian order & pengiriman";
+      }
+      if ($("homePulseAction")) {
+        $("homePulseAction").innerHTML = role === "admin"
+          ? '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'absences\')">Detail SDM</button>'
+          : '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'operasional\')">Grid Operasional</button>';
+      }
+
+      var wp = (typeof attWibParts === "function") ? attWibParts() : null;
+      var today = wp ? wp.ymd : (typeof todayStr === "function" ? todayStr() : new Date().toISOString().slice(0, 10));
+      var d7 = new Date(today + "T12:00:00");
+      d7.setDate(d7.getDate() - 6);
+      var z = function(n) { return String(n).padStart(2, "0"); };
+      var weekStart = d7.getFullYear() + "-" + z(d7.getMonth() + 1) + "-" + z(d7.getDate());
+      var email = (currentUser && currentUser.email) ? String(currentUser.email).trim().toLowerCase() : "";
+      var hasSubs = (typeof attGetSubordinates === "function" && email) ? attGetSubordinates(email).length > 0 : false;
+
+      var results = await Promise.all([
+        sb.from("order_trading").select("ot_id,customer_name,status,so_trading_no,no_so,updated_at").order("updated_at", { ascending: false }).limit(120),
+        sb.from("orders").select("order_id,no_so,customer_name,status").limit(150),
+        sb.from("deliveries").select("delivery_id,customer_name,delivery_date,status,no_so,notes").order("delivery_date", { ascending: false }).limit(120),
+        sb.from("reports").select("report_date,actual_qty,plan_id").gte("report_date", weekStart).lte("report_date", today).limit(1500),
+        (role === "admin" || hasSubs) && typeof attFetchLogs === "function" ? attFetchLogs({ from: today, to: today }) : Promise.resolve([]),
+        (role === "admin" || hasSubs) && typeof attFetchRequests === "function" ? attFetchRequests({ all: role === "admin", supervisor: hasSubs }) : Promise.resolve([]),
+        (role === "admin" || hasSubs) ? sb.from("absences").select("*").gte("absence_date", today.slice(0, 7) + "-01").limit(200) : Promise.resolve({ data: [] }),
+        role === "admin" ? sb.from("purchase_requests").select("pr_id,status,no_so,created_at").in("status", ["open", "submitted", "pending"]).limit(40) : Promise.resolve({ data: [] }),
+        role === "admin" ? sb.from("purchase_orders").select("po_id,status,po_date,supplier_name,purchase_lines(id)").neq("status", "cancelled").order("po_date", { ascending: false }).limit(40) : Promise.resolve({ data: [] }),
+        role === "admin" ? sb.from("picks").select("pick_id,status,no_so,created_at").in("status", ["requested", "partial", "prepared", "handover"]).limit(40) : Promise.resolve({ data: [] })
+      ]);
+
+      var ots = (!results[0].error && results[0].data) ? results[0].data : [];
+      var ords = (!results[1].error && results[1].data) ? results[1].data : [];
+      var dos = (!results[2].error && results[2].data) ? results[2].data : [];
+      var weekReps = (!results[3].error && results[3].data) ? results[3].data : [];
+      var attLogs = results[4] || [];
+      var attReqs = results[5] || [];
+      var absRows = (results[6] && !results[6].error && results[6].data) ? results[6].data : [];
+      var prs = (results[7] && !results[7].error && results[7].data) ? results[7].data : [];
+      var pos = (results[8] && !results[8].error && results[8].data) ? results[8].data : [];
+      var picks = (results[9] && !results[9].error && results[9].data) ? results[9].data : [];
+
+      var activeOt = ots.filter(function(o) {
+        var s = String(o.status || "").toLowerCase();
+        return s !== "done" && s !== "cancelled" && s !== "canceled" && s !== "closed";
+      }).length;
+      var openSo = ords.filter(function(o) {
+        var s = String(o.status || "").toLowerCase();
+        return s !== "done" && s !== "cancelled" && s !== "canceled" && s !== "closed";
+      }).length;
+      var activeDo = dos.filter(function(d) {
+        var s = String(d.status || "").toLowerCase();
+        return s !== "done" && s !== "delivered" && s !== "cancelled" && s !== "canceled";
+      }).length;
+      var doneDo = dos.filter(function(d) {
+        var s = String(d.status || "").toLowerCase();
+        return s === "done" || s === "delivered";
+      }).length;
+
+      if ($("homeOrdKpiMain")) $("homeOrdKpiMain").textContent = formatNum(activeOt + openSo);
+      if ($("homeOrdKpiSub")) $("homeOrdKpiSub").textContent = formatNum(activeDo);
+      if ($("homeOrdKpiHint")) $("homeOrdKpiHint").textContent = "OT aktif: " + activeOt + " · SO open: " + openSo + " · DO selesai: " + doneDo;
+
+      if (role === "admin" || hasSubs) {
+        __homeSdmCache = {
+          logs: attLogs,
+          reqs: attReqs,
+          abs: absRows,
+          profiles: typeof attProfilesCache !== "undefined" ? (attProfilesCache || []) : [],
+          today: today
+        };
+        renderHomeAdminSdmSnapshot();
+      }
+      if (role !== "admin") {
+        // PPIC / Korlap KPI Card 4: revisi / picks summary or team count
+        if (!hasSubs) {
+          if ($("homeSdmKpiMain")) $("homeSdmKpiMain").textContent = formatNum(activeDo);
+          if ($("homeSdmKpiSub")) $("homeSdmKpiSub").textContent = formatNum(doneDo);
+          if ($("homeSdmKpiPct")) $("homeSdmKpiPct").textContent = "DO";
+          if ($("homeSdmKpiHint")) $("homeSdmKpiHint").textContent = "Monitoring delivery order & serah terima";
+        } else {
+          var pendTeam = attReqs.filter(function(r) { return (typeof attNormReqStatus === "function" ? attNormReqStatus(r.status) : r.status) === "pending_supervisor"; }).length;
+          if ($("homeSdmKpiMain")) $("homeSdmKpiMain").textContent = formatNum(attLogs.length);
+          if ($("homeSdmKpiSub")) $("homeSdmKpiSub").textContent = formatNum(pendTeam);
+          if ($("homeSdmKpiHint")) $("homeSdmKpiHint").textContent = "Pengajuan bawahan menunggu ACC";
+        }
+      }
+
+      // Render Orders & Supply bottom tabs
+      renderHomeOrdersPane(ots, dos);
+      if (role === "admin" || role === "ppic") renderHomeSupplyPane(prs, pos, picks);
+
+      // Build Process Progress Bars from homeDailyRows
+      var byProc = {};
+      (homeDailyRows || []).forEach(function(r) {
+        var key = machineLabel(r.machine_id) || r.machine_id || "Lainnya";
+        if (!byProc[key]) byProc[key] = { label: key, done: 0, total: 0 };
+        byProc[key].total++;
+        if (r.reported) byProc[key].done++;
+      });
+      var procBars = Object.values(byProc).sort(function(a, b) { return b.total - a.total; }).slice(0, 5).map(function(p) {
+        var pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+        return {
+          label: p.label,
+          valueText: p.done + "/" + p.total + " (" + pct + "%)",
+          pct: pct,
+          color: pct >= 85 ? "#0d9f6e" : (pct >= 45 ? "#0284c7" : "#d97706")
+        };
+      });
+
+      // Build 7-day Output Sparkline
+      var repByDay = {};
+      weekReps.forEach(function(r) {
+        var dt = String(r.report_date || "").slice(0, 10);
+        if (dt) repByDay[dt] = (repByDay[dt] || 0) + (Number(r.actual_qty) || 0);
+      });
+      var dayNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      var sparkPts = [];
+      for (var i = 0; i < 7; i++) {
+        var dtObj = new Date(d7.getTime());
+        dtObj.setDate(d7.getDate() + i);
+        var ymd = dtObj.getFullYear() + "-" + z(dtObj.getMonth() + 1) + "-" + z(dtObj.getDate());
+        sparkPts.push({
+          label: ymd,
+          short: dayNames[dtObj.getDay()],
+          value: Math.round(repByDay[ymd] || 0)
+        });
+      }
+
+      if (pulseBody) {
+        var rightBlockHtml = "";
+        if (role === "admin") {
+          rightBlockHtml = '<div class="home-pulse-block">' +
+            '<div class="home-pulse-block-title"><span>Kehadiran Pegawai Hari Ini</span><span style="color:#64748b;font-weight:500">Live WIB</span></div>' +
+            '<div id="homeAdminSdmDonutHost"></div>' +
+          '</div>';
+        } else {
+          rightBlockHtml = '<div class="home-pulse-block">' +
+            '<div class="home-pulse-block-title"><span>Pipeline Penjualan &amp; DO</span><span style="color:#64748b;font-weight:500">Live</span></div>' +
+            buildHomeBarListHtml([
+              { label: "Order Trading Aktif", valueText: formatNum(activeOt), pct: Math.min(100, activeOt * 8), color: "#0284c7" },
+              { label: "SO Dalam Produksi", valueText: formatNum(openSo), pct: Math.min(100, openSo * 8), color: "#0d9f6e" },
+              { label: "Delivery Order Berjalan", valueText: formatNum(activeDo), pct: Math.min(100, activeDo * 10), color: "#d97706" },
+              { label: "DO Selesai Terkirim", valueText: formatNum(doneDo), pct: Math.min(100, doneDo * 6), color: "#16a34a" }
+            ]) +
+          '</div>';
+        }
+        pulseBody.innerHTML =
+          '<div class="home-pulse-cols">' +
+            '<div class="home-pulse-block">' +
+              '<div class="home-pulse-block-title"><span>Realisasi Proses (' + esc(focusDate) + ')</span><span style="color:#64748b;font-weight:500">' + (homeDailyRows || []).length + ' plan</span></div>' +
+              buildHomeBarListHtml(procBars) +
+            '</div>' +
+            rightBlockHtml +
+          '</div>' +
+          '<div class="home-spark-wrap">' +
+            '<div class="home-pulse-block-title" style="margin-bottom:0.3rem"><span>Tren Output Produksi 7 Hari Terakhir</span><span style="color:#0f766e;font-weight:600">' + formatNum(sparkPts.reduce(function(s, x) { return s + x.value; }, 0)) + ' total qty</span></div>' +
+            buildHomeSparkSvg(sparkPts) +
+          '</div>';
+
+        if (role === "admin") renderHomeAdminSdmSnapshot();
+      }
+    }
+
+    async function loadHomeRoleDashboard(role) {
+      if (!sb) return;
+      var pulseBody = $("homePulseBody");
+      var wp = (typeof attWibParts === "function") ? attWibParts() : null;
+      var today = wp ? wp.ymd : (typeof todayStr === "function" ? todayStr() : new Date().toISOString().slice(0, 10));
+
+      if (role === "marketing" || role === "trading") {
+        if ($("homePulseTitle")) $("homePulseTitle").textContent = "Pipeline Order Trading & Pengiriman";
+        if ($("homePulseSub")) $("homePulseSub").textContent = "Status order dari penawaran hingga penerimaan customer";
+        if ($("homePulseAction")) $("homePulseAction").innerHTML = '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'order-trading\')">Detail OT</button>';
+
+        var mRes = await Promise.all([
+          sb.from("order_trading").select("ot_id,customer_name,status,so_trading_no,no_so,updated_at").order("updated_at", { ascending: false }).limit(200),
+          sb.from("deliveries").select("delivery_id,customer_name,delivery_date,status,no_so,notes").order("delivery_date", { ascending: false }).limit(200),
+          sb.from("ship_requests").select("ship_id,status,no_so,created_at").order("created_at", { ascending: false }).limit(150),
+          typeof fetchFgHandoverNotifCounts === "function" ? fetchFgHandoverNotifCounts(false) : Promise.resolve(null)
+        ]);
+        var ots = (!mRes[0].error && mRes[0].data) ? mRes[0].data : [];
+        var dos = (!mRes[1].error && mRes[1].data) ? mRes[1].data : [];
+        var ships = (!mRes[2].error && mRes[2].data) ? mRes[2].data : [];
+        var ho = mRes[3] || { siapKirim: 0 };
+
+        var stMap = {};
+        ots.forEach(function(o) {
+          var s = String(o.status || "draft").toLowerCase();
+          stMap[s] = (stMap[s] || 0) + 1;
+        });
+        var activeOt = ots.filter(function(o) {
+          var s = String(o.status || "").toLowerCase();
+          return s !== "done" && s !== "cancelled" && s !== "canceled" && s !== "closed";
+        });
+        var doneOt = ots.filter(function(o) { return String(o.status || "").toLowerCase() === "done"; }).length;
+        var openShips = ships.filter(function(s) {
+          var st = String(s.status || "").toLowerCase();
+          return st === "pending" || st === "requested" || st === "picked";
+        }).length;
+        var doOpen = dos.filter(function(d) {
+          var st = String(d.status || "").toLowerCase();
+          return st !== "done" && st !== "delivered" && st !== "cancelled" && st !== "canceled";
+        });
+        var doShipped = dos.filter(function(d) {
+          var st = String(d.status || "").toLowerCase();
+          return st === "dikirim" || st === "in_transit";
+        }).length;
+        var doDone = dos.filter(function(d) {
+          var st = String(d.status || "").toLowerCase();
+          return st === "done" || st === "delivered";
+        }).length;
+
+        renderHomeRoleKpiCards([
+          {
+            title: "Order Trading Aktif",
+            tag: "Pipeline",
+            value: formatNum(activeOt.length),
+            sublbl: "Order aktif",
+            subval: formatNum(doneOt),
+            sublbl2: "Selesai",
+            hint: "Butuh proses / DP / SO Odoo",
+            pct: ots.length ? Math.round((doneOt / ots.length) * 100) : 0,
+            onclick: "goPage('order-trading')"
+          },
+          {
+            title: "Instruksi Kirim FG",
+            tag: "Marketing",
+            tagColor: "#0284c7",
+            value: formatNum(openShips),
+            sublbl: "Instruksi aktif",
+            subval: formatNum(ho.siapKirim || 0),
+            sublbl2: "FG siap kirim",
+            valColor: "#0284c7",
+            barColor: "#0284c7",
+            hint: "Serah terima Gudang siap dibuatkan instruksi kirim",
+            onclick: "goPage('marketing')"
+          },
+          {
+            title: "Delivery Order Berjalan",
+            tag: "Pengiriman",
+            tagColor: "#b45309",
+            value: formatNum(doOpen.length),
+            sublbl: "DO terbuka",
+            subval: formatNum(doShipped),
+            sublbl2: "Dalam perjalanan",
+            valColor: "#b45309",
+            barColor: "#d97706",
+            hint: "Pantau resi, invoice PDF & verifikasi sampai",
+            onclick: "goPage('delivery')"
+          },
+          {
+            title: "DO Selesai Terkirim",
+            tag: "Riwayat",
+            tagColor: "#047857",
+            value: formatNum(doDone),
+            sublbl: "Terkirim penuh",
+            valColor: "#047857",
+            hint: "Total pengiriman selesai tercatat",
+            onclick: "goPage('delivery')"
+          }
+        ]);
+
+        if (pulseBody) {
+          var waitDp = (stMap.dp_ditagihkan || 0) + (stMap.menunggu_dp || 0) + (stMap.quotation || 0) + (stMap.draft || 0);
+          var readySo = (stMap.dp_diterima || 0) + (stMap.so_dibagikan || 0) + (stMap.so_siap || 0);
+          var maxFunnel = Math.max(1, waitDp, readySo, openShips, doOpen.length, doDone);
+          pulseBody.innerHTML =
+            '<div class="home-pulse-cols">' +
+              '<div class="home-pulse-block">' +
+                '<div class="home-pulse-block-title"><span>Funnel Order Trading &amp; DO</span><span style="color:#64748b;font-weight:500">' + ots.length + ' OT</span></div>' +
+                buildHomeBarListHtml([
+                  { label: "Penawaran / Menunggu DP", valueText: formatNum(waitDp), pct: Math.round((waitDp / maxFunnel) * 100), color: "#64748b" },
+                  { label: "DP Masuk / Siap SO", valueText: formatNum(readySo), pct: Math.round((readySo / maxFunnel) * 100), color: "#0284c7" },
+                  { label: "Instruksi Kirim Dibuat", valueText: formatNum(openShips), pct: Math.round((openShips / maxFunnel) * 100), color: "#d97706" },
+                  { label: "DO Selesai", valueText: formatNum(doDone), pct: Math.round((doDone / maxFunnel) * 100), color: "#0d9f6e" }
+                ]) +
+              '</div>' +
+              '<div class="home-pulse-block">' +
+                '<div class="home-pulse-block-title"><span>Distribusi Status DO</span><span style="color:#64748b;font-weight:500">' + dos.length + ' DO</span></div>' +
+                buildHomeDonutSvg([
+                  { label: "Persiapan / Invoice", value: Math.max(0, doOpen.length - doShipped), color: "#d97706" },
+                  { label: "Dalam Pengiriman", value: doShipped, color: "#0284c7" },
+                  { label: "Terkirim", value: doDone, color: "#0d9f6e" }
+                ], formatNum(dos.length), "Total DO") +
+              '</div>' +
+            '</div>';
+        }
+        renderHomeOrdersPane(ots, dos);
+        return;
+      }
+
+      // Purchasing, Gudang, QC
+      if ($("homePulseTitle")) $("homePulseTitle").textContent = "Alur Pengadaan, QC & Logistik Gudang";
+      if ($("homePulseSub")) $("homePulseSub").textContent = "Monitor keseimbangan PR, PO vendor, inspeksi QC & penerimaan gudang";
+      if ($("homePulseAction")) {
+        var dest = role === "qc" ? "qc" : (role === "gudang" ? "gudang" : "purchasing");
+        $("homePulseAction").innerHTML = '<button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'' + dest + '\')">Buka Menu</button>';
+      }
+
+      var sRes = await Promise.all([
+        sb.from("purchase_requests").select("pr_id,status,no_so,created_at").order("created_at", { ascending: false }).limit(150),
+        sb.from("purchase_orders").select("po_id,status,po_date,supplier_name,purchase_lines(id,qty,qty_arrived,qty_received,qty_qc_passed,qc_status,eta_date,replace_eta,awaiting_eta)").neq("status", "cancelled").order("po_date", { ascending: false }).limit(200),
+        sb.from("picks").select("pick_id,status,no_so,created_at").order("created_at", { ascending: false }).limit(150),
+        sb.from("deliveries").select("delivery_id,customer_name,delivery_date,status,no_so,notes").order("delivery_date", { ascending: false }).limit(120)
+      ]);
+      var prs = (!sRes[0].error && sRes[0].data) ? sRes[0].data : [];
+      var pos = (!sRes[1].error && sRes[1].data) ? sRes[1].data : [];
+      var picks = (!sRes[2].error && sRes[2].data) ? sRes[2].data : [];
+      var dos2 = (!sRes[3].error && sRes[3].data) ? sRes[3].data : [];
+
+      var openPr = prs.filter(function(r) {
+        var st = String(r.status || "").toLowerCase();
+        return st === "open" || st === "submitted" || st === "pending";
+      }).length;
+      var draftPo = 0, orderedPo = 0, needEta = 0, etaLate = 0, qcPend = 0, qcPart = 0, qcPassNeedRecv = 0, lineDone = 0, lineTotal = 0;
+      pos.forEach(function(po) {
+        if (po.status === "draft") draftPo++;
+        if (po.status === "ordered" || po.status === "partial") orderedPo++;
+        (po.purchase_lines || []).forEach(function(l) {
+          lineTotal++;
+          var q = Number(l.qty) || 0;
+          var arr = Number(l.qty_arrived) || 0;
+          var rec = Number(l.qty_received) || 0;
+          if (l.awaiting_eta || (arr > 0 && arr < q)) needEta++;
+          var eta = String(l.replace_eta || l.eta_date || "").slice(0, 10);
+          if (eta && eta < today && arr < q && rec < q) etaLate++;
+          if (l.qc_status === "pending") qcPend++;
+          else if (l.qc_status === "partial") qcPart++;
+          else if (l.qc_status === "passed" && rec < (Number(l.qty_qc_passed) || q)) qcPassNeedRecv++;
+          if (rec >= q && q > 0) lineDone++;
+        });
+      });
+      var openPicks = picks.filter(function(p) {
+        var st = String(p.status || "").toLowerCase();
+        return st === "requested" || st === "partial" || st === "prepared";
+      }).length;
+      var openDo2 = dos2.filter(function(d) {
+        var st = String(d.status || "").toLowerCase();
+        return st !== "done" && st !== "delivered" && st !== "cancelled" && st !== "canceled";
+      }).length;
+
+      if (role === "purchasing") {
+        renderHomeRoleKpiCards([
+          { title: "PR Menunggu PO", tag: "PPIC", value: formatNum(openPr), sublbl: "Permintaan beli", hint: "Segera konversi menjadi PO", onclick: "goPage('purchasing')" },
+          { title: "PO Draft & Ordered", tag: "Aktif", tagColor: "#0284c7", value: formatNum(draftPo + orderedPo), sublbl: "PO aktif", subval: formatNum(orderedPo), sublbl2: "Sudah ordered", valColor: "#0284c7", hint: "Draft: " + draftPo + " · Ordered/Partial: " + orderedPo, onclick: "goPage('purchasing')" },
+          { title: "Perlu Follow-Up ETA", tag: "Urgent", tagColor: "#b45309", value: formatNum(needEta), sublbl: "Butuh ETA sisa", subval: formatNum(etaLate), sublbl2: "ETA terlambat", valColor: "#b45309", hint: "Konfirmasi jadwal kedatangan ke vendor", onclick: "openPurchasingEta()" },
+          { title: "Item PO Diterima Penuh", tag: "Progress", value: formatNum(lineDone), sublbl: "dari " + lineTotal + " baris", pct: lineTotal ? Math.round((lineDone / lineTotal) * 100) : 0, hint: "Realisasi kedatangan bahan", onclick: "goPage('purchasing')" }
+        ]);
+      } else if (role === "qc") {
+        renderHomeRoleKpiCards([
+          { title: "Antrian Menunggu QC", tag: "Prioritas", tagColor: "#b45309", value: formatNum(qcPend), sublbl: "Baris menunggu", valColor: "#b45309", hint: "Bahan datang menunggu inspeksi QC", onclick: "goPage('qc')" },
+          { title: "QC Parsial", tag: "Proses", tagColor: "#0284c7", value: formatNum(qcPart), sublbl: "Sebagian dicek", valColor: "#0284c7", hint: "Menunggu pelunasan pengecekan", onclick: "goPage('qc')" },
+          { title: "Lolos QC (Siap Terima)", tag: "Gudang", value: formatNum(qcPassNeedRecv), sublbl: "Siap masuk stok", valColor: "#047857", hint: "Sudah lolos QC, menunggu konfirmasi gudang", onclick: "goPage('qc')" },
+          { title: "Total Item PO Aktif", tag: "Monitor", value: formatNum(lineTotal), sublbl: "Baris PO terpantau", pct: lineTotal ? Math.round((lineDone / lineTotal) * 100) : 0, hint: "Selesai diterima penuh: " + lineDone, onclick: "goPage('qc')" }
+        ]);
+      } else {
+        // gudang
+        renderHomeRoleKpiCards([
+          { title: "Menunggu Terima Gudang", tag: "Lolos QC", value: formatNum(qcPassNeedRecv), sublbl: "Siap masuk stok", valColor: "#047857", hint: "Bahan sudah lolos QC siap putaway", onclick: "goPage('gudang')" },
+          { title: "Pick Bahan Produksi", tag: "Aktif", tagColor: "#0284c7", value: formatNum(openPicks), sublbl: "Pick terbuka", valColor: "#0284c7", hint: "Permintaan komponen untuk mesin produksi", onclick: "goPage('pick-wh')" },
+          { title: "Delivery Order Terbuka", tag: "Kirim", tagColor: "#b45309", value: formatNum(openDo2), sublbl: "DO aktif", valColor: "#b45309", hint: "Persiapan kirim & pembaruan resi", onclick: "goPage('delivery')" },
+          { title: "PO Dalam Pengiriman", tag: "Vendor", value: formatNum(orderedPo), sublbl: "PO aktif", subval: formatNum(etaLate), sublbl2: "ETA lewat", hint: "Estimasi barang masuk gudang", onclick: "goPage('gudang')" }
+        ]);
+      }
+
+      if (pulseBody) {
+        var maxS = Math.max(1, openPr, orderedPo, qcPend + qcPart, qcPassNeedRecv, openPicks);
+        pulseBody.innerHTML =
+          '<div class="home-pulse-cols">' +
+            '<div class="home-pulse-block">' +
+              '<div class="home-pulse-block-title"><span>Alur Supply Chain Saat Ini</span><span style="color:#64748b;font-weight:500">Live</span></div>' +
+              buildHomeBarListHtml([
+                { label: "PR Terbuka", valueText: formatNum(openPr), pct: Math.round((openPr / maxS) * 100), color: "#64748b" },
+                { label: "PO Ordered / Partial", valueText: formatNum(orderedPo), pct: Math.round((orderedPo / maxS) * 100), color: "#0284c7" },
+                { label: "Antrian QC", valueText: formatNum(qcPend + qcPart), pct: Math.round(((qcPend + qcPart) / maxS) * 100), color: "#d97706" },
+                { label: "Siap Terima / Pick Gudang", valueText: formatNum(qcPassNeedRecv + openPicks), pct: Math.round(((qcPassNeedRecv + openPicks) / maxS) * 100), color: "#0d9f6e" }
+              ]) +
+            '</div>' +
+            '<div class="home-pulse-block">' +
+              '<div class="home-pulse-block-title"><span>Kesehatan ETA &amp; Inspeksi</span><span style="color:#64748b;font-weight:500">' + lineTotal + ' line</span></div>' +
+              buildHomeDonutSvg([
+                { label: "Selesai Diterima", value: lineDone, color: "#0d9f6e" },
+                { label: "Butuh ETA / QC", value: needEta + qcPend + qcPart, color: "#d97706" },
+                { label: "ETA Terlambat", value: etaLate, color: "#dc2626" }
+              ], formatNum(lineTotal), "Baris PO") +
+            '</div>' +
+          '</div>';
+      }
+      renderHomeSupplyPane(prs, pos, picks);
+      if (role === "gudang") renderHomeOrdersPane([], dos2);
     }
 
     // ===== Pick komponen =====
@@ -44650,6 +46214,15 @@ function closeOtModal() {
         var wp = attWibParts();
         var monthPrefix = wp.ymd.slice(0, 7);
         var monthStart = monthPrefix + "-01";
+        var weekDays = [];
+        var curWDay = wp.ymd;
+        for (var wi = 0; wi < 7; wi++) {
+          weekDays.unshift(curWDay);
+          curWDay = attPrevDate(curWDay);
+        }
+        var weekStart = weekDays[0] || monthStart;
+        var queryStart = weekStart < monthStart ? weekStart : monthStart;
+
         var monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
         var mIdx = Math.max(0, Math.min(11, parseInt(wp.ymd.slice(5, 7), 10) - 1));
         if ($("karMonthLabel")) $("karMonthLabel").textContent = monthNames[mIdx] + " " + wp.ymd.slice(0, 4);
@@ -44660,22 +46233,26 @@ function closeOtModal() {
         var subEmails = subs.map(function(s) { return String(s.email || "").trim().toLowerCase(); }).filter(Boolean);
 
         var pair = await Promise.all([
-          attFetchLogs({ from: monthStart, to: wp.ymd, email: email }),
+          attFetchLogs({ from: queryStart, to: wp.ymd, email: email }),
           attFetchRequests({ supervisor: isSup, email: isSup ? "" : email }),
-          sb.from("absences").select("id,absence_date,type,status,reason,operator_email").gte("absence_date", monthStart).order("absence_date", { ascending: false }).limit(200),
-          (typeof absLoadApprovalMap === "function") ? absLoadApprovalMap() : Promise.resolve({})
+          sb.from("absences").select("*").gte("absence_date", queryStart).order("absence_date", { ascending: false }).limit(200),
+          (typeof absLoadApprovalMap === "function") ? absLoadApprovalMap() : Promise.resolve({}),
+          isSup ? attFetchLogs({ from: wp.ymd, to: wp.ymd }) : Promise.resolve([])
         ]);
-        var logs = pair[0] || [];
+        var rawLogs = pair[0] || [];
         var allReqs = pair[1] || [];
         var allAbs = (pair[2] && !pair[2].error && pair[2].data) ? pair[2].data : [];
+        var todayTeamLogs = pair[4] || [];
 
+        var logs = rawLogs.filter(function(r) { return String(r.att_date || "") >= monthStart; });
         var reqs = allReqs.filter(function(r) { return String(r.user_email || "").trim().toLowerCase() === email; });
         var absList = allAbs.filter(function(a) { return String(a.operator_email || "").trim().toLowerCase() === email; });
+        var absMtdList = absList.filter(function(a) { return String(a.absence_date || "") >= monthStart; });
 
         var hadirCnt = logs.filter(function(r) { return !!(r.clock_in_at || r.clock_out_at); }).length;
         var lateCnt = logs.filter(function(r) { return Number(r.late_minutes) > 0; }).length;
         var dayOffCnt = reqs.filter(function(r) { return r.req_type === "day_off" && attNormReqStatus(r.status) === "approved" && String(r.att_date || "").indexOf(monthPrefix) === 0; }).length;
-        var leaveCnt = absList.filter(function(a) { return String(a.status || "") !== "rejected"; }).length + dayOffCnt;
+        var leaveCnt = absMtdList.filter(function(a) { return String(a.status || "") !== "rejected"; }).length + dayOffCnt;
         var reqPendCnt = reqs.filter(function(r) {
           var st = attNormReqStatus(r.status);
           return st === "pending_supervisor" || st === "pending_admin";
@@ -44693,7 +46270,66 @@ function closeOtModal() {
           pb.textContent = totalPend + " pending";
         }
 
+        // Render 7-day WIB mini strip
+        var stripEl = $("karWeekStrip");
+        if (stripEl) {
+          var logByYmd = {};
+          rawLogs.forEach(function(r) {
+            if (r && r.att_date && !logByYmd[r.att_date]) logByYmd[r.att_date] = r;
+          });
+          var offByYmd = {};
+          var otByYmd = {};
+          reqs.forEach(function(r) {
+            var d = String(r.att_date || "");
+            if (!d) return;
+            var st = attNormReqStatus(r.status);
+            if (r.req_type === "day_off" && st === "approved") offByYmd[d] = true;
+            if ((r.req_type === "overtime" || r.req_type === "lembur") && st !== "rejected") otByYmd[d] = st;
+          });
+          var absByYmd = {};
+          absList.forEach(function(a) {
+            var d = String(a.absence_date || "");
+            if (d && String(a.status || "") !== "rejected") absByYmd[d] = true;
+          });
+          var dayNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+          stripEl.innerHTML = weekDays.map(function(ymd) {
+            var dObj = new Date(ymd + "T12:00:00+07:00");
+            var dayName = isNaN(dObj.getTime()) ? "—" : dayNames[dObj.getDay()];
+            var dayNum = String(parseInt(ymd.slice(8, 10), 10) || "");
+            var rec = logByYmd[ymd];
+            var stText = "—";
+            var stColor = "#94a3b8";
+            if (rec && (rec.clock_in_at || rec.clock_out_at)) {
+              if (Number(rec.late_minutes) > 0) {
+                stText = "Telat";
+                stColor = "#b45309";
+              } else if (otByYmd[ymd] === "approved") {
+                stText = "Hadir+OT";
+                stColor = "#6d28d9";
+              } else {
+                stText = "Hadir";
+                stColor = "#047857";
+              }
+            } else if (offByYmd[ymd]) {
+              stText = "Off";
+              stColor = "#0369a1";
+            } else if (absByYmd[ymd]) {
+              stText = "Ijin";
+              stColor = "#1d4ed8";
+            } else if (otByYmd[ymd]) {
+              stText = "OT";
+              stColor = "#6d28d9";
+            }
+            return '<div class="kar-day-cell' + (ymd === wp.ymd ? ' is-today' : '') + '">' +
+              '<div class="kar-day-name">' + esc(dayName) + '</div>' +
+              '<div class="kar-day-num">' + esc(dayNum) + '</div>' +
+              '<div class="kar-day-st" style="color:' + stColor + '">' + esc(stText) + '</div>' +
+            '</div>';
+          }).join("");
+        }
+
         var teamBanner = $("karTeamBanner");
+        var teamTodayWrap = $("karTeamTodayWrap");
         if (teamBanner) {
           if (isSup) {
             var subSet = {};
@@ -44719,9 +46355,72 @@ function closeOtModal() {
                 ? (teamTot + " pengajuan bawahan menunggu ACC Anda (Lupa Absen / Lembur / Day Off / Ijin).")
                 : "Semua pengajuan bawahan sudah diproses. Anda juga bisa menjadwalkan Day Off bawahan.";
             }
+
+            if (teamTodayWrap) {
+              teamTodayWrap.style.display = "block";
+              var tLogByEm = {};
+              todayTeamLogs.forEach(function(r) {
+                var em = String(r.user_email || "").trim().toLowerCase();
+                if (em && !tLogByEm[em]) tLogByEm[em] = r;
+              });
+              var tOffByEm = {};
+              allReqs.forEach(function(r) {
+                var em = String(r.user_email || "").trim().toLowerCase();
+                if (subSet[em] && r.req_type === "day_off" && attNormReqStatus(r.status) === "approved" && String(r.att_date || "") === wp.ymd) {
+                  tOffByEm[em] = true;
+                }
+              });
+              var tAbsByEm = {};
+              allAbs.forEach(function(a) {
+                var em = String(a.operator_email || "").trim().toLowerCase();
+                if (subSet[em] && String(a.absence_date || "") === wp.ymd && String(a.status || "") !== "rejected") {
+                  tAbsByEm[em] = true;
+                }
+              });
+              var presentCnt = 0;
+              var memberCardsHtml = subs.map(function(s) {
+                var em = String(s.email || "").trim().toLowerCase();
+                var nm = s.full_name || s.name || s.email || "—";
+                var tRec = tLogByEm[em];
+                var mLbl = "Belum Absen";
+                var mCol = "#64748b";
+                if (tRec && (tRec.clock_in_at || tRec.clock_out_at)) {
+                  presentCnt++;
+                  if (Number(tRec.late_minutes) > 0) {
+                    mLbl = "Telat " + tRec.late_minutes + "m";
+                    mCol = "#b45309";
+                  } else if (tRec.clock_in_at) {
+                    mLbl = "Hadir " + attWibParts(tRec.clock_in_at).hm;
+                    mCol = "#047857";
+                  } else {
+                    mLbl = "Pulang " + attWibParts(tRec.clock_out_at).hm;
+                    mCol = "#0f766e";
+                  }
+                } else if (tOffByEm[em]) {
+                  mLbl = "Day Off";
+                  mCol = "#0369a1";
+                } else if (tAbsByEm[em]) {
+                  mLbl = "Ijin";
+                  mCol = "#1d4ed8";
+                }
+                return '<div class="kar-team-member" title="' + esc(em) + '">' +
+                  '<strong>' + esc(nm) + '</strong>' +
+                  '<span style="font-weight:700;color:' + mCol + ';white-space:nowrap">' + esc(mLbl) + '</span>' +
+                '</div>';
+              }).join("");
+              if ($("karTeamTodayList")) $("karTeamTodayList").innerHTML = memberCardsHtml;
+              if ($("karTeamTodayRatio")) $("karTeamTodayRatio").textContent = presentCnt + "/" + subs.length + " hadir";
+              if ($("karTeamTodayMeta")) {
+                var divLbl = (currentProfile && currentProfile.division) ? ("Divisi " + currentProfile.division) : "Tim Divisi";
+                $("karTeamTodayMeta").textContent = divLbl + " · Tanggal " + wp.ymd;
+              }
+            }
           } else {
             teamBanner.style.display = "none";
+            if (teamTodayWrap) teamTodayWrap.style.display = "none";
           }
+        } else if (teamTodayWrap && !isSup) {
+          teamTodayWrap.style.display = "none";
         }
 
         if ($("karHomeSubtitle") && currentProfile) {
