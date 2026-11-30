@@ -2643,6 +2643,7 @@
     #authScreen .login-card input[type="email"],
     #authScreen .login-card input[type="password"],
     #authScreen .login-card input[type="text"],
+    #authScreen .login-card select,
     #authScreen .login-card .pwd-wrap {
       transition:
         border-color 0.25s ease,
@@ -2654,10 +2655,12 @@
       color: var(--green);
     }
     #authScreen .login-card .field:hover > input,
+    #authScreen .login-card .field:hover > select,
     #authScreen .login-card .field:hover .pwd-wrap {
       transform: translateY(-2px);
     }
-    #authScreen .login-card .field:hover input {
+    #authScreen .login-card .field:hover input,
+    #authScreen .login-card .field:hover select {
       border-color: rgba(16, 185, 129, 0.45) !important;
       box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12) !important;
     }
@@ -2666,10 +2669,12 @@
       font-weight: 700;
     }
     #authScreen .login-card .field:focus-within > input,
+    #authScreen .login-card .field:focus-within > select,
     #authScreen .login-card .field:focus-within .pwd-wrap {
       transform: translateY(-2px) scale(1.01);
     }
-    #authScreen .login-card .field:focus-within input {
+    #authScreen .login-card .field:focus-within input,
+    #authScreen .login-card .field:focus-within select {
       border-color: rgba(16, 185, 129, 0.75) !important;
       background: rgba(255, 255, 255, 0.95) !important;
       box-shadow:
@@ -8654,6 +8659,32 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .acc-signup-banner {
+      display: none;
+      margin-bottom: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .acc-new-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 6px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }
     </style>
 </head>
 <body>
@@ -8750,6 +8781,16 @@
       </form>
       <form id="signupForm" style="display:none" onsubmit="return false;">
         <div class="field"><label>Nama lengkap</label><input id="suName" type="text" placeholder="Nama Anda" /></div>
+        <div class="field">
+          <label>Perusahaan (Company)</label>
+          <select id="suCompany" onchange="onSuCompanyChange()">
+            <option value="">-- Pilih Perusahaan --</option>
+            <option value="PT. Sentra Herbal Internasional">PT. Sentra Herbal Internasional</option>
+            <option value="Greensafa">Greensafa</option>
+            <option value="Sentra Digital Marketing">Sentra Digital Marketing</option>
+          </select>
+          <div id="suRoleHint" style="font-size:0.72rem;color:var(--text-muted);margin-top:0.28rem;line-height:1.35"></div>
+        </div>
         <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="nama@perusahaan.com" /></div>
         <div class="field"><label>Password (min. 6)</label><input id="suPassword" type="password" placeholder="••••••••" /></div>
         <button class="btn-login" id="btnSignup" type="submit">Buat akun</button>
@@ -9430,6 +9471,15 @@
             </div>
             <pre id="accOrgSqlPreview" style="margin:0.45rem 0 0;padding:0.5rem 0.65rem;background:#0f172a;color:#e2e8f0;border-radius:8px;font-size:0.7rem;overflow:auto"></pre>
           </div>
+          <div id="accNewSignupBanner" class="acc-signup-banner">
+            <div style="font-size:0.81rem;line-height:1.4">
+              <strong id="accNewSignupTitle">Akun Baru Mendaftar</strong>
+              <div id="accNewSignupSub" style="font-size:0.75rem;opacity:0.92;margin-top:0.12rem"></div>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" id="btnAccFilterNew" style="background:#d97706;border-color:#d97706;color:#fff" onclick="accToggleNewSignupFilter()">Lihat Akun Baru</button>
+            </div>
+          </div>
           <div class="toolbar" style="flex-wrap:wrap">
             <input type="search" id="accSearch" placeholder="Cari nama / email / atasan..." oninput="renderAccounts()" />
             <select id="accCompanyFilter" onchange="renderAccounts()" style="border:1px solid var(--border);border-radius:10px;padding:0.5rem 0.75rem">
@@ -9453,6 +9503,7 @@
             </select>
             <select id="accActiveFilter" onchange="renderAccounts()" style="border:1px solid var(--border);border-radius:10px;padding:0.5rem 0.75rem">
               <option value="">Semua status</option>
+              <option value="new_signup">Baru Daftar (Belum Dicek)</option>
               <option value="1">Aktif</option>
               <option value="0">Nonaktif</option>
             </select>
@@ -12631,6 +12682,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h2>Setting akun &amp; penempatan</h2></div>
       <div class="sheet-body">
+        <div id="accNewSignupNote" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.78rem;line-height:1.4;margin-bottom:0.65rem"></div>
         <input type="hidden" id="accEditId" />
         <div class="field"><label>Email</label><input id="accEditEmail" disabled /></div>
         <div class="field"><label>Nama lengkap</label><input id="accEditName" placeholder="Nama" /></div>
@@ -13742,6 +13794,10 @@
         const el = $(map[k]);
         if (el) el.style.display = (k === mode) ? "block" : "none";
       });
+      if (mode === "signup") {
+        if ($("suCompany")) $("suCompany").value = "";
+        if ($("suRoleHint")) $("suRoleHint").textContent = "";
+      }
       $("authMsg").className = "auth-msg";
       $("authMsg").textContent = "";
     }
@@ -25740,11 +25796,15 @@ function fillOperatorList(selectedEmail) {
         if (document.hidden || formBusy()) return;
         var pending = Object.keys(rtPendingTables);
         rtPendingTables = {};
+        var pid = currentPageId();
         var isFullTick = (reason === "poll" || reason === "visible" || reason === "manual");
-        var forceSub = (reason === "visible" || reason === "manual");
+        var hasProfileEvent = pending.indexOf("profiles") >= 0;
+        var forceSub = (reason === "visible" || reason === "manual" || hasProfileEvent);
         try { loadSidebarBadges(forceSub); } catch (e1) {}
         try { loadInboxNotifs(forceSub); } catch (e2) {}
-        var pid = currentPageId();
+        if (hasProfileEvent && pid === "page-accounts" && typeof loadAccounts === "function") {
+          try { loadAccounts(); } catch (eAccRt) {}
+        }
         var relevant = RT_PAGE_TABLES[pid];
         if (!isFullTick && relevant && pending.length) {
           var hit = pending.some(function(t) { return relevant.indexOf(t) >= 0; });
@@ -25765,6 +25825,7 @@ function fillOperatorList(selectedEmail) {
           else if (pid === "page-qc") { if (typeof loadQcInbox === "function") loadQcInbox(); }
           else if (pid === "page-pick") { if (typeof loadPicks === "function") loadPicks(); }
           else if (pid === "page-delivery") { if (typeof loadDeliveries === "function") loadDeliveries(); }
+          else if (pid === "page-accounts") { if (typeof loadAccounts === "function") loadAccounts(); }
           else if (pid === "page-home") {
             if (currentRole() === "operator") { if (typeof loadOperatorHome === "function") loadOperatorHome(); }
             else if (currentRole() === "karyawan") { if (typeof loadKaryawanHome === "function") loadKaryawanHome(); }
@@ -25809,7 +25870,7 @@ function fillOperatorList(selectedEmail) {
       }
       if (rtChannel) return;
       try {
-        var tables = ["plans", "reports", "hourly_reports", "purchase_orders", "purchase_lines", "wip_stock", "absences", "ship_requests", "ship_request_lines", "deliveries", "delivery_lines", "plan_revision_requests", "fg_korlap_reports", "orders"];
+        var tables = ["plans", "reports", "hourly_reports", "purchase_orders", "purchase_lines", "wip_stock", "absences", "ship_requests", "ship_request_lines", "deliveries", "delivery_lines", "plan_revision_requests", "fg_korlap_reports", "orders", "profiles"];
         var ch = sb.channel("shi-live");
         tables.forEach(function(t) {
           ch = ch.on("postgres_changes", { event: "*", schema: "public", table: t }, function() {
@@ -34309,6 +34370,208 @@ function fillOperatorList(selectedEmail) {
     };
 
 
+    function resolveDefaultRoleByCompany(comp) {
+      var c = String(comp || "").trim().toLowerCase();
+      if (!c) return "operator";
+      if (c.indexOf("sentra digital marketing") >= 0 || c === "sdm") return "karyawan";
+      return "operator";
+    }
+
+    function onSuCompanyChange() {
+      var comp = ($("suCompany") && $("suCompany").value || "").trim();
+      var hint = $("suRoleHint");
+      if (!hint) return;
+      if (!comp) {
+        hint.textContent = "";
+        return;
+      }
+      var defRole = resolveDefaultRoleByCompany(comp);
+      hint.textContent = defRole === "karyawan"
+        ? "Role awal otomatis: Karyawan (Non-Produksi). Admin dapat menyesuaikan role setelah pendaftaran."
+        : "Role awal otomatis: Operator Produksi. Admin dapat menyesuaikan role setelah pendaftaran.";
+    }
+
+    var attNewSignupAllMap = {};
+    var attNewSignupLoadedAt = 0;
+
+    async function attLoadNewSignupMap(force) {
+      if (!sb) return attNewSignupAllMap;
+      if (!force && attNewSignupLoadedAt && (Date.now() - attNewSignupLoadedAt < 20000)) {
+        return attNewSignupAllMap;
+      }
+      try {
+        var res = await sb.from("audit_logs")
+          .select("action,ref_id,summary,after_data,created_at,user_email,user_name")
+          .eq("module", "account_signup")
+          .order("created_at", { ascending: false })
+          .limit(500);
+        if (!res.error && res.data) {
+          var map = {};
+          res.data.forEach(function(item) {
+            var ad = (item && item.after_data && typeof item.after_data === "object") ? item.after_data : {};
+            var em = String(ad.email || item.ref_id || "").trim().toLowerCase();
+            if (!em) return;
+            var act = String(item.action || "");
+            if (!map[em]) {
+              map[em] = {
+                email: em,
+                name: String(ad.name || item.user_name || "").trim(),
+                company: String(ad.company || "").trim(),
+                default_role: String(ad.default_role || "").trim(),
+                registered_at: ad.registered_at || item.created_at || "",
+                reviewed: act === "reviewed",
+                reviewed_by: ad.reviewed_by || "",
+                reviewed_at: ad.reviewed_at || "",
+                pending: act === "new_registration"
+              };
+            } else if (act === "new_registration") {
+              if (!map[em].company && ad.company) map[em].company = String(ad.company).trim();
+              if (!map[em].name && ad.name) map[em].name = String(ad.name).trim();
+              if (!map[em].default_role && ad.default_role) map[em].default_role = String(ad.default_role).trim();
+              if (!map[em].registered_at) map[em].registered_at = ad.registered_at || item.created_at || "";
+            }
+          });
+          attNewSignupAllMap = map;
+          attNewSignupLoadedAt = Date.now();
+        }
+      } catch (e) {}
+      return attNewSignupAllMap;
+    }
+
+    function attGetPendingSignups() {
+      return Object.keys(attNewSignupAllMap || {})
+        .map(function(k) { return attNewSignupAllMap[k]; })
+        .filter(function(x) { return x && x.pending; })
+        .sort(function(a, b) {
+          return String(b.registered_at || "").localeCompare(String(a.registered_at || ""));
+        });
+    }
+
+    async function attMarkSignupReviewed(emailLower, noteAction) {
+      if (!sb || !emailLower) return false;
+      var em = String(emailLower).trim().toLowerCase();
+      var nowIso = new Date().toISOString();
+      var admEm = (currentUser && currentUser.email) || "";
+      var admNm = (currentProfile && currentProfile.name) || admEm || "Admin";
+      try {
+        await sb.from("audit_logs").insert({
+          created_at: nowIso,
+          user_email: admEm,
+          user_name: admNm,
+          user_role: (typeof currentRole === "function") ? currentRole() : "admin",
+          module: "account_signup",
+          action: "reviewed",
+          ref_id: em,
+          summary: noteAction || ("Role & profil dikonfirmasi admin: " + em),
+          after_data: { email: em, reviewed_by: admEm, reviewed_at: nowIso }
+        });
+      } catch (eRev) {
+        return false;
+      }
+      if (attNewSignupAllMap[em]) {
+        attNewSignupAllMap[em].pending = false;
+        attNewSignupAllMap[em].reviewed = true;
+        attNewSignupAllMap[em].reviewed_by = admEm;
+        attNewSignupAllMap[em].reviewed_at = nowIso;
+      } else {
+        attNewSignupAllMap[em] = { email: em, reviewed: true, pending: false, reviewed_by: admEm, reviewed_at: nowIso };
+      }
+      attNewSignupLoadedAt = Date.now();
+      return true;
+    }
+
+    async function attSyncNewSignupOnSession(session, overrideMeta) {
+      if (!sb || !session || !session.user) return;
+      var u = session.user;
+      var meta = Object.assign({}, u.user_metadata || {}, overrideMeta || {});
+      var metaComp = String(meta.company || "").trim();
+      var metaName = String(meta.name || (currentProfile && currentProfile.name) || (u.email || "user").split("@")[0]).trim();
+      var emailLower = String(u.email || "").trim().toLowerCase();
+      if (!emailLower || !metaComp) return;
+      var metaRole = resolveDefaultRoleByCompany(metaComp);
+
+      await attLoadNewSignupMap(false);
+      var hist = attNewSignupAllMap[emailLower];
+      var isReviewed = !!(hist && hist.reviewed);
+      var hasOrg = !!(attProfileOrgMap && attProfileOrgMap[emailLower] && attProfileOrgMap[emailLower].company);
+
+      // Catat pendaftaran baru sekali ke audit_logs agar muncul di notif & daftar akun admin
+      if (!hist) {
+        var nowIso = new Date().toISOString();
+        try {
+          await sb.from("audit_logs").insert({
+            created_at: nowIso,
+            user_email: emailLower,
+            user_name: metaName,
+            user_role: metaRole,
+            module: "account_signup",
+            action: "new_registration",
+            ref_id: emailLower,
+            summary: metaName + " · " + metaComp + " (Role awal: " + metaRole + ")",
+            after_data: {
+              email: emailLower,
+              name: metaName,
+              company: metaComp,
+              default_role: metaRole,
+              registered_at: nowIso
+            }
+          });
+          attNewSignupAllMap[emailLower] = {
+            email: emailLower,
+            name: metaName,
+            company: metaComp,
+            default_role: metaRole,
+            registered_at: nowIso,
+            reviewed: false,
+            pending: true
+          };
+          attNewSignupLoadedAt = Date.now();
+        } catch (eLog) {}
+      }
+
+      // Sinkronkan backup peta company jika belum ada
+      if (!hasOrg) {
+        attProfileOrgMap[emailLower] = { company: metaComp, division: "", supervisor_email: "" };
+        try {
+          await sb.from("audit_logs").insert({
+            created_at: new Date().toISOString(),
+            user_email: emailLower,
+            user_name: metaName,
+            user_role: metaRole,
+            module: "profile_org_map",
+            action: "save_org",
+            ref_id: emailLower,
+            summary: metaName + " · " + metaComp + " (Daftar baru)",
+            after_data: { email: emailLower, company: metaComp, division: "", supervisor_email: "" }
+          });
+        } catch (eMap) {}
+      }
+
+      // Sinkronkan row profiles bila baru terbuat oleh trigger DB dengan default lama
+      if (!isReviewed) {
+        var needRoleFix = currentProfile && currentProfile.role === "operator" && metaRole === "karyawan" && !hasOrg;
+        var needCompFix = !currentProfile || !currentProfile.company;
+        if (needRoleFix || needCompFix) {
+          var updBase = { updated_at: new Date().toISOString() };
+          if (needRoleFix) updBase.role = metaRole;
+          if (metaName && (!currentProfile || !currentProfile.name)) updBase.name = metaName;
+          var updFull = Object.assign({}, updBase, { company: metaComp });
+          try {
+            var rUpd = await sb.from("profiles").update(attProfilesHasOrgCols ? updFull : updBase).eq("id", u.id);
+            if (rUpd.error && attIsMissingColErr(rUpd.error)) {
+              attProfilesHasOrgCols = false;
+              rUpd = await sb.from("profiles").update(updBase).eq("id", u.id);
+            }
+            if (!rUpd.error && currentProfile) {
+              if (needRoleFix) currentProfile.role = metaRole;
+              if (needCompFix) currentProfile.company = metaComp;
+            }
+          } catch (eProf) {}
+        }
+      }
+      if (currentProfile && !currentProfile.company) currentProfile.company = metaComp;
+    }
+
     async function enterApp(session) {
       currentUser = session.user;
       currentProfile = null;
@@ -34319,13 +34582,19 @@ function fillOperatorList(selectedEmail) {
         console.warn("profiles load", e);
         currentProfile = null;
       }
+      try {
+        await attSyncNewSignupOnSession(session);
+      } catch (eSyncSu) {}
       if (!currentProfile) {
+        var suMeta = (session.user && session.user.user_metadata) || {};
+        var suComp = String(suMeta.company || "").trim();
+        var suRole = suComp ? resolveDefaultRoleByCompany(suComp) : (suMeta.role || "operator");
         currentProfile = {
           id: session.user.id,
-          name: (session.user.email || "user").split("@")[0],
-          role: "operator",
+          name: suMeta.name || (session.user.email || "user").split("@")[0],
+          role: suRole,
           email: session.user.email || "",
-          company: "",
+          company: suComp,
           division: "",
           supervisor_email: ""
         };
@@ -34392,15 +34661,41 @@ function fillOperatorList(selectedEmail) {
     };
     $("btnSignup").onclick = async () => {
       if (!sb) return showMsg("Config belum aktif", true);
-      const name = $("suName").value.trim(), email = $("suEmail").value.trim(), password = $("suPassword").value;
-      if (!name || !email || !password) return showMsg("Lengkapi semua field", true);
+      const name = ($("suName") && $("suName").value || "").trim();
+      const company = ($("suCompany") && $("suCompany").value || "").trim();
+      const email = ($("suEmail") && $("suEmail").value || "").trim();
+      const password = ($("suPassword") && $("suPassword").value) || "";
+      if (!name || !company || !email || !password) return showMsg("Lengkapi nama, perusahaan, email, dan password", true);
       if (password.length < 6) return showMsg("Password min. 6 karakter", true);
+      const defaultRole = resolveDefaultRoleByCompany(company);
       $("btnSignup").disabled = true;
       try {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, role: "operator" } } });
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: { data: { name, role: defaultRole, company } }
+        });
         if (error) throw error;
-        if (data.session) await enterApp(data.session);
-        else showMsg("Cek email atau matikan Confirm email di Auth", false);
+        if (data.session) {
+          await enterApp(data.session);
+        } else {
+          // Best-effort log notif bila RLS mengizinkan sebelum konfirmasi email
+          try {
+            var emL = email.toLowerCase();
+            await sb.from("audit_logs").insert({
+              created_at: new Date().toISOString(),
+              user_email: emL,
+              user_name: name,
+              user_role: defaultRole,
+              module: "account_signup",
+              action: "new_registration",
+              ref_id: emL,
+              summary: name + " · " + company + " (Role awal: " + defaultRole + ")",
+              after_data: { email: emL, name: name, company: company, default_role: defaultRole, registered_at: new Date().toISOString() }
+            });
+          } catch (eAnonLog) {}
+          showMsg("Pendaftaran berhasil (" + company + ", role awal: " + defaultRole + "). Cek email untuk verifikasi atau login jika sudah aktif.", false);
+        }
       } catch (e) { showMsg(e.message || "Gagal daftar", true); }
       finally { $("btnSignup").disabled = false; }
     };
@@ -34566,7 +34861,11 @@ function fillOperatorList(selectedEmail) {
     async function loadAccounts() {
       if (!sb) return;
       if (typeof attLoadSettings === "function") await attLoadSettings();
-      const { data, error } = await attFetchAllProfilesSafe();
+      const [profRes] = await Promise.all([
+        attFetchAllProfilesSafe(),
+        attLoadNewSignupMap(true)
+      ]);
+      const { data, error } = profRes || {};
       if (error) {
         toast(error.message, true);
         accountRows = [];
@@ -34575,6 +34874,25 @@ function fillOperatorList(selectedEmail) {
       }
       accRefreshOrgFilterDropdowns();
       renderAccounts();
+    }
+
+    function accToggleNewSignupFilter() {
+      var sel = $("accActiveFilter");
+      if (!sel) return;
+      sel.value = (sel.value === "new_signup") ? "" : "new_signup";
+      renderAccounts();
+    }
+
+    async function confirmNewSignupRole(emailEnc) {
+      var em = decodeURIComponent(emailEnc || "").trim().toLowerCase();
+      if (!em) return;
+      var ok = await attMarkSignupReviewed(em, "Konfirmasi role awal oleh admin");
+      if (ok) {
+        toast("Pendaftaran " + em + " ditandai sudah dicek");
+        renderAccounts();
+        try { await loadInboxNotifs(true); } catch (eN) {}
+        try { if (currentPageId() === "page-home" && typeof loadHomeDashboard === "function") loadHomeDashboard(true); } catch (eH) {}
+      }
     }
 
     function renderAccounts() {
@@ -34591,10 +34909,39 @@ function fillOperatorList(selectedEmail) {
         if (p.email) nameByEmail[String(p.email).trim().toLowerCase()] = p.name || p.email;
       });
 
+      var pendingList = attGetPendingSignups();
+      var bannerEl = $("accNewSignupBanner");
+      if (bannerEl) {
+        if (pendingList.length > 0) {
+          bannerEl.style.display = "flex";
+          if ($("accNewSignupTitle")) {
+            $("accNewSignupTitle").textContent = pendingList.length + " Akun Baru Mendaftar — Perlu Cek Role";
+          }
+          if ($("accNewSignupSub")) {
+            var previewTxt = pendingList.slice(0, 3).map(function(s) {
+              return (s.name || s.email) + " (" + (s.company || "-") + " · " + (s.default_role || "operator") + ")";
+            }).join(", ");
+            if (pendingList.length > 3) previewTxt += ", +" + (pendingList.length - 3) + " lainnya";
+            $("accNewSignupSub").textContent = previewTxt + ". Klik Setting untuk ubah role/divisi atau ✓ Sesuai bila role awal sudah tepat.";
+          }
+          if ($("btnAccFilterNew")) {
+            $("btnAccFilterNew").textContent = af === "new_signup" ? "Tampilkan Semua" : "Lihat Akun Baru";
+          }
+        } else {
+          bannerEl.style.display = "none";
+        }
+      }
+
       let list = accountRows.slice();
       if (cf) list = list.filter(a => String(a.company || "") === cf);
       if (df) list = list.filter(a => String(a.division || "") === df);
       if (rf) list = list.filter(a => String(a.role || "") === rf);
+      if (af === "new_signup") {
+        list = list.filter(a => {
+          var em = String(a.email || "").trim().toLowerCase();
+          return !!(em && attNewSignupAllMap[em] && attNewSignupAllMap[em].pending);
+        });
+      }
       if (af === "1") list = list.filter(a => a.active !== false);
       if (af === "0") list = list.filter(a => a.active === false);
       if (q) list = list.filter(a =>
@@ -34605,6 +34952,17 @@ function fillOperatorList(selectedEmail) {
         String(a.supervisor_email || "").toLowerCase().includes(q) ||
         String(nameByEmail[String(a.supervisor_email || "").toLowerCase()] || "").toLowerCase().includes(q)
       );
+
+      // Urutkan akun baru daftar (belum dicek) di paling atas
+      list.sort(function(a, b) {
+        var ea = String(a.email || "").trim().toLowerCase();
+        var eb = String(b.email || "").trim().toLowerCase();
+        var pa = (attNewSignupAllMap[ea] && attNewSignupAllMap[ea].pending) ? 1 : 0;
+        var pb = (attNewSignupAllMap[eb] && attNewSignupAllMap[eb].pending) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(a.name || a.email || "").localeCompare(String(b.name || b.email || ""));
+      });
+
       if (!list.length) {
         body.innerHTML = '<tr><td colspan="7" class="empty">Tidak ada akun</td></tr>';
         pageOf("accounts", [], "accPager");
@@ -34614,15 +34972,22 @@ function fillOperatorList(selectedEmail) {
       body.innerHTML = pageList.map(a => {
         const active = a.active !== false;
         const id = a.id || a.email || "";
+        const emLower = String(a.email || "").trim().toLowerCase();
+        const regInfo = emLower ? attNewSignupAllMap[emLower] : null;
+        const isNewReg = !!(regInfo && regInfo.pending);
         const effSup = (typeof attResolveSupervisorForUser === "function") ? attResolveSupervisorForUser(a) : (a.supervisor_email || "");
         const supName = effSup ? (nameByEmail[effSup] || effSup) : "";
         const isDefaultSup = effSup && !a.supervisor_email;
-        return '<tr>' +
-          '<td><strong>' + esc(a.name || "—") + '</strong></td>' +
+        const regDateTxt = (isNewReg && regInfo.registered_at) ? String(regInfo.registered_at).slice(0, 10) : "";
+        return '<tr' + (isNewReg ? ' style="background:#fffbeb"' : '') + '>' +
+          '<td><strong>' + esc(a.name || "—") + '</strong>' +
+            (isNewReg ? '<span class="acc-new-badge">BARU</span>' : '') +
+            (isNewReg && regDateTxt ? '<div style="font-size:0.7rem;color:#92400e">Daftar ' + esc(regDateTxt) + '</div>' : '') +
+          '</td>' +
           '<td class="mono" style="font-size:0.8rem">' + esc(a.email || "") + '</td>' +
           '<td><span class="badge">' + esc(a.role || "—") + '</span></td>' +
           '<td>' +
-            '<div style="font-size:0.8rem;font-weight:600">' + esc(a.company || "—") + '</div>' +
+            '<div style="font-size:0.8rem;font-weight:600">' + esc(a.company || (regInfo && regInfo.company) || "—") + '</div>' +
             '<div style="font-size:0.74rem;color:var(--text-muted)">' + esc(a.division || "Belum diset") + '</div>' +
           '</td>' +
           '<td>' +
@@ -34631,7 +34996,10 @@ function fillOperatorList(selectedEmail) {
               : '<span style="font-size:0.75rem;color:var(--text-muted)">Langsung Admin</span>') +
           '</td>' +
           '<td>' + (active ? '<span class="badge-st badge-done">Aktif</span>' : '<span class="badge-st badge-partial">Nonaktif</span>') + '</td>' +
-          '<td><button type="button" class="btn btn-sm btn-primary" data-acc="' + encodeURIComponent(id) + '">Setting</button></td>' +
+          '<td style="white-space:nowrap">' +
+            '<button type="button" class="btn btn-sm btn-primary" data-acc="' + encodeURIComponent(id) + '">Setting</button>' +
+            (isNewReg ? ' <button type="button" class="btn btn-sm btn-ghost" title="Konfirmasi role sudah sesuai" onclick="confirmNewSignupRole(\'' + encodeURIComponent(emLower) + '\')">✓ Sesuai</button>' : '') +
+          '</td>' +
           '</tr>';
       }).join("");
       body.querySelectorAll("[data-acc]").forEach(btn => {
@@ -34731,13 +35099,25 @@ function fillOperatorList(selectedEmail) {
       if (typeof attLoadSettings === "function") await attLoadSettings();
       const a = accountRows.find(x => String(x.id) === String(id) || String(x.email) === String(id));
       if (!a) return toast("Akun tidak ditemukan", true);
+      var emLower = String(a.email || "").trim().toLowerCase();
+      var regInfo = emLower ? attNewSignupAllMap[emLower] : null;
+      var noteEl = $("accNewSignupNote");
+      if (noteEl) {
+        if (regInfo && regInfo.pending) {
+          noteEl.style.display = "block";
+          noteEl.innerHTML = '<strong>Pendaftar Baru:</strong> Memilih perusahaan <b>' + esc(regInfo.company || a.company || "-") + '</b> dengan role awal <b>' + esc(regInfo.default_role || a.role || "operator") + '</b>. Sesuaikan Role, Divisi, atau Atasan di bawah lalu klik Simpan.';
+        } else {
+          noteEl.style.display = "none";
+          noteEl.textContent = "";
+        }
+      }
       $("accEditId").value = a.id || "";
       $("accEditEmail").value = a.email || "";
       $("accEditName").value = a.name || "";
       $("accEditRole").value = a.role || "operator";
       $("accEditActive").value = (a.active === false) ? "false" : "true";
-      accPopulateCompanySelect(a.company || "");
-      accPopulateDivisionSelect(a.company || "", a.division || "");
+      accPopulateCompanySelect(a.company || (regInfo && regInfo.company) || "");
+      accPopulateDivisionSelect(a.company || (regInfo && regInfo.company) || "", a.division || "");
       accPopulateSupervisorSelect(a.supervisor_email || "", a.email || "");
       var hint = $("accEditSupHint");
       if (hint) {
@@ -34809,6 +35189,10 @@ function fillOperatorList(selectedEmail) {
         });
       } catch (eMap) {}
 
+      if (attNewSignupAllMap[emailLower] && attNewSignupAllMap[emailLower].pending) {
+        await attMarkSignupReviewed(emailLower, "Disetujui & disesuaikan admin menjadi role " + role);
+      }
+
       toast("Akun & struktur organisasi diperbarui");
       closeAccountModal();
       if (currentUser && (currentUser.id === id || String(currentUser.email || "").toLowerCase() === emailLower)) {
@@ -34821,6 +35205,8 @@ function fillOperatorList(selectedEmail) {
         } catch (e) {}
       }
       await loadAccounts();
+      try { await loadInboxNotifs(true); } catch (eN) {}
+      try { if (currentPageId() === "page-home" && typeof loadHomeDashboard === "function") loadHomeDashboard(true); } catch (eH) {}
     });
 
 
@@ -35073,6 +35459,11 @@ function fillOperatorList(selectedEmail) {
           if ($("gdFgHoFilter")) $("gdFgHoFilter").value = filter;
           if (typeof renderGudangFgHandover === "function") renderGudangFgHandover();
         } catch (e7) {}
+      } else if (page === "accounts" && filter) {
+        try {
+          if ($("accActiveFilter")) $("accActiveFilter").value = filter;
+          if (typeof loadAccounts === "function") loadAccounts();
+        } catch (e8) {}
       }
     }
 
@@ -35095,6 +35486,12 @@ function fillOperatorList(selectedEmail) {
 
     function notifCatMeta(label) {
       var s = String(label || "").toLowerCase();
+      if (s.indexOf("akun baru") >= 0 || s.indexOf("pendaftar") >= 0) {
+        return {
+          tone: "tone-amber",
+          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>'
+        };
+      }
       if (s.indexOf("procur") >= 0 || s.indexOf("beli") >= 0) {
         return {
           tone: "tone-blue",
@@ -35147,7 +35544,7 @@ function fillOperatorList(selectedEmail) {
       var lbl = String((it && it.label) || "").toLowerCase();
       var flt = String((it && it.filter) || "").toLowerCase();
       if (flt === "need_overdue" || flt === "ditolak" || lbl.indexOf("terlambat") >= 0 || lbl.indexOf("ditolak") >= 0 || lbl.indexOf("darurat") >= 0) return "tone-danger";
-      if (flt === "need_eta" || flt === "butuh_invoice" || lbl.indexOf("eta") >= 0 || lbl.indexOf("sebagian") >= 0 || lbl.indexOf("parsial") >= 0 || lbl.indexOf("revisi") >= 0 || lbl.indexOf("menunggu") >= 0 || lbl.indexOf("butuh") >= 0) return "tone-warn";
+      if (flt === "new_signup" || flt === "need_eta" || flt === "butuh_invoice" || lbl.indexOf("akun baru") >= 0 || lbl.indexOf("eta") >= 0 || lbl.indexOf("sebagian") >= 0 || lbl.indexOf("parsial") >= 0 || lbl.indexOf("revisi") >= 0 || lbl.indexOf("menunggu") >= 0 || lbl.indexOf("butuh") >= 0) return "tone-warn";
       if (lbl.indexOf("draft") >= 0 || lbl.indexOf("siap") >= 0 || lbl.indexOf("perlu") >= 0) return "tone-info";
       return "";
     }
@@ -49266,6 +49663,31 @@ function closeOtModal() {
       }
 
       if (isAdmin) {
+        try {
+          if (typeof attLoadNewSignupMap === "function") {
+            await attLoadNewSignupMap(true);
+            var pendSignups = attGetPendingSignups();
+            if (pendSignups.length > 0) {
+              var namesPreview = pendSignups.slice(0, 2).map(function(s) {
+                return s.name || s.email;
+              }).join(", ");
+              if (pendSignups.length > 2) namesPreview += ", +" + (pendSignups.length - 2);
+              groups.unshift({
+                label: "Akun Baru Mendaftar",
+                icon: "🆕",
+                count: pendSignups.length,
+                open: true,
+                items: [{
+                  label: "Akun baru perlu cek / ubah role (" + namesPreview + ")",
+                  count: pendSignups.length,
+                  page: "accounts",
+                  filter: "new_signup",
+                  icon: "👤"
+                }]
+              });
+            }
+          }
+        } catch (eSuN) {}
         var admStg2 = 0, admByp = 0;
         (reqs || []).forEach(function(r) {
           var st = attNormReqStatus(r.status);
