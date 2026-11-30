@@ -2573,7 +2573,7 @@
     .login-card .field,
     .login-card .auth-tabs,
     .login-card .btn,
-    .login-card button:not(.pwd-toggle) {
+    .login-card button:not(.pwd-toggle):not(.su-comp-trigger):not(.su-comp-opt) {
       animation: fadeUp 0.5s ease both;
     }
     .login-card .field:nth-of-type(1) { animation-delay: 0.18s; }
@@ -2689,6 +2689,164 @@
       border-radius: 2px;
       background: linear-gradient(90deg, transparent, #10b981, transparent);
       animation: loginLine 0.45s ease both;
+    }
+    #authScreen .login-card .field.su-comp-field {
+      z-index: 30;
+    }
+    #authScreen .login-card .field.su-comp-field:focus-within::after {
+      display: none;
+    }
+    .su-comp-wrap {
+      position: relative;
+      z-index: 35;
+    }
+    .su-comp-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .su-comp-trigger:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.11);
+      transform: translateY(-1px);
+    }
+    .su-comp-trigger.is-open,
+    .su-comp-trigger:focus-visible {
+      border-color: rgba(16, 185, 129, 0.8);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16), 0 10px 24px rgba(16, 185, 129, 0.12);
+    }
+    .su-comp-trigger-main {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .su-comp-trigger-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .su-comp-trigger-txt.is-placeholder {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+    .su-comp-chev {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-dim);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .su-comp-trigger.is-open .su-comp-chev {
+      transform: rotate(180deg);
+      color: var(--green);
+    }
+    .su-comp-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.35rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+      z-index: 60;
+      display: none;
+      transform-origin: top center;
+      animation: suDropIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .su-comp-menu.is-open {
+      display: block;
+    }
+    @keyframes suDropIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .su-comp-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.65rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .su-comp-opt + .su-comp-opt {
+      margin-top: 0.15rem;
+    }
+    .su-comp-opt:hover {
+      background: #f1f5f9;
+    }
+    .su-comp-opt.is-selected {
+      background: #ecfdf5;
+    }
+    .su-comp-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .su-comp-ico.shi { background: #dcfce7; color: #166534; }
+    .su-comp-ico.gs { background: #ccfbf1; color: #0f766e; }
+    .su-comp-ico.sdm { background: #e0e7ff; color: #3730a3; }
+    .su-comp-opt-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .su-comp-opt-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .su-comp-opt-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 0.08rem;
+      line-height: 1.2;
+    }
+    .su-comp-check {
+      width: 16px;
+      height: 16px;
+      color: #059669;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    .su-comp-opt.is-selected .su-comp-check {
+      opacity: 1;
     }
     @keyframes loginLine {
       from { opacity: 0; transform: scaleX(0.3); }
@@ -8781,15 +8939,45 @@
       </form>
       <form id="signupForm" style="display:none" onsubmit="return false;">
         <div class="field"><label>Nama lengkap</label><input id="suName" type="text" placeholder="Nama Anda" /></div>
-        <div class="field">
+        <div class="field su-comp-field">
           <label>Perusahaan (Company)</label>
-          <select id="suCompany" onchange="onSuCompanyChange()">
-            <option value="">-- Pilih Perusahaan --</option>
-            <option value="PT. Sentra Herbal Internasional">PT. Sentra Herbal Internasional</option>
-            <option value="Greensafa">Greensafa</option>
-            <option value="Sentra Digital Marketing">Sentra Digital Marketing</option>
-          </select>
-          <div id="suRoleHint" style="font-size:0.72rem;color:var(--text-muted);margin-top:0.28rem;line-height:1.35"></div>
+          <input type="hidden" id="suCompany" value="" />
+          <div class="su-comp-wrap" id="suCompanyWrap">
+            <button type="button" class="su-comp-trigger" id="suCompanyBtn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleSuCompanyMenu(event)">
+              <span class="su-comp-trigger-main">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                <span class="su-comp-trigger-txt is-placeholder" id="suCompanyLabel">Pilih perusahaan</span>
+              </span>
+              <svg class="su-comp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="su-comp-menu" id="suCompanyMenu" role="listbox" aria-label="Pilih Perusahaan">
+              <button type="button" class="su-comp-opt" role="option" data-val="PT. Sentra Herbal Internasional" onclick="selectSuCompany('PT. Sentra Herbal Internasional')">
+                <span class="su-comp-ico shi">SHI</span>
+                <span class="su-comp-opt-body">
+                  <span class="su-comp-opt-name">PT. Sentra Herbal Internasional</span>
+                  <span class="su-comp-opt-sub">Pabrik &amp; Operasional · Role awal: Operator</span>
+                </span>
+                <svg class="su-comp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="su-comp-opt" role="option" data-val="Greensafa" onclick="selectSuCompany('Greensafa')">
+                <span class="su-comp-ico gs">GS</span>
+                <span class="su-comp-opt-body">
+                  <span class="su-comp-opt-name">Greensafa</span>
+                  <span class="su-comp-opt-sub">Pabrik &amp; Operasional · Role awal: Operator</span>
+                </span>
+                <svg class="su-comp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="su-comp-opt" role="option" data-val="Sentra Digital Marketing" onclick="selectSuCompany('Sentra Digital Marketing')">
+                <span class="su-comp-ico sdm">SDM</span>
+                <span class="su-comp-opt-body">
+                  <span class="su-comp-opt-name">Sentra Digital Marketing</span>
+                  <span class="su-comp-opt-sub">Non-Produksi · Role awal: Karyawan</span>
+                </span>
+                <svg class="su-comp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="suRoleHint" style="font-size:0.72rem;color:var(--text-muted);margin-top:0.32rem;line-height:1.35"></div>
         </div>
         <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="nama@perusahaan.com" /></div>
         <div class="field"><label>Password (min. 6)</label><input id="suPassword" type="password" placeholder="••••••••" /></div>
@@ -13796,6 +13984,14 @@
       });
       if (mode === "signup") {
         if ($("suCompany")) $("suCompany").value = "";
+        if ($("suCompanyLabel")) {
+          $("suCompanyLabel").textContent = "Pilih perusahaan";
+          $("suCompanyLabel").classList.add("is-placeholder");
+        }
+        document.querySelectorAll("#suCompanyMenu .su-comp-opt").forEach(function(el) {
+          el.classList.remove("is-selected");
+        });
+        if (typeof closeSuCompanyMenu === "function") closeSuCompanyMenu();
         if ($("suRoleHint")) $("suRoleHint").textContent = "";
       }
       $("authMsg").className = "auth-msg";
@@ -34375,6 +34571,53 @@ function fillOperatorList(selectedEmail) {
       if (!c) return "operator";
       if (c.indexOf("sentra digital marketing") >= 0 || c === "sdm") return "karyawan";
       return "operator";
+    }
+
+    function closeSuCompanyMenu() {
+      var menu = $("suCompanyMenu");
+      var btn = $("suCompanyBtn");
+      if (menu) menu.classList.remove("is-open");
+      if (btn) {
+        btn.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function toggleSuCompanyMenu(ev) {
+      if (ev) ev.stopPropagation();
+      var menu = $("suCompanyMenu");
+      var btn = $("suCompanyBtn");
+      if (!menu || !btn) return;
+      var willOpen = !menu.classList.contains("is-open");
+      menu.classList.toggle("is-open", willOpen);
+      btn.classList.toggle("is-open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    function selectSuCompany(val) {
+      var comp = String(val || "").trim();
+      if ($("suCompany")) $("suCompany").value = comp;
+      var lbl = $("suCompanyLabel");
+      if (lbl) {
+        lbl.textContent = comp || "Pilih perusahaan";
+        lbl.classList.toggle("is-placeholder", !comp);
+      }
+      document.querySelectorAll("#suCompanyMenu .su-comp-opt").forEach(function(el) {
+        el.classList.toggle("is-selected", el.getAttribute("data-val") === comp);
+      });
+      closeSuCompanyMenu();
+      onSuCompanyChange();
+    }
+
+    if (!window.__suCompanyDocBound) {
+      window.__suCompanyDocBound = true;
+      document.addEventListener("click", function(e) {
+        var wrap = $("suCompanyWrap");
+        if (wrap && !wrap.contains(e.target)) closeSuCompanyMenu();
+      });
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") closeSuCompanyMenu();
+      });
     }
 
     function onSuCompanyChange() {
