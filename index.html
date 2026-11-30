@@ -8719,13 +8719,13 @@
             <button class="btn btn-primary" type="button" onclick="openCustomerModal()">+ Tambah customer</button>
           </div>
           <div class="toolbar">
-            <input type="search" id="customerSearch" placeholder="Cari nama / kode / telepon..." oninput="renderCustomersPage()" />
+            <input type="search" id="customerSearch" placeholder="Cari nama / kode / telepon / alamat..." oninput="renderCustomersPage()" />
             <button class="btn btn-ghost btn-sm" type="button" onclick="loadCustomers().then(renderCustomersPage)">Refresh</button>
           </div>
           <div class="table-wrap">
             <table class="odoo-list">
-              <thead><tr><th>Kode</th><th>Nama</th><th>Telepon</th><th>Catatan</th><th></th></tr></thead>
-              <tbody id="customerBody"><tr><td colspan="5" class="empty">Memuat…</td></tr></tbody>
+              <thead><tr><th>Kode</th><th>Nama</th><th>Telepon / HP</th><th>Alamat</th><th>Catatan</th><th></th></tr></thead>
+              <tbody id="customerBody"><tr><td colspan="6" class="empty">Memuat…</td></tr></tbody>
             </table>
           </div>
           <div id="customerPager" class="pg-bar"></div>
@@ -12493,14 +12493,15 @@
 
 
   <div id="customerModal" class="modal-bg">
-    <div class="modal modal-sheet" style="max-width:440px">
+    <div class="modal modal-sheet" style="max-width:480px">
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h2 id="customerModalTitle">Tambah customer</h2></div>
       <div class="sheet-body">
         <input type="hidden" id="custEditId" />
         <div class="field"><label>Kode (opsional)</label><input id="custId" placeholder="auto jika kosong" /></div>
         <div class="field"><label>Nama *</label><input id="custName" placeholder="Nama customer" /></div>
-        <div class="field"><label>Telepon</label><input id="custPhone" placeholder="08..." /></div>
+        <div class="field"><label>Telepon / No. HP</label><input id="custPhone" placeholder="08..." /></div>
+        <div class="field"><label>Alamat</label><textarea id="custAddress" rows="2" placeholder="Alamat lengkap customer (opsional)"></textarea></div>
         <div class="field"><label>Catatan</label><input id="custNotes" placeholder="opsional" /></div>
       </div>
       <div class="sheet-foot">
@@ -15983,6 +15984,49 @@ async function deletePlan(id) {
 
 
     var vendors = [];
+    var customerExtraMap = {};
+
+    async function loadCustomerExtraMap() {
+      if (!sb) return customerExtraMap;
+      try {
+        var res = await sb.from("audit_logs")
+          .select("ref_id,after_data,created_at")
+          .eq("module", "customer_extra_map")
+          .order("created_at", { ascending: false })
+          .limit(1500);
+        if (!res.error && res.data) {
+          var map = {};
+          res.data.forEach(function(item) {
+            if (!item || !item.after_data) return;
+            var d = item.after_data;
+            var cid = String(d.customer_id || item.ref_id || "").trim();
+            var nm = String(d.name || "").trim().toLowerCase();
+            var rec = {
+              phone: d.phone != null ? String(d.phone).trim() : "",
+              address: d.address != null ? String(d.address).trim() : "",
+              notes: d.notes != null ? String(d.notes).trim() : ""
+            };
+            if (cid && !map["id:" + cid]) map["id:" + cid] = rec;
+            if (nm && !map["name:" + nm]) map["name:" + nm] = rec;
+          });
+          customerExtraMap = map;
+        }
+      } catch (e) {}
+      return customerExtraMap;
+    }
+
+    function mergeCustomerExtra(row) {
+      if (!row) return row;
+      var cid = String(row.customer_id || "").trim();
+      var nm = String(row.name || row.customer_name || "").trim().toLowerCase();
+      var fb = (cid && customerExtraMap["id:" + cid]) || (nm && customerExtraMap["name:" + nm]) || {};
+      return Object.assign({}, row, {
+        phone: String(row.phone != null && row.phone !== "" ? row.phone : (fb.phone || "")).trim(),
+        address: String(row.address != null && row.address !== "" ? row.address : (fb.address || "")).trim(),
+        notes: String(row.notes != null && row.notes !== "" ? row.notes : (fb.notes || "")).trim()
+      });
+    }
+
     function renderCustomersPage() {
       var body = $("customerBody");
       if (!body) return;
@@ -15990,40 +16034,50 @@ async function deletePlan(id) {
       var list = (customers || []).slice();
       if (q) {
         list = list.filter(function(c) {
-          return [c.customer_id, c.name, c.phone, c.notes].join(" ").toLowerCase().indexOf(q) >= 0;
+          return [c.customer_id, c.name, c.phone, c.address, c.notes].join(" ").toLowerCase().indexOf(q) >= 0;
         });
       }
       list.sort(function(a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "id"); });
       if (!list.length) {
-        body.innerHTML = '<tr><td colspan="5" class="empty">Belum ada customer</td></tr>';
+        body.innerHTML = '<tr><td colspan="6" class="empty">Belum ada customer</td></tr>';
         if ($("customerPager")) $("customerPager").innerHTML = "";
         return;
       }
       var pageList = typeof pageOf === "function" ? pageOf("customers", list, "customerPager") : list;
       body.innerHTML = pageList.map(function(c) {
+        var key = encodeURIComponent(String(c.customer_id || c.name || ""));
         return '<tr>' +
           '<td class="mono">' + esc(c.customer_id || "—") + '</td>' +
           '<td><strong>' + esc(c.name || "—") + '</strong></td>' +
           '<td>' + esc(c.phone || "—") + '</td>' +
-          '<td style="color:#64748b">' + esc(c.notes || "—") + '</td>' +
-          '<td><button type="button" class="btn btn-ghost btn-sm" data-cedit="' + esc(c.customer_id || c.name) + '">Edit</button></td></tr>';
+          '<td style="max-width:220px;font-size:0.82rem">' + esc(c.address || "—") + '</td>' +
+          '<td style="color:#64748b;max-width:180px;font-size:0.82rem">' + esc(c.notes || "—") + '</td>' +
+          '<td><button type="button" class="btn btn-ghost btn-sm" data-cedit="' + key + '">Edit</button></td></tr>';
       }).join("");
       body.querySelectorAll("[data-cedit]").forEach(function(btn) {
         btn.onclick = function() {
-          var id = btn.getAttribute("data-cedit");
+          var id = decodeURIComponent(btn.getAttribute("data-cedit") || "");
           var row = (customers || []).find(function(c) {
-            return String(c.customer_id) === id || String(c.name) === id;
+            return String(c.customer_id || "") === id || String(c.name || "") === id;
           });
           openCustomerModal(row);
         };
       });
     }
     function openCustomerModal(row) {
-      if ($("custEditId")) $("custEditId").value = row ? (row.customer_id || "") : "";
+      var inDb = !!(row && row._inCustomersTable);
+      var slugId = row && row.name
+        ? ("CUS-" + String(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40))
+        : "";
+      if ($("custEditId")) $("custEditId").value = inDb ? (row.customer_id || "") : "";
       if ($("customerModalTitle")) $("customerModalTitle").textContent = row ? "Edit customer" : "Tambah customer";
-      if ($("custId")) { $("custId").value = row ? (row.customer_id || "") : ""; $("custId").disabled = !!(row && row.customer_id); }
+      if ($("custId")) {
+        $("custId").value = inDb ? (row.customer_id || "") : (slugId || "");
+        $("custId").disabled = inDb && !!row.customer_id;
+      }
       if ($("custName")) $("custName").value = row ? (row.name || "") : "";
       if ($("custPhone")) $("custPhone").value = row ? (row.phone || "") : "";
+      if ($("custAddress")) $("custAddress").value = row ? (row.address || "") : "";
       if ($("custNotes")) $("custNotes").value = row ? (row.notes || "") : "";
       var m = $("customerModal");
       if (m) { m.classList.add("show"); m.style.display = "flex"; }
@@ -16044,30 +16098,96 @@ async function deletePlan(id) {
         id = "CUS-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
         if (!id || id === "CUS-") id = "CUS-" + Date.now();
       }
-      var payload = {
-        customer_id: editId || id,
+      var finalId = editId || id;
+      var phone = (($("custPhone") && $("custPhone").value) || "").trim() || null;
+      var address = (($("custAddress") && $("custAddress").value) || "").trim() || null;
+      var notes = (($("custNotes") && $("custNotes").value) || "").trim() || null;
+      var fullPayload = {
+        customer_id: finalId,
         name: name,
-        phone: (($("custPhone") && $("custPhone").value) || "").trim() || null,
-        notes: (($("custNotes") && $("custNotes").value) || "").trim() || null,
+        phone: phone,
+        address: address,
+        notes: notes,
         active: true
       };
-      var error;
+      var isColErr = function(err) {
+        if (!err) return false;
+        var code = String(err.code || "").toUpperCase();
+        var msg = String(err.message || err.details || err.hint || "").toLowerCase();
+        return code === "42703" || code === "PGRST204" || /phone|address|notes|column|schema cache/i.test(msg);
+      };
+
+      var error = null;
+      var updatedRows = null;
       if (editId) {
-        var r = await sb.from("customers").update({ name: payload.name, phone: payload.phone, notes: payload.notes, active: true }).eq("customer_id", editId);
+        var r = await sb.from("customers")
+          .update({ name: name, phone: phone, address: address, notes: notes, active: true })
+          .eq("customer_id", editId)
+          .select("customer_id");
         error = r.error;
-        if (error && /phone|notes|column/i.test(String(error.message || ""))) {
-          r = await sb.from("customers").update({ name: payload.name, active: true }).eq("customer_id", editId);
+        updatedRows = r.data;
+        if (error && isColErr(error)) {
+          r = await sb.from("customers")
+            .update({ name: name, phone: phone, notes: notes, active: true })
+            .eq("customer_id", editId)
+            .select("customer_id");
           error = r.error;
+          updatedRows = r.data;
         }
-      } else {
-        var r2 = await sb.from("customers").upsert(payload);
+        if (error && isColErr(error)) {
+          r = await sb.from("customers")
+            .update({ name: name, active: true })
+            .eq("customer_id", editId)
+            .select("customer_id");
+          error = r.error;
+          updatedRows = r.data;
+        }
+      }
+      if (!editId || (!error && (!updatedRows || !updatedRows.length))) {
+        var r2 = await sb.from("customers").upsert(fullPayload, { onConflict: "customer_id" }).select("customer_id");
         error = r2.error;
-        if (error && /phone|notes|column/i.test(String(error.message || ""))) {
-          r2 = await sb.from("customers").upsert({ customer_id: payload.customer_id, name: payload.name, active: true });
+        if (error && isColErr(error)) {
+          r2 = await sb.from("customers").upsert({
+            customer_id: finalId, name: name, phone: phone, notes: notes, active: true
+          }, { onConflict: "customer_id" }).select("customer_id");
+          error = r2.error;
+        }
+        if (error && isColErr(error)) {
+          r2 = await sb.from("customers").upsert({
+            customer_id: finalId, name: name, active: true
+          }, { onConflict: "customer_id" }).select("customer_id");
           error = r2.error;
         }
       }
-      if (error) return toast(error.message, true);
+      if (error) return toast("Gagal simpan customer: " + error.message, true);
+
+      var extraRec = {
+        phone: phone || "",
+        address: address || "",
+        notes: notes || ""
+      };
+      customerExtraMap["id:" + finalId] = extraRec;
+      customerExtraMap["name:" + name.toLowerCase()] = extraRec;
+      try {
+        await sb.from("audit_logs").insert({
+          created_at: new Date().toISOString(),
+          user_email: (currentUser && currentUser.email) || "",
+          user_name: (currentProfile && currentProfile.name) || (currentUser && currentUser.email) || "",
+          user_role: (typeof currentRole === "function") ? currentRole() : "",
+          module: "customer_extra_map",
+          action: "save_customer_extra",
+          ref_id: finalId,
+          summary: name + (phone ? " · " + phone : "") + (address ? " · " + address : ""),
+          after_data: {
+            customer_id: finalId,
+            name: name,
+            phone: phone || "",
+            address: address || "",
+            notes: notes || ""
+          }
+        });
+      } catch (eEx) {}
+
       toast("Customer disimpan");
       closeCustomerModal();
       await loadCustomers();
@@ -16200,12 +16320,15 @@ async function deletePlan(id) {
 
     async function loadCustomers() {
       if (!sb) return;
+      await loadCustomerExtraMap();
       var byName = {};
       function addName(n, extra) {
         n = String(n || "").trim();
         if (!n) return;
         var k = n.toLowerCase();
-        if (!byName[k]) byName[k] = Object.assign({ customer_id: k, name: n, active: true }, extra || {});
+        if (!byName[k]) {
+          byName[k] = mergeCustomerExtra(Object.assign({ customer_id: k, name: n, active: true }, extra || {}));
+        }
       }
       // 1) tabel customers (semua, atau active saja)
       try {
@@ -16214,24 +16337,24 @@ async function deletePlan(id) {
           console.warn("customers:", res.error.message);
           var res2 = await sb.from("customers").select("*").eq("active", true).order("name").limit(2000);
           (res2.data || []).forEach(function(c) {
-            addName(c.name || c.customer_name, c);
+            addName(c.name || c.customer_name, Object.assign({}, c, { _inCustomersTable: true }));
           });
         } else {
           (res.data || []).forEach(function(c) {
             if (c.active === false) return;
-            addName(c.name || c.customer_name, c);
+            addName(c.name || c.customer_name, Object.assign({}, c, { _inCustomersTable: true }));
           });
         }
       } catch (e0) { console.warn(e0); }
       // 2) dari Sales Order
       try {
         var { data: ords } = await sb.from("orders").select("customer_name").limit(1000);
-        (ords || []).forEach(function(o) { addName(o.customer_name, { sub: "dari SO" }); });
+        (ords || []).forEach(function(o) { addName(o.customer_name, { sub: "dari SO", _inCustomersTable: false }); });
       } catch (e1) {}
       // 3) dari Order Trading
       try {
         var { data: ots } = await sb.from("order_trading").select("customer_name").limit(1000);
-        (ots || []).forEach(function(o) { addName(o.customer_name, { sub: "dari OT" }); });
+        (ots || []).forEach(function(o) { addName(o.customer_name, { sub: "dari OT", _inCustomersTable: false }); });
       } catch (e2) {}
       customers = Object.keys(byName).map(function(k) { return byName[k]; })
         .sort(function(a, b) { return String(a.name).localeCompare(String(b.name), "id"); });
@@ -47418,7 +47541,7 @@ function closeOtModal() {
           var subEmails = Object.keys(subMap);
           if (subEmails.length) {
             if (typeof absLoadApprovalMap === "function") await absLoadApprovalMap();
-            var absRes = await sb.from("absences").select("id,absence_id,operator_email,status").in("operator_email", subEmails).eq("status", "pending").limit(120);
+            var absRes = await sb.from("absences").select("*").in("operator_email", subEmails).eq("status", "pending").limit(120);
             if (!absRes.error && absRes.data) {
               absRes.data.forEach(function(a) {
                 var stg = (typeof absEffectiveStage === "function") ? absEffectiveStage(a) : "pending_admin";
@@ -47453,7 +47576,7 @@ function closeOtModal() {
         var absStg2 = 0;
         try {
           if (typeof absLoadApprovalMap === "function") await absLoadApprovalMap();
-          var absAdmRes = await sb.from("absences").select("id,absence_id,status").eq("status", "pending").limit(150);
+          var absAdmRes = await sb.from("absences").select("*").eq("status", "pending").limit(150);
           if (!absAdmRes.error && absAdmRes.data) {
             absAdmRes.data.forEach(function(a) {
               var stg = (typeof absEffectiveStage === "function") ? absEffectiveStage(a) : "pending_admin";
