@@ -28787,7 +28787,51 @@ function fillOperatorList(selectedEmail) {
       }
     }
 
-    var _doStageCtx = null;
+      var _doStageCtx = null;
+    function _doStageClearErr() {
+      var box = $("doStageErrBox");
+      if (box) { box.style.display = "none"; box.innerHTML = ""; }
+    }
+    function _doStageShowErr(titleText, errObj) {
+      var box = $("doStageErrBox");
+      var msg = (errObj && errObj.message) ? String(errObj.message) : String(errObj || "");
+      var code = (errObj && errObj.code) ? String(errObj.code) : "";
+      var hint = (errObj && errObj.hint) ? String(errObj.hint) : "";
+      var details = (errObj && errObj.details) ? String(errObj.details) : "";
+      var is404Db = code === "42P01" || code === "42883" || code === "PGRST205" || /404|does not exist|schema cache|undefined/i.test(msg + " " + details);
+      var fullToast = titleText + (msg ? ": " + msg : (code ? " (Kode " + code + ")" : ""));
+      toast(fullToast, true);
+      if (box) {
+        var extra = is404Db
+          ? '<div style="margin-top:0.3rem;color:#7f1d1d">Kemungkinan ada <b>trigger / RLS policy / tabel</b> terkait <code>warehouse_movements</code> di Supabase yang hilang/rusak (HTTP 404 / SQL ' + esc(code || "42P01") + '). Jalankan file <code>fix_404_warehouse_hpp.sql</code> di Supabase SQL Editor untuk cek & perbaiki.</div>'
+          : "";
+        box.innerHTML =
+          '<div style="font-weight:700;margin-bottom:0.15rem">⚠ ' + esc(titleText) + (code ? (' <span style="font-weight:600;opacity:0.8">[' + esc(code) + ']</span>') : "") + '</div>' +
+          (msg ? '<div>' + esc(msg) + '</div>' : '<div style="opacity:0.85">Server mengembalikan error tanpa pesan detail (cek tab Network → Response di DevTools).</div>') +
+          (details ? '<div style="margin-top:0.2rem;opacity:0.85">Detail: ' + esc(details) + '</div>' : "") +
+          (hint ? '<div style="margin-top:0.2rem;opacity:0.85">Hint: ' + esc(hint) + '</div>' : "") +
+          extra;
+        box.style.display = "block";
+      }
+    }
+    async function _whInsertMovementSafe(payload) {
+      if (!sb) return { error: { message: "Database belum terhubung" } };
+      var res = await sb.from("warehouse_movements").insert(payload);
+      if (res && res.error && payload && payload.movement_type === "in_adjust") {
+        var em = String(res.error.message || "") + " " + String(res.error.details || "");
+        if (res.error.code === "23514" || /check constraint|movement_type/i.test(em)) {
+          var pFallback = Object.assign({}, payload, {
+            movement_type: "in_fg",
+            ref_note: "[in_adjust] " + String(payload.ref_note || "")
+          });
+          res = await sb.from("warehouse_movements").insert(pFallback);
+        }
+      }
+      if (res && res.error) {
+        console.error("warehouse_movements insert failed:", res.error, payload);
+      }
+      return res || { error: { message: "Response kosong dari warehouse_movements" } };
+    }
     function openDoStageModal(doId, mode) {
       if (mode === "gudang_correct" && (((typeof currentRole === "function" ? currentRole() : "") || "").toLowerCase() !== "admin")) {
         return toast("Aksi Koreksi DO hanya untuk role Admin", true);
@@ -28796,6 +28840,7 @@ function fillOperatorList(selectedEmail) {
       if (!d) return toast("DO tidak ditemukan", true);
       var meta = doParseTags(d.notes);
       _doStageCtx = { doId: doId, mode: mode, d: d, meta: meta };
+      _doStageClearErr();
 
       var titleEl = $("doStageTitle");
       var subEl = $("doStageSub");
@@ -29251,6 +29296,7 @@ function fillOperatorList(selectedEmail) {
         return outNotes;
       }
 
+      _doStageClearErr();
       try {
         if (btn) btn.disabled = true;
 
@@ -29486,7 +29532,7 @@ function fillOperatorList(selectedEmail) {
             try {
               var { data: lines } = await sb.from("delivery_lines").select("*").eq("delivery_id", doId);
               for (var i = 0; i < (lines || []).length; i++) {
-                await sb.from("warehouse_movements").insert({
+                var rOut = await _whInsertMovementSafe({
                   movement_type: "out_delivery",
                   product_id: lines[i].product_id,
                   qty: lines[i].qty,
@@ -29496,6 +29542,7 @@ function fillOperatorList(selectedEmail) {
                   ref_note: "DO " + doId + " / Odoo " + dispOdoo + (isEmerg ? " (Darurat)" : "") + (bypassReason ? " (Bypass Stok)" : ""),
                   created_by: (currentUser && currentUser.email) || ""
                 });
+                if (rOut && rOut.error) console.warn("out_delivery error", rOut.error);
               }
             } catch (eM) { console.warn("out_delivery", eM); }
             if (bypassReason) {
@@ -29687,7 +29734,7 @@ function fillOperatorList(selectedEmail) {
             for (var di = 0; di < deltas.length; di++) {
               var dl = deltas[di];
               var isBack = dl.diff < 0;
-              var { error: eDelta } = await sb.from("warehouse_movements").insert({
+              var resDelta = await _whInsertMovementSafe({
                 movement_type: isBack ? "in_adjust" : "out_delivery",
                 product_id: dl.product_id,
                 qty: Math.abs(dl.diff),
@@ -29697,7 +29744,9 @@ function fillOperatorList(selectedEmail) {
                 ref_note: (isBack ? "Koreksi turun qty DO " : "Koreksi tambah qty DO ") + doId + " — " + cReason,
                 created_by: actorEmG
               });
-              if (eDelta) return toast("Gagal catat penyesuaian stok " + dl.product_id + ": " + eDelta.message, true);
+              if (resDelta && resDelta.error) {
+                return _doStageShowErr("Gagal catat penyesuaian stok " + dl.product_id, resDelta.error);
+              }
             }
             var cleanActS = colShip.items.map(function(it) { return { product_id: it.product_id, unit: it.unit || "pcs", bets: it.bets }; });
             var asTags = Object.assign({
@@ -29736,7 +29785,7 @@ function fillOperatorList(selectedEmail) {
             for (var ri = 0; ri < prevLinesC.length; ri++) {
               var rl = prevLinesC[ri];
               if (!(Number(rl.qty) > 0)) continue;
-              var { error: eRev } = await sb.from("warehouse_movements").insert({
+              var resRev = await _whInsertMovementSafe({
                 movement_type: "in_adjust",
                 product_id: rl.product_id,
                 qty: Number(rl.qty),
@@ -29746,7 +29795,9 @@ function fillOperatorList(selectedEmail) {
                 ref_note: "Koreksi/Batal kirim DO " + doId + " — " + cReason,
                 created_by: actorEmG
               });
-              if (eRev) return toast("Gagal catat jurnal balik stok " + rl.product_id + ": " + eRev.message, true);
+              if (resRev && resRev.error) {
+                return _doStageShowErr("Gagal catat jurnal balik stok " + rl.product_id, resRev.error);
+              }
             }
             var cdNotes = doWriteTags(d.notes, Object.assign({
               SHIP_AT: "",
@@ -29784,7 +29835,7 @@ function fillOperatorList(selectedEmail) {
         try { loadInboxNotifs(true); } catch (eN) {}
         try { loadSidebarBadges(true); } catch (eB) {}
       } catch (eAll) {
-        toast(String((eAll && eAll.message) || eAll), true);
+        _doStageShowErr("Gagal memproses DO", eAll);
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -51525,7 +51576,20 @@ function closeOtModal() {
       "Kapsul", "Segel PVC Merah"
     ];
     var HPP_DEFAULT_JASA_NAMES = ["Filling", "Labeling", "Shrink", "Karton"];
-    var hppStorageMode = "auto";
+    var HPP_STORAGE_CACHE_KEY = "shi_hpp_storage_mode_v1";
+    function _hppGetCachedStorageMode() {
+      try {
+        var v = localStorage.getItem(HPP_STORAGE_CACHE_KEY);
+        return (v === "table" || v === "fallback") ? v : "auto";
+      } catch (e) { return "auto"; }
+    }
+    function _hppSetStorageMode(mode) {
+      hppStorageMode = mode;
+      if (mode === "table" || mode === "fallback") {
+        try { localStorage.setItem(HPP_STORAGE_CACHE_KEY, mode); } catch (e) {}
+      }
+    }
+    var hppStorageMode = _hppGetCachedStorageMode();
     var hppArchiveList = [];
     var hppState = null;
 
@@ -52282,20 +52346,23 @@ function closeOtModal() {
       if (!sb) return [];
       var list = [];
       var loadedFromTable = false;
+      if (showToast === true && hppStorageMode === "fallback") {
+        hppStorageMode = "auto";
+      }
       if (hppStorageMode !== "fallback") {
         try {
           var res = await sb.from("hpp_simulations").select("*").order("updated_at", { ascending: false }).limit(500);
           if (!res.error) {
-            hppStorageMode = "table";
+            _hppSetStorageMode("table");
             loadedFromTable = true;
             list = (res.data || []).map(_hppNormalizeArchiveItem).filter(Boolean);
           } else if (!_hppIsMissingTableErr(res.error)) {
             console.warn("hpp_simulations:", res.error);
           } else {
-            hppStorageMode = "fallback";
+            _hppSetStorageMode("fallback");
           }
         } catch (eT) {
-          hppStorageMode = "fallback";
+          _hppSetStorageMode("fallback");
         }
       }
 
@@ -52479,15 +52546,15 @@ function closeOtModal() {
           };
           var res = await sb.from("hpp_simulations").upsert(row, { onConflict: "id" });
           if (!res.error) {
-            hppStorageMode = "table";
+            _hppSetStorageMode("table");
             savedPrimary = true;
           } else if (!_hppIsMissingTableErr(res.error)) {
             return toast("Gagal menyimpan simulasi: " + res.error.message, true);
           } else {
-            hppStorageMode = "fallback";
+            _hppSetStorageMode("fallback");
           }
         } catch (eT) {
-          hppStorageMode = "fallback";
+          _hppSetStorageMode("fallback");
         }
       }
 
@@ -53691,6 +53758,7 @@ function closeOtModal() {
         </div>
         <button type="button" class="ot-close-x" onclick="closeDoStageModal()" aria-label="Tutup">&times;</button>
       </div>
+      <div id="doStageErrBox" style="display:none;margin:0.55rem 1rem 0;padding:0.65rem 0.8rem;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:0.78rem;line-height:1.45"></div>
       <div class="sheet-body" id="doStageBody"></div>
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="closeDoStageModal()">Batal</button>
