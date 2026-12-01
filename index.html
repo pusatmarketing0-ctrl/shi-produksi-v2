@@ -9485,6 +9485,18 @@
       white-space: nowrap;
       user-select: none;
     }
+    .hpp-unit-sel {
+      padding: 0.36rem 0.35rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: inherit;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .hpp-del-btn {
       border: 1px solid #fecaca;
       background: #fff5f5;
@@ -12371,7 +12383,7 @@
               <div class="hpp-sec-head">
                 <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">
                   <h3>B. Bahan Kemas</h3>
-                  <span style="font-size:0.74rem;color:#64748b">Centang <strong>%</strong> jika rasio dalam persen (mis. Master Box 1% = 0,01/pcs)</span>
+                  <span style="font-size:0.74rem;color:#64748b">Pilih <strong>/ktn</strong> untuk Karton/Master Box agar otomatis dibagi <strong>Isi Karton</strong> (PO &divide; Isi Karton &amp; Harga &divide; Isi Karton)</span>
                 </div>
                 <button type="button" class="btn btn-primary btn-sm" onclick="hppAddBkRow()">+ Tambah Bahan Kemas</button>
               </div>
@@ -12381,7 +12393,7 @@
                     <tr>
                       <th style="width:42px">No</th>
                       <th style="min-width:190px">Nama Bahan Kemas</th>
-                      <th style="width:140px;text-align:right">Rasio /Pcs</th>
+                      <th style="width:170px;text-align:right">Rasio / Basis</th>
                       <th style="width:120px;text-align:right">Kebutuhan /PO</th>
                       <th style="width:150px;text-align:right">Harga Satuan (Rp)</th>
                       <th style="width:150px;text-align:right">Biaya /Pcs (Rp)</th>
@@ -51543,6 +51555,39 @@ function closeOtModal() {
       return (v < 0 ? "-Rp" : "Rp") + absStr;
     }
 
+    function _hppRpAuto(n) {
+      var v = Number(n) || 0;
+      var hasFrac = Math.abs(v - Math.round(v)) >= 0.005;
+      var absStr = Math.abs(v).toLocaleString("id-ID", {
+        minimumFractionDigits: hasFrac ? 1 : 0,
+        maximumFractionDigits: hasFrac ? 2 : 0
+      });
+      return (v < 0 ? "-Rp" : "Rp") + absStr;
+    }
+
+    function _hppGetBkMode(r, isiKarton) {
+      if (!r) return "pcs";
+      if (r.mode === "per_karton" || r.mode === "pct" || r.mode === "pcs") return r.mode;
+      if (r.is_pct) {
+        if ((Number(isiKarton) || 0) > 0 && /karton|master\s*box/i.test(String(r.name || ""))) {
+          return "per_karton";
+        }
+        return "pct";
+      }
+      return "pcs";
+    }
+
+    function _hppBkFactor(r, isiKarton) {
+      var rat = Number(r && r.ratio) || 0;
+      var mode = _hppGetBkMode(r, isiKarton);
+      if (mode === "pct") return rat / 100;
+      if (mode === "per_karton") {
+        var ik = Number(isiKarton) || 0;
+        return ik > 0 ? (rat / ik) : 0;
+      }
+      return rat;
+    }
+
     function _hppFmtDec(n, maxDec) {
       var v = Number(n) || 0;
       return v.toLocaleString("id-ID", {
@@ -51620,18 +51665,18 @@ function closeOtModal() {
         { name: "E Tempuyung", ratio: 0, price_kg: 225000 }
       ];
       st.bk = [
-        { name: "Blister", ratio: 1, is_pct: false, price: 2700 },
-        { name: "Raping", ratio: 0, is_pct: false, price: 60 },
-        { name: "Master Box", ratio: 1, is_pct: true, price: 5000 },
-        { name: "Iner box B", ratio: 1, is_pct: false, price: 7000 },
-        { name: "Inner Box A", ratio: 6, is_pct: false, price: 500 },
-        { name: "Silica", ratio: 0, is_pct: false, price: 0 },
-        { name: "Hologram", ratio: 0, is_pct: false, price: 0 },
-        { name: "Sealpad", ratio: 0, is_pct: false, price: 0 },
-        { name: "Aluminium Foil", ratio: 0, is_pct: false, price: 0 },
-        { name: "Tea Bag", ratio: 0, is_pct: false, price: 0 },
-        { name: "Kapsul", ratio: 50, is_pct: false, price: 36 },
-        { name: "Segel PVC Merah", ratio: 0, is_pct: false, price: 0 }
+        { name: "Blister", ratio: 1, mode: "pcs", is_pct: false, price: 2700 },
+        { name: "Raping", ratio: 0, mode: "pcs", is_pct: false, price: 60 },
+        { name: "Master Box", ratio: 1, mode: "per_karton", is_pct: false, price: 5000 },
+        { name: "Iner box B", ratio: 1, mode: "pcs", is_pct: false, price: 7000 },
+        { name: "Inner Box A", ratio: 6, mode: "pcs", is_pct: false, price: 500 },
+        { name: "Silica", ratio: 0, mode: "pcs", is_pct: false, price: 0 },
+        { name: "Hologram", ratio: 0, mode: "pcs", is_pct: false, price: 0 },
+        { name: "Sealpad", ratio: 0, mode: "pcs", is_pct: false, price: 0 },
+        { name: "Aluminium Foil", ratio: 0, mode: "pcs", is_pct: false, price: 0 },
+        { name: "Tea Bag", ratio: 0, mode: "pcs", is_pct: false, price: 0 },
+        { name: "Kapsul", ratio: 50, mode: "pcs", is_pct: false, price: 36 },
+        { name: "Segel PVC Merah", ratio: 0, mode: "pcs", is_pct: false, price: 0 }
       ];
       st.jasa = HPP_DEFAULT_JASA_NAMES.map(function(nm) {
         return { name: nm, fee: 0 };
@@ -51643,6 +51688,7 @@ function closeOtModal() {
       st = st || _hppCreateBlankState();
       var po = Math.max(0, Number(st.po_qty) || 0);
       var isi = Math.max(0, Number(st.isi_kemasan) || 0);
+      var isiKarton = Math.max(0, Number(st.isi_karton) || 0);
       var kebBbTotal = po * isi;
 
       var totalRatio = 0;
@@ -51659,8 +51705,7 @@ function closeOtModal() {
 
       var totalBkPerPcs = 0;
       (st.bk || []).forEach(function(r) {
-        var rat = Number(r.ratio) || 0;
-        var factor = r.is_pct ? (rat / 100) : rat;
+        var factor = _hppBkFactor(r, isiKarton);
         var p = Number(r.price) || 0;
         totalBkPerPcs += factor * p;
       });
@@ -51904,12 +51949,17 @@ function closeOtModal() {
       body.innerHTML = rows.map(function(r, idx) {
         var priceDisplay = (Number(r.price) || 0) > 0 ? Math.round(Number(r.price)).toLocaleString("id-ID") : "";
         var ratioDisplay = (Number(r.ratio) || 0) > 0 ? String(r.ratio) : "";
+        var mode = _hppGetBkMode(r, hppState.isi_karton);
         return '<tr>' +
           '<td style="text-align:center;color:#64748b;font-weight:700">' + (idx + 1) + '</td>' +
           '<td><input class="hpp-inp" type="text" list="hppBkDatalist" placeholder="Nama bahan kemas" value="' + esc(r.name || "") + '" oninput="hppUpdateBk(' + idx + ',\'name\',this.value)" /></td>' +
           '<td><div style="display:flex;align-items:center;gap:0.3rem">' +
             '<input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(ratioDisplay) + '" oninput="hppUpdateBk(' + idx + ',\'ratio\',this.value)" />' +
-            '<label class="hpp-pct-toggle" title="Centang jika nilai dalam persen (%)"><input type="checkbox" ' + (r.is_pct ? "checked" : "") + ' onchange="hppUpdateBk(' + idx + ',\'is_pct\',this.checked)" />%</label>' +
+            '<select id="hppBkModeSel_' + idx + '" class="hpp-unit-sel" title="/pcs = per produk | /ktn = dibagi Isi Karton | % = persen manual" onchange="hppUpdateBk(' + idx + ',\'mode\',this.value)">' +
+              '<option value="pcs"' + (mode === "pcs" ? " selected" : "") + '>/pcs</option>' +
+              '<option value="per_karton"' + (mode === "per_karton" ? " selected" : "") + '>/ktn</option>' +
+              '<option value="pct"' + (mode === "pct" ? " selected" : "") + '>%</option>' +
+            '</select>' +
           '</div></td>' +
           '<td class="hpp-calc-cell" id="hppBkPoCell_' + idx + '">0</td>' +
           '<td><input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(priceDisplay) + '" oninput="hppUpdateBk(' + idx + ',\'price\',this.value)" onblur="hppFormatCurrencyInput(this)" /></td>' +
@@ -51950,10 +52000,30 @@ function closeOtModal() {
 
     function hppUpdateBk(idx, field, val) {
       if (!hppState || !hppState.bk[idx]) return;
-      if (field === "name") hppState.bk[idx].name = val;
-      else if (field === "ratio") hppState.bk[idx].ratio = _hppNum(val, false);
-      else if (field === "is_pct") hppState.bk[idx].is_pct = !!val;
-      else if (field === "price") hppState.bk[idx].price = _hppNum(val, true);
+      var row = hppState.bk[idx];
+      if (field === "name") {
+        row.name = val;
+        if (/karton|master\s*box/i.test(String(val || "")) && !row.mode_locked) {
+          var curMode = _hppGetBkMode(row, hppState.isi_karton);
+          if (curMode !== "per_karton") {
+            row.mode = "per_karton";
+            row.is_pct = false;
+            if ($("hppBkModeSel_" + idx)) $("hppBkModeSel_" + idx).value = "per_karton";
+          }
+        }
+      } else if (field === "ratio") {
+        row.ratio = _hppNum(val, false);
+      } else if (field === "mode") {
+        row.mode = (val === "per_karton" || val === "pct") ? val : "pcs";
+        row.mode_locked = true;
+        row.is_pct = (row.mode === "pct");
+      } else if (field === "is_pct") {
+        row.is_pct = !!val;
+        row.mode = val ? "pct" : "pcs";
+        row.mode_locked = true;
+      } else if (field === "price") {
+        row.price = _hppNum(val, true);
+      }
       _hppPersistDraftLocal();
       hppUpdateCalculationsUI();
     }
@@ -51984,7 +52054,7 @@ function closeOtModal() {
 
     function hppAddBkRow() {
       if (!hppState) hppState = _hppCreateBlankState();
-      hppState.bk.push({ name: "", ratio: 0, is_pct: false, price: 0 });
+      hppState.bk.push({ name: "", ratio: 0, mode: "pcs", is_pct: false, price: 0 });
       _hppPersistDraftLocal();
       hppRenderBkTable();
       hppUpdateCalculationsUI();
@@ -52077,13 +52147,20 @@ function closeOtModal() {
           '</tr>';
       }
 
+      var isiKarton = Number(hppState.isi_karton) || 0;
       (hppState.bk || []).forEach(function(r, idx) {
-        var rat = Number(r.ratio) || 0;
-        var factor = r.is_pct ? (rat / 100) : rat;
+        var mode = _hppGetBkMode(r, isiKarton);
+        var factor = _hppBkFactor(r, isiKarton);
         var poNeed = c.po * factor;
         var sub = factor * (Number(r.price) || 0);
-        if ($("hppBkPoCell_" + idx)) $("hppBkPoCell_" + idx).textContent = _hppFmtDec(poNeed, 2);
-        if ($("hppBkSubCell_" + idx)) $("hppBkSubCell_" + idx).textContent = _hppRp(Math.round(sub));
+        if ($("hppBkPoCell_" + idx)) {
+          if (mode === "per_karton" && isiKarton <= 0 && (Number(r.ratio) || 0) > 0) {
+            $("hppBkPoCell_" + idx).innerHTML = '<span style="color:#b45309;font-size:0.7rem">Isi karton = 0</span>';
+          } else {
+            $("hppBkPoCell_" + idx).textContent = _hppFmtDec(poNeed, 2);
+          }
+        }
+        if ($("hppBkSubCell_" + idx)) $("hppBkSubCell_" + idx).textContent = _hppRpAuto(sub);
       });
 
       if ($("hppBkFoot")) {
@@ -52091,7 +52168,7 @@ function closeOtModal() {
           '<tr>' +
             '<td></td>' +
             '<td colspan="4" style="color:var(--brand-deep,#065f46)">Total Bahan Kemas / Pcs</td>' +
-            '<td class="hpp-calc-cell" style="font-size:0.92rem;color:var(--brand-deep,#065f46)">' + _hppRp(Math.round(c.totalBkPerPcs)) + '</td>' +
+            '<td class="hpp-calc-cell" style="font-size:0.92rem;color:var(--brand-deep,#065f46)">' + _hppRpAuto(c.totalBkPerPcs) + '</td>' +
             '<td></td>' +
           '</tr>';
       }
@@ -52498,14 +52575,17 @@ function closeOtModal() {
       rows.push(["", "Harga BB / Pcs", "", "", "", Math.round(c.bbPerPcs)]);
       rows.push([]);
       rows.push(["B. Bahan Kemas"]);
-      rows.push(["No", "Nama Kemas", "Rasio /Pcs", "Tipe", "Kebutuhan /PO", "Harga Satuan", "Biaya /Pcs"]);
+      rows.push(["No", "Nama Kemas", "Rasio /Pcs", "Basis", "Kebutuhan /PO", "Harga Satuan", "Biaya /Pcs"]);
+      var xlIsiKarton = Number(simObj.isi_karton) || 0;
       (simObj.bk || []).forEach(function(r, idx) {
         var rat = Number(r.ratio) || 0;
-        var f = r.is_pct ? (rat / 100) : rat;
+        var mode = _hppGetBkMode(r, xlIsiKarton);
+        var f = _hppBkFactor(r, xlIsiKarton);
         var p = Number(r.price) || 0;
-        rows.push([idx + 1, r.name || "", rat, r.is_pct ? "%" : "pcs", c.po * f, p, f * p]);
+        var basisLbl = mode === "per_karton" ? "/ktn" : (mode === "pct" ? "%" : "pcs");
+        rows.push([idx + 1, r.name || "", rat, basisLbl, c.po * f, p, f * p]);
       });
-      rows.push(["", "Total Bahan Kemas / Pcs", "", "", "", "", Math.round(c.totalBkPerPcs)]);
+      rows.push(["", "Total Bahan Kemas / Pcs", "", "", "", "", Math.round(c.totalBkPerPcs * 100) / 100]);
       rows.push([]);
       rows.push(["C. Biaya Jasa"]);
       rows.push(["No", "Nama Jasa", "Biaya /Pcs", "Sub Total /PO"]);
@@ -52751,19 +52831,22 @@ function closeOtModal() {
         "</tr>";
       }).join("") : '<tr><td colspan="6" style="' + tdSt + ';text-align:center;color:#94a3b8">Tidak ada bahan baku</td></tr>';
 
+      var imgIsiKarton = Number(simObj.isi_karton) || 0;
       var bkHtml = bkRows.length ? bkRows.map(function(r, i) {
         var rat = Number(r.ratio) || 0;
-        var factor = r.is_pct ? (rat / 100) : rat;
+        var mode = _hppGetBkMode(r, imgIsiKarton);
+        var factor = _hppBkFactor(r, imgIsiKarton);
         var poNeed = c.po * factor;
         var p = Number(r.price) || 0;
         var sub = factor * p;
+        var unitTag = mode === "per_karton" ? "/ktn" : (mode === "pct" ? "%" : "");
         return "<tr>" +
           '<td style="' + tdSt + ';text-align:center;color:#64748b">' + (i + 1) + "</td>" +
           '<td style="' + tdSt + ';font-weight:600">' + esc(r.name || "-") + "</td>" +
-          '<td style="' + tdSt + ';text-align:right">' + _hppFmtDec(rat, 2) + (r.is_pct ? "%" : "") + "</td>" +
+          '<td style="' + tdSt + ';text-align:right">' + _hppFmtDec(rat, 2) + unitTag + "</td>" +
           '<td style="' + tdSt + ';text-align:right">' + _hppFmtDec(poNeed, 2) + "</td>" +
           '<td style="' + tdSt + ';text-align:right">' + _hppRp(Math.round(p)) + "</td>" +
-          '<td style="' + tdSt + ';text-align:right;font-weight:700">' + _hppRp(Math.round(sub)) + "</td>" +
+          '<td style="' + tdSt + ';text-align:right;font-weight:700">' + _hppRpAuto(sub) + "</td>" +
         "</tr>";
       }).join("") : '<tr><td colspan="6" style="' + tdSt + ';text-align:center;color:#94a3b8">Tidak ada bahan kemas</td></tr>';
 
