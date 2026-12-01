@@ -52339,12 +52339,92 @@ function closeOtModal() {
       return list;
     }
 
-    function _hppMakeSimId() {
+    function _hppReadLocalSeqMap() {
+      try {
+        return JSON.parse(localStorage.getItem("shi_hpp_seq_v1") || "{}") || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function _hppCommitSeqLocal(simId) {
+      var m = String(simId || "").trim().match(/^HPP\s*(\d{6})\s*-\s*(\d+)$/i);
+      if (!m) return;
+      var dmy = m[1];
+      var num = parseInt(m[2], 10);
+      if (!num || isNaN(num)) return;
+      try {
+        var map = _hppReadLocalSeqMap();
+        var prev = parseInt(map[dmy] || "0", 10) || 0;
+        if (num > prev) {
+          map[dmy] = num;
+          localStorage.setItem("shi_hpp_seq_v1", JSON.stringify(map));
+        }
+      } catch (e) {}
+    }
+
+    function _hppTodayDdMmYy() {
       var d = new Date();
       var z = function(n) { return String(n).padStart(2, "0"); };
-      var stamp = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
-      var rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
-      return "HPP-" + stamp + "-" + rnd;
+      return z(d.getDate()) + z(d.getMonth() + 1) + String(d.getFullYear()).slice(-2);
+    }
+
+    async function _hppNextSimIdAsync() {
+      var dmy = _hppTodayDdMmYy();
+      var re = new RegExp("^HPP\\s*" + dmy + "\\s*-\\s*(\\d+)$", "i");
+      var maxSeq = 0;
+
+      var localMap = _hppReadLocalSeqMap();
+      var localMax = parseInt(localMap[dmy] || "0", 10) || 0;
+      if (localMax > maxSeq) maxSeq = localMax;
+
+      (hppArchiveList || []).forEach(function(item) {
+        var m = item && item.id ? String(item.id).trim().match(re) : null;
+        if (m) {
+          var n = parseInt(m[1], 10) || 0;
+          if (n > maxSeq) maxSeq = n;
+        }
+      });
+
+      if (sb) {
+        try {
+          if (hppStorageMode !== "fallback") {
+            var res = await sb.from("hpp_simulations")
+              .select("id")
+              .ilike("id", "HPP%" + dmy + "%")
+              .limit(300);
+            if (!res.error) {
+              (res.data || []).forEach(function(r) {
+                var m = r && r.id ? String(r.id).trim().match(re) : null;
+                if (m) {
+                  var n = parseInt(m[1], 10) || 0;
+                  if (n > maxSeq) maxSeq = n;
+                }
+              });
+            }
+          }
+          if (hppStorageMode === "fallback") {
+            var fb = await sb.from("audit_logs")
+              .select("ref_id")
+              .eq("module", "hpp_simulation")
+              .ilike("ref_id", "HPP%" + dmy + "%")
+              .limit(300);
+            if (!fb.error) {
+              (fb.data || []).forEach(function(r) {
+                var m = r && r.ref_id ? String(r.ref_id).trim().match(re) : null;
+                if (m) {
+                  var n = parseInt(m[1], 10) || 0;
+                  if (n > maxSeq) maxSeq = n;
+                }
+              });
+            }
+          }
+        } catch (eSeq) {
+          console.warn("hpp seq lookup:", eSeq);
+        }
+      }
+
+      return "HPP " + dmy + " - " + String(maxSeq + 1).padStart(4, "0");
     }
 
     async function hppSaveToArchive(asNewCopy) {
@@ -52363,7 +52443,7 @@ function closeOtModal() {
       var sim = JSON.parse(JSON.stringify(hppState));
       var isNew = asNewCopy || !sim.id;
       if (isNew) {
-        sim.id = _hppMakeSimId();
+        sim.id = await _hppNextSimIdAsync();
         sim.created_at = nowIso;
         sim.created_by = actorName;
         sim.created_role = actorRole;
@@ -52427,6 +52507,7 @@ function closeOtModal() {
         if (fb.error) return toast("Gagal menyimpan ke arsip: " + fb.error.message, true);
       }
 
+      _hppCommitSeqLocal(sim.id);
       hppState = sim;
       _hppPersistDraftLocal();
       hppRenderAll();
