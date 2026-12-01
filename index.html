@@ -9244,6 +9244,305 @@
     html[data-company-theme] input[type="radio"] {
       accent-color: var(--green);
     }
+
+    /* ===== KALKULATOR & ARSIP HPP PRODUK ===== */
+    .hpp-tabs-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    .hpp-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+    .hpp-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .hpp-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hpp-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 0.8rem;
+    }
+    .hpp-form-grid .hpp-span-2 {
+      grid-column: 1 / -1;
+    }
+    .hpp-field label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.22rem;
+    }
+    .hpp-field input,
+    .hpp-field select,
+    .hpp-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.48rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .hpp-field input[readonly] {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+    }
+    .hpp-waste-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .hpp-sum-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .hpp-sum-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      background: #f8fafc;
+    }
+    .hpp-sum-box.is-hpp {
+      background: var(--brand-tint, #ecfdf5);
+      border-color: var(--brand-border, #a7f3d0);
+    }
+    .hpp-sum-box.is-min {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .hpp-sum-box.is-max {
+      background: #fefce8;
+      border-color: #fde68a;
+    }
+    .hpp-sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.25rem;
+    }
+    .hpp-sum-box.is-hpp .hpp-sum-head {
+      color: var(--brand-deep, #065f46);
+    }
+    .hpp-sum-val {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .hpp-sum-box.is-hpp .hpp-sum-val {
+      font-size: 1.62rem;
+      color: var(--brand-deep, #065f46);
+    }
+    .hpp-sum-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 0.18rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .hpp-pct-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 0.12rem 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .hpp-pct-wrap input {
+      width: 48px;
+      border: none;
+      background: transparent;
+      text-align: right;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0;
+      color: #0f172a;
+      outline: none;
+      font-family: inherit;
+    }
+    .hpp-sec-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .hpp-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.78rem 1rem;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hpp-sec-head h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .hpp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .hpp-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .hpp-table td {
+      padding: 0.38rem 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .hpp-table tfoot td {
+      background: #f8fafc;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: none;
+      font-weight: 800;
+      color: #0f172a;
+      padding: 0.55rem 0.55rem;
+    }
+    .hpp-inp {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0.38rem 0.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .hpp-inp.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .hpp-calc-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .hpp-pct-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .hpp-del-btn {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #b91c1c;
+      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .hpp-del-btn:hover {
+      background: #fee2e2;
+    }
+    .hpp-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+    .hpp-edit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      background: var(--brand-tint, #ecfdf5);
+      border: 1px solid var(--brand-border, #a7f3d0);
+      color: var(--brand-deep, #065f46);
+      font-size: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    .hpp-sticky-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 960px) {
+      .hpp-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .hpp-form-grid,
+      .hpp-waste-grid,
+      .hpp-ref-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     </style>
 </head>
 <body>
@@ -9478,6 +9777,7 @@
 
         <div class="nav-label" data-nav-group="sales">Penjualan &amp; Pengiriman</div>
         <button class="nav-item" data-page="order-trading" data-roles="admin,marketing,trading,ppic" data-tip="Order Trading"><span class="nav-ico"><svg viewBox="0 0 24 24"><path stroke="#0d9f6e" stroke-width="2" fill="none" d="M4 8h16M4 12h16M4 16h8"/><circle class="anim-spin" cx="18" cy="16" r="3" fill="#a7f3d0" stroke="#0d9f6e" stroke-width="1.5"/></svg></span><span class="nav-txt">Order Trading</span></button>
+        <button class="nav-item" data-page="hpp-calc" data-roles="admin,marketing,purchasing,ppic" data-tip="Kalkulator &amp; Arsip HPP" onclick="goPage('hpp-calc')"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#059669"/><rect x="7" y="6" width="10" height="3.5" rx="0.8" fill="#d1fae5"/><circle cx="8.5" cy="13" r="1.1" fill="#fff"/><circle cx="12" cy="13" r="1.1" fill="#fff"/><circle cx="15.5" cy="13" r="1.1" fill="#fff"/><circle cx="8.5" cy="17" r="1.1" fill="#fff"/><circle cx="12" cy="17" r="1.1" fill="#fff"/><circle cx="15.5" cy="17" r="1.1" fill="#fde68a"/></svg></span><span class="nav-txt">Kalkulator HPP</span></button>
         <button class="nav-item" data-page="orders" data-roles="admin,ppic,marketing,korlap" data-tip="Sales Order (Odoo)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#0ea5e9" d="M6 7h14l-1.6 9H7.6z"/><path stroke="#0ea5e9" stroke-width="1.6" fill="none" d="M6 7 5 4H2"/><circle cx="9" cy="19.5" r="1.4" fill="#0369a1"/><circle cx="17" cy="19.5" r="1.4" fill="#0369a1"/></svg></span><span class="nav-txt">Sales Order (Odoo)</span></button>
         <button class="nav-item" data-page="marketing" data-roles="admin,ppic,marketing,korlap" data-tip="Instruksi Kirim (FG)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><path fill="#f43f5e" d="M4 12.5v-2l12-4v10z"/><path fill="#fb7185" d="M7 13v3.5a2 2 0 0 0 2 2h1V13z"/></svg></span><span class="nav-txt">Instruksi Kirim (FG)</span></button>
         <button class="nav-item" data-page="delivery" data-roles="admin,ppic,gudang,marketing,trading" data-tip="Delivery Order (DO)" onclick="goPage('delivery')"><span class="nav-ico"><svg viewBox="0 0 24 24"><path fill="#e11d48" d="M2 9h12v7H2z"/><path fill="#fb7185" d="M14 12h4l3 2.5V16h-7z"/><circle cx="6.5" cy="18.2" r="1.5" fill="#9f1239"/><circle cx="17.5" cy="18.2" r="1.5" fill="#9f1239"/><rect class="anim-load" x="5" y="11" width="5" height="3.5" rx="0.6" fill="#fde68a"/></svg></span><span class="nav-txt">Delivery Order (DO)</span></button>
@@ -11878,6 +12178,302 @@
             </div>
             <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem">Setiap jenis data menjadi sheet terpisah dalam satu file Excel. Batas baris per tabel ~5.000 untuk menjaga performa browser.</p>
           </div>
+        </section>
+
+        <section id="page-hpp-calc" class="page" hidden>
+          <div class="page-head">
+            <div>
+              <h1>Kalkulator &amp; Arsip Simulasi HPP</h1>
+              <p>Simulasi cepat HPP produk baru atau perubahan rasio untuk Marketing, Purchasing &amp; PPIC</p>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hppNewSimulation(false)">+ Simulasi Baru</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hppLoadSampleTemplate()">Muat Contoh (Blister)</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hppOpenBomPicker()">Tarik dari BOM Existing</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hppExportCurrentExcel()">Export Excel</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="hppSaveToArchive(false)">Simpan ke Arsip</button>
+            </div>
+          </div>
+
+          <div class="hpp-tabs-bar" id="hppTabs">
+            <button type="button" class="mod-tab active" data-hpptab="calc" onclick="setHppTab('calc')">Kalkulator Simulasi</button>
+            <button type="button" class="mod-tab" data-hpptab="archive" onclick="setHppTab('archive')">Arsip Simulasi <span class="pill" id="hppArchiveCountBadge" style="margin-left:0.35rem;font-size:0.7rem">0</span></button>
+          </div>
+
+          <div id="hppTabCalc">
+            <div id="hppEditingBanner" class="hpp-edit-banner" style="display:none">
+              <div id="hppEditingBannerText">Sedang membuka arsip simulasi</div>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" onclick="hppSaveToArchive(true)">Simpan sebagai Revisi Baru</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="hppNewSimulation(false)">Buat Kosong Baru</button>
+              </div>
+            </div>
+
+            <div class="hpp-top-grid">
+              <div class="hpp-card">
+                <div class="hpp-card-title">
+                  <span>Identitas Produk &amp; Kebutuhan</span>
+                  <span style="font-size:0.72rem;font-weight:600;color:#64748b">Waste ditambahkan manual di kebutuhan</span>
+                </div>
+                <div class="hpp-form-grid">
+                  <div class="hpp-field">
+                    <label>Customer / Proyek</label>
+                    <input id="hppCustomerInp" type="text" list="hppCustomerDatalist" placeholder="Opsional — nama customer / brand" oninput="hppSyncHeaderField('customer_name', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Nama Produk <span style="color:#b91c1c">*</span></label>
+                    <input id="hppProdNameInp" type="text" list="hppProductFgDatalist" placeholder="Contoh: Kapsul Gabus Blister" oninput="hppSyncHeaderField('product_name', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Jenis Kemasan</label>
+                    <input id="hppKemasanInp" type="text" list="hppKemasanDatalist" placeholder="Blister / Botol / Pouch / Tea Bag" oninput="hppSyncHeaderField('packaging', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Qty PO (pcs)</label>
+                    <input id="hppPoQtyInp" type="text" inputmode="decimal" value="200" oninput="hppSyncNumField('po_qty', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Isi / Kemasan (gr / ml)</label>
+                    <input id="hppIsiKemasanInp" type="text" inputmode="decimal" value="27" oninput="hppSyncNumField('isi_kemasan', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Kebutuhan BB Total (gr / ml)</label>
+                    <input id="hppKebBbTotalInp" type="text" readonly value="5.400" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Isi Karton (/karton)</label>
+                    <input id="hppIsiKartonInp" type="text" inputmode="decimal" value="100" oninput="hppSyncNumField('isi_karton', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Catatan Simulasi</label>
+                    <input id="hppNotesInp" type="text" placeholder="Catatan perubahan rasio / request customer" oninput="hppSyncHeaderField('notes', this.value)" />
+                  </div>
+                </div>
+                <div class="hpp-waste-grid">
+                  <div class="hpp-field">
+                    <label>Waste BB (catatan)</label>
+                    <input id="hppWasteBbInp" type="text" placeholder="Manual" oninput="hppSyncHeaderField('waste_bb', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Waste Kapsul (catatan)</label>
+                    <input id="hppWasteKapsulInp" type="text" placeholder="Manual" oninput="hppSyncHeaderField('waste_kapsul', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Waste Tea Bag (catatan)</label>
+                    <input id="hppWasteTeaInp" type="text" placeholder="Manual" oninput="hppSyncHeaderField('waste_tea_bag', this.value)" />
+                  </div>
+                  <div class="hpp-field">
+                    <label>Waste BK (catatan)</label>
+                    <input id="hppWasteBkInp" type="text" placeholder="Manual" oninput="hppSyncHeaderField('waste_bk', this.value)" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="hpp-card">
+                <div class="hpp-card-title">
+                  <span>Ringkasan HPP &amp; Harga Jual</span>
+                  <span style="font-size:0.72rem;font-weight:600;color:#64748b">Otomatis / Pcs</span>
+                </div>
+                <div class="hpp-sum-stack">
+                  <div class="hpp-sum-box is-hpp">
+                    <div class="hpp-sum-head">
+                      <span>HPP Produk</span>
+                      <span id="hppTotalPoCostLbl">Total PO: Rp0</span>
+                    </div>
+                    <div class="hpp-sum-val" id="hppResHpp">Rp0</div>
+                    <div class="hpp-sum-sub" id="hppResBreakdown">BB: Rp0 · Kemas: Rp0 · Jasa: Rp0</div>
+                  </div>
+
+                  <div class="hpp-sum-box is-min">
+                    <div class="hpp-sum-head">
+                      <span>Jual Minimal</span>
+                      <label class="hpp-pct-wrap" title="Persentase markup minimal dari HPP Produk">
+                        <span>+</span>
+                        <input id="hppPctMinInp" type="text" inputmode="decimal" value="40" oninput="hppSyncNumField('pct_min', this.value)" />
+                        <span>% dari HPP</span>
+                      </label>
+                    </div>
+                    <div class="hpp-sum-val" id="hppResMin">Rp0</div>
+                    <div class="hpp-sum-sub" id="hppResMinSub">Laba: +Rp0 / pcs</div>
+                  </div>
+
+                  <div class="hpp-sum-box is-max">
+                    <div class="hpp-sum-head">
+                      <span>Jual Maksimal</span>
+                      <label class="hpp-pct-wrap" title="Persentase markup maksimal dari HPP Produk">
+                        <span>+</span>
+                        <input id="hppPctMaxInp" type="text" inputmode="decimal" value="100" oninput="hppSyncNumField('pct_max', this.value)" />
+                        <span>% dari HPP</span>
+                      </label>
+                    </div>
+                    <div class="hpp-sum-val" id="hppResMax">Rp0</div>
+                    <div class="hpp-sum-sub" id="hppResMaxSub">Laba: +Rp0 / pcs</div>
+                  </div>
+
+                  <div class="hpp-sum-box" style="background:#ffffff">
+                    <div class="hpp-sum-head">
+                      <span>Pembanding Target Customer (Opsional)</span>
+                      <span id="hppTargetMarginLbl" style="font-weight:700"></span>
+                    </div>
+                    <div class="hpp-field">
+                      <input id="hppTargetPriceInp" type="text" inputmode="decimal" placeholder="Isi target harga jual misal 24000" oninput="hppSyncCurrencyField('target_price', this.value)" onblur="hppFormatCurrencyInput(this)" />
+                    </div>
+                    <div class="hpp-sum-sub" id="hppTargetDiffSub">Masukkan target harga untuk melihat selisih terhadap HPP Produk</div>
+                  </div>
+                </div>
+
+                <details style="margin-top:0.7rem">
+                  <summary style="cursor:pointer;font-size:0.76rem;font-weight:700;color:#475569">Referensi Harga Standar / Premium &amp; Finishing</summary>
+                  <div class="hpp-ref-grid">
+                    <div class="hpp-field"><label>Standar</label><input id="hppRefStandar" type="text" inputmode="decimal" oninput="hppSyncRef('standar', this.value)" /></div>
+                    <div class="hpp-field"><label>Premium</label><input id="hppRefPremium" type="text" inputmode="decimal" oninput="hppSyncRef('premium', this.value)" /></div>
+                    <div class="hpp-field"><label>Stiker Finishing</label><input id="hppRefStikerFin" type="text" inputmode="decimal" oninput="hppSyncRef('stiker_finishing', this.value)" /></div>
+                    <div class="hpp-field"><label>Stiker Glossy</label><input id="hppRefStikerGlossy" type="text" inputmode="decimal" oninput="hppSyncRef('stiker_glossy', this.value)" /></div>
+                    <div class="hpp-field"><label>Box Finishing</label><input id="hppRefBoxFin" type="text" inputmode="decimal" oninput="hppSyncRef('box_finishing', this.value)" /></div>
+                    <div class="hpp-field"><label>Box Glossy</label><input id="hppRefBoxGlossy" type="text" inputmode="decimal" oninput="hppSyncRef('box_glossy', this.value)" /></div>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="hpp-sec-card">
+              <div class="hpp-sec-head">
+                <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">
+                  <h3>A. Bahan Baku</h3>
+                  <span id="hppBbRatioPill" class="pill" style="font-size:0.72rem;font-weight:700">Total Rasio: 0%</span>
+                </div>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="hppAutoBalanceBb()">Normalkan 100%</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="hppAddBbRow()">+ Tambah Bahan Baku</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="hpp-table">
+                  <thead>
+                    <tr>
+                      <th style="width:42px">No</th>
+                      <th style="min-width:190px">Nama Bahan Baku</th>
+                      <th style="width:110px;text-align:right">Rasio (%)</th>
+                      <th style="width:130px;text-align:right">Kebutuhan /PO (gr/ml)</th>
+                      <th style="width:150px;text-align:right">Harga /Kg (Rp)</th>
+                      <th style="width:150px;text-align:right">Harga /Rasio (Rp)</th>
+                      <th style="width:44px"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="hppBbBody"></tbody>
+                  <tfoot id="hppBbFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="hpp-sec-card">
+              <div class="hpp-sec-head">
+                <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">
+                  <h3>B. Bahan Kemas</h3>
+                  <span style="font-size:0.74rem;color:#64748b">Centang <strong>%</strong> jika rasio dalam persen (mis. Master Box 1% = 0,01/pcs)</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="hppAddBkRow()">+ Tambah Bahan Kemas</button>
+              </div>
+              <div class="table-wrap">
+                <table class="hpp-table">
+                  <thead>
+                    <tr>
+                      <th style="width:42px">No</th>
+                      <th style="min-width:190px">Nama Bahan Kemas</th>
+                      <th style="width:140px;text-align:right">Rasio /Pcs</th>
+                      <th style="width:120px;text-align:right">Kebutuhan /PO</th>
+                      <th style="width:150px;text-align:right">Harga Satuan (Rp)</th>
+                      <th style="width:150px;text-align:right">Biaya /Pcs (Rp)</th>
+                      <th style="width:44px"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="hppBkBody"></tbody>
+                  <tfoot id="hppBkFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="hpp-sec-card">
+              <div class="hpp-sec-head">
+                <h3>C. Biaya Jasa</h3>
+                <button type="button" class="btn btn-primary btn-sm" onclick="hppAddJasaRow()">+ Tambah Biaya Jasa</button>
+              </div>
+              <div class="table-wrap">
+                <table class="hpp-table">
+                  <thead>
+                    <tr>
+                      <th style="width:42px">No</th>
+                      <th style="min-width:190px">Nama Jasa</th>
+                      <th style="width:170px;text-align:right">Biaya /Pcs (Rp)</th>
+                      <th style="width:170px;text-align:right">Sub Total /PO (Rp)</th>
+                      <th style="width:44px"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="hppJasaBody"></tbody>
+                  <tfoot id="hppJasaFoot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="hpp-sticky-foot">
+              <div style="font-size:0.82rem;color:#475569" id="hppFooterSummaryTxt">
+                HPP Produk: <strong>Rp0</strong> · Jual Min: <strong>Rp0</strong> · Jual Max: <strong>Rp0</strong>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost" onclick="hppExportCurrentExcel()">Export Excel (.xlsx)</button>
+                <button type="button" class="btn btn-ghost" id="hppSaveCopyBtn" style="display:none" onclick="hppSaveToArchive(true)">Simpan sebagai Revisi Baru</button>
+                <button type="button" class="btn btn-primary" onclick="hppSaveToArchive(false)">Simpan ke Arsip</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="hppTabArchive" style="display:none">
+            <div class="toolbar" style="margin-bottom:0.85rem">
+              <input type="search" id="hppArchiveSearch" placeholder="Cari produk, customer, kemasan, no. simulasi, pembuat…" oninput="renderHppArchive()" style="flex:1;min-width:220px" />
+              <select id="hppArchiveRoleFilter" onchange="renderHppArchive()" style="max-width:180px">
+                <option value="">Semua Divisi</option>
+                <option value="marketing">Marketing</option>
+                <option value="purchasing">Purchasing</option>
+                <option value="ppic">PPIC</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hppLoadArchive(true)">Refresh</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="setHppTab('calc');hppNewSimulation(false)">+ Simulasi Baru</button>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No. Simulasi &amp; Tanggal</th>
+                      <th>Produk &amp; Customer</th>
+                      <th>PO / Isi</th>
+                      <th style="text-align:right">HPP Produk</th>
+                      <th style="text-align:right">Jual Min / Max</th>
+                      <th>Dibuat / Diubah</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hppArchiveBody">
+                    <tr><td colspan="7" class="empty">Memuat arsip simulasi…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <datalist id="hppCustomerDatalist"></datalist>
+          <datalist id="hppProductFgDatalist"></datalist>
+          <datalist id="hppKemasanDatalist">
+            <option value="Blister"></option>
+            <option value="Botol"></option>
+            <option value="Pouch"></option>
+            <option value="Sachet"></option>
+            <option value="Tea Bag"></option>
+            <option value="Box"></option>
+          </datalist>
+          <datalist id="hppBbDatalist"></datalist>
+          <datalist id="hppBkDatalist"></datalist>
         </section>
 
       
@@ -18010,7 +18606,8 @@ function fillOperatorList(selectedEmail) {
             { page: "marketing", label: "Instruksi Kirim", ico: "ico-mkt", tab: "kirim" },
             { page: "marketing", label: "Output FG Kemarin", ico: "ico-report", tab: "kemarin" },
             { page: "marketing", label: "Stok Finish Good", ico: "ico-box", tab: "stok" },
-            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" }
+            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
           ]},
           { group: "Operasional & Master", items: [
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
@@ -18066,7 +18663,8 @@ function fillOperatorList(selectedEmail) {
             { page: "order-trading", label: "Order Trading", ico: "ico-ot" },
             { page: "orders", label: "Sales Order", ico: "ico-so" },
             { page: "marketing", label: "Instruksi Kirim (FG)", ico: "ico-mkt", tab: "infogudang" },
-            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" }
+            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
           ]},
           { group: "Pengadaan & Gudang", items: [
             { page: "pr-ppic", label: "Permintaan Beli (PR)", ico: "ico-pr" },
@@ -18101,6 +18699,7 @@ function fillOperatorList(selectedEmail) {
             { page: "purchasing", label: "Inbox PR (Buat PO)", ico: "ico-pr", tab: "inbox" },
             { page: "purchasing", label: "Purchase Order (PO)", ico: "ico-cart", tab: "po" },
             { page: "vendors", label: "Vendor / Supplier", ico: "ico-truck" },
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
@@ -18180,7 +18779,8 @@ function fillOperatorList(selectedEmail) {
             { page: "orders", label: "Sales Order", ico: "ico-so" },
             { page: "marketing", label: "Info Gudang (FG)", ico: "ico-mkt", tab: "infogudang" },
             { page: "marketing", label: "Instruksi Kirim", ico: "ico-mkt", tab: "kirim" },
-            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" }
+            { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
           ]},
           { group: "Pengadaan & Gudang", items: [
             { page: "pr-ppic", label: "Permintaan Beli (PR)", ico: "ico-pr" },
@@ -41007,6 +41607,7 @@ var id = await newPickId();
       if (page === "qc" && _shouldFetch("qc", 20000)) { try { loadQcInbox(); } catch (eQ) {} try { setQcTab(modTabState.qc || "antrian"); } catch (eQc) {} }
       if (page === "pr-ppic" && _shouldFetch("pr-ppic", 20000)) { try { setModTab("pr-ppic", modTabState["pr-ppic"] || "daftar"); } catch (ePr2) {} }
       if (page === "bom") { if (_shouldFetch("bom", 60000) || !(bomRows && bomRows.length)) { try { loadBom(); } catch (e) {} } else { try { renderBomTable(); } catch (e2) {} } }
+      if (page === "hpp-calc") { try { initHppCalcPage(); } catch (eHp) { console.warn(eHp); } }
       if (page === "korlap" && _shouldFetch("korlap", 15000)) { try { loadKorlapHourly(); } catch (e) {} }
       if (page === "wip" && _shouldFetch("wip", 20000)) { try { loadWipStock(); } catch (e) {} }
     }
@@ -50902,6 +51503,1141 @@ function closeOtModal() {
       }
     }
 
+    // ===== KALKULATOR & ARSIP SIMULASI HPP PRODUK =====
+    var HPP_DEFAULT_BK_NAMES = [
+      "Blister", "Raping", "Master Box", "Iner box B", "Inner Box A",
+      "Silica", "Hologram", "Sealpad", "Aluminium Foil", "Tea Bag",
+      "Kapsul", "Segel PVC Merah"
+    ];
+    var HPP_DEFAULT_JASA_NAMES = ["Filling", "Labeling", "Shrink", "Karton"];
+    var hppStorageMode = "auto";
+    var hppArchiveList = [];
+    var hppState = null;
+
+    function _hppNum(val, isCurrency) {
+      if (typeof val === "number") return isFinite(val) ? val : 0;
+      var s = String(val == null ? "" : val).trim();
+      if (!s) return 0;
+      s = s.replace(/rp/gi, "").replace(/\s+/g, "");
+      if (s.indexOf(",") >= 0 && s.indexOf(".") >= 0) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else if (s.indexOf(",") >= 0) {
+        s = s.replace(",", ".");
+      } else if (isCurrency && /^\d{1,3}(\.\d{3})+$/.test(s)) {
+        s = s.replace(/\./g, "");
+      }
+      var n = parseFloat(s.replace(/[^0-9.-]/g, ""));
+      return isFinite(n) ? n : 0;
+    }
+
+    function _hppRp(n, decimals) {
+      var v = Number(n) || 0;
+      var d = decimals != null ? decimals : 0;
+      var absStr = Math.abs(v).toLocaleString("id-ID", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d
+      });
+      return (v < 0 ? "-Rp" : "Rp") + absStr;
+    }
+
+    function _hppFmtDec(n, maxDec) {
+      var v = Number(n) || 0;
+      return v.toLocaleString("id-ID", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDec != null ? maxDec : 2
+      });
+    }
+
+    function _hppCreateBlankState() {
+      return {
+        id: "",
+        title: "",
+        customer_name: "",
+        product_name: "",
+        packaging: "",
+        po_qty: 200,
+        isi_kemasan: 27,
+        isi_karton: 100,
+        waste_bb: "",
+        waste_kapsul: "",
+        waste_tea_bag: "",
+        waste_bk: "",
+        notes: "",
+        pct_min: 40,
+        pct_max: 100,
+        target_price: 0,
+        refs: {
+          standar: 22000,
+          premium: 27500,
+          stiker_finishing: 2400,
+          stiker_glossy: 800,
+          box_finishing: 4200,
+          box_glossy: 2500
+        },
+        bb: [
+          { name: "", ratio: 0, price_kg: 0 },
+          { name: "", ratio: 0, price_kg: 0 },
+          { name: "", ratio: 0, price_kg: 0 },
+          { name: "", ratio: 0, price_kg: 0 },
+          { name: "", ratio: 0, price_kg: 0 }
+        ],
+        bk: HPP_DEFAULT_BK_NAMES.map(function(nm) {
+          return { name: nm, ratio: 0, is_pct: nm === "Master Box", price: 0 };
+        }),
+        jasa: HPP_DEFAULT_JASA_NAMES.map(function(nm) {
+          return { name: nm, fee: 0 };
+        }),
+        created_at: "",
+        created_by: "",
+        created_role: "",
+        updated_at: "",
+        updated_by: ""
+      };
+    }
+
+    function _hppCreateSampleState() {
+      var st = _hppCreateBlankState();
+      st.product_name = "Kapsul Gabus Blister";
+      st.packaging = "Blister";
+      st.po_qty = 200;
+      st.isi_kemasan = 27;
+      st.isi_karton = 100;
+      st.target_price = 24000;
+      st.bb = [
+        { name: "E Pegagan", ratio: 10, price_kg: 180000 },
+        { name: "E Tapak Liman", ratio: 40, price_kg: 225000 },
+        { name: "E Meniran", ratio: 50, price_kg: 190000 },
+        { name: "E Keji Beling", ratio: 0, price_kg: 245000 },
+        { name: "E Tempuyung", ratio: 0, price_kg: 225000 }
+      ];
+      st.bk = [
+        { name: "Blister", ratio: 1, is_pct: false, price: 2700 },
+        { name: "Raping", ratio: 0, is_pct: false, price: 60 },
+        { name: "Master Box", ratio: 1, is_pct: true, price: 5000 },
+        { name: "Iner box B", ratio: 1, is_pct: false, price: 7000 },
+        { name: "Inner Box A", ratio: 6, is_pct: false, price: 500 },
+        { name: "Silica", ratio: 0, is_pct: false, price: 0 },
+        { name: "Hologram", ratio: 0, is_pct: false, price: 0 },
+        { name: "Sealpad", ratio: 0, is_pct: false, price: 0 },
+        { name: "Aluminium Foil", ratio: 0, is_pct: false, price: 0 },
+        { name: "Tea Bag", ratio: 0, is_pct: false, price: 0 },
+        { name: "Kapsul", ratio: 50, is_pct: false, price: 36 },
+        { name: "Segel PVC Merah", ratio: 0, is_pct: false, price: 0 }
+      ];
+      return st;
+    }
+
+    function _hppComputeTotals(st) {
+      st = st || _hppCreateBlankState();
+      var po = Math.max(0, Number(st.po_qty) || 0);
+      var isi = Math.max(0, Number(st.isi_kemasan) || 0);
+      var kebBbTotal = po * isi;
+
+      var totalRatio = 0;
+      var totalBbPo = 0;
+      var totalBbKg = 0;
+      (st.bb || []).forEach(function(r) {
+        var rat = Number(r.ratio) || 0;
+        var pKg = Number(r.price_kg) || 0;
+        totalRatio += rat;
+        totalBbPo += kebBbTotal * (rat / 100);
+        totalBbKg += pKg * (rat / 100);
+      });
+      var bbPerPcs = totalBbKg * (isi / 1000);
+
+      var totalBkPerPcs = 0;
+      (st.bk || []).forEach(function(r) {
+        var rat = Number(r.ratio) || 0;
+        var factor = r.is_pct ? (rat / 100) : rat;
+        var p = Number(r.price) || 0;
+        totalBkPerPcs += factor * p;
+      });
+
+      var totalJasaPerPcs = 0;
+      (st.jasa || []).forEach(function(r) {
+        totalJasaPerPcs += Number(r.fee) || 0;
+      });
+
+      var hppUnit = bbPerPcs + totalBkPerPcs + totalJasaPerPcs;
+      var pctMin = isFinite(Number(st.pct_min)) ? Number(st.pct_min) : 40;
+      var pctMax = isFinite(Number(st.pct_max)) ? Number(st.pct_max) : 100;
+      var sellMin = hppUnit * (1 + pctMin / 100);
+      var sellMax = hppUnit * (1 + pctMax / 100);
+      var targetPrice = Number(st.target_price) || 0;
+      var targetDiff = targetPrice - hppUnit;
+      var targetPct = hppUnit > 0 ? ((targetPrice - hppUnit) / hppUnit) * 100 : 0;
+
+      return {
+        po: po,
+        isi: isi,
+        kebBbTotal: kebBbTotal,
+        totalRatio: totalRatio,
+        totalBbPo: totalBbPo,
+        totalBbKg: totalBbKg,
+        bbPerPcs: bbPerPcs,
+        totalBkPerPcs: totalBkPerPcs,
+        totalJasaPerPcs: totalJasaPerPcs,
+        hppUnit: hppUnit,
+        totalPoCost: hppUnit * po,
+        pctMin: pctMin,
+        pctMax: pctMax,
+        sellMin: sellMin,
+        sellMax: sellMax,
+        targetPrice: targetPrice,
+        targetDiff: targetDiff,
+        targetPct: targetPct
+      };
+    }
+
+    function _hppPopulateDatalists() {
+      var custDl = $("hppCustomerDatalist");
+      if (custDl && Array.isArray(customers)) {
+        custDl.innerHTML = customers.slice(0, 300).map(function(c) {
+          var nm = c.name || c.customer_name || "";
+          return nm ? '<option value="' + esc(nm) + '"></option>' : "";
+        }).join("");
+      }
+      var fgDl = $("hppProductFgDatalist");
+      var bbDl = $("hppBbDatalist");
+      var bkDl = $("hppBkDatalist");
+      if (Array.isArray(products)) {
+        var fgOpts = [];
+        var bbOpts = [];
+        var bkOpts = [];
+        products.forEach(function(p) {
+          if (!p || !p.name) return;
+          var cat = String(p.category || p.type || "").toLowerCase();
+          var pid = String(p.product_id || "");
+          var opt = '<option value="' + esc(p.name) + '"></option>';
+          if (cat === "fg" || /^fg/i.test(pid)) fgOpts.push(opt);
+          else if (cat === "bk" || cat === "kemas" || cat === "packaging" || /^bk/i.test(pid)) bkOpts.push(opt);
+          else bbOpts.push(opt);
+        });
+        if (fgDl) fgDl.innerHTML = fgOpts.slice(0, 400).join("");
+        if (bbDl) bbDl.innerHTML = bbOpts.slice(0, 500).join("");
+        if (bkDl) bkDl.innerHTML = bkOpts.slice(0, 400).join("");
+      }
+    }
+
+    function setHppTab(tab) {
+      tab = tab === "archive" ? "archive" : "calc";
+      document.querySelectorAll("#hppTabs .mod-tab").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-hpptab") === tab);
+      });
+      if ($("hppTabCalc")) $("hppTabCalc").style.display = tab === "calc" ? "" : "none";
+      if ($("hppTabArchive")) $("hppTabArchive").style.display = tab === "archive" ? "" : "none";
+      if (tab === "archive") {
+        hppLoadArchive(false);
+      }
+    }
+
+    async function initHppCalcPage() {
+      if (!hppState) {
+        try {
+          var draft = localStorage.getItem("shi_hpp_draft_v1");
+          if (draft) hppState = JSON.parse(draft);
+        } catch (eD) {}
+        if (!hppState) hppState = _hppCreateSampleState();
+      }
+      hppRenderAll();
+      _hppPopulateDatalists();
+      var bg = [];
+      if (!(customers && customers.length) && typeof loadCustomers === "function") {
+        bg.push(loadCustomers().then(_hppPopulateDatalists).catch(function() {}));
+      }
+      if (!(bomRows && bomRows.length) && typeof loadBom === "function") {
+        bg.push(loadBom(true).catch(function() {}));
+      }
+      bg.push(hppLoadArchive(false));
+      await Promise.all(bg);
+    }
+
+    function _hppPersistDraftLocal() {
+      try {
+        if (hppState) localStorage.setItem("shi_hpp_draft_v1", JSON.stringify(hppState));
+      } catch (e) {}
+    }
+
+    function hppSyncHeaderField(key, val) {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState[key] = val;
+      _hppPersistDraftLocal();
+    }
+
+    function hppSyncNumField(key, val) {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState[key] = _hppNum(val, false);
+      _hppPersistDraftLocal();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppSyncCurrencyField(key, val) {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState[key] = _hppNum(val, true);
+      _hppPersistDraftLocal();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppFormatCurrencyInput(el) {
+      if (!el) return;
+      var v = _hppNum(el.value, true);
+      el.value = v > 0 ? Math.round(v).toLocaleString("id-ID") : "";
+    }
+
+    function hppSyncRef(key, val) {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState.refs = hppState.refs || {};
+      hppState.refs[key] = _hppNum(val, true);
+      _hppPersistDraftLocal();
+    }
+
+    function hppRenderAll() {
+      var st = hppState || (hppState = _hppCreateBlankState());
+      var setVal = function(id, v) { if ($(id)) $(id).value = v != null ? v : ""; };
+      setVal("hppCustomerInp", st.customer_name || "");
+      setVal("hppProdNameInp", st.product_name || "");
+      setVal("hppKemasanInp", st.packaging || "");
+      setVal("hppPoQtyInp", st.po_qty != null ? st.po_qty : 200);
+      setVal("hppIsiKemasanInp", st.isi_kemasan != null ? st.isi_kemasan : 0);
+      setVal("hppIsiKartonInp", st.isi_karton != null ? st.isi_karton : 0);
+      setVal("hppNotesInp", st.notes || "");
+      setVal("hppWasteBbInp", st.waste_bb || "");
+      setVal("hppWasteKapsulInp", st.waste_kapsul || "");
+      setVal("hppWasteTeaInp", st.waste_tea_bag || "");
+      setVal("hppWasteBkInp", st.waste_bk || "");
+      setVal("hppPctMinInp", st.pct_min != null ? st.pct_min : 40);
+      setVal("hppPctMaxInp", st.pct_max != null ? st.pct_max : 100);
+      setVal("hppTargetPriceInp", st.target_price > 0 ? Math.round(st.target_price).toLocaleString("id-ID") : "");
+
+      var refs = st.refs || {};
+      setVal("hppRefStandar", refs.standar || "");
+      setVal("hppRefPremium", refs.premium || "");
+      setVal("hppRefStikerFin", refs.stiker_finishing || "");
+      setVal("hppRefStikerGlossy", refs.stiker_glossy || "");
+      setVal("hppRefBoxFin", refs.box_finishing || "");
+      setVal("hppRefBoxGlossy", refs.box_glossy || "");
+
+      var banner = $("hppEditingBanner");
+      var copyBtn = $("hppSaveCopyBtn");
+      if (st.id) {
+        if (banner) {
+          banner.style.display = "flex";
+          $("hppEditingBannerText").innerHTML = "Membuka Arsip: <strong>" + esc(st.id) + "</strong> · " +
+            esc(st.product_name || "Tanpa Nama") + (st.customer_name ? " (" + esc(st.customer_name) + ")" : "");
+        }
+        if (copyBtn) copyBtn.style.display = "";
+      } else {
+        if (banner) banner.style.display = "none";
+        if (copyBtn) copyBtn.style.display = "none";
+      }
+
+      hppRenderBbTable();
+      hppRenderBkTable();
+      hppRenderJasaTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppRenderBbTable() {
+      var body = $("hppBbBody");
+      if (!body || !hppState) return;
+      var rows = hppState.bb || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">Belum ada bahan baku</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function(r, idx) {
+        var priceDisplay = (Number(r.price_kg) || 0) > 0 ? Math.round(Number(r.price_kg)).toLocaleString("id-ID") : "";
+        return '<tr>' +
+          '<td style="text-align:center;color:#64748b;font-weight:700">' + (idx + 1) + '</td>' +
+          '<td><input class="hpp-inp" type="text" list="hppBbDatalist" placeholder="Nama bahan baku" value="' + esc(r.name || "") + '" oninput="hppUpdateBb(' + idx + ',\'name\',this.value)" /></td>' +
+          '<td><input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(r.ratio ? String(r.ratio) : "0") + '" oninput="hppUpdateBb(' + idx + ',\'ratio\',this.value)" /></td>' +
+          '<td class="hpp-calc-cell" id="hppBbPoCell_' + idx + '">0</td>' +
+          '<td><input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(priceDisplay) + '" oninput="hppUpdateBb(' + idx + ',\'price_kg\',this.value)" onblur="hppFormatCurrencyInput(this)" /></td>' +
+          '<td class="hpp-calc-cell" id="hppBbRatPriceCell_' + idx + '">Rp0</td>' +
+          '<td style="text-align:center"><button type="button" class="hpp-del-btn" title="Hapus baris" onclick="hppDelBbRow(' + idx + ')">&times;</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function hppRenderBkTable() {
+      var body = $("hppBkBody");
+      if (!body || !hppState) return;
+      var rows = hppState.bk || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">Belum ada bahan kemas</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function(r, idx) {
+        var priceDisplay = (Number(r.price) || 0) > 0 ? Math.round(Number(r.price)).toLocaleString("id-ID") : "";
+        return '<tr>' +
+          '<td style="text-align:center;color:#64748b;font-weight:700">' + (idx + 1) + '</td>' +
+          '<td><input class="hpp-inp" type="text" list="hppBkDatalist" placeholder="Nama bahan kemas" value="' + esc(r.name || "") + '" oninput="hppUpdateBk(' + idx + ',\'name\',this.value)" /></td>' +
+          '<td><div style="display:flex;align-items:center;gap:0.3rem">' +
+            '<input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(r.ratio ? String(r.ratio) : "0") + '" oninput="hppUpdateBk(' + idx + ',\'ratio\',this.value)" />' +
+            '<label class="hpp-pct-toggle" title="Centang jika nilai dalam persen (%)"><input type="checkbox" ' + (r.is_pct ? "checked" : "") + ' onchange="hppUpdateBk(' + idx + ',\'is_pct\',this.checked)" />%</label>' +
+          '</div></td>' +
+          '<td class="hpp-calc-cell" id="hppBkPoCell_' + idx + '">0</td>' +
+          '<td><input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(priceDisplay) + '" oninput="hppUpdateBk(' + idx + ',\'price\',this.value)" onblur="hppFormatCurrencyInput(this)" /></td>' +
+          '<td class="hpp-calc-cell" id="hppBkSubCell_' + idx + '">Rp0</td>' +
+          '<td style="text-align:center"><button type="button" class="hpp-del-btn" title="Hapus baris" onclick="hppDelBkRow(' + idx + ')">&times;</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function hppRenderJasaTable() {
+      var body = $("hppJasaBody");
+      if (!body || !hppState) return;
+      var rows = hppState.jasa || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="5" class="empty">Belum ada biaya jasa</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function(r, idx) {
+        var feeDisplay = (Number(r.fee) || 0) > 0 ? Math.round(Number(r.fee)).toLocaleString("id-ID") : "";
+        return '<tr>' +
+          '<td style="text-align:center;color:#64748b;font-weight:700">' + (idx + 1) + '</td>' +
+          '<td><input class="hpp-inp" type="text" placeholder="Nama jasa" value="' + esc(r.name || "") + '" oninput="hppUpdateJasa(' + idx + ',\'name\',this.value)" /></td>' +
+          '<td><input class="hpp-inp num" type="text" inputmode="decimal" placeholder="0" value="' + esc(feeDisplay) + '" oninput="hppUpdateJasa(' + idx + ',\'fee\',this.value)" onblur="hppFormatCurrencyInput(this)" /></td>' +
+          '<td class="hpp-calc-cell" id="hppJasaPoCell_' + idx + '">Rp0</td>' +
+          '<td style="text-align:center"><button type="button" class="hpp-del-btn" title="Hapus baris" onclick="hppDelJasaRow(' + idx + ')">&times;</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function hppUpdateBb(idx, field, val) {
+      if (!hppState || !hppState.bb[idx]) return;
+      if (field === "name") hppState.bb[idx].name = val;
+      else if (field === "ratio") hppState.bb[idx].ratio = _hppNum(val, false);
+      else if (field === "price_kg") hppState.bb[idx].price_kg = _hppNum(val, true);
+      _hppPersistDraftLocal();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppUpdateBk(idx, field, val) {
+      if (!hppState || !hppState.bk[idx]) return;
+      if (field === "name") hppState.bk[idx].name = val;
+      else if (field === "ratio") hppState.bk[idx].ratio = _hppNum(val, false);
+      else if (field === "is_pct") hppState.bk[idx].is_pct = !!val;
+      else if (field === "price") hppState.bk[idx].price = _hppNum(val, true);
+      _hppPersistDraftLocal();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppUpdateJasa(idx, field, val) {
+      if (!hppState || !hppState.jasa[idx]) return;
+      if (field === "name") hppState.jasa[idx].name = val;
+      else if (field === "fee") hppState.jasa[idx].fee = _hppNum(val, true);
+      _hppPersistDraftLocal();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppAddBbRow() {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState.bb.push({ name: "", ratio: 0, price_kg: 0 });
+      _hppPersistDraftLocal();
+      hppRenderBbTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppDelBbRow(idx) {
+      if (!hppState) return;
+      hppState.bb.splice(idx, 1);
+      _hppPersistDraftLocal();
+      hppRenderBbTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppAddBkRow() {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState.bk.push({ name: "", ratio: 0, is_pct: false, price: 0 });
+      _hppPersistDraftLocal();
+      hppRenderBkTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppDelBkRow(idx) {
+      if (!hppState) return;
+      hppState.bk.splice(idx, 1);
+      _hppPersistDraftLocal();
+      hppRenderBkTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppAddJasaRow() {
+      if (!hppState) hppState = _hppCreateBlankState();
+      hppState.jasa.push({ name: "", fee: 0 });
+      _hppPersistDraftLocal();
+      hppRenderJasaTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppDelJasaRow(idx) {
+      if (!hppState) return;
+      hppState.jasa.splice(idx, 1);
+      _hppPersistDraftLocal();
+      hppRenderJasaTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppAutoBalanceBb() {
+      if (!hppState || !hppState.bb.length) return;
+      var sum = hppState.bb.reduce(function(acc, r) { return acc + (Number(r.ratio) || 0); }, 0);
+      if (sum <= 0) return toast("Isi rasio minimal 1 bahan terlebih dahulu", true);
+      var running = 0;
+      var nonZeroIdxs = [];
+      hppState.bb.forEach(function(r, i) { if ((Number(r.ratio) || 0) > 0) nonZeroIdxs.push(i); });
+      nonZeroIdxs.forEach(function(idx, k) {
+        if (k === nonZeroIdxs.length - 1) {
+          hppState.bb[idx].ratio = Math.round((100 - running) * 1000) / 1000;
+        } else {
+          var v = Math.round(((Number(hppState.bb[idx].ratio) / sum) * 100) * 100) / 100;
+          hppState.bb[idx].ratio = v;
+          running += v;
+        }
+      });
+      _hppPersistDraftLocal();
+      hppRenderBbTable();
+      hppUpdateCalculationsUI();
+    }
+
+    function hppUpdateCalculationsUI() {
+      if (!hppState) return;
+      var c = _hppComputeTotals(hppState);
+
+      if ($("hppKebBbTotalInp")) $("hppKebBbTotalInp").value = _hppFmtDec(c.kebBbTotal, 2) + " gr/ml";
+
+      (hppState.bb || []).forEach(function(r, idx) {
+        var rat = Number(r.ratio) || 0;
+        var pKg = Number(r.price_kg) || 0;
+        var poNeed = c.kebBbTotal * (rat / 100);
+        var ratPrice = pKg * (rat / 100);
+        if ($("hppBbPoCell_" + idx)) $("hppBbPoCell_" + idx).textContent = _hppFmtDec(poNeed, 2);
+        if ($("hppBbRatPriceCell_" + idx)) $("hppBbRatPriceCell_" + idx).textContent = _hppRp(Math.round(ratPrice));
+      });
+
+      var ratioPill = $("hppBbRatioPill");
+      if (ratioPill) {
+        var isExact = Math.abs(c.totalRatio - 100) < 0.01;
+        ratioPill.textContent = "Total Rasio: " + _hppFmtDec(c.totalRatio, 2) + "%" + (isExact ? " ✓" : " (sebaiknya 100%)");
+        ratioPill.style.background = isExact ? "#dcfce7" : (c.totalRatio > 0 ? "#fef3c7" : "#f1f5f9");
+        ratioPill.style.color = isExact ? "#166534" : (c.totalRatio > 0 ? "#92400e" : "#475569");
+      }
+
+      if ($("hppBbFoot")) {
+        $("hppBbFoot").innerHTML =
+          '<tr>' +
+            '<td></td>' +
+            '<td>Total Bahan Baku</td>' +
+            '<td class="hpp-calc-cell">' + _hppFmtDec(c.totalRatio, 3) + '%</td>' +
+            '<td class="hpp-calc-cell">' + _hppFmtDec(c.totalBbPo, 2) + ' gr/ml</td>' +
+            '<td class="hpp-calc-cell" style="color:#64748b">Campuran /Kg:</td>' +
+            '<td class="hpp-calc-cell">' + _hppRp(Math.round(c.totalBbKg)) + '</td>' +
+            '<td></td>' +
+          '</tr>' +
+          '<tr>' +
+            '<td></td>' +
+            '<td colspan="4" style="color:var(--brand-deep,#065f46)">Harga Bahan Baku / Pcs (Isi ' + _hppFmtDec(c.isi, 2) + ' gr/ml)</td>' +
+            '<td class="hpp-calc-cell" style="font-size:0.92rem;color:var(--brand-deep,#065f46)">' + _hppRp(Math.round(c.bbPerPcs)) + '</td>' +
+            '<td></td>' +
+          '</tr>';
+      }
+
+      (hppState.bk || []).forEach(function(r, idx) {
+        var rat = Number(r.ratio) || 0;
+        var factor = r.is_pct ? (rat / 100) : rat;
+        var poNeed = c.po * factor;
+        var sub = factor * (Number(r.price) || 0);
+        if ($("hppBkPoCell_" + idx)) $("hppBkPoCell_" + idx).textContent = _hppFmtDec(poNeed, 2);
+        if ($("hppBkSubCell_" + idx)) $("hppBkSubCell_" + idx).textContent = _hppRp(Math.round(sub));
+      });
+
+      if ($("hppBkFoot")) {
+        $("hppBkFoot").innerHTML =
+          '<tr>' +
+            '<td></td>' +
+            '<td colspan="4" style="color:var(--brand-deep,#065f46)">Total Bahan Kemas / Pcs</td>' +
+            '<td class="hpp-calc-cell" style="font-size:0.92rem;color:var(--brand-deep,#065f46)">' + _hppRp(Math.round(c.totalBkPerPcs)) + '</td>' +
+            '<td></td>' +
+          '</tr>';
+      }
+
+      (hppState.jasa || []).forEach(function(r, idx) {
+        var subPo = (Number(r.fee) || 0) * c.po;
+        if ($("hppJasaPoCell_" + idx)) $("hppJasaPoCell_" + idx).textContent = _hppRp(Math.round(subPo));
+      });
+
+      if ($("hppJasaFoot")) {
+        $("hppJasaFoot").innerHTML =
+          '<tr>' +
+            '<td></td>' +
+            '<td>Total Biaya Jasa / Pcs</td>' +
+            '<td class="hpp-calc-cell" style="font-size:0.92rem;color:var(--brand-deep,#065f46)">' + _hppRp(Math.round(c.totalJasaPerPcs)) + '</td>' +
+            '<td class="hpp-calc-cell">' + _hppRp(Math.round(c.totalJasaPerPcs * c.po)) + '</td>' +
+            '<td></td>' +
+          '</tr>';
+      }
+
+      var hppRound = Math.round(c.hppUnit);
+      var minRound = Math.round(c.sellMin);
+      var maxRound = Math.round(c.sellMax);
+      if ($("hppResHpp")) $("hppResHpp").textContent = _hppRp(hppRound);
+      if ($("hppTotalPoCostLbl")) $("hppTotalPoCostLbl").textContent = "Modal PO (" + _hppFmtDec(c.po, 0) + " pcs): " + _hppRp(Math.round(c.totalPoCost));
+      if ($("hppResBreakdown")) {
+        $("hppResBreakdown").textContent = "BB: " + _hppRp(Math.round(c.bbPerPcs)) +
+          " · Kemas: " + _hppRp(Math.round(c.totalBkPerPcs)) +
+          " · Jasa: " + _hppRp(Math.round(c.totalJasaPerPcs));
+      }
+      if ($("hppResMin")) $("hppResMin").textContent = _hppRp(minRound);
+      if ($("hppResMinSub")) {
+        $("hppResMinSub").textContent = "Laba: +" + _hppRp(Math.round(c.sellMin - c.hppUnit)) + " / pcs · Total PO: " + _hppRp(Math.round(c.sellMin * c.po));
+      }
+      if ($("hppResMax")) $("hppResMax").textContent = _hppRp(maxRound);
+      if ($("hppResMaxSub")) {
+        $("hppResMaxSub").textContent = "Laba: +" + _hppRp(Math.round(c.sellMax - c.hppUnit)) + " / pcs · Total PO: " + _hppRp(Math.round(c.sellMax * c.po));
+      }
+
+      if ($("hppTargetMarginLbl") && $("hppTargetDiffSub")) {
+        if (c.targetPrice > 0) {
+          var diffRound = Math.round(c.targetDiff);
+          var ok = c.targetDiff >= 0;
+          $("hppTargetMarginLbl").textContent = (c.targetPct >= 0 ? "+" : "") + _hppFmtDec(c.targetPct, 1) + "% vs HPP";
+          $("hppTargetMarginLbl").style.color = ok ? "#15803d" : "#b91c1c";
+          $("hppTargetDiffSub").innerHTML = "Selisih vs HPP: <strong style='color:" + (ok ? "#15803d" : "#b91c1c") + "'>" +
+            (diffRound >= 0 ? "+" : "") + _hppRp(diffRound) + " / pcs</strong>" +
+            (c.targetPrice < c.sellMin ? " · Di bawah Jual Minimal" : (c.targetPrice > c.sellMax ? " · Di atas Jual Maksimal" : " · Masuk rentang jual"));
+        } else {
+          $("hppTargetMarginLbl").textContent = "";
+          $("hppTargetDiffSub").textContent = "Masukkan target harga untuk melihat selisih terhadap HPP Produk";
+        }
+      }
+
+      if ($("hppFooterSummaryTxt")) {
+        $("hppFooterSummaryTxt").innerHTML = "HPP Produk: <strong>" + _hppRp(hppRound) + "</strong>" +
+          " · Jual Min (" + _hppFmtDec(c.pctMin, 0) + "%): <strong>" + _hppRp(minRound) + "</strong>" +
+          " · Jual Max (" + _hppFmtDec(c.pctMax, 0) + "%): <strong>" + _hppRp(maxRound) + "</strong>";
+      }
+    }
+
+    function hppNewSimulation(keepSilent) {
+      hppState = _hppCreateBlankState();
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      setHppTab("calc");
+      if (!keepSilent) toast("Form simulasi HPP baru siap diisi");
+    }
+
+    function hppLoadSampleTemplate() {
+      hppState = _hppCreateSampleState();
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      setHppTab("calc");
+      toast("Contoh perhitungan Kapsul Gabus Blister dimuat");
+    }
+
+    function _hppIsMissingTableErr(err) {
+      if (!err) return false;
+      var code = String(err.code || "").toUpperCase();
+      var msg = String(err.message || "");
+      return code === "42P01" || code === "PGRST205" || /does not exist|schema cache|not find the table|404/i.test(msg);
+    }
+
+    function _hppNormalizeArchiveItem(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      var p = (raw.payload && typeof raw.payload === "object") ? Object.assign({}, raw.payload) : Object.assign({}, raw);
+      p.id = String(raw.id || p.id || "");
+      p.customer_name = p.customer_name || raw.customer_name || "";
+      p.product_name = p.product_name || raw.product_name || "";
+      p.packaging = p.packaging || raw.packaging || "";
+      p.po_qty = Number(p.po_qty != null ? p.po_qty : raw.po_qty) || 200;
+      p.isi_kemasan = Number(p.isi_kemasan != null ? p.isi_kemasan : raw.isi_kemasan) || 0;
+      p.isi_karton = Number(p.isi_karton != null ? p.isi_karton : raw.isi_karton) || 0;
+      p.pct_min = p.pct_min != null ? Number(p.pct_min) : (raw.pct_min != null ? Number(raw.pct_min) : 40);
+      p.pct_max = p.pct_max != null ? Number(p.pct_max) : (raw.pct_max != null ? Number(raw.pct_max) : 100);
+      p.target_price = Number(p.target_price != null ? p.target_price : raw.target_price) || 0;
+      p.bb = Array.isArray(p.bb) ? p.bb : [];
+      p.bk = Array.isArray(p.bk) ? p.bk : [];
+      p.jasa = Array.isArray(p.jasa) ? p.jasa : [];
+      p.refs = p.refs || _hppCreateBlankState().refs;
+      p.created_at = raw.created_at || p.created_at || "";
+      p.created_by = raw.created_by || p.created_by || "";
+      p.created_role = raw.created_role || p.created_role || "";
+      p.updated_at = raw.updated_at || p.updated_at || p.created_at || "";
+      p.updated_by = raw.updated_by || p.updated_by || p.created_by || "";
+      return p;
+    }
+
+    async function hppLoadArchive(showToast) {
+      if (!sb) return [];
+      var list = [];
+      var loadedFromTable = false;
+      if (hppStorageMode !== "fallback") {
+        try {
+          var res = await sb.from("hpp_simulations").select("*").order("updated_at", { ascending: false }).limit(500);
+          if (!res.error) {
+            hppStorageMode = "table";
+            loadedFromTable = true;
+            list = (res.data || []).map(_hppNormalizeArchiveItem).filter(Boolean);
+          } else if (!_hppIsMissingTableErr(res.error)) {
+            console.warn("hpp_simulations:", res.error);
+          } else {
+            hppStorageMode = "fallback";
+          }
+        } catch (eT) {
+          hppStorageMode = "fallback";
+        }
+      }
+
+      if (!loadedFromTable) {
+        try {
+          var fb = await sb.from("audit_logs")
+            .select("id,created_at,user_email,user_name,user_role,action,ref_id,summary,after_data")
+            .eq("module", "hpp_simulation")
+            .order("created_at", { ascending: false })
+            .limit(1000);
+          if (!fb.error) {
+            var seen = {};
+            var rows = [];
+            (fb.data || []).forEach(function(item) {
+              var rid = String(item.ref_id || "");
+              if (!rid || seen[rid]) return;
+              seen[rid] = true;
+              if (item.action === "delete") return;
+              var norm = _hppNormalizeArchiveItem(item.after_data);
+              if (norm) {
+                if (!norm.id) norm.id = rid;
+                if (!norm.updated_at) norm.updated_at = item.created_at || "";
+                if (!norm.updated_by) norm.updated_by = item.user_name || item.user_email || "";
+                rows.push(norm);
+              }
+            });
+            rows.sort(function(a, b) {
+              return String(b.updated_at || b.created_at || "").localeCompare(String(a.updated_at || a.created_at || ""));
+            });
+            list = rows;
+          }
+        } catch (eFb) {
+          console.warn("hpp archive fallback:", eFb);
+        }
+      }
+
+      hppArchiveList = list;
+      if ($("hppArchiveCountBadge")) $("hppArchiveCountBadge").textContent = String(list.length);
+      renderHppArchive();
+      if (showToast) toast("Arsip simulasi diperbarui (" + list.length + " data)");
+      return list;
+    }
+
+    function _hppMakeSimId() {
+      var d = new Date();
+      var z = function(n) { return String(n).padStart(2, "0"); };
+      var stamp = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
+      var rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return "HPP-" + stamp + "-" + rnd;
+    }
+
+    async function hppSaveToArchive(asNewCopy) {
+      if (!sb) return toast("Belum terhubung ke database", true);
+      if (!hppState) return;
+      var prod = String(hppState.product_name || "").trim();
+      if (!prod) {
+        if ($("hppProdNameInp")) $("hppProdNameInp").focus();
+        return toast("Nama Produk wajib diisi sebelum menyimpan ke arsip", true);
+      }
+
+      var nowIso = new Date().toISOString();
+      var actorName = (currentProfile && (currentProfile.name || currentProfile.full_name)) ||
+        (currentUser && currentUser.email) || "";
+      var actorRole = currentRole() || "";
+      var sim = JSON.parse(JSON.stringify(hppState));
+      var isNew = asNewCopy || !sim.id;
+      if (isNew) {
+        sim.id = _hppMakeSimId();
+        sim.created_at = nowIso;
+        sim.created_by = actorName;
+        sim.created_role = actorRole;
+      }
+      sim.updated_at = nowIso;
+      sim.updated_by = actorName;
+      sim.updated_role = actorRole;
+
+      var calc = _hppComputeTotals(sim);
+      var savedPrimary = false;
+      if (hppStorageMode !== "fallback") {
+        try {
+          var row = {
+            id: sim.id,
+            title: sim.product_name,
+            customer_name: sim.customer_name || "",
+            product_name: sim.product_name || "",
+            packaging: sim.packaging || "",
+            po_qty: calc.po,
+            isi_kemasan: calc.isi,
+            hpp_unit: Math.round(calc.hppUnit * 100) / 100,
+            pct_min: calc.pctMin,
+            pct_max: calc.pctMax,
+            sell_min: Math.round(calc.sellMin * 100) / 100,
+            sell_max: Math.round(calc.sellMax * 100) / 100,
+            target_price: calc.targetPrice,
+            payload: sim,
+            created_by: sim.created_by || actorName,
+            created_role: sim.created_role || actorRole,
+            updated_by: actorName,
+            updated_at: nowIso,
+            created_at: sim.created_at || nowIso
+          };
+          var res = await sb.from("hpp_simulations").upsert(row, { onConflict: "id" });
+          if (!res.error) {
+            hppStorageMode = "table";
+            savedPrimary = true;
+          } else if (!_hppIsMissingTableErr(res.error)) {
+            return toast("Gagal menyimpan simulasi: " + res.error.message, true);
+          } else {
+            hppStorageMode = "fallback";
+          }
+        } catch (eT) {
+          hppStorageMode = "fallback";
+        }
+      }
+
+      if (!savedPrimary) {
+        var fb = await sb.from("audit_logs").insert({
+          created_at: nowIso,
+          user_email: (currentUser && currentUser.email) || "",
+          user_name: actorName,
+          user_role: actorRole,
+          module: "hpp_simulation",
+          action: "save",
+          ref_id: sim.id,
+          summary: (isNew ? "Simpan simulasi HPP " : "Update simulasi HPP ") + sim.product_name +
+            (sim.customer_name ? " (" + sim.customer_name + ")" : "") + " · HPP " + _hppRp(Math.round(calc.hppUnit)),
+          after_data: sim
+        });
+        if (fb.error) return toast("Gagal menyimpan ke arsip: " + fb.error.message, true);
+      }
+
+      hppState = sim;
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      toast((asNewCopy ? "Disimpan sebagai revisi baru: " : "Tersimpan ke arsip: ") + sim.id);
+      await hppLoadArchive(false);
+    }
+
+    function renderHppArchive() {
+      var body = $("hppArchiveBody");
+      if (!body) return;
+      var q = (($("hppArchiveSearch") && $("hppArchiveSearch").value) || "").toLowerCase().trim();
+      var rf = (($("hppArchiveRoleFilter") && $("hppArchiveRoleFilter").value) || "").toLowerCase().trim();
+      var rows = (hppArchiveList || []).filter(function(item) {
+        if (!item) return false;
+        if (rf) {
+          var cr = String(item.created_role || "").toLowerCase();
+          var ur = String(item.updated_role || "").toLowerCase();
+          if (cr !== rf && ur !== rf) return false;
+        }
+        if (!q) return true;
+        var blob = [
+          item.id, item.product_name, item.customer_name, item.packaging,
+          item.notes, item.created_by, item.updated_by
+        ].concat((item.bb || []).map(function(b) { return b.name; })).join(" ").toLowerCase();
+        return blob.indexOf(q) >= 0;
+      });
+
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">Belum ada arsip simulasi HPP' + (q || rf ? " yang sesuai filter" : "") + '</td></tr>';
+        return;
+      }
+
+      body.innerHTML = rows.map(function(item) {
+        var c = _hppComputeTotals(item);
+        var dtStr = String(item.updated_at || item.created_at || "").slice(0, 16).replace("T", " ");
+        var roleTag = item.updated_role || item.created_role || "";
+        var actorTag = item.updated_by || item.created_by || "—";
+        var bbCount = (item.bb || []).filter(function(b) { return b.name && Number(b.ratio) > 0; }).length;
+        return '<tr>' +
+          '<td><strong>' + esc(item.id) + '</strong><div style="font-size:0.72rem;color:#64748b">' + esc(dtStr || "—") + '</div></td>' +
+          '<td><strong>' + esc(item.product_name || "Tanpa Nama") + '</strong>' +
+            (item.customer_name ? '<div style="font-size:0.75rem;color:#0f172a">' + esc(item.customer_name) + '</div>' : '') +
+            '<div style="font-size:0.71rem;color:#64748b">' + esc(item.packaging || "—") + ' · ' + bbCount + ' bahan baku' +
+            (item.notes ? ' · ' + esc(item.notes) : '') + '</div></td>' +
+          '<td style="white-space:nowrap"><strong>' + _hppFmtDec(c.po, 0) + ' pcs</strong>' +
+            '<div style="font-size:0.72rem;color:#64748b">Isi ' + _hppFmtDec(c.isi, 2) + ' gr/ml</div></td>' +
+          '<td style="text-align:right;white-space:nowrap"><strong>' + _hppRp(Math.round(c.hppUnit)) + '</strong>' +
+            '<div style="font-size:0.7rem;color:#64748b">BB ' + _hppRp(Math.round(c.bbPerPcs)) + ' · BK ' + _hppRp(Math.round(c.totalBkPerPcs)) + '</div></td>' +
+          '<td style="text-align:right;white-space:nowrap">' +
+            '<div style="font-size:0.76rem;color:#1d4ed8;font-weight:700">Min (' + _hppFmtDec(c.pctMin, 0) + '%): ' + _hppRp(Math.round(c.sellMin)) + '</div>' +
+            '<div style="font-size:0.76rem;color:#b45309;font-weight:700">Max (' + _hppFmtDec(c.pctMax, 0) + '%): ' + _hppRp(Math.round(c.sellMax)) + '</div></td>' +
+          '<td><div style="font-size:0.78rem;font-weight:600">' + esc(actorTag) + '</div>' +
+            (roleTag ? '<span class="pill" style="font-size:0.65rem;margin-top:0.15rem">' + esc(roleTag.toUpperCase()) + '</span>' : '') + '</td>' +
+          '<td style="white-space:nowrap">' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="hppOpenArchived(\'' + esc(item.id) + '\', false)">Buka</button> ' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="hppOpenArchived(\'' + esc(item.id) + '\', true)">Duplikat</button> ' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="hppExportArchivedExcel(\'' + esc(item.id) + '\')">Excel</button> ' +
+            '<button type="button" class="btn btn-ghost btn-sm" style="color:#b91c1c" onclick="hppDeleteArchived(\'' + esc(item.id) + '\')">Hapus</button>' +
+          '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function hppOpenArchived(simId, asDuplicate) {
+      var found = (hppArchiveList || []).find(function(x) { return x.id === simId; });
+      if (!found) return toast("Simulasi tidak ditemukan", true);
+      var clone = JSON.parse(JSON.stringify(found));
+      if (asDuplicate) {
+        clone.id = "";
+        clone.created_at = "";
+        clone.created_by = "";
+        clone.updated_at = "";
+        clone.updated_by = "";
+        clone.notes = (clone.notes ? clone.notes + " · " : "") + "Duplikat dari " + found.id;
+      }
+      hppState = clone;
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      setHppTab("calc");
+      toast(asDuplicate ? "Duplikat dari " + found.id + " siap diedit" : "Membuka arsip " + found.id);
+    }
+
+    async function hppDeleteArchived(simId) {
+      var found = (hppArchiveList || []).find(function(x) { return x.id === simId; });
+      var label = found ? (found.product_name + " (" + simId + ")") : simId;
+      var ok = typeof appConfirm === "function"
+        ? await appConfirm({ title: "Hapus Arsip Simulasi?", message: "Hapus permanen arsip " + label + "?", okText: "Hapus", danger: true })
+        : confirm("Hapus arsip " + label + "?");
+      if (!ok) return;
+
+      if (hppStorageMode === "table" && sb) {
+        var { error } = await sb.from("hpp_simulations").delete().eq("id", simId);
+        if (error) return toast("Gagal menghapus: " + error.message, true);
+      } else if (sb) {
+        var actorName = (currentProfile && (currentProfile.name || currentProfile.full_name)) ||
+          (currentUser && currentUser.email) || "";
+        var fb = await sb.from("audit_logs").insert({
+          created_at: new Date().toISOString(),
+          user_email: (currentUser && currentUser.email) || "",
+          user_name: actorName,
+          user_role: currentRole() || "",
+          module: "hpp_simulation",
+          action: "delete",
+          ref_id: simId,
+          summary: "Hapus simulasi HPP " + label,
+          after_data: null
+        });
+        if (fb.error) return toast("Gagal menghapus: " + fb.error.message, true);
+      }
+
+      if (hppState && hppState.id === simId) {
+        hppState.id = "";
+        hppRenderAll();
+      }
+      toast("Arsip simulasi dihapus");
+      await hppLoadArchive(false);
+    }
+
+    function hppExportExcelFromObj(simObj) {
+      if (!simObj) return;
+      if (typeof XLSX === "undefined") return toast("Library Excel belum siap", true);
+      var c = _hppComputeTotals(simObj);
+      var rows = [
+        ["Kalkulator Simulasi HPP Produk"],
+        ["No. Simulasi", simObj.id || "Draft", "", "HPP Produk", Math.round(c.hppUnit)],
+        ["Customer", simObj.customer_name || "-", "", "Jual Minimal (+" + c.pctMin + "%)", Math.round(c.sellMin)],
+        ["Nama Produk", simObj.product_name || "-", "", "Jual Maksimal (+" + c.pctMax + "%)", Math.round(c.sellMax)],
+        ["Kemasan", simObj.packaging || "-", "", "Target Customer", c.targetPrice || 0],
+        ["PO (pcs)", c.po, "", "Selisih Target vs HPP", Math.round(c.targetDiff)],
+        ["Isi /Kemasan (gr/ml)", c.isi],
+        ["Kebutuhan BB Total (gr/ml)", c.kebBbTotal],
+        ["Isi Karton", simObj.isi_karton || 0],
+        ["Waste BB (manual)", simObj.waste_bb || "", "Waste Kapsul", simObj.waste_kapsul || ""],
+        ["Waste Tea Bag (manual)", simObj.waste_tea_bag || "", "Waste BK", simObj.waste_bk || ""],
+        [],
+        ["A. Bahan Baku"],
+        ["No", "Nama Bahan", "Rasio (%)", "Kebutuhan /PO (gr/ml)", "Harga /Kg", "Harga /Rasio"]
+      ];
+      (simObj.bb || []).forEach(function(r, idx) {
+        var rat = Number(r.ratio) || 0;
+        var pKg = Number(r.price_kg) || 0;
+        rows.push([idx + 1, r.name || "", rat, c.kebBbTotal * (rat / 100), pKg, pKg * (rat / 100)]);
+      });
+      rows.push(["", "Total Bahan Baku", c.totalRatio, c.totalBbPo, "", Math.round(c.totalBbKg)]);
+      rows.push(["", "Harga BB / Pcs", "", "", "", Math.round(c.bbPerPcs)]);
+      rows.push([]);
+      rows.push(["B. Bahan Kemas"]);
+      rows.push(["No", "Nama Kemas", "Rasio /Pcs", "Tipe", "Kebutuhan /PO", "Harga Satuan", "Biaya /Pcs"]);
+      (simObj.bk || []).forEach(function(r, idx) {
+        var rat = Number(r.ratio) || 0;
+        var f = r.is_pct ? (rat / 100) : rat;
+        var p = Number(r.price) || 0;
+        rows.push([idx + 1, r.name || "", rat, r.is_pct ? "%" : "pcs", c.po * f, p, f * p]);
+      });
+      rows.push(["", "Total Bahan Kemas / Pcs", "", "", "", "", Math.round(c.totalBkPerPcs)]);
+      rows.push([]);
+      rows.push(["C. Biaya Jasa"]);
+      rows.push(["No", "Nama Jasa", "Biaya /Pcs", "Sub Total /PO"]);
+      (simObj.jasa || []).forEach(function(r, idx) {
+        var f = Number(r.fee) || 0;
+        rows.push([idx + 1, r.name || "", f, f * c.po]);
+      });
+      rows.push(["", "Total Biaya Jasa / Pcs", Math.round(c.totalJasaPerPcs), Math.round(c.totalJasaPerPcs * c.po)]);
+
+      var wb = XLSX.utils.book_new();
+      var ws = XLSX.utils.aoa_to_sheet(rows);
+      XLSX.utils.book_append_sheet(wb, ws, "Simulasi HPP");
+      var safeName = String(simObj.product_name || simObj.id || "Simulasi-HPP").replace(/[\\/:*?"<>|]+/g, "-");
+      XLSX.writeFile(wb, "HPP-" + safeName + ".xlsx");
+    }
+
+    function hppExportCurrentExcel() {
+      hppExportExcelFromObj(hppState);
+    }
+
+    function hppExportArchivedExcel(simId) {
+      var found = (hppArchiveList || []).find(function(x) { return x.id === simId; });
+      if (!found) return toast("Data tidak ditemukan", true);
+      hppExportExcelFromObj(found);
+    }
+
+    async function hppOpenBomPicker() {
+      if (!(bomRows && bomRows.length) && typeof loadBom === "function") {
+        toast("Memuat data BOM…");
+        await loadBom(true);
+      }
+      var listEl = $("hppBomPickList");
+      if (!listEl) return;
+      if ($("hppBomPickSearch")) $("hppBomPickSearch").value = "";
+      hppRenderBomPickList();
+      var m = $("hppBomPickModal");
+      if (m) { m.style.display = "flex"; m.classList.add("show"); }
+      document.body.classList.add("modal-open");
+    }
+
+    function hppCloseBomPicker() {
+      var m = $("hppBomPickModal");
+      if (m) { m.style.display = "none"; m.classList.remove("show"); }
+      document.body.classList.remove("modal-open");
+    }
+
+    function hppRenderBomPickList() {
+      var listEl = $("hppBomPickList");
+      if (!listEl) return;
+      var q = (($("hppBomPickSearch") && $("hppBomPickSearch").value) || "").toLowerCase().trim();
+      var byFg = {};
+      (bomRows || []).forEach(function(b) {
+        var fg = String(b.fg_product_id || "").trim();
+        if (!fg) return;
+        if (!byFg[fg]) byFg[fg] = [];
+        byFg[fg].push(b);
+      });
+      var items = [];
+      Object.keys(byFg).sort().forEach(function(fg) {
+        var fgLines = byFg[fg];
+        var fgName = (typeof bomFgName === "function" ? bomFgName(fg) : "") || fg;
+        var formulas = (bomFormulas || []).filter(function(f) { return String(f.fg_product_id) === fg; });
+        if (!formulas.length) formulas = [{ id: "", name: "Default" }];
+        formulas.forEach(function(f) {
+          var fl = fgLines.filter(function(b) {
+            return f.id ? String(b.formula_id || "") === String(f.id) : !b.formula_id;
+          });
+          if (!fl.length && formulas.length === 1) fl = fgLines;
+          if (!fl.length) return;
+          items.push({ fg: fg, fgName: fgName, formulaId: f.id || "", formulaName: f.name || "Default", lines: fl });
+        });
+      });
+
+      if (q) {
+        items = items.filter(function(it) {
+          return (it.fg + " " + it.fgName + " " + it.formulaName).toLowerCase().indexOf(q) >= 0;
+        });
+      }
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="empty" style="padding:1rem">Belum ada data BOM' + (q ? " yang cocok" : "") + '</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.slice(0, 60).map(function(it, idx) {
+        var nBb = it.lines.filter(function(l) { return (l.kategori || "baku") === "baku"; }).length;
+        var nBk = it.lines.filter(function(l) { return l.kategori === "kemas"; }).length;
+        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.65rem;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:0.45rem">' +
+          '<div style="min-width:0">' +
+            '<div style="font-weight:700;font-size:0.84rem;color:#0f172a">[' + esc(it.fg) + '] ' + esc(it.fgName) + '</div>' +
+            '<div style="font-size:0.74rem;color:#64748b">Formula: <strong>' + esc(it.formulaName) + '</strong> · ' + nBb + ' BB, ' + nBk + ' Kemas</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="hppApplyBomPick(\'' + esc(it.fg) + '\',\'' + esc(String(it.formulaId)) + '\')">Pilih</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function hppApplyBomPick(fgId, formulaId) {
+      var fgLines = (bomRows || []).filter(function(b) {
+        if (String(b.fg_product_id || "").trim() !== String(fgId)) return false;
+        if (formulaId) return String(b.formula_id || "") === String(formulaId);
+        return !b.formula_id;
+      });
+      if (!fgLines.length) {
+        fgLines = (bomRows || []).filter(function(b) { return String(b.fg_product_id || "").trim() === String(fgId); });
+      }
+      if (!fgLines.length) return toast("Komponen BOM kosong", true);
+
+      var st = hppState ? JSON.parse(JSON.stringify(hppState)) : _hppCreateBlankState();
+      st.id = "";
+      var fgName = (typeof bomFgName === "function" ? bomFgName(fgId) : "") || fgId;
+      st.product_name = fgName;
+      st.notes = "Dari BOM [" + fgId + "]";
+
+      var bbLines = fgLines.filter(function(l) { return (l.kategori || "baku") === "baku"; });
+      var bkLines = fgLines.filter(function(l) { return l.kategori === "kemas"; });
+
+      var totalGramPerFg = 0;
+      var bbWeights = bbLines.map(function(l) {
+        var q = Number(l.qty_per_fg) || 0;
+        var u = String(l.unit || "").toLowerCase();
+        var gram = (u === "kg" || u === "l" || u === "liter") ? q * 1000 : q;
+        totalGramPerFg += gram;
+        return { line: l, gram: gram };
+      });
+      if (totalGramPerFg > 0) {
+        st.isi_kemasan = Math.round(totalGramPerFg * 1000) / 1000;
+      }
+
+      if (bbWeights.length) {
+        var accPct = 0;
+        st.bb = bbWeights.map(function(w, i) {
+          var matName = (typeof productNameOnly === "function" ? productNameOnly(w.line.material_product_id) : "") || w.line.material_product_id || "";
+          if (matName.indexOf(w.line.material_product_id) === 0) {
+            matName = matName.replace(w.line.material_product_id, "").replace(/^[\s·\-]+/, "").trim() || w.line.material_product_id;
+          }
+          var pct = totalGramPerFg > 0
+            ? (i === bbWeights.length - 1 ? Math.round((100 - accPct) * 1000) / 1000 : Math.round((w.gram / totalGramPerFg) * 10000) / 100)
+            : 0;
+          accPct += pct;
+          return { name: matName, ratio: pct, price_kg: 0 };
+        });
+      }
+
+      if (bkLines.length) {
+        st.bk = bkLines.map(function(l) {
+          var matName = (typeof productNameOnly === "function" ? productNameOnly(l.material_product_id) : "") || l.material_product_id || "";
+          if (matName.indexOf(l.material_product_id) === 0) {
+            matName = matName.replace(l.material_product_id, "").replace(/^[\s·\-]+/, "").trim() || l.material_product_id;
+          }
+          var q = Number(l.qty_per_fg) || 0;
+          var isPct = q > 0 && q < 0.2;
+          return {
+            name: matName,
+            ratio: isPct ? Math.round(q * 10000) / 100 : q,
+            is_pct: isPct,
+            price: 0
+          };
+        });
+      }
+
+      hppState = st;
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      hppCloseBomPicker();
+      toast("Komposisi dari BOM [" + fgId + "] dimuat — silakan isi harga atau sesuaikan rasio");
+    }
+
 </script>
 
   <div id="appConfirmModal" class="modal-bg" style="z-index:100200;display:none">
@@ -51514,6 +53250,27 @@ function closeOtModal() {
       <div class="saas-dialog-foot">
         <button type="button" class="btn btn-ghost" id="appPromptCancel">Batal</button>
         <button type="button" class="btn btn-primary" id="appPromptOk">Simpan</button>
+      </div>
+    </div>
+  </div>
+  <div id="hppBomPickModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100190">
+    <div class="modal modal-sheet" style="max-width:560px;width:92vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Tarik Komposisi dari BOM Existing</h2>
+          <p style="font-size:0.78rem;color:#64748b;margin:0.15rem 0 0">Otomatis mengisi bahan baku (% rasio), isi/kemasan, dan daftar bahan kemas</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="hppCloseBomPicker()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="field" style="margin-bottom:0.65rem">
+          <input id="hppBomPickSearch" type="search" placeholder="Cari kode FG atau nama produk…" oninput="hppRenderBomPickList()" />
+        </div>
+        <div id="hppBomPickList" style="max-height:52vh;overflow-y:auto"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="hppCloseBomPicker()">Tutup</button>
       </div>
     </div>
   </div>
