@@ -7167,9 +7167,9 @@
     }
     .a5-flow-pill {
       display: inline-block;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+      background: var(--brand-tint, #ecfdf5);
+      color: var(--brand-deep, #065f46);
+      border: 1px solid var(--brand-border, #a7f3d0);
       border-radius: 5px;
       padding: 2px 7px;
       font-size: 7pt;
@@ -7193,7 +7193,7 @@
     }
     .a5-doc-rule {
       height: 2.5px;
-      background: linear-gradient(90deg, #0d9f6e 0%, #0d9f6e 26%, #0f172a 26%, #0f172a 100%);
+      background: linear-gradient(90deg, var(--green, #0d9f6e) 0%, var(--brand-accent, #0d9f6e) 30%, #0f172a 30%, #0f172a 100%);
       margin: 5px 0 8px;
       border: none;
       border-radius: 2px;
@@ -7314,7 +7314,7 @@
     .a5-note-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-left: 3.5px solid #0d9f6e;
+      border-left: 3.5px solid var(--green, #0d9f6e);
       border-radius: 6px;
       padding: 6px 10px;
       margin: 2px 0 8px;
@@ -21889,6 +21889,7 @@ function fillOperatorList(selectedEmail) {
         var { data: ln } = await sb.from("ship_request_lines").select("*").eq("ship_id", shipId);
         lines = ln || [];
       }
+      window.__shipDetailRec = Object.assign({}, r, { ship_request_lines: lines });
       var meta = doParseTags(r.notes);
       var linesHtml = lines.length
         ? '<table style="width:100%;font-size:0.85rem"><thead><tr><th align="left">Produk &amp; No. Bets</th><th align="right">Qty</th><th>Unit</th></tr></thead><tbody>' +
@@ -21919,7 +21920,9 @@ function fillOperatorList(selectedEmail) {
       if ($("shipDetailActions")) {
         var acts = "";
         var role = currentRole();
-        acts += '<button type="button" class="btn btn-ghost" style="border-color:#0d9f6e;color:#047857;font-weight:600" onclick="openShipFormPrint([\'' + esc(r.ship_id) + '\'])">🖨️ ' + (isDetPrinted ? 'Cetak Ulang Form (A5)' : 'Cetak Form (A5)') + '</button>';
+        acts += '<button type="button" class="btn btn-ghost" style="border-color:var(--green,#0d9f6e);color:var(--brand-deep,#047857);font-weight:600" onclick="openShipFormPrint([\'' + esc(r.ship_id) + '\'])">🖨️ ' + (isDetPrinted ? 'Cetak Ulang Form (A5)' : 'Cetak Form (A5)') + '</button>';
+        acts += ' <button type="button" class="btn btn-ghost" onclick="copyShipWaById(\'' + esc(r.ship_id) + '\')">📋 Salin WA</button>';
+        acts += ' <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="border-color:#16a34a;color:#15803d;font-weight:600;text-decoration:none" onclick="return openShipWaById(this, \'' + esc(r.ship_id) + '\')">💬 Kirim WA</a>';
         if (nextStatus === "picked" || (r.status === "requested" && (role === "gudang" || role === "admin"))) {
           acts += ' <button type="button" class="btn btn-primary" onclick="confirmPickedToDo(\'' + r.ship_id + '\')">Konfirmasi Picked → Delivery Order</button>';
         }
@@ -45141,6 +45144,9 @@ function closeOtModal() {
       if ($("shipPrintInfoBadge")) {
         $("shipPrintInfoBadge").textContent = reqs.length + " instruksi · " + rows.length + " baris produk";
       }
+      if ($("shipPrintWithSig")) {
+        $("shipPrintWithSig").checked = true;
+      }
 
       renderShipFormPrintPreview();
 
@@ -45161,6 +45167,7 @@ function closeOtModal() {
       var dateVal = (($("shipPrintDateInp") && $("shipPrintDateInp").value) || st.dateStr || todayStr());
       var withCode = !!($("shipPrintWithCode") && $("shipPrintWithCode").checked);
       var withBets = $("shipPrintWithBets") ? !!$("shipPrintWithBets").checked : true;
+      var withSig = $("shipPrintWithSig") ? !!$("shipPrintWithSig").checked : true;
       var minRows = parseInt(($("shipPrintMinRows") && $("shipPrintMinRows").value) || "8", 10);
       if (isNaN(minRows)) minRows = 8;
 
@@ -45275,7 +45282,7 @@ function closeOtModal() {
               '<div class="a5-sign-box">' +
                 '<div class="a5-sign-role-top">Dibuat Oleh,</div>' +
                 '<div class="a5-sign-space">' +
-                  (MARKETING_SIGNATURE_SRC ? '<img class="a5-sign-img" src="' + esc(MARKETING_SIGNATURE_SRC) + '" alt="Tanda Tangan Bagian Marketing" />' : '') +
+                  (withSig && MARKETING_SIGNATURE_SRC ? '<img class="a5-sign-img" src="' + esc(MARKETING_SIGNATURE_SRC) + '" alt="Tanda Tangan Bagian Marketing" />' : '') +
                 '</div>' +
                 '<div class="a5-sign-line">' +
                   '<div class="a5-sign-dept">Bagian Marketing</div>' +
@@ -45292,7 +45299,7 @@ function closeOtModal() {
               "</div>" +
             "</div>" +
             '<div class="a5-doc-foot">' +
-              "<span>PT. Sentra Herbal Internasional · Form Permintaan &amp; Konfirmasi Pengiriman</span>" +
+              "<span>" + esc(brandCoName) + " · Form Permintaan &amp; Konfirmasi Pengiriman</span>" +
               "<span>Halaman " + (pageIdx + 1) + " dari " + totalPages + "</span>" +
             "</div>" +
           "</div>" +
@@ -45300,6 +45307,189 @@ function closeOtModal() {
       }).join("");
 
       wrap.innerHTML = sheetsHtml;
+    }
+
+    function _extractShipRowsForSummary(reqs) {
+      var rows = [];
+      (reqs || []).forEach(function(r) {
+        var meta = doParseTags(r.notes);
+        (r.ship_request_lines || []).forEach(function(l) {
+          var pid = String(l.product_id || "").trim();
+          var rawName = (productNameOnly(pid) || "").trim();
+          if (rawName.indexOf(pid) === 0) {
+            rawName = rawName.slice(pid.length).replace(/^[\s·\-]+/, "").trim();
+          }
+          var cleanName = rawName || pid;
+          var mItem = doBetsFindItem(meta.betsMkt, pid);
+          var betsList = (mItem && Array.isArray(mItem.bets) ? mItem.bets : []).filter(function(b) {
+            return Number(b.qty) > 0 || String(b.no || "").trim();
+          });
+          if (betsList.length) {
+            betsList.forEach(function(b) {
+              rows.push({
+                product_id: pid,
+                product_name: cleanName,
+                bets: String(b.no || "").trim(),
+                qty: Number(b.qty) > 0 ? Number(b.qty) : (Number(l.qty) || 0),
+                unit: l.unit || "pcs"
+              });
+            });
+          } else {
+            rows.push({
+              product_id: pid,
+              product_name: cleanName,
+              bets: "",
+              qty: Number(l.qty) || 0,
+              unit: l.unit || "pcs"
+            });
+          }
+        });
+      });
+      return rows;
+    }
+
+    function buildShipWaMessage(opts) {
+      opts = opts || {};
+      var reqs = opts.reqs || [];
+      var rows = opts.rows && opts.rows.length ? opts.rows : _extractShipRowsForSummary(reqs);
+      var dateVal = opts.dateStr || (reqs[0] && String(reqs[0].request_date || "").slice(0, 10)) || todayStr();
+      var dateLong = _shipFormLongDateId(dateVal);
+      var noForm = String(opts.noForm || "").trim();
+      if (!noForm && reqs.length) {
+        var mNf = String(reqs[0].notes || "").match(/\[NO_FORM:([^\]]+)\]/);
+        if (mNf && mNf[1]) noForm = mNf[1].trim();
+      }
+      var withCode = !!opts.withCode;
+      var withBets = opts.withBets !== undefined ? !!opts.withBets : true;
+      var compBrand = (typeof getCompanyBrand === "function")
+        ? getCompanyBrand((currentProfile && currentProfile.company) || "")
+        : null;
+      var compName = (compBrand && compBrand.name) || "PT. Sentra Herbal Internasional";
+
+      var custList = [];
+      var noteList = [];
+      reqs.forEach(function(r) {
+        var cust = [r.customer_name, r.no_so ? ("SO " + r.no_so) : ""].filter(Boolean).join(" · ");
+        if (cust && custList.indexOf(cust) < 0) custList.push(cust);
+        var meta = doParseTags(r.notes);
+        if (meta.cleanNotes && noteList.indexOf(meta.cleanNotes) < 0) noteList.push(meta.cleanNotes);
+      });
+
+      var lines = [
+        "*INSTRUKSI KIRIM BARANG (MARKETING → GUDANG)*",
+        "Perusahaan: " + compName
+      ];
+      if (noForm) lines.push("No. Form: *" + noForm + "*");
+      else if (reqs.length === 1 && reqs[0].ship_id) lines.push("No. Instruksi: *" + reqs[0].ship_id + "*");
+      lines.push("Tanggal: " + dateLong);
+      if (custList.length) lines.push("Tujuan / SO: " + custList.join("; "));
+      lines.push("");
+      lines.push("*Daftar Produk:*");
+      if (rows.length) {
+        rows.forEach(function(item, idx) {
+          var prod = withCode && item.product_id && item.product_name !== item.product_id
+            ? (item.product_id + " - " + item.product_name)
+            : item.product_name;
+          var betsPart = (withBets && item.bets) ? (" (Bets: " + item.bets + ")") : "";
+          lines.push((idx + 1) + ". " + prod + " — *" + formatNum(item.qty) + " " + (item.unit || "pcs") + "*" + betsPart);
+        });
+      } else {
+        lines.push("(Belum ada rincian produk)");
+      }
+      if (noteList.length) {
+        lines.push("");
+        lines.push("Catatan: " + noteList.join(" | "));
+      }
+      lines.push("");
+      lines.push("Mohon Gudang memproses pengiriman daftar produk di atas. Terima kasih.");
+      return lines.join("\n");
+    }
+
+    async function _copyTextToClipboard(txt) {
+      if (!txt) return false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          return true;
+        }
+      } catch (eClip) {}
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        return !!ok;
+      } catch (eFb) {
+        return false;
+      }
+    }
+
+    function _getCurrentShipPrintWaText() {
+      var st = window.__shipPrintState;
+      if (!st) return "";
+      var noForm = (($("shipPrintNoForm") && $("shipPrintNoForm").value) || "").trim();
+      var dateVal = (($("shipPrintDateInp") && $("shipPrintDateInp").value) || st.dateStr || todayStr());
+      var withCode = !!($("shipPrintWithCode") && $("shipPrintWithCode").checked);
+      var withBets = $("shipPrintWithBets") ? !!$("shipPrintWithBets").checked : true;
+      return buildShipWaMessage({
+        reqs: st.reqs || [],
+        rows: st.rows || [],
+        dateStr: dateVal,
+        noForm: noForm,
+        withCode: withCode,
+        withBets: withBets
+      });
+    }
+
+    async function copyShipFormWaText() {
+      var txt = _getCurrentShipPrintWaText();
+      if (!txt) return toast("Data instruksi belum siap", true);
+      var ok = await _copyTextToClipboard(txt);
+      if (ok) toast("Ringkasan instruksi disalin — siap tempel ke WhatsApp");
+      else toast("Gagal menyalin otomatis, gunakan tombol Kirim WA", true);
+    }
+
+    function openShipFormWa(el) {
+      var txt = _getCurrentShipPrintWaText();
+      if (!txt) {
+        toast("Data instruksi belum siap", true);
+        return false;
+      }
+      _copyTextToClipboard(txt);
+      if (el) el.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      return true;
+    }
+
+    function _findShipRecById(shipId) {
+      if (window.__shipDetailRec && window.__shipDetailRec.ship_id === shipId) return window.__shipDetailRec;
+      return (shipReqList || []).find(function(x) { return x.ship_id === shipId; }) || null;
+    }
+
+    async function copyShipWaById(shipId) {
+      var rec = _findShipRecById(shipId);
+      if (!rec) return toast("Data instruksi tidak ditemukan", true);
+      var txt = buildShipWaMessage({ reqs: [rec] });
+      var ok = await _copyTextToClipboard(txt);
+      if (ok) toast("Ringkasan instruksi disalin — siap tempel ke WhatsApp");
+      else toast("Gagal menyalin otomatis, gunakan tombol Kirim WA", true);
+    }
+
+    function openShipWaById(el, shipId) {
+      var rec = _findShipRecById(shipId);
+      if (!rec) {
+        toast("Data instruksi tidak ditemukan", true);
+        return false;
+      }
+      var txt = buildShipWaMessage({ reqs: [rec] });
+      _copyTextToClipboard(txt);
+      if (el) el.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      return true;
     }
 
     function printShipFormNow() {
@@ -50589,7 +50779,9 @@ function closeOtModal() {
           <h2>Cetak Form Permintaan &amp; Konfirmasi Pengiriman (A5)</h2>
           <p id="shipPrintInfoBadge"></p>
         </div>
-        <div style="display:flex;gap:0.45rem;align-items:center">
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="copyShipFormWaText()" title="Salin ringkasan instruksi kirim untuk grup WhatsApp">📋 Salin WA</button>
+          <a id="shipPrintWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="return openShipFormWa(this)" style="border-color:#16a34a;color:#15803d;font-weight:600;text-decoration:none" title="Buka WhatsApp dengan ringkasan instruksi kirim">💬 Kirim WA</a>
           <button type="button" class="btn-odoo" onclick="printShipFormNow()">🖨️ Cetak / Simpan PDF (A5)</button>
           <button type="button" class="ot-close-x" onclick="closeShipFormPrint()" aria-label="Tutup">&times;</button>
         </div>
@@ -50600,6 +50792,7 @@ function closeOtModal() {
           <label>No. Form: <input type="text" id="shipPrintNoForm" placeholder="dd-mm-yyyy/0001" oninput="this.dataset.auto='0';renderShipFormPrintPreview()" style="width:150px" /><button type="button" class="btn btn-ghost btn-sm" onclick="regenShipFormNumber()" title="Buat nomor urut otomatis berikutnya" style="padding:0.2rem 0.45rem;font-size:0.74rem">↻</button></label>
           <label><input type="checkbox" id="shipPrintWithBets" checked onchange="renderShipFormPrintPreview()" /> Tampilkan Bets</label>
           <label><input type="checkbox" id="shipPrintWithCode" onchange="renderShipFormPrintPreview()" /> Kode produk</label>
+          <label><input type="checkbox" id="shipPrintWithSig" checked onchange="renderShipFormPrintPreview()" /> TTD Marketing</label>
           <label>Min. baris:
             <select id="shipPrintMinRows" onchange="renderShipFormPrintPreview()">
               <option value="8" selected>8 baris (standar A5)</option>
