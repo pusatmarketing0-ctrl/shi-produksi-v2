@@ -24,6 +24,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script>window.__GMP_API_KEY__ = "AIzaSyCBmBqsHo_AY-70NSrTYjJfBlLcQLUU7ww";</script>
   <script>
     if (window.pdfjsLib) {
@@ -21921,8 +21923,7 @@ function fillOperatorList(selectedEmail) {
         var acts = "";
         var role = currentRole();
         acts += '<button type="button" class="btn btn-ghost" style="border-color:var(--green,#0d9f6e);color:var(--brand-deep,#047857);font-weight:600" onclick="openShipFormPrint([\'' + esc(r.ship_id) + '\'])">🖨️ ' + (isDetPrinted ? 'Cetak Ulang Form (A5)' : 'Cetak Form (A5)') + '</button>';
-        acts += ' <button type="button" class="btn btn-ghost" onclick="copyShipWaById(\'' + esc(r.ship_id) + '\')">📋 Salin WA</button>';
-        acts += ' <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="border-color:#16a34a;color:#15803d;font-weight:600;text-decoration:none" onclick="return openShipWaById(this, \'' + esc(r.ship_id) + '\')">💬 Kirim WA</a>';
+        acts += ' <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:0.38rem;border-color:#22c55e;background:#f0fdf4;color:#15803d;font-weight:700;text-decoration:none" title="Buat PDF Form A5 &amp; kirim ke WhatsApp" onclick="return sendShipDetailWaPdf(event, this, \'' + esc(r.ship_id) + '\')">' + WA_ICON_SVG + '<span>Kirim WA</span></a>';
         if (nextStatus === "picked" || (r.status === "requested" && (role === "gudang" || role === "admin"))) {
           acts += ' <button type="button" class="btn btn-primary" onclick="confirmPickedToDo(\'' + r.ship_id + '\')">Konfirmasi Picked → Delivery Order</button>';
         }
@@ -45073,7 +45074,7 @@ function closeOtModal() {
       ids.forEach(function(id, idx) { orderMap[id] = idx; });
       reqs.sort(function(a, b) { return (orderMap[a.ship_id] || 0) - (orderMap[b.ship_id] || 0); });
 
-      var rows = [];
+      var rows = _buildShipFormRows(reqs);
       var datesSet = {};
       var savedFormNos = {};
       reqs.forEach(function(r) {
@@ -45081,41 +45082,6 @@ function closeOtModal() {
         if (d) datesSet[d] = true;
         var nfMatch = String(r.notes || "").match(/\[NO_FORM:([^\]]+)\]/);
         if (nfMatch && nfMatch[1]) savedFormNos[nfMatch[1].trim()] = true;
-        var meta = doParseTags(r.notes);
-        var lines = r.ship_request_lines || [];
-        lines.forEach(function(l) {
-          var pid = String(l.product_id || "").trim();
-          var rawName = (productNameOnly(pid) || "").trim();
-          if (rawName.indexOf(pid) === 0) {
-            rawName = rawName.slice(pid.length).replace(/^[\s·\-]+/, "").trim();
-          }
-          var cleanName = rawName || pid;
-          var mItem = doBetsFindItem(meta.betsMkt, pid);
-          var betsList = (mItem && Array.isArray(mItem.bets) ? mItem.bets : []).filter(function(b) {
-            return Number(b.qty) > 0 || String(b.no || "").trim();
-          });
-          if (betsList.length) {
-            betsList.forEach(function(b) {
-              rows.push({
-                ship_id: r.ship_id,
-                product_id: pid,
-                product_name: cleanName,
-                bets: String(b.no || "").trim(),
-                qty: Number(b.qty) > 0 ? Number(b.qty) : (Number(l.qty) || 0),
-                unit: l.unit || "pcs"
-              });
-            });
-          } else {
-            rows.push({
-              ship_id: r.ship_id,
-              product_id: pid,
-              product_name: cleanName,
-              bets: "",
-              qty: Number(l.qty) || 0,
-              unit: l.unit || "pcs"
-            });
-          }
-        });
       });
 
       var dates = Object.keys(datesSet).sort();
@@ -45158,20 +45124,61 @@ function closeOtModal() {
       document.body.classList.add("modal-open");
     }
 
-    function renderShipFormPrintPreview() {
-      var st = window.__shipPrintState;
-      var wrap = $("shipFormPrintPreview");
-      if (!st || !wrap) return;
+    var WA_ICON_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/><path fill="#ffffff" d="M17.47 15.93c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.1.1-1.78-.11-.41-.13-.94-.31-1.61-.6-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92s.73-2.07.98-2.35c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.23.56.79 1.94.86 2.08.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.16 1.33z"/></svg>';
 
-      var noForm = (($("shipPrintNoForm") && $("shipPrintNoForm").value) || "").trim();
-      var dateVal = (($("shipPrintDateInp") && $("shipPrintDateInp").value) || st.dateStr || todayStr());
-      var withCode = !!($("shipPrintWithCode") && $("shipPrintWithCode").checked);
-      var withBets = $("shipPrintWithBets") ? !!$("shipPrintWithBets").checked : true;
-      var withSig = $("shipPrintWithSig") ? !!$("shipPrintWithSig").checked : true;
-      var minRows = parseInt(($("shipPrintMinRows") && $("shipPrintMinRows").value) || "8", 10);
+    function _buildShipFormRows(reqs) {
+      var rows = [];
+      (reqs || []).forEach(function(r) {
+        var meta = doParseTags(r.notes);
+        var lines = r.ship_request_lines || [];
+        lines.forEach(function(l) {
+          var pid = String(l.product_id || "").trim();
+          var rawName = (productNameOnly(pid) || "").trim();
+          if (rawName.indexOf(pid) === 0) {
+            rawName = rawName.slice(pid.length).replace(/^[\s·\-]+/, "").trim();
+          }
+          var cleanName = rawName || pid;
+          var mItem = doBetsFindItem(meta.betsMkt, pid);
+          var betsList = (mItem && Array.isArray(mItem.bets) ? mItem.bets : []).filter(function(b) {
+            return Number(b.qty) > 0 || String(b.no || "").trim();
+          });
+          if (betsList.length) {
+            betsList.forEach(function(b) {
+              rows.push({
+                ship_id: r.ship_id,
+                product_id: pid,
+                product_name: cleanName,
+                bets: String(b.no || "").trim(),
+                qty: Number(b.qty) > 0 ? Number(b.qty) : (Number(l.qty) || 0),
+                unit: l.unit || "pcs"
+              });
+            });
+          } else {
+            rows.push({
+              ship_id: r.ship_id,
+              product_id: pid,
+              product_name: cleanName,
+              bets: "",
+              qty: Number(l.qty) || 0,
+              unit: l.unit || "pcs"
+            });
+          }
+        });
+      });
+      return rows;
+    }
+
+    function _buildShipFormSheetsHtml(opts) {
+      opts = opts || {};
+      var allItems = opts.rows || [];
+      var noForm = String(opts.noForm || "").trim();
+      var dateVal = opts.dateVal || todayStr();
+      var withCode = !!opts.withCode;
+      var withBets = opts.withBets !== undefined ? !!opts.withBets : true;
+      var withSig = opts.withSig !== undefined ? !!opts.withSig : true;
+      var minRows = parseInt(opts.minRows != null ? opts.minRows : "8", 10);
       if (isNaN(minRows)) minRows = 8;
 
-      var allItems = st.rows || [];
       var maxPerPage = 13;
       var chunks = [];
       if (allItems.length <= maxPerPage) {
@@ -45193,7 +45200,7 @@ function closeOtModal() {
         ? '<img class="a5-brand-logo" src="' + esc(logoSrc) + '" alt="' + esc(brandCoName) + '" />'
         : "";
 
-      var sheetsHtml = chunks.map(function(chunk, pageIdx) {
+      return chunks.map(function(chunk, pageIdx) {
         var startNo = pageIdx * maxPerPage;
         var targetRows = Math.max(pageIdx === 0 ? minRows : 8, chunk.length + 1);
         var trHtml = "";
@@ -45305,164 +45312,201 @@ function closeOtModal() {
           "</div>" +
         "</div>";
       }).join("");
-
-      wrap.innerHTML = sheetsHtml;
     }
 
-    function _extractShipRowsForSummary(reqs) {
-      var rows = [];
-      (reqs || []).forEach(function(r) {
-        var meta = doParseTags(r.notes);
-        (r.ship_request_lines || []).forEach(function(l) {
-          var pid = String(l.product_id || "").trim();
-          var rawName = (productNameOnly(pid) || "").trim();
-          if (rawName.indexOf(pid) === 0) {
-            rawName = rawName.slice(pid.length).replace(/^[\s·\-]+/, "").trim();
-          }
-          var cleanName = rawName || pid;
-          var mItem = doBetsFindItem(meta.betsMkt, pid);
-          var betsList = (mItem && Array.isArray(mItem.bets) ? mItem.bets : []).filter(function(b) {
-            return Number(b.qty) > 0 || String(b.no || "").trim();
-          });
-          if (betsList.length) {
-            betsList.forEach(function(b) {
-              rows.push({
-                product_id: pid,
-                product_name: cleanName,
-                bets: String(b.no || "").trim(),
-                qty: Number(b.qty) > 0 ? Number(b.qty) : (Number(l.qty) || 0),
-                unit: l.unit || "pcs"
-              });
-            });
-          } else {
-            rows.push({
-              product_id: pid,
-              product_name: cleanName,
-              bets: "",
-              qty: Number(l.qty) || 0,
-              unit: l.unit || "pcs"
-            });
-          }
-        });
-      });
-      return rows;
-    }
-
-    function buildShipWaMessage(opts) {
-      opts = opts || {};
-      var reqs = opts.reqs || [];
-      var rows = opts.rows && opts.rows.length ? opts.rows : _extractShipRowsForSummary(reqs);
-      var dateVal = opts.dateStr || (reqs[0] && String(reqs[0].request_date || "").slice(0, 10)) || todayStr();
-      var dateLong = _shipFormLongDateId(dateVal);
-      var noForm = String(opts.noForm || "").trim();
-      if (!noForm && reqs.length) {
-        var mNf = String(reqs[0].notes || "").match(/\[NO_FORM:([^\]]+)\]/);
-        if (mNf && mNf[1]) noForm = mNf[1].trim();
-      }
-      var withCode = !!opts.withCode;
-      var withBets = opts.withBets !== undefined ? !!opts.withBets : true;
-      var compBrand = (typeof getCompanyBrand === "function")
-        ? getCompanyBrand((currentProfile && currentProfile.company) || "")
-        : null;
-      var compName = (compBrand && compBrand.name) || "PT. Sentra Herbal Internasional";
-
-      var custList = [];
-      var noteList = [];
-      reqs.forEach(function(r) {
-        var cust = [r.customer_name, r.no_so ? ("SO " + r.no_so) : ""].filter(Boolean).join(" · ");
-        if (cust && custList.indexOf(cust) < 0) custList.push(cust);
-        var meta = doParseTags(r.notes);
-        if (meta.cleanNotes && noteList.indexOf(meta.cleanNotes) < 0) noteList.push(meta.cleanNotes);
-      });
-
-      var lines = [
-        "*INSTRUKSI KIRIM BARANG (MARKETING → GUDANG)*",
-        "Perusahaan: " + compName
-      ];
-      if (noForm) lines.push("No. Form: *" + noForm + "*");
-      else if (reqs.length === 1 && reqs[0].ship_id) lines.push("No. Instruksi: *" + reqs[0].ship_id + "*");
-      lines.push("Tanggal: " + dateLong);
-      if (custList.length) lines.push("Tujuan / SO: " + custList.join("; "));
-      lines.push("");
-      lines.push("*Daftar Produk:*");
-      if (rows.length) {
-        rows.forEach(function(item, idx) {
-          var prod = withCode && item.product_id && item.product_name !== item.product_id
-            ? (item.product_id + " - " + item.product_name)
-            : item.product_name;
-          var betsPart = (withBets && item.bets) ? (" (Bets: " + item.bets + ")") : "";
-          lines.push((idx + 1) + ". " + prod + " — *" + formatNum(item.qty) + " " + (item.unit || "pcs") + "*" + betsPart);
-        });
-      } else {
-        lines.push("(Belum ada rincian produk)");
-      }
-      if (noteList.length) {
-        lines.push("");
-        lines.push("Catatan: " + noteList.join(" | "));
-      }
-      lines.push("");
-      lines.push("Mohon Gudang memproses pengiriman daftar produk di atas. Terima kasih.");
-      return lines.join("\n");
-    }
-
-    async function _copyTextToClipboard(txt) {
-      if (!txt) return false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(txt);
-          return true;
-        }
-      } catch (eClip) {}
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = txt;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand("copy");
-        ta.remove();
-        return !!ok;
-      } catch (eFb) {
-        return false;
-      }
-    }
-
-    function _getCurrentShipPrintWaText() {
+    function renderShipFormPrintPreview() {
       var st = window.__shipPrintState;
-      if (!st) return "";
+      var wrap = $("shipFormPrintPreview");
+      if (!st || !wrap) return;
+
       var noForm = (($("shipPrintNoForm") && $("shipPrintNoForm").value) || "").trim();
       var dateVal = (($("shipPrintDateInp") && $("shipPrintDateInp").value) || st.dateStr || todayStr());
       var withCode = !!($("shipPrintWithCode") && $("shipPrintWithCode").checked);
       var withBets = $("shipPrintWithBets") ? !!$("shipPrintWithBets").checked : true;
-      return buildShipWaMessage({
-        reqs: st.reqs || [],
+      var withSig = $("shipPrintWithSig") ? !!$("shipPrintWithSig").checked : true;
+      var minRows = parseInt(($("shipPrintMinRows") && $("shipPrintMinRows").value) || "8", 10);
+      if (isNaN(minRows)) minRows = 8;
+
+      wrap.innerHTML = _buildShipFormSheetsHtml({
         rows: st.rows || [],
-        dateStr: dateVal,
         noForm: noForm,
+        dateVal: dateVal,
         withCode: withCode,
-        withBets: withBets
+        withBets: withBets,
+        withSig: withSig,
+        minRows: minRows
       });
     }
 
-    async function copyShipFormWaText() {
-      var txt = _getCurrentShipPrintWaText();
-      if (!txt) return toast("Data instruksi belum siap", true);
-      var ok = await _copyTextToClipboard(txt);
-      if (ok) toast("Ringkasan instruksi disalin — siap tempel ke WhatsApp");
-      else toast("Gagal menyalin otomatis, gunakan tombol Kirim WA", true);
+    function _loadScriptOnce(src) {
+      return new Promise(function(resolve, reject) {
+        var existing = document.querySelector('script[src="' + src + '"]');
+        if (existing) {
+          if (existing.dataset.loaded === "1") return resolve();
+          existing.addEventListener("load", resolve, { once: true });
+          existing.addEventListener("error", reject, { once: true });
+          return;
+        }
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = function() { s.dataset.loaded = "1"; resolve(); };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
     }
 
-    function openShipFormWa(el) {
-      var txt = _getCurrentShipPrintWaText();
-      if (!txt) {
-        toast("Data instruksi belum siap", true);
+    async function _ensureShipPdfLibs() {
+      if (!window.html2canvas) {
+        await _loadScriptOnce("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js");
+      }
+      var jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!jsPDFCtor) {
+        await _loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+        jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      }
+      if (!window.html2canvas || !jsPDFCtor) {
+        throw new Error("Library pembuat PDF belum termuat — cek koneksi internet");
+      }
+      return jsPDFCtor;
+    }
+
+    function _sanitizePdfFileName(noForm, fallbackId) {
+      var base = String(noForm || fallbackId || todayStr()).trim()
+        .replace(/[\\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+      return "Form-Instruksi-Kirim-" + (base || todayStr()) + ".pdf";
+    }
+
+    function _canNativeSharePdf() {
+      try {
+        if (!navigator.share || !navigator.canShare) return false;
+        var probe = new File(["pdf"], "probe.pdf", { type: "application/pdf" });
+        return !!navigator.canShare({ files: [probe] });
+      } catch (e) {
         return false;
       }
-      _copyTextToClipboard(txt);
-      if (el) el.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+    }
+
+    function _triggerDownloadFile(file) {
+      if (!file) return;
+      var url = URL.createObjectURL(file);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = file.name || "Form-Instruksi-Kirim.pdf";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+    }
+
+    async function _renderSheetsHtmlToPdfFile(sheetsHtml, fileName) {
+      var jsPDFCtor = await _ensureShipPdfLibs();
+      var stage = document.createElement("div");
+      stage.style.cssText = "position:fixed;left:-10000px;top:0;width:148mm;background:#ffffff;z-index:-1;pointer-events:none;";
+      stage.innerHTML = sheetsHtml;
+      document.body.appendChild(stage);
+      try {
+        var sheets = Array.prototype.slice.call(stage.querySelectorAll(".a5-print-sheet"));
+        sheets.forEach(function(sh) {
+          sh.style.boxShadow = "none";
+          sh.style.margin = "0";
+        });
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (eF) {}
+        }
+        var imgs = Array.prototype.slice.call(stage.querySelectorAll("img"));
+        await Promise.all(imgs.map(function(im) {
+          if (im.complete) return Promise.resolve();
+          return new Promise(function(res) {
+            im.addEventListener("load", res, { once: true });
+            im.addEventListener("error", res, { once: true });
+          });
+        }));
+        await new Promise(function(res) {
+          requestAnimationFrame(function() { requestAnimationFrame(res); });
+        });
+
+        var doc = new jsPDFCtor({ orientation: "portrait", unit: "mm", format: "a5", compress: true });
+        for (var i = 0; i < sheets.length; i++) {
+          var canvas = await window.html2canvas(sheets[i], {
+            scale: 2.5,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: "#ffffff",
+            logging: false
+          });
+          var pageW = 148;
+          var pageH = 210;
+          var imgW = pageW;
+          var imgH = (canvas.height * pageW) / canvas.width;
+          var x = 0;
+          if (imgH > pageH) {
+            var ratio = pageH / imgH;
+            imgW = pageW * ratio;
+            imgH = pageH;
+            x = (pageW - imgW) / 2;
+          }
+          if (i > 0) doc.addPage("a5", "portrait");
+          doc.addImage(canvas.toDataURL("image/png"), "PNG", x, 0, imgW, imgH, undefined, "FAST");
+        }
+        var blob = doc.output("blob");
+        return new File([blob], fileName, { type: "application/pdf" });
+      } finally {
+        stage.remove();
+      }
+    }
+
+    async function _shareOrDownloadShipPdf(el, sheetsHtml, fileName, useNativeShare) {
+      var labelSpan = el ? el.querySelector("span") : null;
+      var origLabel = labelSpan ? labelSpan.textContent : "";
+      if (labelSpan) labelSpan.textContent = "Membuat PDF…";
+      if (el) el.style.pointerEvents = "none";
+      try {
+        var pdfFile = await _renderSheetsHtmlToPdfFile(sheetsHtml, fileName);
+        if (useNativeShare) {
+          try {
+            await navigator.share({ files: [pdfFile], title: fileName });
+            return;
+          } catch (eSh) {
+            if (eSh && eSh.name === "AbortError") return;
+            _triggerDownloadFile(pdfFile);
+            toast("PDF Form (" + fileName + ") diunduh — silakan lampirkan di WhatsApp");
+            return;
+          }
+        }
+        _triggerDownloadFile(pdfFile);
+        toast("PDF Form (" + fileName + ") diunduh — silakan lampirkan di WhatsApp");
+      } catch (ePdf) {
+        console.warn(ePdf);
+        toast(ePdf && ePdf.message ? ePdf.message : "Gagal membuat PDF Form", true);
+      } finally {
+        if (labelSpan) labelSpan.textContent = origLabel || "Kirim WA";
+        if (el) el.style.pointerEvents = "";
+      }
+    }
+
+    function sendShipFormWaPdf(ev, el) {
+      var st = window.__shipPrintState;
+      var wrap = $("shipFormPrintPreview");
+      if (!st || !wrap || !wrap.innerHTML.trim()) {
+        if (ev) ev.preventDefault();
+        toast("Preview form belum siap", true);
+        return false;
+      }
+      var noForm = (($("shipPrintNoForm") && $("shipPrintNoForm").value) || "").trim();
+      var fallbackId = st.reqs && st.reqs[0] ? st.reqs[0].ship_id : todayStr();
+      var fileName = _sanitizePdfFileName(noForm, fallbackId);
+      var sheetsHtml = wrap.innerHTML;
+      var canShare = _canNativeSharePdf();
+      if (canShare) {
+        if (ev) ev.preventDefault();
+        _shareOrDownloadShipPdf(el, sheetsHtml, fileName, true);
+        return false;
+      }
+      if (el) el.href = "https://wa.me/";
+      _shareOrDownloadShipPdf(el, sheetsHtml, fileName, false);
       return true;
     }
 
@@ -45471,24 +45515,35 @@ function closeOtModal() {
       return (shipReqList || []).find(function(x) { return x.ship_id === shipId; }) || null;
     }
 
-    async function copyShipWaById(shipId) {
-      var rec = _findShipRecById(shipId);
-      if (!rec) return toast("Data instruksi tidak ditemukan", true);
-      var txt = buildShipWaMessage({ reqs: [rec] });
-      var ok = await _copyTextToClipboard(txt);
-      if (ok) toast("Ringkasan instruksi disalin — siap tempel ke WhatsApp");
-      else toast("Gagal menyalin otomatis, gunakan tombol Kirim WA", true);
-    }
-
-    function openShipWaById(el, shipId) {
+    function sendShipDetailWaPdf(ev, el, shipId) {
       var rec = _findShipRecById(shipId);
       if (!rec) {
+        if (ev) ev.preventDefault();
         toast("Data instruksi tidak ditemukan", true);
         return false;
       }
-      var txt = buildShipWaMessage({ reqs: [rec] });
-      _copyTextToClipboard(txt);
-      if (el) el.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      var nfMatch = String(rec.notes || "").match(/\[NO_FORM:([^\]]+)\]/);
+      var noForm = nfMatch && nfMatch[1] ? nfMatch[1].trim() : "";
+      var dateVal = String(rec.request_date || todayStr()).slice(0, 10);
+      var rows = _buildShipFormRows([rec]);
+      var sheetsHtml = _buildShipFormSheetsHtml({
+        rows: rows,
+        noForm: noForm,
+        dateVal: dateVal,
+        withCode: false,
+        withBets: true,
+        withSig: true,
+        minRows: 8
+      });
+      var fileName = _sanitizePdfFileName(noForm, rec.ship_id);
+      var canShare = _canNativeSharePdf();
+      if (canShare) {
+        if (ev) ev.preventDefault();
+        _shareOrDownloadShipPdf(el, sheetsHtml, fileName, true);
+        return false;
+      }
+      if (el) el.href = "https://wa.me/";
+      _shareOrDownloadShipPdf(el, sheetsHtml, fileName, false);
       return true;
     }
 
@@ -50780,8 +50835,7 @@ function closeOtModal() {
           <p id="shipPrintInfoBadge"></p>
         </div>
         <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="copyShipFormWaText()" title="Salin ringkasan instruksi kirim untuk grup WhatsApp">📋 Salin WA</button>
-          <a id="shipPrintWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="return openShipFormWa(this)" style="border-color:#16a34a;color:#15803d;font-weight:600;text-decoration:none" title="Buka WhatsApp dengan ringkasan instruksi kirim">💬 Kirim WA</a>
+          <a id="shipPrintWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="return sendShipFormWaPdf(event, this)" style="display:inline-flex;align-items:center;gap:0.38rem;border-color:#22c55e;background:#f0fdf4;color:#15803d;font-weight:700;text-decoration:none" title="Buat PDF Form A5 &amp; kirim ke WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/><path fill="#ffffff" d="M17.47 15.93c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.1.1-1.78-.11-.41-.13-.94-.31-1.61-.6-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92s.73-2.07.98-2.35c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.23.56.79 1.94.86 2.08.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.16 1.33z"/></svg><span>Kirim WA</span></a>
           <button type="button" class="btn-odoo" onclick="printShipFormNow()">🖨️ Cetak / Simpan PDF (A5)</button>
           <button type="button" class="ot-close-x" onclick="closeShipFormPrint()" aria-label="Tutup">&times;</button>
         </div>
