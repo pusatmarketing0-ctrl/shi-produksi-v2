@@ -14525,7 +14525,7 @@
       </div>
       <div class="sheet-foot">
         <button class="btn btn-ghost" type="button" onclick="closeBomImportModal()">Batal</button>
-        <button class="btn btn-primary" type="button" onclick="runBomImport()">Import BOM ke Sistem</button>
+        <button class="btn btn-primary" type="button" id="bomImportSubmitBtn" onclick="runBomImport()">Import BOM ke Sistem</button>
       </div>
     </div>
   </div>
@@ -27548,199 +27548,306 @@ function fillOperatorList(selectedEmail) {
 
     async function runBomImport() {
       if (!sb) return;
-      if (!(products && products.length)) {
-        try { await loadProducts(); } catch (eP) {}
-      }
-      var parsed = parseBomImportText(($("bomImportArea") && $("bomImportArea").value) || "");
-      if (parsed.error) return toast(parsed.error, true);
-      var mode = ($("bomImportMode") && $("bomImportMode").value) || "upsert";
-      var createMissing = !($("bomImportCreateMissingChk")) || !!$("bomImportCreateMissingChk").checked;
-      var rows = parsed.rows;
-
-      // Auto-daftarkan kode FG / Komponen yang belum ada di Master Produk jika dicentang
-      var prodCreated = 0;
-      if (createMissing) {
-        var existingSet = {};
-        (products || []).forEach(function(p) {
-          if (p && p.product_id) existingSet[String(p.product_id).trim().toUpperCase()] = true;
-        });
-        var toCreate = {};
-        rows.forEach(function(r) {
-          var fk = String(r.fg_product_id).trim().toUpperCase();
-          if (fk && !existingSet[fk] && !toCreate[fk]) {
-            toCreate[fk] = {
-              product_id: r.fg_product_id,
-              name: r.fg_name || r.fg_product_id,
-              unit: r.parent_unit || "pcs",
-              category: "FG",
-              active: true
-            };
-          }
-          var mk = String(r.material_product_id).trim().toUpperCase();
-          if (mk && !existingSet[mk] && !toCreate[mk]) {
-            toCreate[mk] = {
-              product_id: r.material_product_id,
-              name: r.mat_name || r.material_product_id,
-              unit: r.unit || "pcs",
-              category: r.kategori === "baku" ? "Bahan Baku" : "Bahan Kemas",
-              active: true
-            };
-          }
-        });
-        var newKeys = Object.keys(toCreate);
-        for (var ci = 0; ci < newKeys.length; ci++) {
-          var pRow = toCreate[newKeys[ci]];
-          var insP = await sb.from("products").insert(pRow);
-          if (insP.error && !/duplicate|unique/i.test(String(insP.error.message || ""))) {
-            var insP2 = await sb.from("products").insert({ product_id: pRow.product_id, name: pRow.name, unit: pRow.unit });
-            if (insP2.error && !/duplicate|unique/i.test(String(insP2.error.message || ""))) {
-              await sb.from("products").insert({ product_id: pRow.product_id, name: pRow.name });
-            }
-          }
-          if (!insP.error) prodCreated++;
+      var btn = $("bomImportSubmitBtn");
+      var prevEl = $("bomImportPreview");
+      var origLabel = btn ? btn.textContent : "Import BOM ke Sistem";
+      if (btn) { btn.disabled = true; btn.textContent = "Memproses…"; }
+      try {
+        if (!(products && products.length)) {
+          try { await loadProducts(); } catch (eP) {}
         }
-        if (newKeys.length) {
-          try { await loadProducts(); } catch (eLp) {}
-        }
-      }
+        var parsed = parseBomImportText(($("bomImportArea") && $("bomImportArea").value) || "");
+        if (parsed.error) { toast(parsed.error, true); return; }
+        var mode = ($("bomImportMode") && $("bomImportMode").value) || "upsert";
+        var createMissing = !($("bomImportCreateMissingChk")) || !!$("bomImportCreateMissingChk").checked;
+        var rows = parsed.rows;
 
-      // group by FG + formula
-      var groups = {};
-      rows.forEach(function(r) {
-        var k = r.fg_product_id + "||" + (r.formula || "Default");
-        if (!groups[k]) groups[k] = { fg: r.fg_product_id, formula: r.formula || "Default", lines: [] };
-        groups[k].lines.push(r);
-      });
-      var keys = Object.keys(groups);
-      var ok = 0, upd = 0, fail = 0;
-      var errs = [];
-      for (var gi = 0; gi < keys.length; gi++) {
-        var g = groups[keys[gi]];
-        var bakuLines = g.lines.filter(function(x) { return x.kategori === "baku"; });
-        var weightBaku = bakuLines.filter(function(x) { return /^(g|gr|ml|kg|l)$/i.test(x.unit || ""); });
-        var refBaku = weightBaku.length ? weightBaku : bakuLines;
-        var isiKemasanVal = refBaku.reduce(function(acc, x) { return acc + (Number(x.qty_per_fg) || 0); }, 0);
-        isiKemasanVal = Math.round(isiKemasanVal * 1000000) / 1000000;
-        var unitBbVal = (refBaku[0] && refBaku[0].unit) ? (refBaku[0].unit === "g" ? "gr" : refBaku[0].unit) : "gr";
-        var cartonLine = g.lines.find(function(x) { return x.is_carton && x.parent_qty > 1; });
-        var isiKartonVal = cartonLine ? cartonLine.parent_qty : null;
-
-        var formulaId = null;
-        try {
-          var { data: existingF } = await sb.from("bom_formulas")
-            .select("id,name,isi_kemasan,isi_karton,unit_bb")
-            .eq("fg_product_id", g.fg)
-            .eq("name", g.formula)
-            .limit(1);
-          if (existingF && existingF[0]) {
-            formulaId = existingF[0].id;
-            var fPatch = { updated_at: new Date().toISOString() };
-            if (isiKemasanVal > 0) fPatch.isi_kemasan = isiKemasanVal;
-            if (isiKartonVal) fPatch.isi_karton = isiKartonVal;
-            if (unitBbVal) fPatch.unit_bb = unitBbVal;
-            await sb.from("bom_formulas").update(fPatch).eq("id", formulaId);
-          } else {
-            var insF = await sb.from("bom_formulas").insert({
-              fg_product_id: g.fg,
-              name: g.formula,
-              isi_kemasan: isiKemasanVal > 0 ? isiKemasanVal : null,
-              isi_karton: isiKartonVal || null,
-              unit_bb: unitBbVal,
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString()
-            }).select("id").limit(1);
-            if (!insF.error && insF.data && insF.data[0]) formulaId = insF.data[0].id;
-          }
-        } catch (eF) { console.warn(eF); }
-
-        if (mode === "replace_fg") {
-          try {
-            if (formulaId) {
-              await sb.from("product_bom").delete().eq("fg_product_id", g.fg).eq("formula_id", formulaId);
-            } else {
-              await sb.from("product_bom").delete().eq("fg_product_id", g.fg);
-            }
-          } catch (eD) {}
-        }
-
-        for (var li = 0; li < g.lines.length; li++) {
-          var r = g.lines[li];
-          var calcRasio = r.rasio;
-          if (calcRasio == null) {
-            if (r.kategori === "baku") {
-              calcRasio = isiKemasanVal > 0 ? Math.round((r.qty_per_fg / isiKemasanVal) * 1000000) / 10000 : 100;
-            } else {
-              calcRasio = r.qty_per_fg;
-            }
-          }
-          var row = {
-            fg_product_id: r.fg_product_id,
-            material_product_id: r.material_product_id,
-            qty_per_fg: r.qty_per_fg,
-            unit: r.unit || "pcs",
-            kategori: r.kategori || "baku",
-            rasio: calcRasio,
-            notes: "Import Odoo" + (r.parent_qty > 1 ? " (Batch " + r.parent_qty + " " + r.parent_unit + ")" : "")
-          };
-          if (formulaId) row.formula_id = formulaId;
-          var ins = await sb.from("product_bom").insert(row);
-          if (ins.error && /duplicate|unique/i.test(String(ins.error.message || ""))) {
-            var patch = {
-              qty_per_fg: row.qty_per_fg,
-              unit: row.unit,
-              kategori: row.kategori,
-              rasio: row.rasio,
-              notes: row.notes
-            };
-            if (formulaId) patch.formula_id = formulaId;
-            var up = await sb.from("product_bom").update(patch)
-              .eq("fg_product_id", r.fg_product_id)
-              .eq("material_product_id", r.material_product_id);
-            if (up.error) {
-              var up2 = await sb.from("product_bom").update({
-                qty_per_fg: row.qty_per_fg,
-                unit: row.unit,
-                notes: row.notes
-              }).eq("fg_product_id", r.fg_product_id).eq("material_product_id", r.material_product_id);
-              if (up2.error) { fail++; errs.push(r.fg_product_id + "/" + r.material_product_id + ": " + up2.error.message); }
-              else upd++;
-            } else upd++;
-          } else if (ins.error) {
-            if (/kategori|rasio|formula_id/i.test(String(ins.error.message || ""))) {
-              var simple = {
-                fg_product_id: row.fg_product_id,
-                material_product_id: row.material_product_id,
-                qty_per_fg: row.qty_per_fg,
-                unit: row.unit,
-                notes: (row.kategori || "") + " import odoo"
+        // 1) Auto-daftarkan kode FG / Komponen yang belum ada di Master Produk (pakai slug kategori baku sistem)
+        var prodCreated = 0;
+        if (createMissing) {
+          var existingSet = {};
+          (products || []).forEach(function(p) {
+            if (p && p.product_id) existingSet[String(p.product_id).trim().toUpperCase()] = true;
+          });
+          var toCreate = {};
+          rows.forEach(function(r) {
+            var fk = String(r.fg_product_id).trim().toUpperCase();
+            if (fk && !existingSet[fk] && !toCreate[fk]) {
+              toCreate[fk] = {
+                product_id: r.fg_product_id,
+                name: r.fg_name || r.fg_product_id,
+                unit: r.parent_unit || "pcs",
+                category: "fg",
+                active: true
               };
-              var ins2 = await sb.from("product_bom").insert(simple);
-              if (ins2.error && /duplicate|unique/i.test(String(ins2.error.message || ""))) {
-                var up3 = await sb.from("product_bom").update({
-                  qty_per_fg: simple.qty_per_fg,
-                  unit: simple.unit,
-                  notes: simple.notes
-                }).eq("fg_product_id", r.fg_product_id).eq("material_product_id", r.material_product_id);
-                if (up3.error) { fail++; errs.push(ins2.error.message); }
-                else upd++;
-              } else if (ins2.error) { fail++; errs.push(ins2.error.message); }
-              else ok++;
-            } else {
-              fail++;
-              errs.push(r.fg_product_id + "/" + r.material_product_id + ": " + ins.error.message);
             }
-          } else {
-            ok++;
+            var mk = String(r.material_product_id).trim().toUpperCase();
+            if (mk && !existingSet[mk] && !toCreate[mk]) {
+              var catSlug = /^BP/i.test(mk) ? "bahan_penunjang" : (r.kategori === "baku" ? "bahan_baku" : "bahan_kemas");
+              toCreate[mk] = {
+                product_id: r.material_product_id,
+                name: r.mat_name || r.material_product_id,
+                unit: r.unit || "pcs",
+                category: catSlug,
+                active: true
+              };
+            }
+          });
+          var newList = Object.keys(toCreate).map(function(k) { return toCreate[k]; });
+          if (newList.length) {
+            if (prevEl) prevEl.textContent = "Mendaftarkan " + newList.length + " produk baru ke Master Produk…";
+            for (var pi = 0; pi < newList.length; pi += 50) {
+              var pChunk = newList.slice(pi, pi + 50);
+              var upP = await sb.from("products").upsert(pChunk, { onConflict: "product_id", ignoreDuplicates: true });
+              if (!upP.error) {
+                prodCreated += pChunk.length;
+              } else {
+                for (var psi = 0; psi < pChunk.length; psi++) {
+                  var pr = pChunk[psi];
+                  var r1 = await sb.from("products").insert(pr);
+                  if (r1.error && !/duplicate|unique/i.test(String(r1.error.message || ""))) {
+                    var r2 = await sb.from("products").insert({ product_id: pr.product_id, name: pr.name, unit: pr.unit, category: pr.category });
+                    if (r2.error && !/duplicate|unique/i.test(String(r2.error.message || ""))) {
+                      var r3 = await sb.from("products").insert({ product_id: pr.product_id, name: pr.name });
+                      if (!r3.error) prodCreated++;
+                    } else if (!r2.error) prodCreated++;
+                  } else if (!r1.error) prodCreated++;
+                }
+              }
+            }
+            try { await loadProducts(); } catch (eLp) {}
           }
         }
+
+        // 2) Kelompokkan per FG + Formula
+        var groups = {};
+        rows.forEach(function(r) {
+          var k = r.fg_product_id + "||" + (r.formula || "Default");
+          if (!groups[k]) groups[k] = { fg: r.fg_product_id, formula: r.formula || "Default", lines: [] };
+          groups[k].lines.push(r);
+        });
+        var keys = Object.keys(groups);
+        if (prevEl) prevEl.textContent = "Menyiapkan " + keys.length + " formula & " + rows.length + " komponen…";
+
+        // Preload semua bom_formulas & product_bom sekali agar tidak ratusan roundtrip
+        var existingFormulaMap = {};
+        var hasFormulaTable = true;
+        try {
+          var allF = await fetchAllRows("bom_formulas", "fg_product_id");
+          (allF || []).forEach(function(f) {
+            existingFormulaMap[String(f.fg_product_id || "").trim() + "||" + (f.name || "Default")] = f;
+          });
+        } catch (eAllF) {
+          try {
+            var rF = await sb.from("bom_formulas").select("id,fg_product_id,name,isi_kemasan,isi_karton,unit_bb").limit(5000);
+            if (rF.error) hasFormulaTable = false;
+            else (rF.data || []).forEach(function(f) {
+              existingFormulaMap[String(f.fg_product_id || "").trim() + "||" + (f.name || "Default")] = f;
+            });
+          } catch (eAllF2) { hasFormulaTable = false; }
+        }
+
+        var nowIso = new Date().toISOString();
+        var formulaIdByKey = {};
+        if (hasFormulaTable) {
+          var newFormulas = [];
+          var updateFormulas = [];
+          keys.forEach(function(k) {
+            var g = groups[k];
+            var bakuLines = g.lines.filter(function(x) { return x.kategori === "baku"; });
+            var weightBaku = bakuLines.filter(function(x) { return /^(g|gr|ml|kg|l)$/i.test(x.unit || ""); });
+            var refBaku = weightBaku.length ? weightBaku : bakuLines;
+            var isiKemasanVal = Math.round(refBaku.reduce(function(acc, x) { return acc + (Number(x.qty_per_fg) || 0); }, 0) * 1000000) / 1000000;
+            var unitBbVal = (refBaku[0] && refBaku[0].unit) ? (refBaku[0].unit === "g" ? "gr" : refBaku[0].unit) : "gr";
+            var cartonLine = g.lines.find(function(x) { return x.is_carton && x.parent_qty > 1; });
+            var isiKartonVal = cartonLine ? cartonLine.parent_qty : null;
+            g.isiKemasanVal = isiKemasanVal;
+            g.isiKartonVal = isiKartonVal;
+
+            var exF = existingFormulaMap[k];
+            if (exF && exF.id) {
+              formulaIdByKey[k] = exF.id;
+              var needUpd = (isiKemasanVal > 0 && Number(exF.isi_kemasan) !== isiKemasanVal) ||
+                (isiKartonVal && Number(exF.isi_karton) !== isiKartonVal) ||
+                (unitBbVal && exF.unit_bb !== unitBbVal);
+              if (needUpd) {
+                var fPatch = { updated_at: nowIso, unit_bb: unitBbVal };
+                if (isiKemasanVal > 0) fPatch.isi_kemasan = isiKemasanVal;
+                if (isiKartonVal) fPatch.isi_karton = isiKartonVal;
+                updateFormulas.push({ id: exF.id, patch: fPatch });
+              }
+            } else {
+              newFormulas.push({
+                _key: k,
+                fg_product_id: g.fg,
+                name: g.formula,
+                isi_kemasan: isiKemasanVal > 0 ? isiKemasanVal : null,
+                isi_karton: isiKartonVal || null,
+                unit_bb: unitBbVal,
+                created_at: nowIso,
+                updated_at: nowIso
+              });
+            }
+          });
+          for (var nfi = 0; nfi < newFormulas.length; nfi += 50) {
+            var nfChunk = newFormulas.slice(nfi, nfi + 50);
+            var insArr = nfChunk.map(function(x) {
+              return { fg_product_id: x.fg_product_id, name: x.name, isi_kemasan: x.isi_kemasan, isi_karton: x.isi_karton, unit_bb: x.unit_bb, created_at: x.created_at, updated_at: x.updated_at };
+            });
+            var insFRes = await sb.from("bom_formulas").insert(insArr).select("id,fg_product_id,name");
+            if (!insFRes.error && insFRes.data) {
+              insFRes.data.forEach(function(fd) {
+                formulaIdByKey[String(fd.fg_product_id || "").trim() + "||" + (fd.name || "Default")] = fd.id;
+              });
+            }
+          }
+          for (var ufi = 0; ufi < updateFormulas.length; ufi += 15) {
+            var ufChunk = updateFormulas.slice(ufi, ufi + 15);
+            await Promise.all(ufChunk.map(function(uf) {
+              return sb.from("bom_formulas").update(uf.patch).eq("id", uf.id);
+            }));
+          }
+        } else {
+          keys.forEach(function(k) {
+            var g = groups[k];
+            var bakuLines = g.lines.filter(function(x) { return x.kategori === "baku"; });
+            var weightBaku = bakuLines.filter(function(x) { return /^(g|gr|ml|kg|l)$/i.test(x.unit || ""); });
+            var refBaku = weightBaku.length ? weightBaku : bakuLines;
+            g.isiKemasanVal = Math.round(refBaku.reduce(function(acc, x) { return acc + (Number(x.qty_per_fg) || 0); }, 0) * 1000000) / 1000000;
+          });
+        }
+
+        // 3) Replace mode: hapus dulu komponen lama per FG dalam batch
+        if (mode === "replace_fg") {
+          var fgUniq = Array.from(new Set(keys.map(function(k) { return groups[k].fg; })));
+          for (var di = 0; di < fgUniq.length; di += 40) {
+            await sb.from("product_bom").delete().in("fg_product_id", fgUniq.slice(di, di + 40));
+          }
+        }
+
+        // 4) Siapkan payload unik (FG + material_product_id) & cocokkan dengan product_bom existing
+        var existingBomMap = {};
+        if (mode !== "replace_fg") {
+          try {
+            var curBom = await fetchAllRows("product_bom", "fg_product_id");
+            (curBom || []).forEach(function(b) {
+              existingBomMap[String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()] = b;
+            });
+          } catch (eCur) {
+            (bomRows || []).forEach(function(b) {
+              existingBomMap[String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()] = b;
+            });
+          }
+        }
+
+        var dedupPayloadMap = {};
+        keys.forEach(function(k) {
+          var g = groups[k];
+          var fid = formulaIdByKey[k] || null;
+          var isiVal = g.isiKemasanVal || 0;
+          g.lines.forEach(function(r) {
+            var calcRasio = r.rasio;
+            if (calcRasio == null) {
+              calcRasio = (r.kategori === "baku")
+                ? (isiVal > 0 ? Math.round((r.qty_per_fg / isiVal) * 1000000) / 10000 : 100)
+                : r.qty_per_fg;
+            }
+            var row = {
+              fg_product_id: r.fg_product_id,
+              material_product_id: r.material_product_id,
+              qty_per_fg: r.qty_per_fg,
+              unit: r.unit || "pcs",
+              kategori: r.kategori || "baku",
+              rasio: calcRasio,
+              notes: "Import Odoo" + (r.parent_qty > 1 ? " (Batch " + r.parent_qty + " " + r.parent_unit + ")" : "")
+            };
+            if (fid) row.formula_id = fid;
+            var dKey = r.fg_product_id + "::" + r.material_product_id;
+            dedupPayloadMap[dKey] = row;
+          });
+        });
+
+        var toInsert = [];
+        var toUpdate = [];
+        Object.keys(dedupPayloadMap).forEach(function(dKey) {
+          var row = dedupPayloadMap[dKey];
+          if (existingBomMap[dKey]) toUpdate.push(row);
+          else toInsert.push(row);
+        });
+
+        var ok = 0, upd = 0, fail = 0;
+        var errs = [];
+        var totalOps = toInsert.length + toUpdate.length;
+        var doneOps = 0;
+
+        async function insertOrUpdateOne(row) {
+          var ins = await sb.from("product_bom").insert(row);
+          if (!ins.error) { ok++; return; }
+          if (/duplicate|unique/i.test(String(ins.error.message || ""))) {
+            var patch = { qty_per_fg: row.qty_per_fg, unit: row.unit, kategori: row.kategori, rasio: row.rasio, notes: row.notes };
+            if (row.formula_id) patch.formula_id = row.formula_id;
+            var up = await sb.from("product_bom").update(patch).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+            if (!up.error) { upd++; return; }
+            var up2 = await sb.from("product_bom").update({ qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+            if (!up2.error) { upd++; return; }
+            fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + up2.error.message);
+            return;
+          }
+          if (/kategori|rasio|formula_id/i.test(String(ins.error.message || ""))) {
+            var simple = { fg_product_id: row.fg_product_id, material_product_id: row.material_product_id, qty_per_fg: row.qty_per_fg, unit: row.unit, notes: (row.kategori || "") + " import odoo" };
+            var ins2 = await sb.from("product_bom").insert(simple);
+            if (!ins2.error) { ok++; return; }
+            if (/duplicate|unique/i.test(String(ins2.error.message || ""))) {
+              var up3 = await sb.from("product_bom").update({ qty_per_fg: simple.qty_per_fg, unit: simple.unit, notes: simple.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+              if (!up3.error) { upd++; return; }
+            }
+            fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + ins2.error.message);
+            return;
+          }
+          fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + ins.error.message);
+        }
+
+        // Batch insert chunks of 50 rows
+        for (var ii = 0; ii < toInsert.length; ii += 50) {
+          var chunk = toInsert.slice(ii, ii + 50);
+          if (btn) btn.textContent = "Menyimpan " + Math.min(doneOps + chunk.length, totalOps) + " / " + totalOps + "…";
+          if (prevEl) prevEl.textContent = "Menyimpan komponen BOM ke database (" + doneOps + "/" + totalOps + ")…";
+          var bIns = await sb.from("product_bom").insert(chunk);
+          if (!bIns.error) {
+            ok += chunk.length;
+          } else {
+            await Promise.all(chunk.map(insertOrUpdateOne));
+          }
+          doneOps += chunk.length;
+        }
+
+        // Parallel update in chunks of 12
+        for (var ui = 0; ui < toUpdate.length; ui += 12) {
+          var uChunk = toUpdate.slice(ui, ui + 12);
+          if (btn) btn.textContent = "Memperbarui " + Math.min(doneOps + uChunk.length, totalOps) + " / " + totalOps + "…";
+          if (prevEl) prevEl.textContent = "Memperbarui komponen BOM existing (" + doneOps + "/" + totalOps + ")…";
+          await Promise.all(uChunk.map(async function(row) {
+            var patch = { qty_per_fg: row.qty_per_fg, unit: row.unit, kategori: row.kategori, rasio: row.rasio, notes: row.notes };
+            if (row.formula_id) patch.formula_id = row.formula_id;
+            var up = await sb.from("product_bom").update(patch).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+            if (!up.error) { upd++; return; }
+            var up2 = await sb.from("product_bom").update({ qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+            if (!up2.error) upd++;
+            else { fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + up2.error.message); }
+          }));
+          doneOps += uChunk.length;
+        }
+
+        toast("Import BOM Odoo: +" + ok + " baru · " + upd + " update" + (prodCreated ? " · +" + prodCreated + " produk baru" : "") + (fail ? " · " + fail + " gagal" : ""));
+        if (errs.length) {
+          console.warn(errs);
+          toast(errs[0], true);
+        }
+        closeBomImportModal();
+        await loadBom();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
       }
-      toast("Import BOM Odoo: +" + ok + " baru · " + upd + " update" + (prodCreated ? " · +" + prodCreated + " produk baru" : "") + (fail ? " · " + fail + " gagal" : ""));
-      if (errs.length) {
-        console.warn(errs);
-        toast(errs[0], true);
-      }
-      closeBomImportModal();
-      await loadBom();
     }
 
     function openBomEditor(fgPrefill) {
