@@ -9555,6 +9555,297 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    /* ===== GLOBAL SEARCH (CTRL+K), AUTO-DRAFT, AUTOFILL & SO TIMELINE ===== */
+    .topbar-search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 36px;
+      padding: 0 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-search-btn:hover {
+      border-color: #0d9f6e;
+      color: #047857;
+      background: #f0fdf4;
+    }
+    .topbar-search-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .topbar-search-kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.08rem 0.35rem;
+      line-height: 1.25;
+    }
+    @media (max-width: 640px) {
+      .topbar-search-txt,
+      .topbar-search-kbd {
+        display: none;
+      }
+      .topbar-search-btn {
+        width: 36px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
+    .form-draft-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    .autofill-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 0.52rem 0.75rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    .ot-line-hist-hint {
+      margin-top: 0.25rem;
+      font-size: 0.7rem;
+      color: #047857;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .ot-hist-apply-btn {
+      border: 1px solid #6ee7b7;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 0.1rem 0.42rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ot-hist-apply-btn:hover {
+      background: #d1fae5;
+    }
+    .gs-backdrop {
+      z-index: 100250 !important;
+      align-items: flex-start !important;
+      padding-top: min(10vh, 72px) !important;
+    }
+    .gs-dialog {
+      max-width: 680px !important;
+      width: 94vw !important;
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: 16px !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24) !important;
+    }
+    .gs-search-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .gs-search-head input {
+      flex: 1;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #0f172a;
+      padding: 0.2rem 0 !important;
+    }
+    .gs-results {
+      max-height: min(62vh, 480px);
+      overflow-y: auto;
+      padding: 0.55rem 0.7rem;
+      background: #f8fafc;
+    }
+    .gs-group-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      padding: 0.45rem 0.45rem 0.25rem;
+    }
+    .gs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .gs-row:hover,
+    .gs-row.active {
+      border-color: #0d9f6e;
+      background: #f0fdf4;
+    }
+    .gs-row-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .gs-row-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gs-row-sub {
+      font-size: 0.73rem;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.12rem;
+    }
+    .gs-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .gs-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+    .sotl-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .sotl-step {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      background: #ffffff;
+      border-left: 4px solid #cbd5e1;
+    }
+    .sotl-step.is-done { border-left-color: #0d9f6e; }
+    .sotl-step.is-active { border-left-color: #0284c7; background: #f8fafc; }
+    .sotl-step.is-warn { border-left-color: #d97706; background: #fffbeb; }
+    .sotl-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .sotl-step-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .sotl-step-body {
+      font-size: 0.77rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .so-num-link {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+    .so-num-link:hover {
+      color: #047857 !important;
+      text-decoration-style: solid;
+    }
+    .hpp-price-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .hpp-price-choice:hover { border-color: #0d9f6e; background: #f8fafc; }
+    .hpp-price-choice.is-selected {
+      border-color: #0d9f6e;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 2px rgba(13, 159, 110, 0.16);
+    }
+    .tpl-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      background: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+    .tpl-card:hover { border-color: #94a3b8; }
+    .tpl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin: 0.45rem 0;
+    }
+    .tpl-chip {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .tpl-chip.bb { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .tpl-chip.bk { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+    tr.bom-line-unmatched { background: #fffbeb; }
+    tr.bom-line-unmatched .bom-line-mat { border-color: #f59e0b !important; }
     </style>
 </head>
 <body>
@@ -9711,6 +10002,13 @@
         </div>
       </div>
       <div class="topbar-right">
+        <button type="button" id="btnGlobalSearch" class="topbar-search-btn" onclick="openGlobalSearch()" title="Cari Cepat SO, DO, OT, Produk, HPP (Ctrl+K)" aria-label="Pencarian Global">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="topbar-search-txt">Cari Cepat</span>
+          <span class="topbar-search-kbd">Ctrl+K</span>
+        </button>
         <div class="notif-wrap" style="position:relative">
           <button type="button" class="notif-bell-btn" id="btnNotif" onclick="toggleNotifPanel()" title="Pusat Antrian" aria-label="Pusat Antrian" aria-expanded="false" aria-controls="notifPanel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -11846,6 +12144,7 @@
               <p>Daftar FG → formula BOM (bahan baku & kemas). Satu FG bisa banyak formula. Klik FG untuk membuka form seperti kalkulasi PO.</p>
             </div>
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button class="btn btn-ghost" type="button" onclick="openPresetTemplateModal('bom')" title="Pakai template paket kemas / bundling atau simpan BOM jadi template">Template Paket</button>
               <button class="btn btn-ghost" type="button" onclick="openBomImportModal()">Import Excel Odoo</button>
               <button class="btn btn-primary" type="button" onclick="openBomEditor()">+ BOM</button>
             </div>
@@ -12200,10 +12499,13 @@
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn btn-ghost btn-sm" onclick="hppNewSimulation(false)">+ Simulasi Baru</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openPresetTemplateModal('hpp')" title="Pilih template paket kemas / bundling atau simpan simulasi ini jadi template">Template Paket</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="hppLoadSampleTemplate()">Muat Contoh (Blister)</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="hppOpenBomPicker()">Tarik dari BOM Existing</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="hppExportCurrentExcel()">Export Excel</button>
               <a id="hppTopWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="return sendHppCurrentWaImage(event, this)" style="display:inline-flex;align-items:center;gap:0.38rem;border-color:#22c55e;background:#f0fdf4;color:#15803d;font-weight:700;text-decoration:none" title="Buat gambar perhitungan HPP &amp; kirim ke WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/><path fill="#ffffff" d="M17.47 15.93c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.1.1-1.78-.11-.41-.13-.94-.31-1.61-.6-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92s.73-2.07.98-2.35c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.4-.07.63.48.23.56.79 1.94.86 2.08.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.45.12.61-.07.17-.19.7-.82.89-1.1.19-.28.37-.23.63-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.16 1.33z"/></svg><span>Kirim WA</span></a>
+              <button type="button" class="btn btn-ghost btn-sm" id="hppToOtBtn" onclick="hppSendToOrderTrading()" style="border-color:#0d9f6e;color:#047857;font-weight:700" title="Pilih harga jual lalu buka Order Trading terisi otomatis dari HPP ini">➔ Buat OT dari HPP</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="hppToBomBtn" onclick="hppCopyToMasterBom()" style="border-color:#0284c7;color:#0369a1;font-weight:700" title="Salin produk, rasio bahan baku & bahan kemas ke Master BOM PPIC">➔ Salin ke BOM</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="hppSaveToArchive(false)">Simpan ke Arsip</button>
             </div>
           </div>
@@ -13569,6 +13871,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head"><h2 id="poModalTitle">PO baru</h2></div>
       <div class="sheet-body">
+        <div id="poDraftBanner"></div>
         <input type="hidden" id="poEditId" />
         <input type="hidden" id="poSupplier" value="" />
         <div class="field"><label>Sales Order (wajib)</label>
@@ -13617,9 +13920,16 @@
   <div id="bomModal" class="modal-bg">
     <div class="modal modal-sheet" style="max-width:720px">
       <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <h2 id="bomFormTitle">BOM produk</h2>
-        <p id="bomFormSub" style="font-size:0.8rem;color:var(--text-muted);margin:0.2rem 0 0">Formula · bahan baku · bahan kemas</p>
+      <div class="sheet-head" style="align-items:center;flex-wrap:wrap;gap:0.5rem">
+        <div>
+          <h2 id="bomFormTitle">BOM produk</h2>
+          <p id="bomFormSub" style="font-size:0.8rem;color:var(--text-muted);margin:0.2rem 0 0">Formula · bahan baku · bahan kemas</p>
+        </div>
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openPresetTemplateModal('bom')" title="Muat komponen dari Template Paket Kemas / Bundling">📋 Pakai Template</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openSaveBomAsTemplate()" title="Simpan formula ini menjadi Template Paket pakai ulang">💾 Simpan Template</button>
+          <button type="button" class="ot-close-x" onclick="closeBomModal()" aria-label="Tutup">&times;</button>
+        </div>
       </div>
       <div class="sheet-body">
         <input type="hidden" id="bomFormulaId" />
@@ -14137,6 +14447,8 @@
         </div>
       </div>
       <div class="sheet-body">
+        <div id="otDraftBanner"></div>
+        <div id="otAutofillBar"></div>
         <input type="hidden" id="otEditId" />
         <div class="odoo-statusbar-bar" id="otStatusBox" style="display:none">
           <div class="odoo-statusbar-actions" id="otActionBtns"></div>
@@ -14306,6 +14618,7 @@
         </div>
       </div>
       <div class="sheet-body">
+        <div id="ordDraftBanner"></div>
         <input type="hidden" id="ordEditId" />
         <div class="odoo-form-grid">
           <div>
@@ -16465,19 +16778,26 @@
             const n = (o.order_lines || []).length;
             const sp = o.salesperson || o.sales_person || o.created_by || o.owner || "";
             return '<tr data-oid="' + encodeURIComponent(o.order_id) + '">' +
-              '<td><span class="odoo-num">' + esc(o.no_so || o.order_id) + '</span></td>' +
+              '<td><span class="odoo-num so-num-link" data-sotl-link="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Klik No. SO untuk Timeline End-to-End 1 Layar">' + esc(o.no_so || o.order_id) + '</span></td>' +
               '<td>' + odooFmtDate(o.order_date || o.created_at) + '</td>' +
               '<td>' + esc(o.customer_name || "—") + '</td>' +
               '<td>' + odooPersonHtml(sp) + '</td>' +
               '<td style="text-align:right"><strong>' + formatNum(lineQty(o)) + '</strong>' +
                 (n ? '<div style="font-size:0.68rem;color:#94a3b8">' + formatNum(n) + ' line</div>' : '') + '</td>' +
               '<td>' + odooSoStatusPill(soEffectiveStatus(o)) + (o._pending_korlap_done ? '<div style="font-size:0.64rem;color:#b45309;margin-top:0.15rem">Tunggu FG Korlap</div>' : '') + '</td>' +
-              '<td><button type="button" class="btn btn-ghost btn-sm" data-edit="' + encodeURIComponent(o.order_id) + '">Edit</button></td></tr>';
+              '<td><div style="display:flex;gap:0.35rem;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Lihat alur lengkap SO dalam 1 layar">Alur</button><button type="button" class="btn btn-ghost btn-sm" data-edit="' + encodeURIComponent(o.order_id) + '">Edit</button></div></td></tr>';
           }).join("");
           body.querySelectorAll("[data-oid]").forEach(tr => {
             tr.onclick = function(e) {
-              if (e.target.closest("[data-edit]")) return;
+              if (e.target.closest("[data-edit]") || e.target.closest("[data-sotl]") || e.target.closest("[data-sotl-link]")) return;
               openOrderModal(decodeURIComponent(tr.getAttribute("data-oid")));
+            };
+          });
+          body.querySelectorAll("[data-sotl], [data-sotl-link]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              var oid = btn.getAttribute("data-sotl") || btn.getAttribute("data-sotl-link");
+              openSoTimelineModal(decodeURIComponent(oid), btn.getAttribute("data-noso") || "");
             };
           });
           body.querySelectorAll("[data-edit]").forEach(btn => {
@@ -16494,15 +16814,23 @@
         } else {
           cards.innerHTML = list.map(o => {
             return '<div class="m-card" data-oid="' + encodeURIComponent(o.order_id) + '">' +
-              '<div class="m-title">' + esc(o.no_so) + '</div>' +
+              '<div class="m-title so-num-link" data-sotl-link="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '">' + esc(o.no_so) + '</div>' +
               '<div class="m-sub">' + esc(o.customer_name || "—") + ' · ' + esc(o.order_date || "") + '</div>' +
               '<div class="m-row">' + (typeof statusPill === "function" ? statusPill(soEffectiveStatus(o)) : odooSoStatusPill(soEffectiveStatus(o))) +
               '<span>' + formatNum((o.order_lines||[]).length) + ' produk</span>' +
               '<span>Qty <strong>' + formatNum(lineQty(o)) + '</strong></span></div>' +
-              '<div class="m-actions"><button type="button" class="btn btn-primary" data-edit="' + encodeURIComponent(o.order_id) + '">Edit / detail</button></div></div>';
+              '<div class="m-actions" style="display:flex;gap:0.4rem"><button type="button" class="btn btn-ghost" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '">Alur SO</button><button type="button" class="btn btn-primary" data-edit="' + encodeURIComponent(o.order_id) + '">Edit / detail</button></div></div>';
           }).join("");
+          cards.querySelectorAll("[data-sotl], [data-sotl-link]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              var oid = btn.getAttribute("data-sotl") || btn.getAttribute("data-sotl-link");
+              openSoTimelineModal(decodeURIComponent(oid), btn.getAttribute("data-noso") || "");
+            };
+          });
           cards.querySelectorAll("[data-oid], [data-edit]").forEach(el => {
             el.onclick = function(e) {
+              if (e.target.closest("[data-sotl]")) return;
               e.stopPropagation();
               const id = el.getAttribute("data-edit") || el.getAttribute("data-oid");
               openOrderModal(decodeURIComponent(id));
@@ -16547,7 +16875,11 @@
         '<td><input class="ol-sub" type="text" readonly tabindex="-1" style="background:#f8fafc;color:#334155" value="" /></td>' +
         '<td><button type="button" class="ol-del" title="Hapus">×</button></td>';
       box.appendChild(row);
-      row.querySelector(".ol-del").onclick = function() { row.remove(); refreshOrdTotalQty(); };
+      row.querySelector(".ol-del").onclick = function() {
+        row.remove();
+        refreshOrdTotalQty();
+        try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ord"); } catch (eD) {}
+      };
       const qtyEl = row.querySelector(".ol-qty");
       if (qtyEl) {
         bindThousandInput(qtyEl, true);
@@ -16571,6 +16903,8 @@
             if (p && p.unit && u && !u.dataset.touched) { if (u.tagName === 'SELECT') ensureUnitSelectValue(u, p.unit); else u.value = p.unit; }
             if (p && d && !d.value) d.value = p.name || "";
             if (prodInp) prodInp.value = id + (p && p.name ? " — " + p.name : "");
+            try { if (typeof shiAutofillOrderLineHarga === "function") shiAutofillOrderLineHarga(row, id); } catch (eAf) {}
+            try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ord"); } catch (eDr) {}
           }
         });
       }
@@ -16645,6 +16979,10 @@
       try { mountAllSearchCombos(); } catch (e) {}
       document.body.classList.add("modal-open");
       try { bindAllThousandInputs(); } catch (e) {}
+      try {
+        if ($("ordDraftBanner")) $("ordDraftBanner").innerHTML = "";
+        if (!orderId && typeof shiDraftCheckPrompt === "function") shiDraftCheckPrompt("ord");
+      } catch (eDr) {}
     }
     function closeOrderModal() {
       $("orderModal").classList.remove("show");
@@ -16671,6 +17009,7 @@
       });
       if (!lines.length) return toast("Minimal 1 baris produk dengan qty > 0", true);
 
+      const wasNewOrd = !$("ordEditId").value;
       let order_id = $("ordEditId").value;
       const payload = {
         no_so, customer_name, order_date, status, notes,
@@ -16713,6 +17052,7 @@
       }
       if (ins.error) return toast("SO tersimpan, baris gagal: " + ins.error.message, true);
 
+      if (wasNewOrd) { try { if (typeof shiDraftClear === "function") shiDraftClear("ord"); } catch (eDc) {} }
       toast("SO disimpan");
       closeOrderModal();
       await loadOrdersPage();
@@ -23235,6 +23575,7 @@ function fillOperatorList(selectedEmail) {
       }
       tr.remove();
       syncShipLinesTotals();
+      try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ship"); } catch (eDs) {}
     }
 
     function addShipReqLine(line) {
@@ -23442,6 +23783,14 @@ function fillOperatorList(selectedEmail) {
       }
       document.body.classList.add("modal-open");
       syncShipLinesTotals();
+      try {
+        if ($("shipDraftBanner")) $("shipDraftBanner").innerHTML = "";
+        if ($("shipAutofillBar")) $("shipAutofillBar").innerHTML = "";
+        if (!editShipId && !firstPid && !wantSo && !customer && typeof shiDraftCheckPrompt === "function") {
+          shiDraftCheckPrompt("ship");
+        }
+        if (typeof shiCheckShipAutofill === "function") shiCheckShipAutofill();
+      } catch (eShA) {}
     }
     function closeShipRequestModal() {
       var m = $("shipRequestModal");
@@ -23548,6 +23897,8 @@ function fillOperatorList(selectedEmail) {
       var opt = sel.options[sel.selectedIndex];
       if ($("shipReqCustomer") && opt.dataset.customer) $("shipReqCustomer").value = opt.dataset.customer;
       if ($("shipReqSo") && opt.dataset.noso) $("shipReqSo").value = opt.dataset.noso;
+      try { if (typeof shiCheckShipAutofill === "function") shiCheckShipAutofill(); } catch (eShC) {}
+      try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ship"); } catch (eDrS) {}
     }
     async function saveShipRequest(opts) {
       opts = opts || {};
@@ -23664,6 +24015,7 @@ function fillOperatorList(selectedEmail) {
       var sisaMsg = (collected.sisaList && collected.sisaList.length)
         ? (" · Sisa ke gudang: " + collected.sisaList.map(function(s) { return s.product_id + " " + formatNum(s.sisa) + " " + s.unit; }).join(", "))
         : "";
+      if (!editShipId) { try { if (typeof shiDraftClear === "function") shiDraftClear("ship"); } catch (eDc) {} }
       toast("Instruksi kirim " + ship_id + " dikirim ke Gudang" + sisaMsg);
       window.__shipEditRawNotes = "";
       closeShipRequestModal();
@@ -26585,13 +26937,15 @@ function fillOperatorList(selectedEmail) {
     function bomLineRowHtml(line, idx, kind) {
       line = line || {};
       var pid = line.material_product_id || "";
-      var nm = bomFgName(pid);
+      var nm = pid ? bomFgName(pid) : "";
       var rasio = line.rasio != null ? line.rasio : (kind === "baku" ? 100 : 1);
       var unit = line.unit || (kind === "baku" ? (($("bomUnitBb") && $("bomUnitBb").value) || "gr") : "pcs");
-      return '<tr class="bom-form-line" data-kind="' + kind + '">' +
+      var displayTxt = pid ? (pid + (nm ? " — " + nm : "")) : (line._display_name || "");
+      var unmatchedCls = (!pid && line._display_name) ? " bom-line-unmatched" : "";
+      return '<tr class="bom-form-line' + unmatchedCls + '" data-kind="' + kind + '">' +
         "<td>" + (idx + 1) + "</td>" +
         '<td style="min-width:180px;overflow:visible"><div class="search-combo" style="min-width:180px">' +
-          '<input class="bom-line-mat search-combo-input" type="text" value="' + esc(pid + (nm ? " — " + nm : "")) + '" placeholder="Cari kode / nama bahan…" autocomplete="off" style="width:100%" />' +
+          '<input class="bom-line-mat search-combo-input" type="text" value="' + esc(displayTxt) + '" placeholder="Cari kode / nama bahan…" autocomplete="off" style="width:100%" />' +
           '</div><input type="hidden" class="bom-line-pid" value="' + esc(pid) + '" /></td>' +
         '<td><input class="bom-line-rasio num-input" inputmode="decimal" value="' + esc(String(rasio)) + '" style="width:5rem;border:1px solid var(--border);border-radius:8px;padding:0.35rem;font-family:inherit" oninput="bomRecalcNeeds()" /></td>' +
         '<td class="bom-line-need" style="font-variant-numeric:tabular-nums">—</td>' +
@@ -26627,6 +26981,8 @@ function fillOperatorList(selectedEmail) {
             if (inp) {
               inp.dataset.scId = id || "";
               inp.value = label || id || "";
+              var rowTr = inp.closest("tr");
+              if (rowTr && id) rowTr.classList.remove("bom-line-unmatched");
             }
             // auto isi satuan dari master produk jika kosong
             try {
@@ -32813,6 +33169,7 @@ function fillOperatorList(selectedEmail) {
         if (del) del.onclick = function() {
           if (isLocked) return toast("Baris sudah diproses Gudang/QC. Klik 'Koreksi / Rollback' dulu jika ingin hapus atau ganti kode barang.", true);
           card.remove();
+          try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("po"); } catch (eDp) {}
         };
         if (!isLocked) bindPoProductCombo(card);
         const unitInp = card.querySelector(".pol-unit");
@@ -33580,6 +33937,10 @@ function fillOperatorList(selectedEmail) {
       $("poModal").classList.add("show");
       document.body.classList.add("modal-open");
       try { mountAllSearchCombos(); } catch (e) {}
+      try {
+        if ($("poDraftBanner")) $("poDraftBanner").innerHTML = "";
+        if (!poId && typeof shiDraftCheckPrompt === "function") shiDraftCheckPrompt("po");
+      } catch (eDp) {}
     }
     function closePoModal() {
       $("poModal").classList.remove("show");
@@ -33717,6 +34078,7 @@ function fillOperatorList(selectedEmail) {
           if (eIns2) return toast(eIns2.message, true);
         }
       }
+      if (isNew) { try { if (typeof shiDraftClear === "function") shiDraftClear("po"); } catch (eDc) {} }
       toast(isNew ? "PO dibuat" : "PO diperbarui");
       // Tandai PR terkait sudah dilayani (jangan tampil Buat PO lagi)
       try {
@@ -42121,7 +42483,7 @@ var id = await newPickId();
         var refParts = [];
         if (r.so_trading_no) refParts.push('<span style="color:#0f766e;font-weight:600">SO Trd: ' + esc(r.so_trading_no) + '</span>');
         if (poRef) refParts.push('<span style="color:#475569">PO: ' + esc(poRef) + '</span>');
-        if (r.no_so) refParts.push('<span style="color:#047857;font-weight:600">Odoo: ' + esc(r.no_so) + '</span>');
+        if (r.no_so) refParts.push('<span class="so-num-link ot-sotl-link" data-ot-sotl="' + esc(r.no_so) + '" style="color:#047857;font-weight:700" title="Klik untuk melihat Timeline SO End-to-End 1 Layar">Odoo: ' + esc(r.no_so) + '</span>');
         var person = r.created_by || r.salesperson || "";
         var turn = otTurnInfo(r);
         var revNote = otEffectiveStatus(r) === "revisi_marketing" ? otExtractRevisionNote(r) : "";
@@ -42147,9 +42509,16 @@ var id = await newPickId();
       });
       html += '</tbody></table>';
       box.innerHTML = html;
+      box.querySelectorAll(".ot-sotl-link").forEach(function(el) {
+        el.onclick = function(e) {
+          e.stopPropagation();
+          var noSo = el.getAttribute("data-ot-sotl") || "";
+          if (noSo) openSoTimelineModal("", noSo);
+        };
+      });
       box.querySelectorAll("tr[data-otid]").forEach(function(tr) {
         tr.onclick = function(e) {
-          if (e.target && e.target.closest && e.target.closest("button")) return;
+          if (e.target && e.target.closest && (e.target.closest("button") || e.target.closest(".ot-sotl-link"))) return;
           openOtModal(tr.getAttribute("data-otid"));
         };
       });
@@ -42405,11 +42774,14 @@ async function otCreateCustomer(name) {
             inp.value = d.input || label || id;
           }
           otUpdateLineProdName(wrap, id);
+          try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(wrap, id); } catch (eH) {}
+          try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ot"); } catch (eDr) {}
         }
       });
       input.addEventListener("change", function() {
         var pid = resolveProductId(input.value) || input.dataset.scId || "";
         otUpdateLineProdName(wrap, pid);
+        try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(wrap, pid); } catch (eH2) {}
       });
     }
     function otBindCustomerInput() {
@@ -42422,8 +42794,18 @@ async function otCreateCustomer(name) {
       }, {
         valueMode: "label",
         allowFree: true,
-        onCreate: function(raw) { return otCreateCustomer(raw); }
+        onCreate: function(raw) { return otCreateCustomer(raw); },
+        onPick: function(id, label, inp) {
+          try { if (typeof shiCheckOtCustomerAutofill === "function") shiCheckOtCustomerAutofill(label || (inp && inp.value) || ""); } catch (eAc) {}
+          try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ot"); } catch (eDr) {}
+        }
       });
+      if (!input.dataset.shiAutofillBound) {
+        input.dataset.shiAutofillBound = "1";
+        input.addEventListener("change", function() {
+          try { if (typeof shiCheckOtCustomerAutofill === "function") shiCheckOtCustomerAutofill(input.value || ""); } catch (eAc2) {}
+        });
+      }
     }
 
 function otProductDisplay(productId) {
@@ -42531,7 +42913,7 @@ function otProductDisplay(productId) {
       const hppVal = (line && line.hpp != null) ? formatInputNum(line.hpp, true) : "";
       wrap.innerHTML =
         "<td><span class='ot-line-num'>" + n + "</span></td>" +
-        "<td><input class='ot-prod search-combo' data-combo='product' placeholder='Kode / nama produk...' value='" + prodVal + "' autocomplete='off' /></td>" +
+        "<td><input class='ot-prod search-combo' data-combo='product' placeholder='Kode / nama produk...' value='" + prodVal + "' autocomplete='off' /><div class='ot-line-hist-hint' style='display:none'></div></td>" +
         "<td><input class='ot-qty input-thousand' inputmode='decimal' placeholder='0' value='" + qtyVal + "' /></td>" +
         (showPrice
           ? ("<td><input class='ot-harga input-thousand' inputmode='decimal' placeholder='0' value='" + hargaVal + "' /></td>" +
@@ -42544,6 +42926,7 @@ function otProductDisplay(productId) {
         wrap.remove();
         otRenumberLines();
         otUpdateTotalsFooter();
+        try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ot"); } catch (eDr) {}
       };
       try {
         bindAllThousandInputs();
@@ -42813,6 +43196,13 @@ function closeOtModal() {
           otBindLineProduct(inp, wrap);
         });
       } catch (e2) {}
+      try {
+        if ($("otDraftBanner")) $("otDraftBanner").innerHTML = "";
+        if ($("otAutofillBar")) $("otAutofillBar").innerHTML = "";
+        if (!otId && !window.__hppOpeningOtFromSim && typeof shiDraftCheckPrompt === "function") {
+          shiDraftCheckPrompt("ot");
+        }
+      } catch (eDr) {}
     }
 
     
@@ -43384,6 +43774,7 @@ function closeOtModal() {
         return { ot_id: otId, product_id: l.product_id, qty: l.qty, harga: l.harga, hpp: l.hpp, unit: l.unit };
       });
       if ($("otEditId")) $("otEditId").value = otId;
+      if (isNew) { try { if (typeof shiDraftClear === "function") shiDraftClear("ot"); } catch (eDc) {} }
       if (keepOpen) {
         await loadOrderTrading();
         return otId;
@@ -52292,6 +52683,13 @@ function closeOtModal() {
           " · Jual Min (" + _hppFmtDec(c.pctMin, 0) + "%): <strong>" + _hppRp(minRound) + "</strong>" +
           " · Jual Max (" + _hppFmtDec(c.pctMax, 0) + "%): <strong>" + _hppRp(maxRound) + "</strong>";
       }
+      var rHpp = currentRole();
+      if ($("hppToOtBtn")) {
+        $("hppToOtBtn").style.display = (rHpp === "admin" || rHpp === "marketing") ? "" : "none";
+      }
+      if ($("hppToBomBtn")) {
+        $("hppToBomBtn").style.display = (rHpp === "admin" || rHpp === "ppic") ? "" : "none";
+      }
     }
 
     function hppNewSimulation(keepSilent) {
@@ -52631,6 +53029,8 @@ function closeOtModal() {
           '<td style="white-space:nowrap">' +
             '<button type="button" class="btn btn-primary btn-sm" onclick="hppOpenArchived(\'' + esc(item.id) + '\', false)">Buka</button> ' +
             '<button type="button" class="btn btn-ghost btn-sm" onclick="hppOpenArchived(\'' + esc(item.id) + '\', true)">Duplikat</button> ' +
+            ((currentRole() === "admin" || currentRole() === "marketing") ? '<button type="button" class="btn btn-ghost btn-sm" style="border-color:#0d9f6e;color:#047857;font-weight:700" onclick="hppSendToOrderTrading(\'' + esc(item.id) + '\')" title="Pilih harga jual & buat Order Trading dari simulasi ini">➔ Buat OT</button> ' : '') +
+            ((currentRole() === "admin" || currentRole() === "ppic") ? '<button type="button" class="btn btn-ghost btn-sm" style="border-color:#0284c7;color:#0369a1;font-weight:700" onclick="hppCopyToMasterBom(\'' + esc(item.id) + '\')" title="Salin formula & bahan kemas ke Master BOM PPIC">➔ Salin BOM</button> ' : '') +
             '<a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="return sendHppArchiveWaImage(event, this, \'' + esc(item.id) + '\')" style="display:inline-flex;align-items:center;gap:0.32rem;border-color:#22c55e;background:#f0fdf4;color:#15803d;font-weight:700;text-decoration:none" title="Kirim gambar simulasi HPP ke WhatsApp">' + WA_ICON_SVG + '<span>Kirim WA</span></a> ' +
             '<button type="button" class="btn btn-ghost btn-sm" onclick="hppExportArchivedExcel(\'' + esc(item.id) + '\')">Excel</button> ' +
             '<button type="button" class="btn btn-ghost btn-sm" style="color:#b91c1c" onclick="hppDeleteArchived(\'' + esc(item.id) + '\')">Hapus</button>' +
@@ -53242,6 +53642,2247 @@ function closeOtModal() {
       return _hppTriggerWaImage(ev, el, found);
     }
 
+    // ===== FITUR PRODUKTIVITAS: DRAFT OTOMATIS, AUTOFILL RIWAYAT, CTRL+K GLOBAL SEARCH, TIMELINE SO 1-LAYAR, HPP -> OT =====
+
+    // --- 1. DRAFT OTOMATIS DI FORM BESAR ---
+    var _shiDraftTimers = {};
+    var _shiDraftRestoring = false;
+    var SHI_DRAFT_CFG = {
+      ot: {
+        modalId: "otModal",
+        editId: "otEditId",
+        bannerId: "otDraftBanner",
+        label: "Order Trading",
+        collect: function() {
+          var lines = [];
+          document.querySelectorAll("#otLines .ot-line").forEach(function(w) {
+            var prodInp = w.querySelector(".ot-prod");
+            var pid = (prodInp && (prodInp.dataset.scId || resolveProductId(prodInp.value))) || "";
+            var rawProd = (prodInp && prodInp.value) || "";
+            var qty = parseInputNum(w.querySelector(".ot-qty") && w.querySelector(".ot-qty").value);
+            var harga = parseInputNum(w.querySelector(".ot-harga") && w.querySelector(".ot-harga").value);
+            var hpp = parseInputNum(w.querySelector(".ot-hpp") && w.querySelector(".ot-hpp").value);
+            if (pid || rawProd || qty > 0 || harga > 0 || hpp > 0) {
+              lines.push({ product_id: pid, rawProd: rawProd, qty: qty || "", harga: harga || "", hpp: hpp || "" });
+            }
+          });
+          var data = {
+            customer: ($("otCustomer") && $("otCustomer").value || "").trim(),
+            note: ($("otNote") && $("otNote").value || "").trim(),
+            dpNote: ($("otDpNote") && $("otDpNote").value || "").trim(),
+            soTradingNo: ($("otSoTradingNo") && $("otSoTradingNo").value || "").trim(),
+            poTradingNo: ($("otPoTradingNo") && $("otPoTradingNo").value || "").trim(),
+            noSo: ($("otNoSo") && $("otNoSo").value || "").trim(),
+            lines: lines
+          };
+          var hasAny = !!(data.customer || data.note || data.dpNote || data.soTradingNo || data.poTradingNo || data.noSo || lines.length);
+          return hasAny ? data : null;
+        },
+        restore: async function(d) {
+          if (!d) return;
+          if ($("otCustomer")) $("otCustomer").value = d.customer || "";
+          if ($("otNote")) $("otNote").value = d.note || "";
+          if ($("otDpNote")) $("otDpNote").value = d.dpNote || "";
+          if ($("otSoTradingNo")) $("otSoTradingNo").value = d.soTradingNo || "";
+          if ($("otPoTradingNo")) $("otPoTradingNo").value = d.poTradingNo || "";
+          if ($("otNoSo")) $("otNoSo").value = d.noSo || "";
+          if ($("otLines")) $("otLines").innerHTML = "";
+          if (Array.isArray(d.lines) && d.lines.length) {
+            d.lines.forEach(function(l) {
+              otAddLine({ product_id: l.product_id || "", qty: l.qty !== "" ? l.qty : null, harga: l.harga !== "" ? l.harga : null, hpp: l.hpp !== "" ? l.hpp : null });
+              var lastRow = document.querySelector("#otLines .ot-line:last-child");
+              if (lastRow && !l.product_id && l.rawProd) {
+                var inp = lastRow.querySelector(".ot-prod");
+                if (inp) inp.value = l.rawProd;
+              }
+            });
+          } else {
+            otAddLine();
+          }
+          try { otUpdateTotalsFooter(); bindAllThousandInputs(); } catch (e) {}
+          if (d.customer) try { shiCheckOtCustomerAutofill(d.customer); } catch (eA) {}
+        }
+      },
+      ord: {
+        modalId: "orderModal",
+        editId: "ordEditId",
+        bannerId: "ordDraftBanner",
+        label: "Sales Order",
+        collect: function() {
+          var lines = [];
+          document.querySelectorAll("#ordLines .ord-line").forEach(function(row) {
+            var prodInp = row.querySelector(".ol-product");
+            var pid = resolveProductId(prodInp ? prodInp.value : "") || "";
+            var rawProd = (prodInp && prodInp.value) || "";
+            var desc = (row.querySelector(".ol-desc") && row.querySelector(".ol-desc").value) || "";
+            var qty = parseInputNum(row.querySelector(".ol-qty") && row.querySelector(".ol-qty").value);
+            var unit = (row.querySelector(".ol-unit") && row.querySelector(".ol-unit").value) || "pcs";
+            var harga = parseInputNum(row.querySelector(".ol-harga") && row.querySelector(".ol-harga").value);
+            if (pid || rawProd || qty > 0 || harga > 0) {
+              lines.push({ product_id: pid, rawProd: rawProd, notes: desc, qty: qty || "", unit: unit, harga: harga || "" });
+            }
+          });
+          var data = {
+            no_so: ($("ordNoSo") && $("ordNoSo").value || "").trim(),
+            customer: ($("ordCustomer") && $("ordCustomer").value || "").trim(),
+            order_date: ($("ordDate") && $("ordDate").value) || "",
+            status: ($("ordStatus") && $("ordStatus").value) || "confirmed",
+            notes: ($("ordNotes") && $("ordNotes").value || "").trim(),
+            lines: lines
+          };
+          var hasAny = !!(data.no_so || data.customer || data.notes || lines.length);
+          return hasAny ? data : null;
+        },
+        restore: async function(d) {
+          if (!d) return;
+          if ($("ordNoSo")) $("ordNoSo").value = d.no_so || "";
+          if ($("ordCustomer")) $("ordCustomer").value = d.customer || "";
+          if ($("ordDate") && d.order_date) $("ordDate").value = d.order_date;
+          if ($("ordStatus") && d.status) $("ordStatus").value = d.status;
+          if ($("ordNotes")) $("ordNotes").value = d.notes || "";
+          if ($("ordLines")) $("ordLines").innerHTML = "";
+          if (Array.isArray(d.lines) && d.lines.length) {
+            d.lines.forEach(function(l) {
+              addOrderLineRow({ product_id: l.product_id || "", notes: l.notes || "", qty: l.qty !== "" ? l.qty : null, unit: l.unit || "pcs", harga: l.harga !== "" ? l.harga : null });
+              var lastRow = document.querySelector("#ordLines .ord-line:last-child");
+              if (lastRow && !l.product_id && l.rawProd) {
+                var inp = lastRow.querySelector(".ol-product");
+                if (inp) inp.value = l.rawProd;
+              }
+            });
+          } else {
+            addOrderLineRow();
+          }
+          try { refreshOrdTotalQty(); mountAllSearchCombos(); bindAllThousandInputs(); } catch (e) {}
+        }
+      },
+      po: {
+        modalId: "poModal",
+        editId: "poEditId",
+        bannerId: "poDraftBanner",
+        label: "Purchase Order",
+        collect: function() {
+          var soInp = $("poSoSelect");
+          var soId = (soInp && soInp.dataset && soInp.dataset.scId) || "";
+          var soVal = (soInp && soInp.value || "").trim();
+          var lines = [];
+          document.querySelectorAll("#poLines .po-line").forEach(function(el) {
+            var pidInp = el.querySelector(".pol-pid");
+            var pid = resolveProductId(pidInp ? pidInp.value : "") || (pidInp && pidInp.value || "").trim();
+            var qty = parseInputNum(el.querySelector(".pol-qty") && el.querySelector(".pol-qty").value);
+            var unit = (el.querySelector(".pol-unit") && el.querySelector(".pol-unit").value) || "pcs";
+            var fg = (el.querySelector(".pol-fg") && el.querySelector(".pol-fg").value) || "";
+            var kat = (el.querySelector(".pol-kat") && el.querySelector(".pol-kat").value) || "baku";
+            var ven = (el.querySelector(".pol-vendor") && el.querySelector(".pol-vendor").value || "").trim();
+            var eta = (el.querySelector(".pol-eta") && el.querySelector(".pol-eta").value) || "";
+            if (pid || qty > 0 || ven) {
+              lines.push({ product_id: pid, qty: qty || "", unit: unit, for_product_id: fg, kategori: kat, vendor_name: ven, eta_date: eta });
+            }
+          });
+          var data = {
+            so_id: soId,
+            so_val: soVal,
+            odoo_no: ($("poOdooNo") && $("poOdooNo").value || "").trim(),
+            po_date: ($("poDate") && $("poDate").value) || "",
+            status: ($("poStatus") && $("poStatus").value) || "draft",
+            notes: ($("poNotes") && $("poNotes").value || "").trim(),
+            lines: lines
+          };
+          var hasAny = !!(data.so_id || data.so_val || data.odoo_no || data.notes || lines.length);
+          return hasAny ? data : null;
+        },
+        restore: async function(d) {
+          if (!d) return;
+          if ($("poOdooNo")) $("poOdooNo").value = d.odoo_no || "";
+          if ($("poDate") && d.po_date) $("poDate").value = d.po_date;
+          if ($("poStatus") && d.status) $("poStatus").value = d.status;
+          if ($("poNotes")) $("poNotes").value = d.notes || "";
+          if ($("poSoSelect")) {
+            if (d.so_id) {
+              $("poSoSelect").dataset.scId = d.so_id;
+              $("poSoSelect").value = d.so_val || d.so_id;
+              try { await onPoSoChange(); } catch (eS) {}
+            } else if (d.so_val) {
+              $("poSoSelect").value = d.so_val;
+            }
+          }
+          if ($("poLines")) $("poLines").innerHTML = "";
+          if (Array.isArray(d.lines) && d.lines.length) {
+            d.lines.forEach(function(l) { addPoLine(l); });
+          }
+          try { mountAllSearchCombos(); } catch (eM) {}
+        }
+      },
+      ship: {
+        modalId: "shipRequestModal",
+        editId: "shipReqId",
+        bannerId: "shipDraftBanner",
+        label: "Instruksi Kirim",
+        collect: function() {
+          var lines = [];
+          document.querySelectorAll("#shipReqLines tr.ship-line").forEach(function(tr) {
+            var pidInp = tr.querySelector(".sl-pid");
+            var pid = ((pidInp && (pidInp.dataset.scId || resolveProductId(pidInp.value))) || "").trim();
+            var no = (tr.querySelector(".sl-bet-no") && tr.querySelector(".sl-bet-no").value || "").trim();
+            var qty = parseInputNum(tr.querySelector(".sl-bet-qty") && tr.querySelector(".sl-bet-qty").value);
+            var unit = (tr.querySelector(".sl-unit") && tr.querySelector(".sl-unit").value) || "pcs";
+            if (pid || no || qty > 0) {
+              lines.push({ product_id: pid, no_bets: no, qty: qty || "", unit: unit });
+            }
+          });
+          var data = {
+            request_date: ($("shipReqDate") && $("shipReqDate").value) || "",
+            no_so: ($("shipReqSo") && $("shipReqSo").value || "").trim(),
+            customer: ($("shipReqCustomer") && $("shipReqCustomer").value || "").trim(),
+            notes: ($("shipReqNotes") && $("shipReqNotes").value || "").trim(),
+            order_id: ($("shipReqSoSelect") && $("shipReqSoSelect").value) || "",
+            lines: lines
+          };
+          var hasAny = !!(data.no_so || data.customer || data.notes || lines.length);
+          return hasAny ? data : null;
+        },
+        restore: async function(d) {
+          if (!d) return;
+          if ($("shipReqDate") && d.request_date) $("shipReqDate").value = d.request_date;
+          if ($("shipReqSo")) $("shipReqSo").value = d.no_so || "";
+          if ($("shipReqCustomer")) $("shipReqCustomer").value = d.customer || "";
+          if ($("shipReqNotes")) $("shipReqNotes").value = d.notes || "";
+          if ($("shipReqLines")) $("shipReqLines").innerHTML = "";
+          if (Array.isArray(d.lines) && d.lines.length) {
+            d.lines.forEach(function(l) { addShipReqLine(l); });
+          } else {
+            addShipReqLine(null);
+          }
+          if ($("shipReqSoSelect") && d.order_id) {
+            $("shipReqSoSelect").value = d.order_id;
+          }
+          syncShipLinesTotals();
+          try { shiCheckShipAutofill(); } catch (eA) {}
+        }
+      }
+    };
+
+    function _shiDraftKey(formKey) {
+      var u = (currentUser && currentUser.email) ? String(currentUser.email).toLowerCase() : "anon";
+      return "shi_form_draft_v1:" + u + ":" + formKey;
+    }
+
+    function shiDraftClear(formKey) {
+      try { localStorage.removeItem(_shiDraftKey(formKey)); } catch (e) {}
+      var cfg = SHI_DRAFT_CFG[formKey];
+      if (cfg && $(cfg.bannerId)) $(cfg.bannerId).innerHTML = "";
+    }
+
+    function shiDraftSchedule(formKey) {
+      if (_shiDraftRestoring) return;
+      var cfg = SHI_DRAFT_CFG[formKey];
+      if (!cfg) return;
+      var editEl = $(cfg.editId);
+      if (editEl && String(editEl.value || "").trim()) return; // jangan timpa draft saat mode Edit
+      if (_shiDraftTimers[formKey]) clearTimeout(_shiDraftTimers[formKey]);
+      _shiDraftTimers[formKey] = setTimeout(function() {
+        try {
+          var modalEl = $(cfg.modalId);
+          if (!modalEl || !modalEl.classList.contains("show")) return;
+          if (editEl && String(editEl.value || "").trim()) return;
+          var data = cfg.collect();
+          if (!data) {
+            localStorage.removeItem(_shiDraftKey(formKey));
+            return;
+          }
+          localStorage.setItem(_shiDraftKey(formKey), JSON.stringify({
+            savedAt: new Date().toISOString(),
+            data: data
+          }));
+        } catch (e) {}
+      }, 420);
+    }
+
+    async function shiDraftApply(formKey) {
+      var cfg = SHI_DRAFT_CFG[formKey];
+      if (!cfg) return;
+      try {
+        var raw = localStorage.getItem(_shiDraftKey(formKey));
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.data) return;
+        _shiDraftRestoring = true;
+        await cfg.restore(parsed.data);
+        if ($(cfg.bannerId)) $(cfg.bannerId).innerHTML = "";
+        toast("Draft " + cfg.label + " dipulihkan");
+      } catch (e) {
+        console.warn("shiDraftApply", e);
+      } finally {
+        _shiDraftRestoring = false;
+      }
+    }
+
+    function shiDraftCheckPrompt(formKey) {
+      var cfg = SHI_DRAFT_CFG[formKey];
+      if (!cfg || !$(cfg.bannerId)) return;
+      var banner = $(cfg.bannerId);
+      banner.innerHTML = "";
+      try {
+        var raw = localStorage.getItem(_shiDraftKey(formKey));
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.data) return;
+        var savedLabel = "";
+        try {
+          savedLabel = parsed.savedAt ? formatWibDateTime(parsed.savedAt) : "";
+        } catch (eD) {
+          savedLabel = String(parsed.savedAt || "").slice(0, 16).replace("T", " ");
+        }
+        var lineCnt = Array.isArray(parsed.data.lines) ? parsed.data.lines.length : 0;
+        var hintBits = [];
+        if (parsed.data.customer) hintBits.push(parsed.data.customer);
+        if (parsed.data.no_so) hintBits.push(parsed.data.no_so);
+        if (lineCnt) hintBits.push(lineCnt + " baris");
+        banner.innerHTML =
+          '<div class="form-draft-banner">' +
+            '<div><strong>Draft ' + esc(cfg.label) + ' belum tersimpan</strong>' +
+              (hintBits.length ? ' (' + esc(hintBits.join(" · ")) + ')' : '') +
+              (savedLabel ? ' <span style="opacity:0.75">· ' + esc(savedLabel) + '</span>' : '') +
+            '</div>' +
+            '<div style="display:flex;gap:0.35rem;flex-wrap:wrap">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="shiDraftApply(\'' + formKey + '\')">Pulihkan Draft</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" onclick="shiDraftClear(\'' + formKey + '\')">Buang</button>' +
+            '</div>' +
+          '</div>';
+      } catch (e) {}
+    }
+
+    function _shiBindDraftListeners() {
+      Object.keys(SHI_DRAFT_CFG).forEach(function(formKey) {
+        var cfg = SHI_DRAFT_CFG[formKey];
+        var modal = $(cfg.modalId);
+        if (!modal || modal.dataset.draftBound === "1") return;
+        modal.dataset.draftBound = "1";
+        modal.addEventListener("input", function() { shiDraftSchedule(formKey); });
+        modal.addEventListener("change", function() { shiDraftSchedule(formKey); });
+      });
+    }
+
+    // --- 2. AUTOFILL "RIWAYAT TERAKHIR" CUSTOMER & PRODUK ---
+    var _shiCustOtDebounce = null;
+    window._shiLastCustomerOtCandidate = null;
+    window._shiLastShipNoteCandidate = null;
+
+    function _shiCleanOtNote(raw) {
+      return String(raw || "")
+        .replace(/\s*\[PO_TRADING:[^\]]*\]\s*/g, "")
+        .replace(/\s*\[REVISI:[^\]]*\]\s*/gi, "")
+        .trim();
+    }
+
+    async function shiCheckOtCustomerAutofill(custName) {
+      var bar = $("otAutofillBar");
+      if (!bar) return;
+      var editId = ($("otEditId") && $("otEditId").value || "").trim();
+      custName = String(custName || ($("otCustomer") && $("otCustomer").value) || "").trim();
+      if (editId || custName.length < 2) {
+        bar.innerHTML = "";
+        window._shiLastCustomerOtCandidate = null;
+        return;
+      }
+      var targetLow = custName.toLowerCase();
+      var candidates = (otCache || []).filter(function(r) {
+        return String(r.customer_name || "").trim().toLowerCase() === targetLow &&
+               String(r.status || "").toLowerCase() !== "cancelled";
+      });
+      var lastOt = candidates[0] || null;
+      if (!lastOt && sb) {
+        try {
+          var { data } = await sb.from("order_trading")
+            .select("ot_id,customer_name,note,dp_note,status,created_at")
+            .ilike("customer_name", custName)
+            .neq("status", "cancelled")
+            .order("created_at", { ascending: false })
+            .limit(3);
+          if (data && data.length) {
+            lastOt = data.find(function(x) { return String(x.customer_name || "").trim().toLowerCase() === targetLow; }) || data[0];
+          }
+        } catch (e) {}
+      }
+      if (!lastOt || !lastOt.ot_id) {
+        bar.innerHTML = "";
+        window._shiLastCustomerOtCandidate = null;
+        return;
+      }
+      var lines = otLinesCache[lastOt.ot_id] || [];
+      if (!lines.length && sb) {
+        try {
+          var lnRes = await sb.from("order_trading_lines").select("*").eq("ot_id", lastOt.ot_id);
+          lines = lnRes.data || [];
+          if (lines.length) otLinesCache[lastOt.ot_id] = lines;
+        } catch (eL) {}
+      }
+      if (!lines.length) {
+        bar.innerHTML = "";
+        window._shiLastCustomerOtCandidate = null;
+        return;
+      }
+      window._shiLastCustomerOtCandidate = { row: lastOt, lines: lines };
+      var cleanNote = _shiCleanOtNote(lastOt.note);
+      bar.innerHTML =
+        '<div class="autofill-hint-bar">' +
+          '<div><strong>Riwayat ' + esc(lastOt.customer_name || custName) + ':</strong> OT terakhir <b>' + esc(lastOt.ot_id) + '</b> (' + lines.length + ' produk' + (cleanNote ? ' · ' + esc(cleanNote.slice(0, 45)) : '') + ')</div>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="shiApplyLastCustomerOt()">↺ Isi seperti OT terakhir</button>' +
+        '</div>';
+    }
+
+    function shiApplyLastCustomerOt() {
+      var cand = window._shiLastCustomerOtCandidate;
+      if (!cand || !cand.row) return;
+      _shiDraftRestoring = true;
+      try {
+        var cleanNote = _shiCleanOtNote(cand.row.note);
+        if ($("otNote") && !$("otNote").value.trim() && cleanNote) $("otNote").value = cleanNote;
+        if ($("otLines")) $("otLines").innerHTML = "";
+        cand.lines.forEach(function(l) {
+          otAddLine({
+            product_id: l.product_id,
+            qty: l.qty,
+            harga: otShowPriceCols() ? (Number(l.harga || l.unit_price || l.price) || null) : null,
+            hpp: otShowPriceCols() ? (Number(l.hpp) || null) : null
+          });
+        });
+        otUpdateTotalsFooter();
+        if ($("otAutofillBar")) $("otAutofillBar").innerHTML = "";
+        toast("Diisi dari " + cand.row.ot_id + " (" + cand.lines.length + " produk)");
+      } finally {
+        _shiDraftRestoring = false;
+        shiDraftSchedule("ot");
+      }
+    }
+
+    async function shiFindLastProductRates(pid, custName) {
+      pid = String(pid || "").trim();
+      if (!pid) return null;
+      var custLow = String(custName || "").trim().toLowerCase();
+      // 1. Cek otCache + otLinesCache (prioritas customer sama)
+      var matchSame = null, matchAny = null;
+      for (var i = 0; i < (otCache || []).length; i++) {
+        var ot = otCache[i];
+        if (!ot || String(ot.status || "").toLowerCase() === "cancelled") continue;
+        var lns = otLinesCache[ot.ot_id] || [];
+        var hit = lns.find(function(l) { return String(l.product_id) === pid && ((Number(l.harga) || 0) > 0 || (Number(l.hpp) || 0) > 0); });
+        if (!hit) continue;
+        var rec = {
+          harga: Number(hit.harga || hit.unit_price || hit.price) || 0,
+          hpp: Number(hit.hpp) || 0,
+          source: (ot.customer_name || ot.ot_id)
+        };
+        if (custLow && String(ot.customer_name || "").trim().toLowerCase() === custLow && !matchSame) {
+          matchSame = rec;
+          break;
+        }
+        if (!matchAny) matchAny = rec;
+      }
+      if (matchSame) return matchSame;
+      if (matchAny) return matchAny;
+      // 2. Cek allOrdersFull (order_lines)
+      for (var j = 0; j < (allOrdersFull || []).length; j++) {
+        var o = allOrdersFull[j];
+        if (!o || String(o.status || "").toLowerCase() === "cancelled") continue;
+        var ol = (o.order_lines || []).find(function(l) { return String(l.product_id) === pid && lineHargaValue(l) > 0; });
+        if (!ol) continue;
+        var recO = { harga: lineHargaValue(ol), hpp: 0, source: (o.customer_name || o.no_so || "SO") };
+        if (custLow && String(o.customer_name || "").trim().toLowerCase() === custLow) return recO;
+        if (!matchAny) matchAny = recO;
+      }
+      if (matchAny) return matchAny;
+      // 3. Fallback Supabase ringan
+      if (sb) {
+        try {
+          var { data } = await sb.from("order_trading_lines")
+            .select("ot_id,harga,hpp")
+            .eq("product_id", pid)
+            .order("id", { ascending: false })
+            .limit(5);
+          var rowDb = (data || []).find(function(x) { return (Number(x.harga) || 0) > 0 || (Number(x.hpp) || 0) > 0; });
+          if (rowDb) {
+            return { harga: Number(rowDb.harga) || 0, hpp: Number(rowDb.hpp) || 0, source: rowDb.ot_id || "OT terakhir" };
+          }
+        } catch (eDb) {}
+      }
+      return null;
+    }
+
+    async function shiCheckOtLineProductHint(wrap, pid) {
+      if (!wrap) return;
+      var hintEl = wrap.querySelector(".ot-line-hist-hint");
+      if (!hintEl) return;
+      if (!pid || !otShowPriceCols()) {
+        hintEl.style.display = "none";
+        hintEl.innerHTML = "";
+        return;
+      }
+      var curHarga = parseInputNum(wrap.querySelector(".ot-harga") && wrap.querySelector(".ot-harga").value) || 0;
+      var curHpp = parseInputNum(wrap.querySelector(".ot-hpp") && wrap.querySelector(".ot-hpp").value) || 0;
+      if (curHarga > 0 && curHpp > 0) {
+        hintEl.style.display = "none";
+        return;
+      }
+      var cust = ($("otCustomer") && $("otCustomer").value || "").trim();
+      var rates = await shiFindLastProductRates(pid, cust);
+      if (!rates || (!(rates.harga > 0) && !(rates.hpp > 0))) {
+        hintEl.style.display = "none";
+        return;
+      }
+      var parts = [];
+      if (rates.harga > 0) parts.push("Jual Rp " + formatNum(Math.round(rates.harga)));
+      if (rates.hpp > 0) parts.push("HPP Rp " + formatNum(Math.round(rates.hpp)));
+      hintEl.innerHTML =
+        '<span>Terakhir (' + esc(rates.source) + '): ' + esc(parts.join(" · ")) + '</span>' +
+        '<button type="button" class="ot-hist-apply-btn">Pakai</button>';
+      hintEl.style.display = "flex";
+      var applyBtn = hintEl.querySelector(".ot-hist-apply-btn");
+      if (applyBtn) {
+        applyBtn.onclick = function() {
+          var hEl = wrap.querySelector(".ot-harga");
+          var hpEl = wrap.querySelector(".ot-hpp");
+          if (hEl && rates.harga > 0) {
+            hEl.value = formatInputNum(rates.harga, true);
+            hEl.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (hpEl && rates.hpp > 0) {
+            hpEl.value = formatInputNum(rates.hpp, true);
+            hpEl.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          hintEl.style.display = "none";
+          shiDraftSchedule("ot");
+        };
+      }
+    }
+
+    async function shiAutofillOrderLineHarga(row, pid) {
+      if (!row || !pid) return;
+      var hEl = row.querySelector(".ol-harga");
+      if (!hEl || parseInputNum(hEl.value) > 0) return;
+      var cust = ($("ordCustomer") && $("ordCustomer").value || "").trim();
+      var rates = await shiFindLastProductRates(pid, cust);
+      if (rates && rates.harga > 0 && !(parseInputNum(hEl.value) > 0)) {
+        hEl.value = formatInputNum(rates.harga, true);
+        refreshOrdTotalQty();
+        shiDraftSchedule("ord");
+        toast("Harga jual diisi otomatis dari riwayat (" + rates.source + "): Rp " + formatNum(Math.round(rates.harga)));
+      }
+    }
+
+    async function shiCheckShipAutofill() {
+      var bar = $("shipAutofillBar");
+      if (!bar) return;
+      var editShipId = ($("shipReqId") && $("shipReqId").value || "").trim();
+      var cust = ($("shipReqCustomer") && $("shipReqCustomer").value || "").trim();
+      var notesCur = ($("shipReqNotes") && $("shipReqNotes").value || "").trim();
+      if (editShipId || cust.length < 2 || notesCur) {
+        bar.innerHTML = "";
+        window._shiLastShipNoteCandidate = null;
+        return;
+      }
+      var custLow = cust.toLowerCase();
+      var hit = (shipReqList || []).find(function(r) {
+        if (!r || String(r.customer_name || "").trim().toLowerCase() !== custLow) return false;
+        var clean = (typeof doParseTags === "function" ? doParseTags(r.notes).cleanNotes : r.notes) || "";
+        return !!clean.trim();
+      });
+      if (!hit && sb) {
+        try {
+          var { data } = await sb.from("ship_requests")
+            .select("ship_id,customer_name,notes,request_date")
+            .ilike("customer_name", cust)
+            .order("created_at", { ascending: false })
+            .limit(5);
+          hit = (data || []).find(function(r) {
+            var clean = (typeof doParseTags === "function" ? doParseTags(r.notes).cleanNotes : r.notes) || "";
+            return !!clean.trim();
+          }) || null;
+        } catch (e) {}
+      }
+      if (!hit) {
+        bar.innerHTML = "";
+        window._shiLastShipNoteCandidate = null;
+        return;
+      }
+      var cleanNote = ((typeof doParseTags === "function" ? doParseTags(hit.notes).cleanNotes : hit.notes) || "").trim();
+      if (!cleanNote) {
+        bar.innerHTML = "";
+        return;
+      }
+      window._shiLastShipNoteCandidate = cleanNote;
+      bar.innerHTML =
+        '<div class="autofill-hint-bar">' +
+          '<div><strong>Catatan kirim terakhir (' + esc(cust) + '):</strong> "' + esc(cleanNote.slice(0, 75)) + (cleanNote.length > 75 ? '…' : '') + '"</div>' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="shiApplyShipLastNote()">↺ Pakai Catatan Ini</button>' +
+        '</div>';
+    }
+
+    function shiApplyShipLastNote() {
+      if (!window._shiLastShipNoteCandidate || !$("shipReqNotes")) return;
+      $("shipReqNotes").value = window._shiLastShipNoteCandidate;
+      if ($("shipAutofillBar")) $("shipAutofillBar").innerHTML = "";
+      shiDraftSchedule("ship");
+    }
+
+    // --- 3. 1-KLIK KALKULATOR HPP -> ORDER TRADING (PILIH HARGA) & SALIN KE MASTER BOM ---
+    function _shiFindBestProduct(name, preferKind) {
+      var q = String(name || "").trim().toLowerCase();
+      if (!q || !Array.isArray(products) || !products.length) return null;
+      var norm = function(s) {
+        return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      };
+      var qNorm = norm(q);
+      var qWords = qNorm.split(/\s+/).filter(function(w) { return w.length >= 2; });
+      var best = null;
+      var bestScore = 0;
+
+      products.forEach(function(p) {
+        if (!p || !p.product_id) return;
+        var pid = String(p.product_id || "").trim();
+        var pn = String(p.name || "").trim();
+        var pidLow = pid.toLowerCase();
+        var pnLow = pn.toLowerCase();
+        var pnNorm = norm(pn);
+        var cat = String(p.category || p.type || "").toLowerCase();
+
+        var score = 0;
+        if (pidLow === q || pnLow === q) score = 100;
+        else if (pnNorm && pnNorm === qNorm) score = 95;
+        else if (qNorm.length >= 3 && pnNorm.indexOf(qNorm) >= 0) score = 75;
+        else if (pnNorm.length >= 3 && qNorm.indexOf(pnNorm) >= 0) score = 68;
+        else if (qWords.length) {
+          var hitWords = 0;
+          qWords.forEach(function(w) { if (pnNorm.indexOf(w) >= 0) hitWords++; });
+          if (hitWords === qWords.length) score = 62;
+          else if (hitWords > 0) score = Math.round((hitWords / qWords.length) * 48);
+        }
+        if (score <= 0) return;
+
+        if (preferKind === "fg") {
+          if (cat === "fg" || /^fg/i.test(pid)) score += 12;
+        } else if (preferKind === "baku") {
+          if (cat === "bb" || cat === "baku" || /^bb/i.test(pid)) score += 10;
+          else if (cat === "fg" || /^fg/i.test(pid)) score -= 18;
+        } else if (preferKind === "kemas") {
+          if (cat === "bk" || cat === "kemas" || cat === "packaging" || /^bk/i.test(pid)) score += 10;
+          else if (cat === "fg" || /^fg/i.test(pid)) score -= 18;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = p;
+        }
+      });
+      return bestScore >= 40 ? best : null;
+    }
+
+    var _hppOtPendingContext = null;
+
+    function closeHppOtPriceModal() {
+      var m = $("hppOtPriceModal");
+      if (m) {
+        m.classList.remove("show");
+        m.style.display = "none";
+      }
+      document.body.classList.remove("modal-open");
+      _hppOtPendingContext = null;
+    }
+
+    function _hppSelectOtPriceChoice(tierKey, priceVal) {
+      if (!_hppOtPendingContext) return;
+      _hppOtPendingContext.selectedTier = tierKey;
+      document.querySelectorAll("#hppOtPriceChoices .hpp-price-choice").forEach(function(el) {
+        el.classList.toggle("is-selected", el.getAttribute("data-tier") === tierKey);
+      });
+      var custWrap = $("hppOtCustomPriceWrap");
+      var custInp = $("hppOtCustomPriceInp");
+      if (tierKey === "custom") {
+        if (custWrap) custWrap.style.display = "";
+        if (custInp) {
+          if (!custInp.value && priceVal > 0) custInp.value = Math.round(priceVal).toLocaleString("id-ID");
+          setTimeout(function() { custInp.focus(); custInp.select(); }, 20);
+        }
+      } else {
+        if (custWrap) custWrap.style.display = "none";
+        _hppOtPendingContext.selectedPrice = Math.round(Number(priceVal) || 0);
+      }
+    }
+
+    async function confirmHppOtPriceChoice() {
+      if (!_hppOtPendingContext) return;
+      var ctx = _hppOtPendingContext;
+      var chosen = ctx.selectedPrice;
+      if (ctx.selectedTier === "custom") {
+        chosen = Math.round(_hppNum(($("hppOtCustomPriceInp") && $("hppOtCustomPriceInp").value) || 0, true));
+      }
+      if (!(chosen > 0)) {
+        return toast("Pilih atau isi harga jual per pcs terlebih dahulu", true);
+      }
+      var sim = ctx.sim;
+      var tierLabel = ctx.tierLabels[ctx.selectedTier] || "Pilihan Marketing";
+      closeHppOtPriceModal();
+      await _executeHppToOrderTrading(sim, chosen, tierLabel);
+    }
+
+    async function _executeHppToOrderTrading(sim, sellPerPcs, tierLabel) {
+      if (!sim) return;
+      var calc = _hppComputeTotals(sim);
+      var prodName = String(sim.product_name || "").trim();
+      var custName = String(sim.customer_name || "").trim();
+      var qtyPo = Number(calc.po) || 0;
+      var hppPerPcs = Math.round(calc.hppUnit || 0);
+
+      if (!(products && products.length)) {
+        try { await loadProducts(); } catch (eP) {}
+      }
+      var matchedProd = _shiFindBestProduct(prodName, "fg");
+
+      window.__hppOpeningOtFromSim = true;
+      try {
+        await goPage("order-trading");
+        await openOtModal("");
+        _shiDraftRestoring = true;
+        if ($("otCustomer") && custName) $("otCustomer").value = custName;
+        var noteParts = [];
+        if (sim.id) noteParts.push("Ref " + sim.id);
+        if (tierLabel) noteParts.push("Harga: " + tierLabel);
+        if (!matchedProd && prodName) noteParts.push("Produk baru: " + prodName);
+        if (sim.packaging) noteParts.push("Kemasan: " + sim.packaging);
+        if (sim.notes) noteParts.push(sim.notes);
+        if ($("otNote")) $("otNote").value = noteParts.join(" · ");
+        if ($("otLines")) $("otLines").innerHTML = "";
+        otAddLine({
+          product_id: matchedProd ? matchedProd.product_id : "",
+          qty: qtyPo > 0 ? qtyPo : null,
+          harga: sellPerPcs > 0 ? sellPerPcs : null,
+          hpp: hppPerPcs > 0 ? hppPerPcs : null
+        });
+        if (!matchedProd && prodName) {
+          var prodInp = document.querySelector("#otLines .ot-line .ot-prod");
+          if (prodInp) prodInp.value = prodName;
+        }
+        otUpdateTotalsFooter();
+        toast(matchedProd
+          ? ("Form OT terisi dari HPP (" + matchedProd.product_id + " · Rp " + formatNum(sellPerPcs) + ")")
+          : ("Form OT terisi (Rp " + formatNum(sellPerPcs) + ") — pilih/buat kode produk untuk '" + prodName + "'"));
+      } finally {
+        _shiDraftRestoring = false;
+        window.__hppOpeningOtFromSim = false;
+        shiDraftSchedule("ot");
+      }
+    }
+
+    async function hppSendToOrderTrading(simId) {
+      var role = currentRole();
+      if (role !== "admin" && role !== "marketing") {
+        return toast("Hanya Marketing / Admin yang dapat membuat Order Trading baru", true);
+      }
+      var sim = simId
+        ? (hppArchiveList || []).find(function(x) { return x.id === simId; })
+        : (typeof _hppReadDomToState === "function" ? _hppReadDomToState() : hppState);
+      if (!sim) return toast("Data simulasi HPP tidak ditemukan", true);
+
+      var calc = _hppComputeTotals(sim);
+      var prodName = String(sim.product_name || "").trim();
+      var custName = String(sim.customer_name || "").trim();
+      var hppPerPcs = Math.round(calc.hppUnit || 0);
+
+      if (!prodName && !(hppPerPcs > 0)) {
+        return toast("Isi nama produk & perhitungan HPP terlebih dahulu", true);
+      }
+
+      var minP = Math.round(calc.sellMin || 0);
+      var maxP = Math.round(calc.sellMax || 0);
+      var tgtP = Math.round(calc.targetPrice || 0);
+      var defaultTier = tgtP > 0 ? "target" : "min";
+      var defaultPrice = tgtP > 0 ? tgtP : minP;
+
+      var tierLabels = {
+        min: "Jual Minimal (+" + _hppFmtDec(calc.pctMin, 0) + "%)",
+        max: "Jual Maksimal (+" + _hppFmtDec(calc.pctMax, 0) + "%)",
+        target: "Target Customer",
+        hpp: "Harga Pokok (HPP 0%)",
+        custom: "Harga Manual"
+      };
+
+      _hppOtPendingContext = {
+        sim: JSON.parse(JSON.stringify(sim)),
+        selectedTier: defaultTier,
+        selectedPrice: defaultPrice,
+        tierLabels: tierLabels
+      };
+
+      if ($("hppOtPriceSummary")) {
+        $("hppOtPriceSummary").innerHTML =
+          '<div><strong>' + esc(prodName || "Produk Baru") + '</strong>' +
+          (custName ? ' · Customer: <b>' + esc(custName) + '</b>' : '') + '</div>' +
+          '<div style="font-size:0.76rem;color:#475569;margin-top:0.2rem">Qty PO: <b>' + _hppFmtDec(calc.po, 0) + ' pcs</b> · HPP Produk: <b>' + _hppRp(hppPerPcs) + ' / pcs</b></div>';
+      }
+
+      var choices = [
+        { key: "min", title: tierLabels.min, sub: "Margin +" + _hppRp(Math.max(0, minP - hppPerPcs)) + " / pcs", price: minP },
+        { key: "max", title: tierLabels.max, sub: "Margin +" + _hppRp(Math.max(0, maxP - hppPerPcs)) + " / pcs", price: maxP }
+      ];
+      if (tgtP > 0) {
+        var diffT = tgtP - hppPerPcs;
+        choices.push({
+          key: "target",
+          title: tierLabels.target,
+          sub: "Selisih vs HPP: " + (diffT >= 0 ? "+" : "") + _hppRp(diffT) + " / pcs",
+          price: tgtP
+        });
+      }
+      choices.push({ key: "hpp", title: tierLabels.hpp, sub: "Tanpa margin (khusus referensi internal)", price: hppPerPcs });
+      choices.push({ key: "custom", title: "Isi Harga Jual Custom", sub: "Ketik nominal harga negosiasi per pcs", price: defaultPrice });
+
+      if ($("hppOtPriceChoices")) {
+        $("hppOtPriceChoices").innerHTML = choices.map(function(ch) {
+          var sel = ch.key === defaultTier ? " is-selected" : "";
+          return '<div class="hpp-price-choice' + sel + '" data-tier="' + ch.key + '" onclick="_hppSelectOtPriceChoice(\'' + ch.key + '\', ' + ch.price + ')">' +
+            '<div>' +
+              '<div style="font-size:0.83rem;font-weight:700;color:#0f172a">' + esc(ch.title) + '</div>' +
+              '<div style="font-size:0.72rem;color:#64748b">' + esc(ch.sub) + '</div>' +
+            '</div>' +
+            '<div style="font-size:0.9rem;font-weight:800;color:#047857;white-space:nowrap">' +
+              (ch.key === "custom" ? "Manual ✎" : _hppRp(ch.price)) +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+      if ($("hppOtCustomPriceWrap")) $("hppOtCustomPriceWrap").style.display = "none";
+      if ($("hppOtCustomPriceInp")) $("hppOtCustomPriceInp").value = defaultPrice > 0 ? Math.round(defaultPrice).toLocaleString("id-ID") : "";
+
+      var m = $("hppOtPriceModal");
+      if (m) {
+        m.style.display = "flex";
+        m.classList.add("show");
+        document.body.classList.add("modal-open");
+      }
+    }
+
+    // --- B1b: SALIN HPP -> MASTER BOM PPIC ---
+    var _hppCopyBomState = null;
+
+    function closeHppCopyBomModal() {
+      var m = $("hppCopyBomModal");
+      if (m) {
+        m.classList.remove("show");
+        m.style.display = "none";
+      }
+      document.body.classList.remove("modal-open");
+      _hppCopyBomState = null;
+    }
+
+    function _hppToggleBomNewFgBox(showNew) {
+      var box = $("hppCopyBomNewFgBox");
+      if (box) box.style.display = showNew ? "" : "none";
+      if (showNew && $("hppCopyBomNewCode") && !$("hppCopyBomNewCode").value && _hppCopyBomState) {
+        var nm = String(_hppCopyBomState.sim.product_name || "").toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 8);
+        $("hppCopyBomNewCode").value = nm ? ("FG" + nm) : ("FG" + String(Date.now()).slice(-5));
+        if ($("hppCopyBomNewName")) $("hppCopyBomNewName").value = _hppCopyBomState.sim.product_name || "";
+      }
+    }
+
+    async function hppCopyToMasterBom(simId) {
+      var role = currentRole();
+      if (role !== "admin" && role !== "ppic") {
+        return toast("Hanya PPIC / Admin yang dapat menyalin ke Master BOM", true);
+      }
+      var sim = simId
+        ? (hppArchiveList || []).find(function(x) { return x.id === simId; })
+        : (typeof _hppReadDomToState === "function" ? _hppReadDomToState() : hppState);
+      if (!sim) return toast("Data simulasi HPP tidak ditemukan", true);
+
+      if (!(products && products.length)) {
+        try { await loadProducts(); } catch (eP) {}
+      }
+      if (!(bomRows && bomRows.length)) {
+        try { await loadBom(true); } catch (eB) {}
+      }
+
+      var prodName = String(sim.product_name || "").trim();
+      var matchedFg = _shiFindBestProduct(prodName, "fg");
+
+      var bbActive = (sim.bb || []).filter(function(r) { return String(r.name || "").trim() || (Number(r.ratio) || 0) > 0; });
+      var bkActive = (sim.bk || []).filter(function(r) { return String(r.name || "").trim() && ((Number(r.ratio) || 0) > 0 || (Number(r.price) || 0) > 0); });
+      var bbMatched = bbActive.filter(function(r) { return !!_shiFindBestProduct(r.name, "baku"); }).length;
+      var bkMatched = bkActive.filter(function(r) { return !!_shiFindBestProduct(r.name, "kemas"); }).length;
+
+      _hppCopyBomState = {
+        sim: JSON.parse(JSON.stringify(sim)),
+        fgId: matchedFg ? matchedFg.product_id : ""
+      };
+
+      if ($("hppCopyBomSummary")) {
+        $("hppCopyBomSummary").innerHTML =
+          '<div><strong>Simulasi:</strong> ' + esc(sim.id || "Draft") + ' · ' + esc(prodName || "Tanpa Nama") + '</div>' +
+          '<div style="font-size:0.75rem;color:#475569;margin-top:0.2rem">' +
+            'Bahan Baku: <b>' + bbActive.length + ' item</b> (' + bbMatched + ' cocok master) · ' +
+            'Bahan Kemas: <b>' + bkActive.length + ' item</b> (' + bkMatched + ' cocok master)' +
+          '</div>';
+      }
+
+      var fgInp = $("hppCopyBomFgInp");
+      if (fgInp) {
+        fgInp.value = matchedFg ? (matchedFg.product_id + " — " + (matchedFg.name || "")) : "";
+        fgInp.dataset.scId = matchedFg ? matchedFg.product_id : "";
+        try { delete fgInp.dataset.scBound; } catch (eD) {}
+        attachSearchCombo(fgInp, function() {
+          return (products || []).filter(function(p) {
+            var cat = String(p.category || p.type || "").toLowerCase();
+            return cat === "fg" || /^fg/i.test(String(p.product_id || "")) || !cat;
+          }).concat((products || []).filter(function(p) {
+            var cat = String(p.category || p.type || "").toLowerCase();
+            return cat && cat !== "fg" && !/^fg/i.test(String(p.product_id || ""));
+          })).map(function(p) {
+            return { id: p.product_id, label: p.product_id + (p.name ? " — " + p.name : "") };
+          });
+        }, {
+          valueMode: "id-name",
+          allowFree: false,
+          placeholder: "Cari kode / nama produk FG…",
+          onPick: function(id, label) {
+            if (_hppCopyBomState) _hppCopyBomState.fgId = id || "";
+            if (fgInp) fgInp.value = label || id || "";
+            _hppToggleBomNewFgBox(false);
+          }
+        });
+      }
+
+      if ($("hppCopyBomFormulaInp")) {
+        $("hppCopyBomFormulaInp").value = (sim.packaging ? sim.packaging : "Standar") + (sim.id ? " (" + sim.id + ")" : "");
+      }
+      _hppToggleBomNewFgBox(!matchedFg && !!prodName);
+
+      var m = $("hppCopyBomModal");
+      if (m) {
+        m.style.display = "flex";
+        m.classList.add("show");
+        document.body.classList.add("modal-open");
+      }
+    }
+
+    async function confirmHppCopyToMasterBom() {
+      if (!_hppCopyBomState) return;
+      var sim = _hppCopyBomState.sim;
+      var newBoxVisible = $("hppCopyBomNewFgBox") && $("hppCopyBomNewFgBox").style.display !== "none";
+      var fgId = _hppCopyBomState.fgId || "";
+      if (!fgId && $("hppCopyBomFgInp")) {
+        fgId = $("hppCopyBomFgInp").dataset.scId || resolveProductId($("hppCopyBomFgInp").value) || "";
+      }
+
+      if (newBoxVisible) {
+        var newCode = (($("hppCopyBomNewCode") && $("hppCopyBomNewCode").value) || "").trim().toUpperCase();
+        var newName = (($("hppCopyBomNewName") && $("hppCopyBomNewName").value) || sim.product_name || "").trim();
+        var newUnit = (($("hppCopyBomNewUnit") && $("hppCopyBomNewUnit").value) || "pcs").trim();
+        if (!newCode || !newName) return toast("Kode & Nama Produk FG baru wajib diisi", true);
+        if (sb) {
+          var existing = (products || []).find(function(p) { return String(p.product_id).toUpperCase() === newCode; });
+          if (!existing) {
+            var rIns = await sb.from("products").insert({ product_id: newCode, name: newName, unit: newUnit, active: true });
+            if (rIns.error) {
+              var rIns2 = await sb.from("products").insert({ product_id: newCode, name: newName });
+              if (rIns2.error) return toast("Gagal membuat FG baru: " + rIns2.error.message, true);
+            }
+            try { await loadProducts(); } catch (eLp) {}
+          }
+        }
+        fgId = newCode;
+      }
+
+      if (!fgId) return toast("Pilih produk FG tujuan atau buat produk FG baru", true);
+      var formulaName = (($("hppCopyBomFormulaInp") && $("hppCopyBomFormulaInp").value) || sim.packaging || "Standar").trim();
+      closeHppCopyBomModal();
+
+      await goPage("bom");
+      await openBomFormulaForm(fgId, "", true);
+
+      if ($("bomFormulaName")) $("bomFormulaName").value = formulaName;
+      if ($("bomKemasan")) $("bomKemasan").value = sim.packaging || "";
+      if ($("bomIsiKemasan")) $("bomIsiKemasan").value = Number(sim.isi_kemasan) > 0 ? formatInputNum(sim.isi_kemasan, true) : "";
+      if ($("bomIsiKarton")) $("bomIsiKarton").value = Number(sim.isi_karton) > 0 ? formatInputNum(sim.isi_karton, true) : "";
+      if ($("bomUnitBb")) fillUnitSelectEl($("bomUnitBb"), "gr");
+      if ($("bomPoQty")) $("bomPoQty").value = Number(sim.po_qty) > 0 ? formatInputNum(sim.po_qty, true) : "100";
+
+      var bbRows = (sim.bb || []).filter(function(r) { return String(r.name || "").trim() || (Number(r.ratio) || 0) > 0; });
+      var isiKarton = Number(sim.isi_karton) || 0;
+      var bkRows = (sim.bk || []).filter(function(r) { return String(r.name || "").trim() && ((Number(r.ratio) || 0) > 0 || (Number(r.price) || 0) > 0); });
+
+      var unmatched = 0;
+      if ($("bomBakuBody")) {
+        $("bomBakuBody").innerHTML = bbRows.map(function(r, idx) {
+          var mat = _shiFindBestProduct(r.name, "baku");
+          if (!mat) unmatched++;
+          return bomLineRowHtml({
+            material_product_id: mat ? mat.product_id : "",
+            _display_name: mat ? "" : (r.name || ""),
+            rasio: Number(r.ratio) || 0,
+            unit: (mat && mat.unit) || "gr"
+          }, idx, "baku");
+        }).join("");
+        if (!bbRows.length) bomAddLine("baku");
+      }
+
+      if ($("bomKemasBody")) {
+        $("bomKemasBody").innerHTML = bkRows.map(function(r, idx) {
+          var mat = _shiFindBestProduct(r.name, "kemas");
+          if (!mat) unmatched++;
+          var factor = typeof _hppBkFactor === "function" ? _hppBkFactor(r, isiKarton) : (Number(r.ratio) || 0);
+          factor = Math.round(factor * 10000) / 10000;
+          return bomLineRowHtml({
+            material_product_id: mat ? mat.product_id : "",
+            _display_name: mat ? "" : (r.name || ""),
+            rasio: factor,
+            unit: (mat && mat.unit) || "pcs"
+          }, idx, "kemas");
+        }).join("");
+      }
+
+      bomBindMatInputs();
+      try { bindAllThousandInputs(); } catch (eB) {}
+      bomRecalcNeeds();
+
+      toast(unmatched > 0
+        ? ("BOM terisi dari HPP · Pilih kode bahan pada " + unmatched + " baris kuning lalu klik Simpan formula")
+        : "Semua komponen BOM terisi dari HPP — cek lalu klik Simpan formula");
+    }
+
+    // --- B3: TEMPLATE PAKET PRODUK / BUNDLING & PAKET KEMAS ---
+    var SHI_BUILTIN_PRESETS = [
+      {
+        id: "preset_kapsul_botol_box",
+        builtin: true,
+        category: "kemas",
+        name: "Kapsul Botol + Segel + Label + Box + Shrink",
+        packaging: "Botol + Box",
+        isi_kemasan: 25,
+        isi_karton: 100,
+        desc: "Paket kemas standar produk maklon kapsul botol hingga siap karton",
+        bb: [
+          { name: "Bahan Aktif Utama 1", ratio: 70, price_kg: 0 },
+          { name: "Bahan Pendukung / Filler", ratio: 30, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Cangkang Kapsul", ratio: 50, mode: "pcs", price: 36 },
+          { name: "Botol Kapsul", ratio: 1, mode: "pcs", price: 1800 },
+          { name: "Tutup Botol + Induction", ratio: 1, mode: "pcs", price: 350 },
+          { name: "Segel PVC", ratio: 1, mode: "pcs", price: 150 },
+          { name: "Label Stiker Botol", ratio: 1, mode: "pcs", price: 350 },
+          { name: "Inner Box Satuan", ratio: 1, mode: "pcs", price: 1400 },
+          { name: "Plastik Shrink", ratio: 1, mode: "pcs", price: 120 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5000 }
+        ],
+        jasa: [
+          { name: "Maklon Pengisian Kapsul", fee: 1500 },
+          { name: "Maklon Kemas Sekunder (Box & Shrink)", fee: 750 }
+        ]
+      },
+      {
+        id: "preset_kapsul_blister",
+        builtin: true,
+        category: "kemas",
+        name: "Kapsul Blister + Alufoil + Box + Shrink",
+        packaging: "Blister + Box",
+        isi_kemasan: 27,
+        isi_karton: 100,
+        desc: "Untuk produk strip/blister dengan dus satuan dan master karton",
+        bb: [
+          { name: "Ekstrak Utama", ratio: 60, price_kg: 0 },
+          { name: "Ekstrak Pendukung", ratio: 40, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Cangkang Kapsul", ratio: 50, mode: "pcs", price: 36 },
+          { name: "PVC & Alufoil Blister", ratio: 1, mode: "pcs", price: 2700 },
+          { name: "Inner Box Blister", ratio: 1, mode: "pcs", price: 1600 },
+          { name: "Plastik Shrink", ratio: 1, mode: "pcs", price: 100 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5000 }
+        ],
+        jasa: [
+          { name: "Maklon Blister", fee: 2000 },
+          { name: "Maklon Kemas Box & Shrink", fee: 600 }
+        ]
+      },
+      {
+        id: "preset_serbuk_sachet",
+        builtin: true,
+        category: "kemas",
+        name: "Serbuk Sachet Foil + Box",
+        packaging: "Sachet + Box",
+        isi_kemasan: 150,
+        isi_karton: 40,
+        desc: "Minuman serbuk / kolagen / herbal sachet aluminium foil + inner box",
+        bb: [
+          { name: "Serbuk Basis / Krimer", ratio: 75, price_kg: 0 },
+          { name: "Ekstrak / Aktif Serbuk", ratio: 25, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Aluminium Foil Sachet", ratio: 10, mode: "pcs", price: 320 },
+          { name: "Inner Box Sachet", ratio: 1, mode: "pcs", price: 2200 },
+          { name: "Plastik Shrink", ratio: 1, mode: "pcs", price: 130 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5500 }
+        ],
+        jasa: [
+          { name: "Maklon Sachet & Mixing", fee: 2500 }
+        ]
+      },
+      {
+        id: "preset_cair_drop_sirup",
+        builtin: true,
+        category: "kemas",
+        name: "Cair Botol Drop / Sirup + Label + Box + Shrink",
+        packaging: "Botol Cair + Box",
+        isi_kemasan: 60,
+        isi_karton: 60,
+        desc: "Madu, sirup herbal, atau cairan tetes botol + tutup/pipet + box",
+        bb: [
+          { name: "Cairan Basis (Madu / Pelarut)", ratio: 85, price_kg: 0 },
+          { name: "Ekstrak Cair / Konsentrat", ratio: 15, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Botol Cair", ratio: 1, mode: "pcs", price: 2200 },
+          { name: "Tutup / Pipet Botol", ratio: 1, mode: "pcs", price: 650 },
+          { name: "Segel Shrink Neck", ratio: 1, mode: "pcs", price: 120 },
+          { name: "Label Stiker", ratio: 1, mode: "pcs", price: 400 },
+          { name: "Inner Box", ratio: 1, mode: "pcs", price: 1500 },
+          { name: "Plastik Shrink", ratio: 1, mode: "pcs", price: 120 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5000 }
+        ],
+        jasa: [
+          { name: "Maklon Liquid Filling", fee: 1800 }
+        ]
+      },
+      {
+        id: "preset_tea_bag",
+        builtin: true,
+        category: "kemas",
+        name: "Tea Bag / Teh Celup + Foil + Box + Shrink",
+        packaging: "Tea Bag + Box",
+        isi_kemasan: 40,
+        isi_karton: 50,
+        desc: "Komposisi standar teh celup isi 20 kantong + foil + dus",
+        bb: [
+          { name: "Simplisia Teh / Daun Utama", ratio: 70, price_kg: 0 },
+          { name: "Simplisia Campuran", ratio: 30, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Kertas Filter Tea Bag", ratio: 20, mode: "pcs", price: 95 },
+          { name: "Benang & Tag Teh", ratio: 20, mode: "pcs", price: 45 },
+          { name: "Aluminium Foil Amplop", ratio: 1, mode: "pcs", price: 650 },
+          { name: "Inner Box Teh", ratio: 1, mode: "pcs", price: 1600 },
+          { name: "Plastik Shrink", ratio: 1, mode: "pcs", price: 120 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5000 }
+        ],
+        jasa: [
+          { name: "Maklon Tea Bag Packing", fee: 2200 }
+        ]
+      },
+      {
+        id: "preset_bundling_twin",
+        builtin: true,
+        category: "bundling",
+        name: "Paket Bundling 2 Produk (Twin Pack + Box Bundling)",
+        packaging: "Bundling 2 Produk",
+        isi_kemasan: 50,
+        isi_karton: 24,
+        desc: "Template bundling 2 varian produk dalam 1 box promo / hampers + kartu insert",
+        bb: [
+          { name: "Formula Produk A", ratio: 50, price_kg: 0 },
+          { name: "Formula Produk B", ratio: 50, price_kg: 0 }
+        ],
+        bk: [
+          { name: "Botol / Kemasan Primer", ratio: 2, mode: "pcs", price: 1800 },
+          { name: "Tutup & Segel Primer", ratio: 2, mode: "pcs", price: 350 },
+          { name: "Label Stiker Produk", ratio: 2, mode: "pcs", price: 350 },
+          { name: "Box Bundling / Sleeve", ratio: 1, mode: "pcs", price: 3500 },
+          { name: "Kartu Insert / Brosur", ratio: 1, mode: "pcs", price: 450 },
+          { name: "Plastik Shrink Bundling", ratio: 1, mode: "pcs", price: 200 },
+          { name: "Master Box / Karton", ratio: 1, mode: "per_karton", price: 5500 }
+        ],
+        jasa: [
+          { name: "Maklon Filling 2 Unit", fee: 2500 },
+          { name: "Jasa Packing Bundling & Insert", fee: 1200 }
+        ]
+      }
+    ];
+
+    var _shiPresetCtx = "hpp";
+    var _shiCustomPresetsCache = [];
+
+    function _readLocalCustomPresets() {
+      try {
+        var raw = localStorage.getItem("shi_preset_templates_v1");
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function _writeLocalCustomPresets(arr) {
+      try {
+        localStorage.setItem("shi_preset_templates_v1", JSON.stringify(arr || []));
+      } catch (e) {}
+    }
+
+    async function loadCustomPresetTemplates() {
+      var list = _readLocalCustomPresets();
+      if (sb) {
+        try {
+          var res = await sb.from("audit_logs")
+            .select("id,created_at,user_name,user_email,user_role,action,ref_id,after_data")
+            .eq("module", "shi_preset_template")
+            .order("created_at", { ascending: false })
+            .limit(200);
+          if (!res.error && Array.isArray(res.data)) {
+            var seen = {};
+            var serverList = [];
+            res.data.forEach(function(item) {
+              var rid = String(item.ref_id || "");
+              if (!rid || seen[rid]) return;
+              seen[rid] = true;
+              if (item.action === "delete") return;
+              var d = item.after_data;
+              if (typeof d === "string") { try { d = JSON.parse(d); } catch (eP) { d = null; } }
+              if (d && d.name) {
+                d.id = d.id || rid;
+                d.builtin = false;
+                d.created_by = d.created_by || item.user_name || item.user_email || "";
+                serverList.push(d);
+              }
+            });
+            list = serverList;
+            _writeLocalCustomPresets(serverList);
+          }
+        } catch (eL) {}
+      }
+      _shiCustomPresetsCache = list;
+      return list;
+    }
+
+    function _getAllPresetTemplates() {
+      return (_shiCustomPresetsCache || []).concat(SHI_BUILTIN_PRESETS);
+    }
+
+    async function openPresetTemplateModal(ctx) {
+      _shiPresetCtx = ctx === "bom" ? "bom" : "hpp";
+      var m = $("presetTemplateModal");
+      if (!m) return;
+      if ($("presetTplTitle")) {
+        $("presetTplTitle").textContent = _shiPresetCtx === "bom"
+          ? "Template Paket Produk & Kemas (Master BOM)"
+          : "Template Paket Produk / Bundling & Paket Kemas";
+      }
+      if ($("presetTplSub")) {
+        $("presetTplSub").textContent = _shiPresetCtx === "bom"
+          ? "Muat komponen bahan baku & kemas sekaligus ke Form BOM atau simpan BOM aktif jadi template"
+          : "Pilih 1 template paket kemas atau paket lengkap, lalu sesuaikan harga & rasionya";
+      }
+      if ($("presetSaveSourceLbl")) {
+        $("presetSaveSourceLbl").textContent = _shiPresetCtx === "bom"
+          ? "Simpan Form BOM saat ini jadi Template Baru"
+          : "Simpan Simulasi HPP saat ini jadi Template Baru";
+      }
+      if ($("presetNewNameInp")) {
+        var defNm = _shiPresetCtx === "bom"
+          ? (($("bomFormulaName") && $("bomFormulaName").value) || ($("bomFgLabel") && $("bomFgLabel").value) || "")
+          : ((hppState && (hppState.packaging || hppState.product_name)) || "");
+        $("presetNewNameInp").value = "";
+        $("presetNewNameInp").placeholder = defNm ? ("Mis. Paket " + String(defNm).slice(0, 35)) : "Nama template (mis. Kapsul Botol 60)";
+      }
+      if ($("presetSaveBox")) $("presetSaveBox").style.display = "none";
+      if ($("presetSearchInp")) $("presetSearchInp").value = "";
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+      renderPresetTemplateList();
+      await loadCustomPresetTemplates();
+      renderPresetTemplateList();
+    }
+
+    function closePresetTemplateModal() {
+      var m = $("presetTemplateModal");
+      if (m) {
+        m.classList.remove("show");
+        m.style.display = "none";
+      }
+      document.body.classList.remove("modal-open");
+    }
+
+    function togglePresetSaveBox() {
+      var b = $("presetSaveBox");
+      if (!b) return;
+      var show = b.style.display === "none";
+      b.style.display = show ? "" : "none";
+      if (show && $("presetNewNameInp")) {
+        setTimeout(function() { $("presetNewNameInp").focus(); }, 25);
+      }
+    }
+
+    function openSaveBomAsTemplate() {
+      openPresetTemplateModal("bom").then(function() {
+        if ($("presetSaveBox")) $("presetSaveBox").style.display = "";
+        if ($("presetNewNameInp")) {
+          var fgLbl = ($("bomFgLabel") && $("bomFgLabel").value) || "";
+          var fNm = ($("bomFormulaName") && $("bomFormulaName").value) || "";
+          $("presetNewNameInp").value = fNm || (fgLbl ? "Paket " + fgLbl.replace(/^\[[^\]]+\]\s*/, "") : "");
+          setTimeout(function() { $("presetNewNameInp").focus(); }, 25);
+        }
+      });
+    }
+
+    function renderPresetTemplateList() {
+      var box = $("presetTemplateList");
+      if (!box) return;
+      var q = (($("presetSearchInp") && $("presetSearchInp").value) || "").toLowerCase().trim();
+      var all = _getAllPresetTemplates().filter(function(t) {
+        if (!q) return true;
+        var blob = [t.name, t.packaging, t.desc, t.category]
+          .concat((t.bb || []).map(function(x) { return x.name; }))
+          .concat((t.bk || []).map(function(x) { return x.name; }))
+          .join(" ").toLowerCase();
+        return blob.indexOf(q) >= 0;
+      });
+      if (!all.length) {
+        box.innerHTML = '<div class="empty" style="padding:1.5rem">Tidak ada template yang cocok</div>';
+        return;
+      }
+
+      box.innerHTML = all.map(function(t) {
+        var bbChips = (t.bb || []).slice(0, 4).map(function(b) {
+          return '<span class="tpl-chip bb">' + esc(b.name) + ' (' + _hppFmtDec(b.ratio || 0, 1) + '%)</span>';
+        }).join("");
+        var bkChips = (t.bk || []).slice(0, 6).map(function(k) {
+          var md = k.mode === "per_karton" ? "/ktn" : (k.mode === "pct" ? "%" : "×");
+          return '<span class="tpl-chip bk">' + esc(k.name) + ' ' + _hppFmtDec(k.ratio || 0, 2) + md + '</span>';
+        }).join("");
+        var moreBk = (t.bk || []).length > 6 ? '<span class="tpl-chip">+' + ((t.bk || []).length - 6) + ' kemas</span>' : "";
+        var badge = t.builtin
+          ? '<span class="pill" style="font-size:0.65rem;background:#e0f2fe;color:#0369a1">' + esc(t.category === "bundling" ? "Bundling" : "Preset Baku") + '</span>'
+          : '<span class="pill" style="font-size:0.65rem;background:#dcfce7;color:#166534">Custom Tim' + (t.created_by ? " · " + esc(t.created_by) : "") + '</span>';
+
+        var actions = "";
+        if (_shiPresetCtx === "hpp") {
+          actions =
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="applyPresetTemplateToHpp(\'' + esc(t.id) + '\', \'kemas_only\')" title="Pakai daftar bahan kemas & isi karton saja (Bahan Baku saat ini tetap dipertahankan)">Pakai Kemas Saja</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="applyPresetTemplateToHpp(\'' + esc(t.id) + '\', \'full\')" title="Muat Bahan Baku, Bahan Kemas, dan Jasa sekaligus">Pakai Paket Lengkap</button>';
+        } else {
+          actions =
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="applyPresetTemplateToBom(\'' + esc(t.id) + '\', \'kemas_only\')" title="Muat Bahan Kemas saja ke Form BOM">Muat Kemas ke BOM</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="applyPresetTemplateToBom(\'' + esc(t.id) + '\', \'full\')" title="Muat Bahan Baku + Kemas ke Form BOM">Muat Paket ke BOM</button>';
+        }
+        if (!t.builtin) {
+          actions += ' <button type="button" class="btn btn-ghost btn-sm" style="color:#b91c1c" onclick="deleteCustomPresetTemplate(\'' + esc(t.id) + '\')">Hapus</button>';
+        }
+
+        return '<div class="tpl-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap">' +
+            '<div>' +
+              '<div style="font-weight:700;font-size:0.88rem;color:#0f172a">' + esc(t.name) + '</div>' +
+              '<div style="font-size:0.74rem;color:#64748b;margin-top:0.1rem">' +
+                'Kemasan: <b>' + esc(t.packaging || "—") + '</b> · Isi ' + _hppFmtDec(t.isi_kemasan || 0, 1) + ' gr/ml · Isi Karton ' + _hppFmtDec(t.isi_karton || 0, 0) +
+              '</div>' +
+            '</div>' +
+            badge +
+          '</div>' +
+          (t.desc ? '<div style="font-size:0.75rem;color:#475569;margin-top:0.25rem">' + esc(t.desc) + '</div>' : '') +
+          '<div class="tpl-chips">' + bbChips + bkChips + moreBk + '</div>' +
+          '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:flex-end;margin-top:0.35rem">' + actions + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function applyPresetTemplateToHpp(tplId, mode) {
+      var tpl = _getAllPresetTemplates().find(function(t) { return t.id === tplId; });
+      if (!tpl) return toast("Template tidak ditemukan", true);
+      if (!hppState) hppState = _hppCreateBlankState();
+
+      if (tpl.packaging) hppState.packaging = tpl.packaging;
+      if (Number(tpl.isi_karton) > 0) hppState.isi_karton = Number(tpl.isi_karton);
+      hppState.bk = (tpl.bk || []).map(function(k) {
+        var m = k.mode === "per_karton" || k.mode === "pct" ? k.mode : "pcs";
+        return {
+          name: k.name || "",
+          ratio: Number(k.ratio) || 0,
+          mode: m,
+          is_pct: m === "pct",
+          price: Number(k.price) || 0
+        };
+      });
+
+      if (mode === "full") {
+        if (Number(tpl.isi_kemasan) > 0) hppState.isi_kemasan = Number(tpl.isi_kemasan);
+        if (Array.isArray(tpl.bb) && tpl.bb.length) {
+          hppState.bb = tpl.bb.map(function(b) {
+            return { name: b.name || "", ratio: Number(b.ratio) || 0, price_kg: Number(b.price_kg) || 0 };
+          });
+        }
+        if (Array.isArray(tpl.jasa) && tpl.jasa.length) {
+          hppState.jasa = tpl.jasa.map(function(j) {
+            return { name: j.name || "", fee: Number(j.fee) || 0 };
+          });
+        }
+      }
+
+      _hppPersistDraftLocal();
+      hppRenderAll();
+      setHppTab("calc");
+      closePresetTemplateModal();
+      toast((mode === "kemas_only" ? "Paket kemas '" : "Template lengkap '") + tpl.name + "' diterapkan — silakan sesuaikan harga/rasio");
+    }
+
+    async function applyPresetTemplateToBom(tplId, mode) {
+      var tpl = _getAllPresetTemplates().find(function(t) { return t.id === tplId; });
+      if (!tpl) return toast("Template tidak ditemukan", true);
+      if (!(products && products.length)) {
+        try { await loadProducts(); } catch (eP) {}
+      }
+
+      var bomModalEl = $("bomModal");
+      var isBomModalOpen = bomModalEl && bomModalEl.classList.contains("show") && ($("bomFg") && $("bomFg").value);
+      closePresetTemplateModal();
+
+      if (!isBomModalOpen) {
+        var rawFg = await appPrompt({
+          title: "Pilih Produk FG untuk Template",
+          message: "Ketik kode atau nama Produk FG tujuan template '" + tpl.name + "':",
+          defaultValue: "",
+          okText: "Buka Form BOM",
+          cancelText: "Batal"
+        });
+        if (rawFg == null) return;
+        var fg = resolveProductId(String(rawFg).trim()) || String(rawFg).trim();
+        if (!fg) return toast("Kode FG wajib diisi", true);
+        await openBomFormulaForm(fg, "", true);
+      }
+
+      if ($("bomKemasan") && (!($("bomKemasan").value || "").trim() || mode === "full")) {
+        $("bomKemasan").value = tpl.packaging || "";
+      }
+      if ($("bomFormulaName") && !($("bomFormulaName").value || "").trim()) {
+        $("bomFormulaName").value = tpl.packaging || tpl.name;
+      }
+      var effKarton = Number(tpl.isi_karton) || parseInputNum(($("bomIsiKarton") && $("bomIsiKarton").value) || 0) || 0;
+      if ($("bomIsiKarton") && Number(tpl.isi_karton) > 0) $("bomIsiKarton").value = formatInputNum(tpl.isi_karton, true);
+      if (mode === "full" && $("bomIsiKemasan") && Number(tpl.isi_kemasan) > 0) {
+        $("bomIsiKemasan").value = formatInputNum(tpl.isi_kemasan, true);
+      }
+
+      var unmatched = 0;
+      if (mode === "full" && Array.isArray(tpl.bb) && tpl.bb.length && $("bomBakuBody")) {
+        $("bomBakuBody").innerHTML = tpl.bb.map(function(b, idx) {
+          var mat = _shiFindBestProduct(b.name, "baku");
+          if (!mat) unmatched++;
+          return bomLineRowHtml({
+            material_product_id: mat ? mat.product_id : "",
+            _display_name: mat ? "" : (b.name || ""),
+            rasio: Number(b.ratio) || 0,
+            unit: (mat && mat.unit) || "gr"
+          }, idx, "baku");
+        }).join("");
+      }
+      if (Array.isArray(tpl.bk) && $("bomKemasBody")) {
+        $("bomKemasBody").innerHTML = tpl.bk.map(function(k, idx) {
+          var mat = _shiFindBestProduct(k.name, "kemas");
+          if (!mat) unmatched++;
+          var factor = Number(k.ratio) || 0;
+          if (k.mode === "per_karton" && effKarton > 0) factor = factor / effKarton;
+          else if (k.mode === "pct") factor = factor / 100;
+          factor = Math.round(factor * 10000) / 10000;
+          return bomLineRowHtml({
+            material_product_id: mat ? mat.product_id : "",
+            _display_name: mat ? "" : (k.name || ""),
+            rasio: factor,
+            unit: (mat && mat.unit) || "pcs"
+          }, idx, "kemas");
+        }).join("");
+      }
+
+      bomBindMatInputs();
+      try { bindAllThousandInputs(); } catch (eT) {}
+      bomRecalcNeeds();
+
+      toast(unmatched > 0
+        ? ("Template dimuat ke BOM · Pilih kode bahan pada " + unmatched + " baris kuning lalu klik Simpan formula")
+        : "Template berhasil dimuat ke Form BOM");
+    }
+
+    async function saveCurrentAsPresetTemplate() {
+      var name = (($("presetNewNameInp") && $("presetNewNameInp").value) || "").trim();
+      var cat = ($("presetNewCatSel") && $("presetNewCatSel").value) || "kemas";
+      var desc = (($("presetNewDescInp") && $("presetNewDescInp").value) || "").trim();
+      if (!name) return toast("Nama template wajib diisi", true);
+
+      var tpl = {
+        id: "tpl_" + Date.now(),
+        builtin: false,
+        category: cat,
+        name: name,
+        desc: desc,
+        packaging: "",
+        isi_kemasan: 0,
+        isi_karton: 0,
+        bb: [],
+        bk: [],
+        jasa: [],
+        created_at: new Date().toISOString(),
+        created_by: (currentProfile && (currentProfile.name || currentProfile.full_name)) || (currentUser && currentUser.email) || ""
+      };
+
+      if (_shiPresetCtx === "bom") {
+        tpl.packaging = (($("bomKemasan") && $("bomKemasan").value) || ($("bomFormulaName") && $("bomFormulaName").value) || "").trim();
+        tpl.isi_kemasan = parseInputNum(($("bomIsiKemasan") && $("bomIsiKemasan").value) || 0) || 0;
+        tpl.isi_karton = parseInputNum(($("bomIsiKarton") && $("bomIsiKarton").value) || 0) || 0;
+        document.querySelectorAll("#bomModal .bom-form-line").forEach(function(tr) {
+          var kind = tr.getAttribute("data-kind") || "baku";
+          var pid = (tr.querySelector(".bom-line-pid") && tr.querySelector(".bom-line-pid").value) || "";
+          var rawMat = (tr.querySelector(".bom-line-mat") && tr.querySelector(".bom-line-mat").value) || "";
+          var compName = pid ? (bomFgName(pid) || pid) : rawMat.trim();
+          var rasio = parseInputNum(tr.querySelector(".bom-line-rasio") && tr.querySelector(".bom-line-rasio").value) || 0;
+          if (!compName) return;
+          if (kind === "baku") {
+            tpl.bb.push({ name: compName, ratio: rasio, price_kg: 0 });
+          } else {
+            var isKtn = /karton|master\s*box/i.test(compName) && tpl.isi_karton > 0 && rasio > 0 && rasio < 1;
+            tpl.bk.push({
+              name: compName,
+              ratio: isKtn ? Math.round(rasio * tpl.isi_karton * 1000) / 1000 : rasio,
+              mode: isKtn ? "per_karton" : "pcs",
+              price: 0
+            });
+          }
+        });
+      } else {
+        var cur = typeof _hppReadDomToState === "function" ? _hppReadDomToState() : hppState;
+        if (!cur) return toast("Belum ada data HPP untuk dijadikan template", true);
+        tpl.packaging = cur.packaging || "";
+        tpl.isi_kemasan = Number(cur.isi_kemasan) || 0;
+        tpl.isi_karton = Number(cur.isi_karton) || 0;
+        tpl.bb = (cur.bb || []).filter(function(b) { return String(b.name || "").trim() || (Number(b.ratio) || 0) > 0; }).map(function(b) {
+          return { name: b.name || "", ratio: Number(b.ratio) || 0, price_kg: Number(b.price_kg) || 0 };
+        });
+        tpl.bk = (cur.bk || []).filter(function(k) { return String(k.name || "").trim(); }).map(function(k) {
+          var m = _hppGetBkMode(k, tpl.isi_karton);
+          return { name: k.name || "", ratio: Number(k.ratio) || 0, mode: m, price: Number(k.price) || 0 };
+        });
+        tpl.jasa = (cur.jasa || []).filter(function(j) { return String(j.name || "").trim(); }).map(function(j) {
+          return { name: j.name || "", fee: Number(j.fee) || 0 };
+        });
+      }
+
+      if (!tpl.bb.length && !tpl.bk.length) {
+        return toast("Minimal harus ada 1 bahan baku atau bahan kemas untuk disimpan sebagai template", true);
+      }
+
+      if (sb) {
+        try {
+          await sb.from("audit_logs").insert({
+            created_at: tpl.created_at,
+            user_email: (currentUser && currentUser.email) || "",
+            user_name: tpl.created_by,
+            user_role: currentRole() || "",
+            module: "shi_preset_template",
+            action: "save",
+            ref_id: tpl.id,
+            summary: "Simpan template paket " + tpl.name,
+            after_data: tpl
+          });
+        } catch (eSv) {}
+      }
+      _shiCustomPresetsCache = [tpl].concat((_shiCustomPresetsCache || []).filter(function(x) { return x.id !== tpl.id; }));
+      _writeLocalCustomPresets(_shiCustomPresetsCache);
+      if ($("presetSaveBox")) $("presetSaveBox").style.display = "none";
+      renderPresetTemplateList();
+      toast("Template '" + tpl.name + "' tersimpan & siap dipakai ulang");
+    }
+
+    async function deleteCustomPresetTemplate(tplId) {
+      var found = (_shiCustomPresetsCache || []).find(function(x) { return x.id === tplId; });
+      if (!found) return;
+      var ok = typeof appConfirm === "function"
+        ? await appConfirm({ title: "Hapus Template?", message: "Hapus template '" + found.name + "'?", okText: "Hapus", danger: true })
+        : confirm("Hapus template '" + found.name + "'?");
+      if (!ok) return;
+
+      if (sb) {
+        try {
+          await sb.from("audit_logs").insert({
+            created_at: new Date().toISOString(),
+            user_email: (currentUser && currentUser.email) || "",
+            user_name: (currentProfile && (currentProfile.name || currentProfile.full_name)) || "",
+            user_role: currentRole() || "",
+            module: "shi_preset_template",
+            action: "delete",
+            ref_id: tplId,
+            summary: "Hapus template paket " + found.name,
+            after_data: null
+          });
+        } catch (eD) {}
+      }
+      _shiCustomPresetsCache = (_shiCustomPresetsCache || []).filter(function(x) { return x.id !== tplId; });
+      _writeLocalCustomPresets(_shiCustomPresetsCache);
+      renderPresetTemplateList();
+      toast("Template dihapus");
+    }
+
+    // --- 4. PENCARIAN GLOBAL & SHORTCUT CEPAT (CTRL + K) ---
+    var _gsItems = [];
+    var _gsActiveIdx = -1;
+    var _gsDebounce = null;
+    var _gsReqTok = 0;
+
+    function _gsCanPage(page) {
+      var r = currentRole();
+      if (r === "admin") return true;
+      var navBtn = document.querySelector('.nav-item[data-page="' + page + '"]');
+      if (!navBtn) return false;
+      if (navBtn.style.display === "none") return false;
+      var rolesAttr = String(navBtn.getAttribute("data-roles") || "").toLowerCase();
+      if (!rolesAttr || rolesAttr === "all") return true;
+      return rolesAttr.split(",").map(function(s) { return s.trim(); }).indexOf(r) >= 0;
+    }
+
+    function openGlobalSearch(initialQuery) {
+      var modal = $("globalSearchModal");
+      if (!modal) return;
+      modal.style.display = "flex";
+      modal.classList.add("show");
+      document.body.classList.add("modal-open");
+      if ($("gsRoleBadge")) {
+        $("gsRoleBadge").innerHTML = '<span class="pill" style="font-size:0.66rem">Role: ' + esc(String(currentRole() || "user").toUpperCase()) + '</span>';
+      }
+      var inp = $("gsQueryInput");
+      if (inp) {
+        if (typeof initialQuery === "string") inp.value = initialQuery;
+        setTimeout(function() { inp.focus(); inp.select(); }, 25);
+      }
+      _gsRunSearch();
+    }
+
+    function closeGlobalSearch() {
+      var modal = $("globalSearchModal");
+      if (modal) {
+        modal.classList.remove("show");
+        modal.style.display = "none";
+      }
+      document.body.classList.remove("modal-open");
+    }
+
+    function _gsRenderGroups(groups) {
+      var box = $("gsResultsBox");
+      if (!box) return;
+      _gsItems = [];
+      var html = "";
+      groups.forEach(function(g) {
+        if (!g.items || !g.items.length) return;
+        html += '<div class="gs-group-lbl">' + esc(g.label) + ' (' + g.items.length + ')</div>';
+        g.items.forEach(function(it) {
+          var idx = _gsItems.length;
+          _gsItems.push(it);
+          html += '<div class="gs-row' + (idx === 0 ? ' active' : '') + '" data-gs-idx="' + idx + '">' +
+            '<div class="gs-row-main">' +
+              '<div class="gs-row-title">' + esc(it.title) + '</div>' +
+              (it.sub ? '<div class="gs-row-sub">' + esc(it.sub) + '</div>' : '') +
+            '</div>' +
+            '<div class="gs-row-actions">' +
+              (it.badge ? '<span class="pill" style="font-size:0.68rem">' + esc(it.badge) + '</span>' : '') +
+              (it.timelineOrderId ? '<button type="button" class="btn btn-ghost btn-sm" data-gs-tl="' + idx + '" style="border-color:#0d9f6e;color:#047857;font-weight:700">Alur SO</button>' : '') +
+            '</div>' +
+          '</div>';
+        });
+      });
+      _gsActiveIdx = _gsItems.length ? 0 : -1;
+      if (!html) {
+        box.innerHTML = '<div class="empty" style="padding:1.6rem">Tidak ada hasil yang cocok untuk pencarian ini</div>';
+        return;
+      }
+      box.innerHTML = html;
+      box.querySelectorAll(".gs-row").forEach(function(el) {
+        el.onclick = function(e) {
+          if (e.target.closest("[data-gs-tl]")) return;
+          var idx = Number(el.getAttribute("data-gs-idx"));
+          _gsActivateIndex(idx);
+        };
+      });
+      box.querySelectorAll("[data-gs-tl]").forEach(function(btn) {
+        btn.onclick = function(e) {
+          e.stopPropagation();
+          var idx = Number(btn.getAttribute("data-gs-tl"));
+          var it = _gsItems[idx];
+          if (it && it.timelineOrderId) {
+            closeGlobalSearch();
+            openSoTimelineModal(it.timelineOrderId, it.timelineNoSo || "");
+          }
+        };
+      });
+    }
+
+    async function _gsActivateIndex(idx) {
+      var it = _gsItems[idx];
+      if (!it) return;
+      closeGlobalSearch();
+      try {
+        if (typeof it.action === "function") await it.action();
+      } catch (e) { console.warn("gsActivate", e); }
+    }
+
+    function _gsSetActiveIdx(nextIdx) {
+      var rows = document.querySelectorAll("#gsResultsBox .gs-row");
+      if (!rows.length) { _gsActiveIdx = -1; return; }
+      if (nextIdx < 0) nextIdx = rows.length - 1;
+      if (nextIdx >= rows.length) nextIdx = 0;
+      _gsActiveIdx = nextIdx;
+      rows.forEach(function(el, i) { el.classList.toggle("active", i === _gsActiveIdx); });
+      if (rows[_gsActiveIdx]) rows[_gsActiveIdx].scrollIntoView({ block: "nearest" });
+    }
+
+    function _gsCollectMenuItems(qLow) {
+      var items = [];
+      document.querySelectorAll(".sidebar .nav-item[data-page]").forEach(function(btn) {
+        var page = btn.getAttribute("data-page");
+        if (!page || !_gsCanPage(page)) return;
+        var labelEl = btn.querySelector(".nav-txt");
+        var label = (labelEl && labelEl.textContent) || btn.getAttribute("data-tip") || page;
+        if (qLow && (label + " " + page).toLowerCase().indexOf(qLow) < 0) return;
+        items.push({
+          title: label,
+          sub: "Buka halaman " + label,
+          badge: "Menu",
+          action: function() { goPage(page); }
+        });
+      });
+      return items.slice(0, qLow ? 6 : 8);
+    }
+
+    function _gsRunSearch() {
+      var q = ($("gsQueryInput") && $("gsQueryInput").value || "").trim();
+      var qLow = q.toLowerCase();
+      var myTok = ++_gsReqTok;
+
+      function buildLocalGroups(extra) {
+        extra = extra || {};
+        var groups = [];
+        var menuItems = _gsCollectMenuItems(qLow);
+
+        if (qLow.length < 2) {
+          if (menuItems.length) groups.push({ label: "Lompat Cepat ke Menu", items: menuItems });
+          if (_gsCanPage("orders") && (allOrdersFull || []).length) {
+            groups.push({
+              label: "Sales Order Terbaru",
+              items: allOrdersFull.slice(0, 4).map(function(o) {
+                return {
+                  title: (o.no_so || o.order_id) + " · " + (o.customer_name || "—"),
+                  sub: "Tgl " + (o.order_date || "-") + " · Status: " + soEffectiveStatus(o),
+                  badge: "SO",
+                  timelineOrderId: o.order_id,
+                  timelineNoSo: o.no_so || "",
+                  action: function() { goPage("orders"); openOrderModal(o.order_id); }
+                };
+              })
+            });
+          }
+          if (_gsCanPage("order-trading") && (otCache || []).length) {
+            groups.push({
+              label: "Order Trading Terbaru",
+              items: otCache.slice(0, 3).map(function(ot) {
+                return {
+                  title: ot.ot_id + " · " + (ot.customer_name || "—"),
+                  sub: (ot.so_trading_no ? "SO Trd: " + ot.so_trading_no + " · " : "") + otEffectiveStatus(ot),
+                  badge: "OT",
+                  action: function() { goPage("order-trading"); openOtModal(ot.ot_id); }
+                };
+              })
+            });
+          }
+          if ($("gsStatusText")) $("gsStatusText").textContent = "Menampilkan menu & aktivitas terbaru · ketik 2+ huruf untuk cari ke seluruh data";
+          _gsRenderGroups(groups);
+          return;
+        }
+
+        // 1. Sales Order
+        if (_gsCanPage("orders")) {
+          var soMap = {};
+          var soMerged = (allOrdersFull || []).concat(extra.orders || []);
+          var soHits = [];
+          soMerged.forEach(function(o) {
+            if (!o || !o.order_id || soMap[o.order_id]) return;
+            var blob = [o.order_id, o.no_so, o.customer_name, o.notes].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            soMap[o.order_id] = true;
+            soHits.push({
+              title: (o.no_so || o.order_id) + " · " + (o.customer_name || "—"),
+              sub: "Tgl " + (o.order_date || String(o.created_at || "").slice(0, 10) || "-") + " · Status: " + (o.status || "-"),
+              badge: "SO",
+              timelineOrderId: o.order_id,
+              timelineNoSo: o.no_so || "",
+              action: function() { goPage("orders"); openOrderModal(o.order_id); }
+            });
+          });
+          if (soHits.length) groups.push({ label: "Sales Order (Odoo)", items: soHits.slice(0, 8) });
+        }
+
+        // 2. Order Trading
+        if (_gsCanPage("order-trading")) {
+          var otMap = {};
+          var otHits = [];
+          (otCache || []).concat(extra.ots || []).forEach(function(r) {
+            if (!r || !r.ot_id || otMap[r.ot_id]) return;
+            var blob = [r.ot_id, r.customer_name, r.no_so, r.so_trading_no, r.po_trading_no, r.note].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            otMap[r.ot_id] = true;
+            otHits.push({
+              title: r.ot_id + " · " + (r.customer_name || "—"),
+              sub: [r.no_so ? ("SO: " + r.no_so) : "", r.so_trading_no ? ("SO Trd: " + r.so_trading_no) : "", otEffectiveStatus(r)].filter(Boolean).join(" · "),
+              badge: "OT",
+              action: function() { goPage("order-trading"); openOtModal(r.ot_id); }
+            });
+          });
+          if (otHits.length) groups.push({ label: "Order Trading", items: otHits.slice(0, 8) });
+        }
+
+        // 3. Delivery Order (DO)
+        if (_gsCanPage("delivery")) {
+          var doMap = {};
+          var doHits = [];
+          (deliveryList || []).concat(extra.dos || []).forEach(function(d) {
+            if (!d || !d.delivery_id || doMap[d.delivery_id]) return;
+            var blob = [d.delivery_id, d.no_do_odoo, d.no_so, d.customer_name, d.notes].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            doMap[d.delivery_id] = true;
+            doHits.push({
+              title: (d.no_do_odoo || d.delivery_id) + " · " + (d.customer_name || "—"),
+              sub: (d.no_so ? "SO: " + d.no_so + " · " : "") + "Tgl " + String(d.delivery_date || "").slice(0, 10) + " · " + (d.status || ""),
+              badge: "DO",
+              action: function() { goPage("delivery"); openDeliveryModal(d.delivery_id); }
+            });
+          });
+          if (doHits.length) groups.push({ label: "Delivery Order (DO)", items: doHits.slice(0, 8) });
+        }
+
+        // 4. Instruksi Kirim
+        if (_gsCanPage("marketing")) {
+          var shMap = {};
+          var shHits = [];
+          (shipReqList || []).concat(extra.ships || []).forEach(function(s) {
+            if (!s || !s.ship_id || shMap[s.ship_id]) return;
+            var blob = [s.ship_id, s.no_so, s.customer_name, s.notes].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            shMap[s.ship_id] = true;
+            var meta = typeof doParseTags === "function" ? doParseTags(s.notes) : {};
+            shHits.push({
+              title: s.ship_id + " · " + (s.customer_name || "—"),
+              sub: (s.no_so ? "SO: " + s.no_so + " · " : "") + (meta.noForm ? "Form " + meta.noForm + " · " : "") + (s.status || ""),
+              badge: "Kirim",
+              action: function() { goPage("marketing"); openShipDetail(s.ship_id); }
+            });
+          });
+          if (shHits.length) groups.push({ label: "Instruksi Kirim FG", items: shHits.slice(0, 6) });
+        }
+
+        // 5. Purchase Order (PO)
+        if (_gsCanPage("purchasing")) {
+          var poMap = {};
+          var poHits = [];
+          (poList || []).concat(extra.pos || []).forEach(function(po) {
+            if (!po || !po.po_id || poMap[po.po_id]) return;
+            var blob = [po.po_id, po.no_po_odoo, po.no_so, po.supplier_name, po.notes].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            poMap[po.po_id] = true;
+            poHits.push({
+              title: (po.no_po_odoo || po.po_id) + (po.no_so ? " · SO " + po.no_so : ""),
+              sub: (po.supplier_name ? po.supplier_name + " · " : "") + "Tgl " + (po.po_date || "-") + " · " + (po.status || ""),
+              badge: "PO",
+              action: function() { goPage("purchasing"); openPoModal(po.po_id); }
+            });
+          });
+          if (poHits.length) groups.push({ label: "Purchase Order (PO)", items: poHits.slice(0, 6) });
+        }
+
+        // 6. Arsip HPP
+        if (_gsCanPage("hpp-calc") && (hppArchiveList || []).length) {
+          var hppHits = (hppArchiveList || []).filter(function(h) {
+            return [h.id, h.product_name, h.customer_name, h.packaging, h.notes].join(" ").toLowerCase().indexOf(qLow) >= 0;
+          }).slice(0, 6).map(function(h) {
+            var c = _hppComputeTotals(h);
+            return {
+              title: h.id + " · " + (h.product_name || "Tanpa Nama"),
+              sub: (h.customer_name ? h.customer_name + " · " : "") + "HPP " + _hppRp(Math.round(c.hppUnit)),
+              badge: "HPP",
+              action: function() { goPage("hpp-calc"); hppOpenArchived(h.id, false); }
+            };
+          });
+          if (hppHits.length) groups.push({ label: "Arsip Simulasi HPP", items: hppHits });
+        }
+
+        // 7. Produk & Customer
+        if (_gsCanPage("products") && (products || []).length) {
+          var prHits = products.filter(function(p) {
+            return [p.product_id, p.name, p.category].join(" ").toLowerCase().indexOf(qLow) >= 0;
+          }).slice(0, 6).map(function(p) {
+            return {
+              title: p.product_id + " — " + (p.name || ""),
+              sub: [p.category, p.unit].filter(Boolean).join(" · "),
+              badge: "Produk",
+              action: function() {
+                goPage("products");
+                if ($("prodSearch")) { $("prodSearch").value = p.product_id; try { renderProducts(); } catch (e) {} }
+              }
+            };
+          });
+          if (prHits.length) groups.push({ label: "Master Produk", items: prHits });
+        }
+
+        if (_gsCanPage("customers") && (customers || []).length) {
+          var cuHits = customers.filter(function(c) {
+            return [c.name, c.phone, c.city].join(" ").toLowerCase().indexOf(qLow) >= 0;
+          }).slice(0, 5).map(function(c) {
+            return {
+              title: c.name || "—",
+              sub: [c.city, c.phone].filter(Boolean).join(" · "),
+              badge: "Customer",
+              action: function() {
+                goPage("customers");
+                if ($("custSearch")) { $("custSearch").value = c.name || ""; try { renderCustomersPage(); } catch (e) {} }
+              }
+            };
+          });
+          if (cuHits.length) groups.push({ label: "Master Customer", items: cuHits });
+        }
+
+        if (menuItems.length) groups.push({ label: "Menu", items: menuItems });
+
+        var totalHits = groups.reduce(function(acc, g) { return acc + g.items.length; }, 0);
+        if ($("gsStatusText")) {
+          $("gsStatusText").textContent = extra._remoteDone
+            ? ("Ditemukan " + totalHits + " hasil untuk '" + q + "'")
+            : ("Menampilkan " + totalHits + " hasil lokal · mencari data server…");
+        }
+        _gsRenderGroups(groups);
+      }
+
+      buildLocalGroups({ _remoteDone: !sb || qLow.length < 2 });
+      if (!sb || qLow.length < 2) return;
+
+      clearTimeout(_gsDebounce);
+      _gsDebounce = setTimeout(async function() {
+        var pat = "%" + q.replace(/[%_]/g, "") + "%";
+        var extra = { orders: [], ots: [], dos: [], ships: [], pos: [], _remoteDone: true };
+        try {
+          var tasks = [];
+          if (_gsCanPage("orders")) {
+            tasks.push(sb.from("orders").select("order_id,no_so,customer_name,order_date,status,notes,created_at").or("no_so.ilike." + pat + ",customer_name.ilike." + pat + ",order_id.ilike." + pat).limit(8).then(function(r) { extra.orders = (r && r.data) || []; }, function() {}));
+          }
+          if (_gsCanPage("order-trading")) {
+            tasks.push(sb.from("order_trading").select("ot_id,customer_name,no_so,so_trading_no,po_trading_no,status,note").or("ot_id.ilike." + pat + ",customer_name.ilike." + pat + ",no_so.ilike." + pat + ",so_trading_no.ilike." + pat).limit(8).then(function(r) { extra.ots = (r && r.data) || []; }, function() {}));
+          }
+          if (_gsCanPage("delivery")) {
+            tasks.push(sb.from("deliveries").select("delivery_id,no_do_odoo,no_so,customer_name,delivery_date,status,notes").or("delivery_id.ilike." + pat + ",no_do_odoo.ilike." + pat + ",no_so.ilike." + pat + ",customer_name.ilike." + pat).limit(8).then(function(r) { extra.dos = (r && r.data) || []; }, function() {}));
+          }
+          if (_gsCanPage("marketing")) {
+            tasks.push(sb.from("ship_requests").select("ship_id,no_so,customer_name,request_date,status,notes").or("ship_id.ilike." + pat + ",no_so.ilike." + pat + ",customer_name.ilike." + pat).limit(8).then(function(r) { extra.ships = (r && r.data) || []; }, function() {}));
+          }
+          if (_gsCanPage("purchasing")) {
+            tasks.push(sb.from("purchase_orders").select("po_id,no_po_odoo,no_so,supplier_name,po_date,status,notes").or("po_id.ilike." + pat + ",no_po_odoo.ilike." + pat + ",no_so.ilike." + pat + ",supplier_name.ilike." + pat).limit(8).then(function(r) { extra.pos = (r && r.data) || []; }, function() {}));
+          }
+          await Promise.all(tasks);
+        } catch (eR) {}
+        if (myTok !== _gsReqTok) return;
+        buildLocalGroups(extra);
+      }, 220);
+    }
+
+    // --- 5. TIMELINE SO END-TO-END 1-LAYAR (7 TAHAP) ---
+    function closeSoTimelineModal() {
+      var m = $("soTimelineModal");
+      if (m) {
+        m.classList.remove("show");
+        m.style.display = "none";
+      }
+      document.body.classList.remove("modal-open");
+    }
+
+    async function openSoTimelineModal(orderId, noSoHint) {
+      var m = $("soTimelineModal");
+      var body = $("soTlBody");
+      if (!m || !body) return;
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+      if ($("soTlTitle")) $("soTlTitle").textContent = "Timeline SO · " + (noSoHint || orderId || "—");
+      if ($("soTlSub")) $("soTlSub").textContent = "Memuat 7 tahap: OT ➔ SO ➔ PO/QC ➔ Produksi ➔ FG Masuk ➔ Instruksi Kirim ➔ DO & Resi…";
+      body.innerHTML = '<div class="empty" style="padding:1.5rem">Menghubungkan data lintas divisi…</div>';
+
+      var orderRow = (allOrdersFull || []).find(function(o) {
+        return (orderId && o.order_id === orderId) || (noSoHint && o.no_so === noSoHint);
+      }) || null;
+
+      if (!orderRow && sb) {
+        try {
+          if (orderId) {
+            var rO = await sb.from("orders").select("*, order_lines(*)").eq("order_id", orderId).maybeSingle();
+            if (rO.data) orderRow = rO.data;
+          }
+          if (!orderRow && noSoHint) {
+            var rS = await sb.from("orders").select("*, order_lines(*)").eq("no_so", noSoHint).limit(1).maybeSingle();
+            if (rS.data) orderRow = rS.data;
+          }
+        } catch (eO) {}
+      }
+
+      var effOrderId = (orderRow && orderRow.order_id) || orderId || "";
+      var effNoSo = (orderRow && orderRow.no_so) || noSoHint || "";
+      if ($("soTlTitle")) $("soTlTitle").textContent = "Timeline SO · " + (effNoSo || effOrderId || "—");
+      if ($("soTlSub")) {
+        $("soTlSub").textContent = (orderRow && orderRow.customer_name ? orderRow.customer_name + " · " : "") +
+          (orderRow && orderRow.order_date ? "Tgl SO " + orderRow.order_date + " · " : "") +
+          "7 Tahap End-to-End 1 Layar";
+      }
+
+      var ots = [], pos = [], planRows = [], fgKorlapRows = [], fgHoLogs = [], ships = [], dos = [];
+      var opActualTotal = 0;
+
+      if (sb && (effOrderId || effNoSo)) {
+        var filterOrdOrSo = function() {
+          var parts = [];
+          if (effOrderId) parts.push("order_id.eq." + effOrderId);
+          if (effNoSo) parts.push("no_so.eq." + effNoSo);
+          return parts.join(",");
+        };
+        var fExpr = filterOrdOrSo();
+        var fOtExpr = [];
+        if (effOrderId) fOtExpr.push("order_id.eq." + effOrderId);
+        if (effNoSo) { fOtExpr.push("no_so.eq." + effNoSo); fOtExpr.push("so_trading_no.eq." + effNoSo); }
+
+        var queries = [
+          fOtExpr.length ? sb.from("order_trading").select("ot_id,customer_name,no_so,so_trading_no,po_trading_no,status,created_at").or(fOtExpr.join(",")).limit(10).then(function(r) { ots = (r && r.data) || []; }, function() {}) : Promise.resolve(),
+          fExpr ? sb.from("purchase_orders").select("po_id,no_po_odoo,no_so,status,po_date,purchase_lines(id,product_id,qty,qty_arrived,qty_qc_passed,qty_qc_failed,qc_status)").or(fExpr).limit(20).then(function(r) { pos = (r && r.data) || []; }, function() {}) : Promise.resolve(),
+          fExpr ? sb.from("plans").select("plan_id,product_id,machine_id,target_qty,status,plan_date").or(fExpr).limit(80).then(function(r) { planRows = (r && r.data) || []; }, function() {}) : Promise.resolve(),
+          fExpr ? sb.from("fg_korlap_reports").select("report_date,product_id,no_so,order_id,shift,output_qty,unit,bets").or(fExpr).order("report_date", { ascending: false }).limit(50).then(function(r) { fgKorlapRows = (r && r.data) || []; }, function() {}) : Promise.resolve(),
+          sb.from("audit_logs").select("created_at,action,ref_id,after_data").eq("module", "fg_handover").order("created_at", { ascending: false }).limit(300).then(function(r) { fgHoLogs = (r && r.data) || []; }, function() {}),
+          fExpr ? sb.from("ship_requests").select("ship_id,request_date,status,notes,ship_request_lines(product_id,qty,unit)").or(fExpr).limit(20).then(function(r) { ships = (r && r.data) || []; }, function() {}) : Promise.resolve(),
+          fExpr ? sb.from("deliveries").select("delivery_id,no_do_odoo,delivery_date,status,notes,delivery_lines(product_id,qty,unit)").or(fExpr).limit(20).then(function(r) { dos = (r && r.data) || []; }, function() {}) : Promise.resolve()
+        ];
+        await Promise.all(queries);
+
+        var pIds = planRows.map(function(p) { return p.plan_id; }).filter(Boolean).slice(0, 60);
+        if (pIds.length) {
+          await sb.from("reports").select("plan_id,actual_qty").in("plan_id", pIds).then(function(r) {
+            opActualTotal = ((r && r.data) || []).reduce(function(s, x) { return s + (Number(x.actual_qty) || 0); }, 0);
+          }, function() {});
+        }
+      }
+
+      function stepCard(num, title, stateCls, badgeTxt, bodyHtml, actionHtml) {
+        return '<div class="sotl-step ' + stateCls + '">' +
+          '<div class="sotl-step-head">' +
+            '<div class="sotl-step-title">' + num + '. ' + esc(title) + '</div>' +
+            '<div style="display:flex;align-items:center;gap:0.4rem">' +
+              '<span class="pill" style="font-size:0.7rem">' + esc(badgeTxt) + '</span>' +
+              (actionHtml || '') +
+            '</div>' +
+          '</div>' +
+          '<div class="sotl-step-body">' + bodyHtml + '</div>' +
+        '</div>';
+      }
+
+      // Stage 1: OT
+      var otHtml = ots.length
+        ? ots.map(function(o) { return '<strong>' + esc(o.ot_id) + '</strong> · ' + esc(otEffectiveStatus(o)) + (o.so_trading_no ? ' · SO Trd: ' + esc(o.so_trading_no) : ''); }).join('<br>')
+        : '<span style="color:#94a3b8">SO dibuat langsung tanpa link Order Trading (atau belum ditautkan).</span>';
+      var otBtn = (ots.length && _gsCanPage("order-trading"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'order-trading\');openOtModal(\'' + esc(ots[0].ot_id) + '\')">Buka OT</button>'
+        : '';
+
+      // Stage 2: SO
+      var soLines = (orderRow && orderRow.order_lines) || [];
+      var soQty = soLines.reduce(function(s, l) { return s + (Number(l.qty) || 0); }, 0);
+      var soVal = soLines.reduce(function(s, l) { return s + ((Number(l.qty) || 0) * lineHargaValue(l)); }, 0);
+      var soBody = orderRow
+        ? ('<strong>' + esc(effNoSo || effOrderId) + '</strong> · ' + esc(orderRow.customer_name || "—") +
+           ' · ' + soLines.length + ' produk (' + formatNum(soQty) + ' qty)' +
+           (soVal > 0 ? ' · Est. Rp ' + formatNum(Math.round(soVal)) : ''))
+        : 'Data header SO tidak ditemukan';
+      var soBtn = (effOrderId && _gsCanPage("orders"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'orders\');openOrderModal(\'' + esc(effOrderId) + '\')">Buka SO</button>'
+        : '';
+
+      // Stage 3: PO & QC
+      var poLinesAll = [];
+      pos.forEach(function(p) { (p.purchase_lines || []).forEach(function(l) { poLinesAll.push(l); }); });
+      var qcPassCnt = poLinesAll.filter(function(l) { return (Number(l.qty_qc_passed) || 0) > 0 || String(l.qc_status || "").toLowerCase() === "passed"; }).length;
+      var arrCnt = poLinesAll.filter(function(l) { return (Number(l.qty_arrived) || 0) > 0; }).length;
+      var poBody = pos.length
+        ? (pos.map(function(p) { return '<strong>' + esc(p.no_po_odoo || p.po_id) + '</strong> (' + esc(p.status || "-") + ')'; }).join(', ') +
+           '<br>Total ' + poLinesAll.length + ' baris bahan · Datang: ' + arrCnt + ' · Lulus QC: ' + qcPassCnt)
+        : '<span style="color:#94a3b8">Belum ada Purchase Order terkait SO ini.</span>';
+      var poBtn = (pos.length && _gsCanPage("purchasing"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'purchasing\');openPoModal(\'' + esc(pos[0].po_id) + '\')">Buka PO</button>'
+        : '';
+
+      // Stage 4: Produksi
+      var planDone = planRows.filter(function(p) { return String(p.status || "").toLowerCase() === "done" || String(p.status || "").toLowerCase() === "completed"; }).length;
+      var planTarget = planRows.reduce(function(s, p) { return s + (Number(p.target_qty) || 0); }, 0);
+      var prodBody = planRows.length
+        ? (planRows.length + ' jadwal plan · Selesai: <strong>' + planDone + '/' + planRows.length + '</strong> · Target Plan: ' + formatNum(planTarget) +
+           (opActualTotal > 0 ? ' · Output Operator: <strong>' + formatNum(opActualTotal) + '</strong>' : ''))
+        : '<span style="color:#94a3b8">Belum ada Plan Harian produksi untuk SO ini.</span>';
+      var prodBtn = (planRows.length && _gsCanPage("plans"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'plans\')">Lihat Plan</button>'
+        : '';
+
+      // Stage 5: FG Masuk (Korlap & Serah Terima Gudang)
+      var hoMap = {};
+      (fgHoLogs || []).forEach(function(lg) {
+        var ad = lg.after_data || {};
+        if (typeof ad === "string") { try { ad = JSON.parse(ad); } catch (eP) { ad = {}; } }
+        var rk = String(ad.key || lg.ref_id || "");
+        if (!rk || hoMap[rk]) return;
+        var matchSo = (effNoSo && (String(ad.no_so || "") === effNoSo || rk.indexOf("||" + effNoSo + "||") >= 0)) ||
+          (effOrderId && String(ad.order_id || "") === effOrderId);
+        if (matchSo) hoMap[rk] = ad;
+      });
+      var hoEntries = Object.keys(hoMap).map(function(k) { return hoMap[k]; });
+      var klQtySum = fgKorlapRows.reduce(function(s, r) { return s + (Number(r.output_qty) || 0); }, 0);
+      var whRecvSum = hoEntries.reduce(function(s, e) { return s + (Number(e.received_qty) || 0); }, 0);
+      var whNotifiedCnt = hoEntries.filter(function(e) { return !!(e.notified_mkt || e.state === "notified"); }).length;
+      var whRecvCnt = hoEntries.filter(function(e) { return e.state === "recv" || e.state === "notified" || e.notified_mkt; }).length;
+      var allBets = [];
+      fgKorlapRows.forEach(function(r) {
+        if (Array.isArray(r.bets)) r.bets.forEach(function(b) { if (b && (b.notes || b.bet_no)) allBets.push(String(b.notes || ("Bet " + b.bet_no))); });
+      });
+      hoEntries.forEach(function(e) {
+        if (Array.isArray(e.bets)) e.bets.forEach(function(b) { if (b && b.bet_no) allBets.push(String(b.bet_no)); });
+      });
+      var uniqBets = [];
+      allBets.forEach(function(b) { if (b && uniqBets.indexOf(b) < 0) uniqBets.push(b); });
+
+      var fgBadge = "Belum";
+      var fgCls = "";
+      var fgParts = [];
+      if (fgKorlapRows.length || hoEntries.length) {
+        if (whNotifiedCnt > 0) {
+          fgBadge = "Siap Kirim (Info Mkt)";
+          fgCls = "is-done";
+        } else if (whRecvCnt > 0) {
+          fgBadge = "Diterima Gudang";
+          fgCls = "is-done";
+        } else if (hoEntries.some(function(e) { return e.state === "prod_submit"; })) {
+          fgBadge = "Diserahkan ke Gudang";
+          fgCls = "is-active";
+        } else {
+          fgBadge = "Lapor Korlap";
+          fgCls = "is-active";
+        }
+        if (fgKorlapRows.length) {
+          fgParts.push('Output Korlap FG: <strong>' + formatNum(klQtySum) + '</strong> (' + fgKorlapRows.length + ' laporan)');
+        }
+        if (hoEntries.length) {
+          fgParts.push('Serah Terima Gudang: <strong>' + whRecvCnt + '/' + hoEntries.length + ' batch diterima</strong>' +
+            (whRecvSum > 0 ? ' · Qty Terima: <strong>' + formatNum(whRecvSum) + '</strong>' : '') +
+            (whNotifiedCnt > 0 ? ' · <span style="color:#047857;font-weight:700">Sudah Diinfo ke Marketing</span>' : ''));
+        }
+        if (uniqBets.length) {
+          fgParts.push('Bets: ' + esc(uniqBets.slice(0, 5).join(", ")) + (uniqBets.length > 5 ? "…" : ""));
+        }
+      }
+      var fgBody = fgParts.length
+        ? fgParts.join("<br>")
+        : '<span style="color:#94a3b8">Belum ada laporan FG Masuk dari Korlap atau Serah Terima Gudang.</span>';
+      var fgBtn = _gsCanPage("gudang")
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'gudang\')">Buka Gudang</button>'
+        : (_gsCanPage("fg-korlap") ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'fg-korlap\')">Buka FG Korlap</button>' : '');
+
+      // Stage 6: Instruksi Kirim
+      var shBody = ships.length
+        ? ships.map(function(s) {
+            var meta = typeof doParseTags === "function" ? doParseTags(s.notes) : {};
+            var qSum = (s.ship_request_lines || []).reduce(function(a, l) { return a + (Number(l.qty) || 0); }, 0);
+            return '<strong>' + esc(s.ship_id) + '</strong> · ' + esc(s.status || "-") + ' · Qty ' + formatNum(qSum) +
+              (meta.noForm ? ' · Form A5: <b>' + esc(meta.noForm) + '</b>' : '');
+          }).join('<br>')
+        : '<span style="color:#94a3b8">Belum ada Instruksi Kirim FG.</span>';
+      var shBtn = (ships.length && _gsCanPage("marketing"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'marketing\');openShipDetail(\'' + esc(ships[0].ship_id) + '\')">Detail Kirim</button>'
+        : '';
+
+      // Stage 7: Delivery Order & Resi
+      var doBody = dos.length
+        ? dos.map(function(d) {
+            var meta = typeof doParseTags === "function" ? doParseTags(d.notes) : {};
+            var qSum = (d.delivery_lines || []).reduce(function(a, l) { return a + (Number(l.qty) || 0); }, 0);
+            return '<strong>' + esc(d.no_do_odoo || d.delivery_id) + '</strong> · ' + esc(d.status || "-") + ' · Qty ' + formatNum(qSum) +
+              (meta.ekspedisi ? ' · ' + esc(meta.ekspedisi) : '') +
+              (meta.resi ? ' · Resi: <b>' + esc(meta.resi) + '</b>' : '');
+          }).join('<br>')
+        : '<span style="color:#94a3b8">Belum ada Delivery Order.</span>';
+      var doBtn = (dos.length && _gsCanPage("delivery"))
+        ? '<button type="button" class="btn btn-ghost btn-sm" onclick="closeSoTimelineModal();goPage(\'delivery\');openDeliveryModal(\'' + esc(dos[0].delivery_id) + '\')">Buka DO</button>'
+        : '';
+
+      var doAllDone = dos.length > 0 && dos.every(function(d) { return d.status === "delivered" || d.status === "shipped"; });
+
+      body.innerHTML = '<div class="sotl-grid">' +
+        stepCard(1, "Order Trading (Pra-SO)", ots.length ? "is-done" : "", ots.length ? ots[0].ot_id : "Opsional", otHtml, otBtn) +
+        stepCard(2, "Sales Order (Odoo)", orderRow ? "is-done" : "is-warn", orderRow ? soEffectiveStatus(orderRow) : "—", soBody, soBtn) +
+        stepCard(3, "Purchasing & QC Bahan", pos.length ? (qcPassCnt > 0 ? "is-done" : "is-active") : "", pos.length ? (pos.length + " PO") : "Belum", poBody, poBtn) +
+        stepCard(4, "Produksi (Plan & Output)", planRows.length ? (planDone === planRows.length ? "is-done" : "is-active") : "", planRows.length ? (planDone + "/" + planRows.length + " selesai") : "Belum", prodBody, prodBtn) +
+        stepCard(5, "FG Masuk (Korlap & Serah Terima Gudang)", fgCls, fgBadge, fgBody, fgBtn) +
+        stepCard(6, "Instruksi Kirim (Marketing ➔ Gudang)", ships.length ? "is-done" : "", ships.length ? (ships.length + " instruksi") : "Belum", shBody, shBtn) +
+        stepCard(7, "Delivery Order (DO & Resi)", doAllDone ? "is-done" : (dos.length ? "is-active" : ""), dos.length ? (dos.length + " DO") : "Belum", doBody, doBtn) +
+      '</div>';
+    }
+
+    // --- INIT SHORTCUTS & GLOBAL HOOKS ---
+    (function _initProductivityShortcuts() {
+      try { _shiBindDraftListeners(); } catch (eD) {}
+      var gsInp = $("gsQueryInput");
+      if (gsInp && !gsInp.dataset.gsBound) {
+        gsInp.dataset.gsBound = "1";
+        gsInp.addEventListener("input", _gsRunSearch);
+        gsInp.addEventListener("keydown", function(e) {
+          if (e.key === "ArrowDown") { e.preventDefault(); _gsSetActiveIdx(_gsActiveIdx + 1); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); _gsSetActiveIdx(_gsActiveIdx - 1); }
+          else if (e.key === "Enter" && _gsActiveIdx >= 0) { e.preventDefault(); _gsActivateIndex(_gsActiveIdx); }
+          else if (e.key === "Escape") { e.preventDefault(); closeGlobalSearch(); }
+        });
+      }
+      if (!window.__shiCtrlKBound) {
+        window.__shiCtrlKBound = true;
+        document.addEventListener("keydown", function(e) {
+          if ((e.ctrlKey || e.metaKey) && String(e.key || "").toLowerCase() === "k") {
+            e.preventDefault();
+            var m = $("globalSearchModal");
+            if (m && m.classList.contains("show")) closeGlobalSearch();
+            else openGlobalSearch();
+            return;
+          }
+          if (e.key === "Escape") {
+            if ($("globalSearchModal") && $("globalSearchModal").classList.contains("show")) {
+              closeGlobalSearch();
+            } else if ($("soTimelineModal") && $("soTimelineModal").classList.contains("show")) {
+              closeSoTimelineModal();
+            } else if ($("presetTemplateModal") && $("presetTemplateModal").classList.contains("show")) {
+              closePresetTemplateModal();
+            } else if ($("hppOtPriceModal") && $("hppOtPriceModal").classList.contains("show")) {
+              closeHppOtPriceModal();
+            } else if ($("hppCopyBomModal") && $("hppCopyBomModal").classList.contains("show")) {
+              closeHppCopyBomModal();
+            }
+          }
+        });
+      }
+      var otCustInp = $("otCustomer");
+      if (otCustInp && !otCustInp.dataset.shiCustInpBound) {
+        otCustInp.dataset.shiCustInpBound = "1";
+        otCustInp.addEventListener("input", function() {
+          clearTimeout(_shiCustOtDebounce);
+          _shiCustOtDebounce = setTimeout(function() {
+            shiCheckOtCustomerAutofill(otCustInp.value || "");
+          }, 320);
+        });
+      }
+    })();
+
 </script>
 
   <div id="appConfirmModal" class="modal-bg" style="z-index:100200;display:none">
@@ -53431,6 +56072,8 @@ function closeOtModal() {
         </div>
       </div>
       <div class="sheet-body">
+        <div id="shipDraftBanner"></div>
+        <div id="shipAutofillBar"></div>
         <input type="hidden" id="shipReqId" />
         <div class="odoo-form-grid">
           <div>
@@ -53876,6 +56519,158 @@ function closeOtModal() {
       </div>
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="hppCloseBomPicker()">Tutup</button>
+      </div>
+    </div>
+  </div>
+  <div id="globalSearchModal" class="modal-bg gs-backdrop" style="display:none" onclick="if(event.target===this)closeGlobalSearch()">
+    <div class="modal gs-dialog" role="dialog" aria-modal="true" aria-label="Pencarian Global">
+      <div class="gs-search-head">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0d9f6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="gsQueryInput" type="text" placeholder="Cari No. SO, DO, Order Trading, PO, Produk, Customer, HPP, atau Menu…" autocomplete="off" />
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeGlobalSearch()">Esc</button>
+      </div>
+      <div id="gsStatusBar" style="padding:0.35rem 1rem;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font-size:0.72rem;color:#64748b;display:flex;justify-content:space-between;align-items:center">
+        <span id="gsStatusText">Ketik minimal 2 huruf untuk cari lintas modul (atau lompat ke menu)</span>
+        <span id="gsRoleBadge"></span>
+      </div>
+      <div id="gsResultsBox" class="gs-results"></div>
+      <div class="gs-foot">
+        <span>↑ ↓ pilih · Enter buka · Klik <b>Alur SO</b> untuk lihat perjalanan SO 1 layar</span>
+        <span>Ctrl + K</span>
+      </div>
+    </div>
+  </div>
+  <div id="soTimelineModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100260" onclick="if(event.target===this)closeSoTimelineModal()">
+    <div class="modal modal-sheet" style="max-width:720px;width:95vw;max-height:90vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="soTlTitle">Timeline SO End-to-End</h2>
+          <p id="soTlSub" style="font-size:0.78rem;color:#64748b;margin:0.15rem 0 0">Alur lengkap 1 layar: OT ➔ SO ➔ PO/QC ➔ Produksi ➔ FG Masuk ➔ Instruksi Kirim ➔ DO &amp; Resi</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeSoTimelineModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body" id="soTlBody"></div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeSoTimelineModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hppOtPriceModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100255" onclick="if(event.target===this)closeHppOtPriceModal()">
+    <div class="modal modal-sheet" style="max-width:480px;width:94vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Pilih Harga Jual ke Order Trading</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Customer, Produk, Qty PO &amp; HPP otomatis terbawa ke form Order Trading</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeHppOtPriceModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div id="hppOtPriceSummary" style="padding:0.65rem 0.75rem;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.82rem;margin-bottom:0.75rem"></div>
+        <div id="hppOtPriceChoices" style="display:flex;flex-direction:column;gap:0.45rem"></div>
+        <div id="hppOtCustomPriceWrap" class="field" style="display:none;margin-top:0.65rem;margin-bottom:0">
+          <label>Harga Jual Custom / pcs (Rp)</label>
+          <input id="hppOtCustomPriceInp" type="text" inputmode="decimal" placeholder="Contoh: 25.000" onblur="hppFormatCurrencyInput(this)" />
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeHppOtPriceModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="confirmHppOtPriceChoice()">➔ Buka Order Trading</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="hppCopyBomModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100256" onclick="if(event.target===this)closeHppCopyBomModal()">
+    <div class="modal modal-sheet" style="max-width:520px;width:94vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Salin Simulasi HPP ke Master BOM</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Pilih Produk FG tujuan (atau buat FG baru) agar komposisi BB &amp; Kemas masuk ke Master BOM</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeHppCopyBomModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div id="hppCopyBomSummary" style="padding:0.65rem 0.75rem;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.82rem;margin-bottom:0.75rem"></div>
+        <div class="field">
+          <label>Produk FG Tujuan di Master</label>
+          <div style="display:flex;gap:0.4rem;align-items:center">
+            <div class="search-combo" style="flex:1">
+              <input id="hppCopyBomFgInp" type="text" placeholder="Cari kode / nama Produk FG…" autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="_hppToggleBomNewFgBox(true)">+ FG Baru</button>
+          </div>
+        </div>
+        <div id="hppCopyBomNewFgBox" style="display:none;padding:0.65rem 0.75rem;border-radius:10px;background:#f8fafc;border:1px dashed #94a3b8;margin-bottom:0.75rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem">
+            <strong style="font-size:0.8rem;color:#0f172a">Buat Produk FG Baru di Master</strong>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="_hppToggleBomNewFgBox(false)">Pakai FG Existing</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:0.5rem">
+            <div class="field" style="margin-bottom:0"><label>Kode FG</label><input id="hppCopyBomNewCode" placeholder="FG..." /></div>
+            <div class="field" style="margin-bottom:0"><label>Nama Produk FG</label><input id="hppCopyBomNewName" placeholder="Nama produk" /></div>
+          </div>
+          <div class="field" style="margin-top:0.5rem;margin-bottom:0">
+            <label>Satuan</label>
+            <input id="hppCopyBomNewUnit" value="pcs" placeholder="pcs / botol / box" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Nama Formula BOM</label>
+          <input id="hppCopyBomFormulaInp" placeholder="Standar / Botol / Blister" />
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeHppCopyBomModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="confirmHppCopyToMasterBom()">➔ Salin ke Form BOM</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="presetTemplateModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100258" onclick="if(event.target===this)closePresetTemplateModal()">
+    <div class="modal modal-sheet" style="max-width:680px;width:95vw;max-height:90vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="presetTplTitle">Template Paket Produk &amp; Kemas</h2>
+          <p id="presetTplSub" style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Pilih 1 template lalu sesuaikan harga atau rasionya</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closePresetTemplateModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-bottom:0.7rem">
+          <input id="presetSearchInp" type="search" placeholder="Cari template (botol, blister, sachet, bundling)…" oninput="renderPresetTemplateList()" style="flex:1;min-width:200px" />
+          <button type="button" class="btn btn-ghost btn-sm" id="presetSaveSourceLbl" onclick="togglePresetSaveBox()" style="border-color:#0d9f6e;color:#047857;font-weight:700">+ Simpan Form Ini Jadi Template</button>
+        </div>
+        <div id="presetSaveBox" style="display:none;padding:0.7rem 0.8rem;border-radius:10px;background:#f0fdf4;border:1px solid #86efac;margin-bottom:0.75rem">
+          <div style="font-size:0.8rem;font-weight:700;color:#065f46;margin-bottom:0.45rem">Simpan sebagai Template Tim (Tersedia di HPP &amp; BOM)</div>
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:0.5rem">
+            <div class="field" style="margin-bottom:0"><label>Nama Template</label><input id="presetNewNameInp" placeholder="Mis. Paket Kapsul Botol 60 + Box" /></div>
+            <div class="field" style="margin-bottom:0"><label>Jenis</label>
+              <select id="presetNewCatSel">
+                <option value="kemas">Paket Kemas</option>
+                <option value="bundling">Paket Bundling</option>
+                <option value="lengkap">Formula Lengkap</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:0.5rem;margin-bottom:0.5rem">
+            <label>Keterangan singkat (opsional)</label>
+            <input id="presetNewDescInp" placeholder="Mis. Botol 60 kapsul standar customer A" />
+          </div>
+          <div style="display:flex;gap:0.4rem;justify-content:flex-end">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="togglePresetSaveBox()">Batal</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentAsPresetTemplate()">Simpan Template</button>
+          </div>
+        </div>
+        <div id="presetTemplateList" style="max-height:54vh;overflow-y:auto"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closePresetTemplateModal()">Tutup</button>
       </div>
     </div>
   </div>
