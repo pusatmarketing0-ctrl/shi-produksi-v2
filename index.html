@@ -3659,15 +3659,147 @@
     }
 
     /* Odoo Purchase Mirror & BOM Allocation */
+    #poModal.modal-bg .modal.modal-sheet.odoo-form-modal {
+      width: min(1140px, 96vw) !important;
+      max-width: 1140px !important;
+      max-height: min(92vh, 880px) !important;
+      padding: 0 !important;
+      border-radius: 16px !important;
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    @media (min-width: 900px) {
+      #poModal .sheet-handle,
+      #poImportModal .sheet-handle,
+      #poAllocModal .sheet-handle,
+      #poClaimModal .sheet-handle,
+      #poWaModal .sheet-handle {
+        display: none !important;
+      }
+    }
+    #poModal .ot-modal-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 1.4rem 0.85rem !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      flex-shrink: 0;
+    }
+    #poModal .ot-modal-kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #0d9f6e;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.12rem;
+    }
+    #poModal .ot-modal-banner h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    #poModal .ot-modal-sub {
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 0.18rem;
+      line-height: 1.35;
+    }
+    #poModal .ot-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    #poModal .ot-close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 1.2rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #poModal .ot-close-x:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    #poModal .sheet-body {
+      background: #ffffff !important;
+      padding: 1rem 1.4rem 1.35rem !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+    }
+    #poModal .odoo-form-grid {
+      gap: 0.45rem 2rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    #poModal .odoo-form-row {
+      grid-template-columns: 7.75rem 1fr;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.28rem 0;
+      border-bottom: none;
+    }
+    #poModal .odoo-form-row label {
+      font-size: 0.78rem;
+      color: #475569;
+      padding-top: 0;
+      font-weight: 600;
+    }
+    #poModal .odoo-form-row input,
+    #poModal .odoo-form-row select {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      padding: 0.44rem 0.68rem !important;
+      font-size: 0.84rem !important;
+      min-height: 36px;
+      color: #0f172a !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #poModal .odoo-form-row input:focus,
+    #poModal .odoo-form-row select:focus {
+      background: #ffffff !important;
+      border-color: #0d9f6e !important;
+      box-shadow: 0 0 0 3px rgba(13, 159, 110, 0.14) !important;
+    }
+    #poModal .sheet-foot {
+      background: #f8fafc !important;
+      border-top: 1px solid #e2e8f0 !important;
+      padding: 0.75rem 1.4rem !important;
+      flex-shrink: 0 !important;
+      backdrop-filter: none !important;
+    }
     .po-odoo-stepper {
       display: flex;
       align-items: center;
       gap: 0.25rem;
       flex-wrap: wrap;
-      background: #f8fafc;
+      background: #f1f5f9;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 0.25rem;
+      padding: 0.22rem;
     }
     .po-odoo-step {
       border: none;
@@ -3675,7 +3807,7 @@
       color: #64748b;
       font-size: 0.74rem;
       font-weight: 600;
-      padding: 0.35rem 0.65rem;
+      padding: 0.34rem 0.65rem;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
@@ -3695,9 +3827,10 @@
       justify-content: space-between;
       gap: 0.65rem;
       flex-wrap: wrap;
-      padding: 0.65rem 0.9rem;
+      padding: 0.58rem 1.4rem;
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
     .po-odoo-toolbar-actions {
       display: flex;
@@ -3711,12 +3844,12 @@
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
     .po-odoo-num-disp {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-variant-numeric: tabular-nums;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: #0f172a;
       letter-spacing: -0.02em;
@@ -3728,20 +3861,41 @@
       margin-top: 0.25rem;
       font-variant-numeric: tabular-nums;
     }
+    #poModal .po-lines-wrap {
+      min-height: 180px;
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+    @media (min-width: 1120px) {
+      #poModal .po-lines-wrap {
+        min-height: 0;
+        overflow: visible;
+      }
+    }
     .po-odoo-table {
       width: 100%;
+      min-width: 960px;
       border-collapse: collapse;
       font-size: 0.8rem;
     }
     .po-odoo-table thead th {
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 600;
-      font-size: 0.72rem;
+      background: #f8fafc !important;
+      color: #475569 !important;
+      font-weight: 700 !important;
+      font-size: 0.71rem !important;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       padding: 0.5rem 0.45rem;
-      border-bottom: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1 !important;
       text-align: left;
       white-space: nowrap;
+    }
+    .po-odoo-table thead th.num-col {
+      text-align: right;
+    }
+    .po-odoo-table tbody tr.po-line {
+      display: table-row;
+      background: #ffffff;
     }
     .po-odoo-table tbody td {
       padding: 0.45rem;
@@ -3753,22 +3907,39 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    .po-odoo-table input,
-    .po-odoo-table select {
+    #poModal .po-odoo-table input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    #poModal .po-odoo-table select {
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 0.35rem 0.45rem;
-      font-size: 0.8rem;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 6px !important;
+      padding: 0.34rem 0.45rem !important;
+      font-size: 0.8rem !important;
+      min-height: 32px;
       font-family: inherit;
-      background: #fff;
+      background: #fff !important;
+      box-shadow: none !important;
     }
-    .po-odoo-table input:focus,
-    .po-odoo-table select:focus {
-      outline: none;
-      border-color: #0d9f6e;
-      box-shadow: 0 0 0 1px #0d9f6e;
+    #poModal .po-odoo-table input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+    #poModal .po-odoo-table select:focus {
+      outline: none !important;
+      border-color: #0d9f6e !important;
+      box-shadow: 0 0 0 2px rgba(13, 159, 110, 0.14) !important;
+    }
+    .po-odoo-table .po-combo-input {
+      min-width: 215px;
+    }
+    .po-odoo-table .pol-qty {
+      min-width: 76px;
+    }
+    .po-odoo-table .pol-unit {
+      min-width: 68px;
+    }
+    .po-odoo-table .pol-price {
+      min-width: 90px;
+    }
+    .po-odoo-table .pol-eta {
+      min-width: 122px;
     }
     .po-alloc-summary {
       font-size: 0.74rem;
@@ -3819,12 +3990,21 @@
     .ops-mat-meta.mat-po { color: #b45309; }
     .ops-mat-meta.mat-short { color: #b91c1c; }
     @media (max-width: 760px) {
+      #poModal .ot-modal-banner,
+      #poModal .po-odoo-toolbar,
+      #poModal .sheet-body,
+      #poModal .sheet-foot {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+      }
+      #poModal .po-lines-wrap { min-height: auto; overflow-x: visible; }
+      .po-odoo-table { min-width: 0; }
       .po-odoo-table thead { display: none; }
-      .po-odoo-table, .po-odoo-table tbody, .po-odoo-table tr, .po-odoo-table td {
+      .po-odoo-table, .po-odoo-table tbody, .po-odoo-table tbody tr.po-line, .po-odoo-table tbody td {
         display: block;
         width: 100%;
       }
-      .po-odoo-table tr.po-line-card {
+      .po-odoo-table tbody tr.po-line {
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 0.55rem;
@@ -3834,6 +4014,14 @@
       .po-odoo-table tbody td {
         border: none;
         padding: 0.22rem 0;
+        text-align: left !important;
+      }
+      .po-odoo-table .po-combo-input,
+      .po-odoo-table .pol-qty,
+      .po-odoo-table .pol-unit,
+      .po-odoo-table .pol-price,
+      .po-odoo-table .pol-eta {
+        min-width: 0;
       }
     }
 
@@ -14084,7 +14272,7 @@
   
   
   <div id="poModal" class="modal-bg" onclick="if(event.target===this)closePoModal()">
-    <div class="modal modal-sheet odoo-form-modal" style="max-width:min(1060px,96vw) !important;width:min(1060px,96vw);max-height:92vh">
+    <div class="modal modal-sheet odoo-form-modal" style="max-width:min(1140px,96vw) !important;width:min(1140px,96vw);max-height:92vh">
       <div class="sheet-handle"></div>
       <div class="ot-modal-banner">
         <div>
@@ -14175,19 +14363,19 @@
             <span style="font-size:0.74rem;color:#64748b">Klik <b>Tautkan / Bagi</b> pada baris untuk memetakan barang ke 1 atau banyak SO + Produk FG.</span>
             <button type="button" class="btn btn-ghost btn-sm" onclick="addPoLine()">+ Tambah Produk</button>
           </div>
-          <div class="table-wrap" style="overflow-x:auto">
+          <div class="table-wrap po-lines-wrap">
             <table class="po-odoo-table" id="poLinesTable">
               <thead>
                 <tr>
-                  <th style="min-width:210px">Product</th>
-                  <th style="width:92px" class="num-col">Quantity</th>
-                  <th style="width:76px">UoM</th>
-                  <th style="width:108px" class="num-col">Unit Price</th>
-                  <th style="width:110px" class="num-col">Subtotal</th>
-                  <th style="width:128px">ETA Gudang</th>
-                  <th style="min-width:190px">Tautan SO &amp; Produk FG</th>
-                  <th style="width:115px">Datang / QC</th>
-                  <th style="width:42px"></th>
+                  <th style="min-width:225px">Product</th>
+                  <th style="width:82px;min-width:82px" class="num-col">Quantity</th>
+                  <th style="width:74px;min-width:74px">UoM</th>
+                  <th style="width:100px;min-width:96px" class="num-col">Unit Price</th>
+                  <th style="width:96px;min-width:92px" class="num-col">Subtotal</th>
+                  <th style="width:128px;min-width:124px">ETA Gudang</th>
+                  <th style="min-width:165px">Tautan SO &amp; Produk FG</th>
+                  <th style="width:104px;min-width:100px">Datang / QC</th>
+                  <th style="width:36px"></th>
                 </tr>
               </thead>
               <tbody id="poLines"></tbody>
@@ -33503,7 +33691,7 @@ function fillOperatorList(selectedEmail) {
         : '<span style="font-size:0.72rem;color:#64748b">Belum datang</span>';
 
       return (
-        '<tr class="po-line po-line-card" data-line-id="' + esc(String(lineId)) + '" data-processed="' + (hasProcessed ? "1" : "0") + '" data-arrived="' + arrivedQty + '" data-passed="' + passQty + '" data-failed="' + failQty + '">' +
+        '<tr class="po-line" data-line-id="' + esc(String(lineId)) + '" data-processed="' + (hasProcessed ? "1" : "0") + '" data-arrived="' + arrivedQty + '" data-passed="' + passQty + '" data-failed="' + failQty + '">' +
           '<td>' +
             '<div class="po-combo" style="width:100%">' +
               '<input type="hidden" class="pol-pid" value="' + esc(pid) + '" />' +
@@ -33523,8 +33711,8 @@ function fillOperatorList(selectedEmail) {
             '<input type="hidden" class="pol-vendor" value="' + esc(vendor) + '" />' +
             '<input type="hidden" class="pol-recv" value="' + esc(recvVal) + '" />' +
             '<input type="hidden" class="pol-notes" value="' + esc(meta.cleanNotes || "") + '" />' +
-            '<div class="pol-alloc-disp" style="display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:0.28rem">' + allocChipsHtml + '</div>' +
-            '<button type="button" class="btn btn-ghost btn-sm" style="padding:0.18rem 0.5rem;font-size:0.71rem" onclick="openPoLineAllocModal(this)">Tautkan / Bagi</button>' +
+            '<div class="pol-alloc-disp" style="display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:0.25rem">' + allocChipsHtml + '</div>' +
+            '<button type="button" class="btn btn-ghost btn-sm" style="padding:0.18rem 0.5rem;font-size:0.71rem;white-space:nowrap" onclick="openPoLineAllocModal(this)">Tautkan / Bagi</button>' +
           '</td>' +
           '<td>' + qcCellHtml + '</td>' +
           '<td style="text-align:center"><button type="button" class="btn btn-ghost btn-sm po-del" data-locked="' + (hasProcessed ? "1" : "0") + '" style="color:#b91c1c;padding:0.2rem 0.45rem" title="' + (hasProcessed ? 'Terkunci (Rollback dulu)' : 'Hapus baris') + '">&times;</button></td>' +
