@@ -4026,6 +4026,103 @@
       }
     }
 
+    @keyframes bomSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bomStripeMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 28px 0; }
+    }
+    .bom-spin-sm {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: bomSpin 0.7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 0.35rem;
+    }
+    #bomImportProgWrap {
+      display: none;
+      margin: 0.45rem 0 0.6rem;
+      padding: 0.65rem 0.8rem;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+    }
+    .bom-prog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.42rem;
+    }
+    .bom-prog-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #065f46;
+      min-width: 0;
+    }
+    #bomImportProgSpin {
+      display: inline-block;
+      flex: 0 0 auto;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid #a7f3d0;
+      border-top-color: #059669;
+      border-radius: 50%;
+      animation: bomSpin 0.7s linear infinite;
+    }
+    #bomImportProgText {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #bomImportProgPct {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #047857;
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+    .bom-prog-track {
+      width: 100%;
+      height: 10px;
+      background: #dcfce7;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(6, 95, 70, 0.08);
+    }
+    .bom-prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background-color: #10b981;
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.28) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.28) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 28px 28px;
+      animation: bomStripeMove 0.75s linear infinite;
+      transition: width 0.22s ease;
+    }
+    .bom-prog-fill.done {
+      background-image: none;
+      background-color: #059669;
+      animation: none;
+    }
+
 
     /* OT order lines — mobile: 2 baris rapi */
     @media (max-width: 720px) {
@@ -14521,6 +14618,18 @@
           <textarea id="bomImportArea" rows="5" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:0.65rem;font-family:ui-monospace,monospace;font-size:0.76rem;outline:none;resize:vertical" placeholder="BoM Lines/Parent BoM&#9;BoM Lines/Parent BoM/Quantity&#9;BoM Lines/Component&#9;BoM Lines/Quantity&#9;BoM Lines/Product Unit of Measure&#10;[FG012] Cuka Apel Naima 500ml&#9;12.00&#9;[BB040] Cuka Apel Curah /ml&#9;6,180.00&#9;ml"></textarea>
         </div>
         <div id="bomImportPreview" style="font-size:0.78rem;color:#334155;font-weight:600;margin-bottom:0.45rem">Pilih file .xlsx / .csv export Bill of Material Odoo atau tempel langsung tabel Excel.</div>
+        <div id="bomImportProgWrap" style="display:none" role="status" aria-live="polite">
+          <div class="bom-prog-head">
+            <div class="bom-prog-title">
+              <span id="bomImportProgSpin" aria-hidden="true"></span>
+              <span id="bomImportProgText">Mempersiapkan import BOM…</span>
+            </div>
+            <span id="bomImportProgPct">0%</span>
+          </div>
+          <div class="bom-prog-track">
+            <div id="bomImportProgBar" class="bom-prog-fill" style="width:0%"></div>
+          </div>
+        </div>
         <div id="bomImportPreviewTableWrap" style="max-height:40vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;display:none"></div>
       </div>
       <div class="sheet-foot">
@@ -27272,6 +27381,11 @@ function fillOperatorList(selectedEmail) {
       if ($("bomImportPreviewTableWrap")) { $("bomImportPreviewTableWrap").style.display = "none"; $("bomImportPreviewTableWrap").innerHTML = ""; }
       if ($("bomImportMode")) $("bomImportMode").value = "upsert";
       if ($("bomImportCreateMissingChk")) $("bomImportCreateMissingChk").checked = true;
+      if ($("bomImportProgWrap")) $("bomImportProgWrap").style.display = "none";
+      if ($("bomImportProgBar")) { $("bomImportProgBar").style.width = "0%"; $("bomImportProgBar").classList.remove("done"); }
+      if ($("bomImportProgPct")) $("bomImportProgPct").textContent = "0%";
+      if ($("bomImportProgSpin")) $("bomImportProgSpin").style.display = "inline-block";
+      if ($("bomImportSubmitBtn")) { $("bomImportSubmitBtn").disabled = false; $("bomImportSubmitBtn").textContent = "Import BOM ke Sistem"; }
       window.__bomImportParsed = null;
       var m = $("bomImportModal");
       if (m) { m.classList.add("show"); m.style.display = "flex"; }
@@ -27546,18 +27660,47 @@ function fillOperatorList(selectedEmail) {
       }
     }
 
+    function bomSetImportProgress(pct, label, state) {
+      var wrap = $("bomImportProgWrap");
+      var bar = $("bomImportProgBar");
+      var txt = $("bomImportProgText");
+      var pctEl = $("bomImportProgPct");
+      var spin = $("bomImportProgSpin");
+      var btn = $("bomImportSubmitBtn");
+      if (wrap) wrap.style.display = "block";
+      var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+      if (bar) {
+        bar.style.width = p + "%";
+        bar.classList.toggle("done", state === "done");
+      }
+      if (txt && label) txt.textContent = label;
+      if (pctEl) pctEl.textContent = p + "%";
+      if (spin) spin.style.display = (state === "done" || state === "error") ? "none" : "inline-block";
+      if (btn) {
+        if (state === "done") btn.innerHTML = '<span style="font-weight:700">&#10003; Selesai (' + p + '%)</span>';
+        else btn.innerHTML = '<span class="bom-spin-sm" aria-hidden="true"></span> Mengimport… ' + p + '%';
+      }
+    }
+
     async function runBomImport() {
       if (!sb) return;
       var btn = $("bomImportSubmitBtn");
       var prevEl = $("bomImportPreview");
       var origLabel = btn ? btn.textContent : "Import BOM ke Sistem";
-      if (btn) { btn.disabled = true; btn.textContent = "Memproses…"; }
+      var tickPaint = function() { return new Promise(function(res) { setTimeout(res, 18); }); };
+      if (btn) { btn.disabled = true; }
+      bomSetImportProgress(4, "Membaca & memvalidasi data BOM Odoo…");
+      await tickPaint();
       try {
         if (!(products && products.length)) {
           try { await loadProducts(); } catch (eP) {}
         }
         var parsed = parseBomImportText(($("bomImportArea") && $("bomImportArea").value) || "");
-        if (parsed.error) { toast(parsed.error, true); return; }
+        if (parsed.error) {
+          if ($("bomImportProgWrap")) $("bomImportProgWrap").style.display = "none";
+          toast(parsed.error, true);
+          return;
+        }
         var mode = ($("bomImportMode") && $("bomImportMode").value) || "upsert";
         var createMissing = !($("bomImportCreateMissingChk")) || !!$("bomImportCreateMissingChk").checked;
         var rows = parsed.rows;
@@ -27595,7 +27738,9 @@ function fillOperatorList(selectedEmail) {
           });
           var newList = Object.keys(toCreate).map(function(k) { return toCreate[k]; });
           if (newList.length) {
+            bomSetImportProgress(10, "Langkah 1/3 · Mendaftarkan " + newList.length + " produk baru ke Master Produk…");
             if (prevEl) prevEl.textContent = "Mendaftarkan " + newList.length + " produk baru ke Master Produk…";
+            await tickPaint();
             for (var pi = 0; pi < newList.length; pi += 50) {
               var pChunk = newList.slice(pi, pi + 50);
               var upP = await sb.from("products").upsert(pChunk, { onConflict: "product_id", ignoreDuplicates: true });
@@ -27604,14 +27749,8 @@ function fillOperatorList(selectedEmail) {
               } else {
                 for (var psi = 0; psi < pChunk.length; psi++) {
                   var pr = pChunk[psi];
-                  var r1 = await sb.from("products").insert(pr);
-                  if (r1.error && !/duplicate|unique/i.test(String(r1.error.message || ""))) {
-                    var r2 = await sb.from("products").insert({ product_id: pr.product_id, name: pr.name, unit: pr.unit, category: pr.category });
-                    if (r2.error && !/duplicate|unique/i.test(String(r2.error.message || ""))) {
-                      var r3 = await sb.from("products").insert({ product_id: pr.product_id, name: pr.name });
-                      if (!r3.error) prodCreated++;
-                    } else if (!r2.error) prodCreated++;
-                  } else if (!r1.error) prodCreated++;
+                  var r1 = await sb.from("products").upsert({ product_id: pr.product_id, name: pr.name, unit: pr.unit, category: pr.category }, { onConflict: "product_id", ignoreDuplicates: true });
+                  if (!r1.error) prodCreated++;
                 }
               }
             }
@@ -27622,27 +27761,28 @@ function fillOperatorList(selectedEmail) {
         // 2) Kelompokkan per FG + Formula
         var groups = {};
         rows.forEach(function(r) {
-          var k = r.fg_product_id + "||" + (r.formula || "Default");
-          if (!groups[k]) groups[k] = { fg: r.fg_product_id, formula: r.formula || "Default", lines: [] };
+          var k = r.fg_product_id.toUpperCase() + "||" + ((r.formula || "Default").trim().toLowerCase());
+          if (!groups[k]) groups[k] = { fg: r.fg_product_id, formula: (r.formula || "Default").trim() || "Default", lines: [] };
           groups[k].lines.push(r);
         });
         var keys = Object.keys(groups);
+        bomSetImportProgress(18, "Langkah 2/3 · Menyiapkan " + keys.length + " formula BOM…");
         if (prevEl) prevEl.textContent = "Menyiapkan " + keys.length + " formula & " + rows.length + " komponen…";
+        await tickPaint();
 
-        // Preload semua bom_formulas & product_bom sekali agar tidak ratusan roundtrip
         var existingFormulaMap = {};
         var hasFormulaTable = true;
         try {
           var allF = await fetchAllRows("bom_formulas", "fg_product_id");
           (allF || []).forEach(function(f) {
-            existingFormulaMap[String(f.fg_product_id || "").trim() + "||" + (f.name || "Default")] = f;
+            existingFormulaMap[(String(f.fg_product_id || "").trim() + "||" + String(f.name || "Default").trim()).toLowerCase()] = f;
           });
         } catch (eAllF) {
           try {
             var rF = await sb.from("bom_formulas").select("id,fg_product_id,name,isi_kemasan,isi_karton,unit_bb").limit(5000);
             if (rF.error) hasFormulaTable = false;
             else (rF.data || []).forEach(function(f) {
-              existingFormulaMap[String(f.fg_product_id || "").trim() + "||" + (f.name || "Default")] = f;
+              existingFormulaMap[(String(f.fg_product_id || "").trim() + "||" + String(f.name || "Default").trim()).toLowerCase()] = f;
             });
           } catch (eAllF2) { hasFormulaTable = false; }
         }
@@ -27664,7 +27804,7 @@ function fillOperatorList(selectedEmail) {
             g.isiKemasanVal = isiKemasanVal;
             g.isiKartonVal = isiKartonVal;
 
-            var exF = existingFormulaMap[k];
+            var exF = existingFormulaMap[k.toLowerCase()];
             if (exF && exF.id) {
               formulaIdByKey[k] = exF.id;
               var needUpd = (isiKemasanVal > 0 && Number(exF.isi_kemasan) !== isiKemasanVal) ||
@@ -27678,7 +27818,6 @@ function fillOperatorList(selectedEmail) {
               }
             } else {
               newFormulas.push({
-                _key: k,
                 fg_product_id: g.fg,
                 name: g.formula,
                 isi_kemasan: isiKemasanVal > 0 ? isiKemasanVal : null,
@@ -27689,20 +27828,20 @@ function fillOperatorList(selectedEmail) {
               });
             }
           });
-          for (var nfi = 0; nfi < newFormulas.length; nfi += 50) {
-            var nfChunk = newFormulas.slice(nfi, nfi + 50);
-            var insArr = nfChunk.map(function(x) {
-              return { fg_product_id: x.fg_product_id, name: x.name, isi_kemasan: x.isi_kemasan, isi_karton: x.isi_karton, unit_bb: x.unit_bb, created_at: x.created_at, updated_at: x.updated_at };
-            });
-            var insFRes = await sb.from("bom_formulas").insert(insArr).select("id,fg_product_id,name");
+          for (var nfi = 0; nfi < newFormulas.length; nfi += 60) {
+            var nfChunk = newFormulas.slice(nfi, nfi + 60);
+            var insFRes = await sb.from("bom_formulas").insert(nfChunk).select("id,fg_product_id,name");
             if (!insFRes.error && insFRes.data) {
               insFRes.data.forEach(function(fd) {
-                formulaIdByKey[String(fd.fg_product_id || "").trim() + "||" + (fd.name || "Default")] = fd.id;
+                formulaIdByKey[String(fd.fg_product_id || "").trim().toUpperCase() + "||" + String(fd.name || "Default").trim().toLowerCase()] = fd.id;
               });
             }
+            var fPct = 18 + ((nfi + nfChunk.length) / Math.max(1, newFormulas.length)) * 8;
+            bomSetImportProgress(fPct, "Langkah 2/3 · Menyimpan formula baru (" + Math.min(nfi + nfChunk.length, newFormulas.length) + "/" + newFormulas.length + ")…");
+            await tickPaint();
           }
-          for (var ufi = 0; ufi < updateFormulas.length; ufi += 15) {
-            var ufChunk = updateFormulas.slice(ufi, ufi + 15);
+          for (var ufi = 0; ufi < updateFormulas.length; ufi += 20) {
+            var ufChunk = updateFormulas.slice(ufi, ufi + 20);
             await Promise.all(ufChunk.map(function(uf) {
               return sb.from("bom_formulas").update(uf.patch).eq("id", uf.id);
             }));
@@ -27719,23 +27858,33 @@ function fillOperatorList(selectedEmail) {
 
         // 3) Replace mode: hapus dulu komponen lama per FG dalam batch
         if (mode === "replace_fg") {
+          bomSetImportProgress(28, "Langkah 2/3 · Membersihkan komponen lama FG terpilih…");
+          await tickPaint();
           var fgUniq = Array.from(new Set(keys.map(function(k) { return groups[k].fg; })));
-          for (var di = 0; di < fgUniq.length; di += 40) {
-            await sb.from("product_bom").delete().in("fg_product_id", fgUniq.slice(di, di + 40));
+          for (var di = 0; di < fgUniq.length; di += 50) {
+            await sb.from("product_bom").delete().in("fg_product_id", fgUniq.slice(di, di + 50));
           }
         }
 
-        // 4) Siapkan payload unik (FG + material_product_id) & cocokkan dengan product_bom existing
-        var existingBomMap = {};
+        // 4) Hitung selisih baru vs existing untuk statistik toast & deduplikasi (case-insensitive) agar zero 409
+        bomSetImportProgress(30, "Langkah 3/3 · Sinkronisasi komponen BOM…");
+        await tickPaint();
+
+        var existingBomSet = {};
+        var existingBomCanon = {};
         if (mode !== "replace_fg") {
           try {
-            var curBom = await fetchAllRows("product_bom", "fg_product_id");
+            var curBom = await fetchAllRows("product_bom", "fg_product_id", "fg_product_id,material_product_id");
             (curBom || []).forEach(function(b) {
-              existingBomMap[String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()] = b;
+              var ck = (String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()).toUpperCase();
+              existingBomSet[ck] = true;
+              existingBomCanon[ck] = { fg: b.fg_product_id, mat: b.material_product_id };
             });
           } catch (eCur) {
             (bomRows || []).forEach(function(b) {
-              existingBomMap[String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()] = b;
+              var ck = (String(b.fg_product_id || "").trim() + "::" + String(b.material_product_id || "").trim()).toUpperCase();
+              existingBomSet[ck] = true;
+              existingBomCanon[ck] = { fg: b.fg_product_id, mat: b.material_product_id };
             });
           }
         }
@@ -27752,9 +27901,11 @@ function fillOperatorList(selectedEmail) {
                 ? (isiVal > 0 ? Math.round((r.qty_per_fg / isiVal) * 1000000) / 10000 : 100)
                 : r.qty_per_fg;
             }
+            var dKey = (r.fg_product_id + "::" + r.material_product_id).toUpperCase();
+            var canon = existingBomCanon[dKey];
             var row = {
-              fg_product_id: r.fg_product_id,
-              material_product_id: r.material_product_id,
+              fg_product_id: canon ? canon.fg : r.fg_product_id,
+              material_product_id: canon ? canon.mat : r.material_product_id,
               qty_per_fg: r.qty_per_fg,
               unit: r.unit || "pcs",
               kategori: r.kategori || "baku",
@@ -27762,82 +27913,77 @@ function fillOperatorList(selectedEmail) {
               notes: "Import Odoo" + (r.parent_qty > 1 ? " (Batch " + r.parent_qty + " " + r.parent_unit + ")" : "")
             };
             if (fid) row.formula_id = fid;
-            var dKey = r.fg_product_id + "::" + r.material_product_id;
             dedupPayloadMap[dKey] = row;
           });
         });
 
-        var toInsert = [];
-        var toUpdate = [];
+        var allPayload = [];
+        var estNew = 0, estUpd = 0;
         Object.keys(dedupPayloadMap).forEach(function(dKey) {
           var row = dedupPayloadMap[dKey];
-          if (existingBomMap[dKey]) toUpdate.push(row);
-          else toInsert.push(row);
+          allPayload.push(row);
+          if (existingBomSet[dKey]) estUpd++;
+          else estNew++;
         });
 
         var ok = 0, upd = 0, fail = 0;
         var errs = [];
-        var totalOps = toInsert.length + toUpdate.length;
-        var doneOps = 0;
+        var totalOps = allPayload.length;
+        var chunkSize = 80;
 
-        async function insertOrUpdateOne(row) {
-          var ins = await sb.from("product_bom").insert(row);
-          if (!ins.error) { ok++; return; }
-          if (/duplicate|unique/i.test(String(ins.error.message || ""))) {
-            var patch = { qty_per_fg: row.qty_per_fg, unit: row.unit, kategori: row.kategori, rasio: row.rasio, notes: row.notes };
-            if (row.formula_id) patch.formula_id = row.formula_id;
-            var up = await sb.from("product_bom").update(patch).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
-            if (!up.error) { upd++; return; }
-            var up2 = await sb.from("product_bom").update({ qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
-            if (!up2.error) { upd++; return; }
-            fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + up2.error.message);
-            return;
+        for (var ui = 0; ui < totalOps; ui += chunkSize) {
+          var chunk = allPayload.slice(ui, ui + chunkSize);
+          var doneNow = Math.min(ui + chunk.length, totalOps);
+          var pct = 32 + (doneNow / Math.max(1, totalOps)) * 63;
+          bomSetImportProgress(pct, "Langkah 3/3 · Menyimpan komponen BOM (" + ui + " / " + totalOps + ")…");
+          if (prevEl) prevEl.textContent = "Menyimpan " + doneNow + " dari " + totalOps + " komponen BOM…";
+          await tickPaint();
+
+          var upRes = await sb.from("product_bom").upsert(chunk, { onConflict: "fg_product_id,material_product_id" });
+          if (!upRes.error) {
+            chunk.forEach(function(r) {
+              var ck = (r.fg_product_id + "::" + r.material_product_id).toUpperCase();
+              if (existingBomSet[ck]) upd++; else ok++;
+            });
+            continue;
           }
-          if (/kategori|rasio|formula_id/i.test(String(ins.error.message || ""))) {
-            var simple = { fg_product_id: row.fg_product_id, material_product_id: row.material_product_id, qty_per_fg: row.qty_per_fg, unit: row.unit, notes: (row.kategori || "") + " import odoo" };
-            var ins2 = await sb.from("product_bom").insert(simple);
-            if (!ins2.error) { ok++; return; }
-            if (/duplicate|unique/i.test(String(ins2.error.message || ""))) {
-              var up3 = await sb.from("product_bom").update({ qty_per_fg: simple.qty_per_fg, unit: simple.unit, notes: simple.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
-              if (!up3.error) { upd++; return; }
+
+          var errMsg = String(upRes.error.message || "");
+          if (/kategori|rasio|formula_id/i.test(errMsg)) {
+            var simpleChunk = chunk.map(function(row) {
+              return { fg_product_id: row.fg_product_id, material_product_id: row.material_product_id, qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes };
+            });
+            var upSimple = await sb.from("product_bom").upsert(simpleChunk, { onConflict: "fg_product_id,material_product_id" });
+            if (!upSimple.error) {
+              chunk.forEach(function(r) {
+                var ck = (r.fg_product_id + "::" + r.material_product_id).toUpperCase();
+                if (existingBomSet[ck]) upd++; else ok++;
+              });
+              continue;
             }
-            fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + ins2.error.message);
-            return;
           }
-          fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + ins.error.message);
-        }
 
-        // Batch insert chunks of 50 rows
-        for (var ii = 0; ii < toInsert.length; ii += 50) {
-          var chunk = toInsert.slice(ii, ii + 50);
-          if (btn) btn.textContent = "Menyimpan " + Math.min(doneOps + chunk.length, totalOps) + " / " + totalOps + "…";
-          if (prevEl) prevEl.textContent = "Menyimpan komponen BOM ke database (" + doneOps + "/" + totalOps + ")…";
-          var bIns = await sb.from("product_bom").insert(chunk);
-          if (!bIns.error) {
-            ok += chunk.length;
-          } else {
-            await Promise.all(chunk.map(insertOrUpdateOne));
-          }
-          doneOps += chunk.length;
-        }
-
-        // Parallel update in chunks of 12
-        for (var ui = 0; ui < toUpdate.length; ui += 12) {
-          var uChunk = toUpdate.slice(ui, ui + 12);
-          if (btn) btn.textContent = "Memperbarui " + Math.min(doneOps + uChunk.length, totalOps) + " / " + totalOps + "…";
-          if (prevEl) prevEl.textContent = "Memperbarui komponen BOM existing (" + doneOps + "/" + totalOps + ")…";
-          await Promise.all(uChunk.map(async function(row) {
-            var patch = { qty_per_fg: row.qty_per_fg, unit: row.unit, kategori: row.kategori, rasio: row.rasio, notes: row.notes };
-            if (row.formula_id) patch.formula_id = row.formula_id;
-            var up = await sb.from("product_bom").update(patch).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
-            if (!up.error) { upd++; return; }
-            var up2 = await sb.from("product_bom").update({ qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
-            if (!up2.error) upd++;
-            else { fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + up2.error.message); }
+          // Fallback aman per baris jika DB tidak punya unique index (fg_product_id, material_product_id)
+          await Promise.all(chunk.map(async function(row) {
+            var ck = (row.fg_product_id + "::" + row.material_product_id).toUpperCase();
+            if (existingBomSet[ck]) {
+              var patch = { qty_per_fg: row.qty_per_fg, unit: row.unit, kategori: row.kategori, rasio: row.rasio, notes: row.notes };
+              if (row.formula_id) patch.formula_id = row.formula_id;
+              var u1 = await sb.from("product_bom").update(patch).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+              if (!u1.error) { upd++; return; }
+              var u2 = await sb.from("product_bom").update({ qty_per_fg: row.qty_per_fg, unit: row.unit, notes: row.notes }).eq("fg_product_id", row.fg_product_id).eq("material_product_id", row.material_product_id);
+              if (!u2.error) upd++;
+              else { fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + u2.error.message); }
+            } else {
+              var i1 = await sb.from("product_bom").insert(row);
+              if (!i1.error) ok++;
+              else { fail++; errs.push(row.fg_product_id + "/" + row.material_product_id + ": " + i1.error.message); }
+            }
           }));
-          doneOps += uChunk.length;
         }
 
+        bomSetImportProgress(100, "Selesai! +" + ok + " baru · " + upd + " diperbarui" + (prodCreated ? " · +" + prodCreated + " produk master" : ""), "done");
+        await new Promise(function(res) { setTimeout(res, 650); });
         toast("Import BOM Odoo: +" + ok + " baru · " + upd + " update" + (prodCreated ? " · +" + prodCreated + " produk baru" : "") + (fail ? " · " + fail + " gagal" : ""));
         if (errs.length) {
           console.warn(errs);
@@ -27847,6 +27993,7 @@ function fillOperatorList(selectedEmail) {
         await loadBom();
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+        if ($("bomImportProgWrap")) $("bomImportProgWrap").style.display = "none";
       }
     }
 
