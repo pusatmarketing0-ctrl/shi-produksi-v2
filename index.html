@@ -10572,6 +10572,30 @@
       body.acc-printing #accPrintModal .sheet-handle { display: none !important; }
       body.acc-printing #accPrintModal .acc-print-sheet { border: none !important; padding: 0 !important; }
     }
+
+    /* ===== ODOO INVENTORY MODULE ===== */
+    .inv-kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-bottom: 0.85rem; }
+    .inv-kpi-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.65rem 0.85rem; }
+    .inv-kpi-box .ik-lbl { font-size: 0.7rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .inv-kpi-box .ik-val { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+    .inv-kpi-box.is-teal { border-color: #99f6e4; background: #f0fdfa; }
+    .inv-kpi-box.is-teal .ik-val { color: #0f766e; }
+    .inv-kpi-box.is-amber { border-color: #fde68a; background: #fffbeb; }
+    .inv-kpi-box.is-amber .ik-val { color: #b45309; }
+    .inv-kpi-box.is-red { border-color: #fecaca; background: #fef2f2; }
+    .inv-kpi-box.is-red .ik-val { color: #b91c1c; }
+    .inv-loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .inv-loc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.8rem 0.95rem; cursor: pointer; transition: border-color 0.12s, box-shadow 0.12s; }
+    .inv-loc-card:hover, .inv-loc-card.is-active { border-color: #017e84; box-shadow: 0 0 0 2px rgba(1, 126, 132, 0.14); }
+    .inv-loc-card .il-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: #017e84; font-weight: 700; }
+    .inv-loc-card .il-name { font-size: 0.88rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0; }
+    .inv-loc-card .il-meta { font-size: 0.74rem; color: #64748b; display: flex; justify-content: space-between; margin-top: 0.35rem; }
+    .inv-exp-expired { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .inv-exp-critical { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .inv-exp-warning { background: #fefce8; color: #a16207; border: 1px solid #fef08a; }
+    .inv-exp-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .inv-opname-inp { width: 92px; text-align: right; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.32rem 0.45rem; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    .inv-opname-inp.is-changed { border-color: #017e84; background: #f0fdfa; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -13574,6 +13598,9 @@
                 <h1 class="odoo-inv-title">Inventory Overview &amp; Gudang</h1>
               </div>
               <div class="odoo-inv-actions">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openInvTransferModal()">⇄ Transfer Lokasi</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openInvLotModal()">+ Lot / Batch</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="setGudangTab('opname')">Stock Opname</button>
                 <button type="button" class="btn-odoo" onclick="setGudangTab('mutasi')">+ Inventory Adjustment</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="refreshGudangTab()">Refresh</button>
               </div>
@@ -13584,6 +13611,11 @@
               <button type="button" class="mod-tab" data-gtab="terima" onclick="setGudangTab('terima')">Receipts (Terima PO)</button>
               <button type="button" class="mod-tab" data-gtab="kirim" onclick="setGudangTab('kirim')">Delivery Orders (Kirim)</button>
               <button type="button" class="mod-tab" data-gtab="mutasi" onclick="setGudangTab('mutasi')">Adjustments (Mutasi)</button>
+              <button type="button" class="mod-tab" data-gtab="lots" onclick="setGudangTab('lots')">Lot / Batch &amp; Expired <span class="odoo-pill cancel" id="gdTabLotWarnBadge" style="display:none;margin-left:0.35rem;font-size:0.65rem">0</span></button>
+              <button type="button" class="mod-tab" data-gtab="locations" onclick="setGudangTab('locations')">Lokasi &amp; Transfer</button>
+              <button type="button" class="mod-tab" data-gtab="opname" onclick="setGudangTab('opname')">Stock Opname</button>
+              <button type="button" class="mod-tab" data-gtab="reordering" onclick="setGudangTab('reordering')">Stok Min &amp; Reorder <span class="odoo-pill progress" id="gdTabReorderBadge" style="display:none;margin-left:0.35rem;font-size:0.65rem">0</span></button>
+              <button type="button" class="mod-tab" data-gtab="valuation" onclick="setGudangTab('valuation')">Valuasi &amp; Scrap</button>
             </div>
           </div>
 
@@ -13592,7 +13624,7 @@
               <div class="odoo-op-head">
                 <div>
                   <h3 class="odoo-op-title">On Hand Stock</h3>
-                  <div class="odoo-op-sub">WH/Stock · Saldo Aktif</div>
+                  <div class="odoo-op-sub">WH/Stock · Free vs Reserved</div>
                 </div>
                 <span class="odoo-pill locked" id="gdOvSkuCount">0 SKU</span>
               </div>
@@ -13659,22 +13691,29 @@
             <div class="odoo-op-card op-amber">
               <div class="odoo-op-head">
                 <div>
-                  <h3 class="odoo-op-title">Internal &amp; Adjustments</h3>
-                  <div class="odoo-op-sub">WH/INT · Pick &amp; Koreksi Stok</div>
+                  <h3 class="odoo-op-title">Lots, Reorder &amp; Opname</h3>
+                  <div class="odoo-op-sub">FEFO · Min/Max · Multi-Lokasi</div>
                 </div>
-                <span class="odoo-pill done">Operasional</span>
+                <span class="odoo-pill done" id="gdOvReorderBadge">Odoo Stock</span>
               </div>
               <div class="odoo-op-body">
-                <button type="button" class="btn-odoo-teal" onclick="goPage('pick-wh')">Pick Gudang</button>
+                <button type="button" class="btn-odoo-teal" onclick="setGudangTab('opname')">Stock Opname</button>
                 <div class="odoo-op-stats">
-                  <div>Mutasi FG / Sisa</div>
-                  <div><a href="javascript:void(0)" onclick="setGudangTab('mutasi')" style="color:#017e84;font-weight:600;text-decoration:none">Input Koreksi →</a></div>
+                  <div>Perlu Order PR: <strong id="gdOvNeedPr">0</strong></div>
+                  <div><a href="javascript:void(0)" onclick="setGudangTab('lots')" style="color:#017e84;font-weight:600;text-decoration:none">Cek Batch FEFO →</a></div>
                 </div>
               </div>
             </div>
           </div>
 
           <div id="gudang-pane-stok" class="gudang-pane">
+            <div class="inv-kpi-strip" id="whStockKpiStrip">
+              <div class="inv-kpi-box is-teal"><div class="ik-lbl">Total Valuasi Stok</div><div class="ik-val" id="whKpiValTotal">Rp 0</div></div>
+              <div class="inv-kpi-box"><div class="ik-lbl">On Hand (Total Qty)</div><div class="ik-val" id="whKpiOnHand">0</div></div>
+              <div class="inv-kpi-box is-amber"><div class="ik-lbl">Reserved (DO / Pick)</div><div class="ik-val" id="whKpiReserved">0</div></div>
+              <div class="inv-kpi-box"><div class="ik-lbl">Free to Use</div><div class="ik-val" id="whKpiFree">0</div></div>
+              <div class="inv-kpi-box is-red"><div class="ik-lbl">Dibawah Stok Min</div><div class="ik-val" id="whKpiLowMin">0 SKU</div></div>
+            </div>
             <div class="odoo-sheet">
               <div class="odoo-ctrl-bar">
                 <div class="odoo-facet-group" id="whStockCatGroup">
@@ -13686,10 +13725,13 @@
                   <span style="color:#cbd5e1;margin:0 0.15rem">|</span>
                   <button type="button" class="odoo-facet" data-qty="pos" onclick="setWhStockFilter('qty','pos')">Tersedia (&gt;0)</button>
                   <button type="button" class="odoo-facet" data-qty="low" onclick="setWhStockFilter('qty','low')">Kosong / Minus</button>
+                  <button type="button" class="odoo-facet" data-qty="res" onclick="setWhStockFilter('qty','res')">Ada Reserved</button>
+                  <button type="button" class="odoo-facet" data-qty="min" onclick="setWhStockFilter('qty','min')">Perlu Reorder</button>
                 </div>
                 <div class="odoo-ctrl-right">
                   <span id="whStockCount" style="font-size:0.75rem;color:#64748b;font-variant-numeric:tabular-nums">0 produk</span>
                   <input type="search" id="whStockSearch" class="odoo-search-inp" placeholder="Search code, product name…" oninput="pageState.stock={page:1};renderGudangStock()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="exportInvStockCsv()">Export CSV</button>
                 </div>
               </div>
               <div class="table-wrap">
@@ -13698,20 +13740,21 @@
                     <tr>
                       <th>Internal Ref</th>
                       <th>Product</th>
-                      <th class="odoo-num-col">Total In</th>
-                      <th class="odoo-num-col">Total Out</th>
                       <th class="odoo-num-col">On Hand</th>
+                      <th class="odoo-num-col">Reserved</th>
+                      <th class="odoo-num-col">Free (Tersedia)</th>
+                      <th class="odoo-num-col">Est. Nilai (Rp)</th>
                       <th>UoM</th>
-                      <th>State</th>
-                      <th style="text-align:right">Moves</th>
+                      <th>Min / State</th>
+                      <th style="text-align:right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="whStockBody"><tr><td colspan="8" class="empty">Memuat…</td></tr></tbody>
+                  <tbody id="whStockBody"><tr><td colspan="9" class="empty">Memuat…</td></tr></tbody>
                 </table>
               </div>
               <div id="stockPager" class="pg-bar"></div>
             </div>
-            <p style="font-size:0.72rem;color:var(--text-muted);margin:0.5rem 0 0">Klik baris produk atau tombol History untuk melihat Stock Moves (kartu stok masuk/keluar).</p>
+            <p style="font-size:0.72rem;color:var(--text-muted);margin:0.5rem 0 0">Klik baris produk atau tombol History untuk melihat Stock Moves (kartu stok masuk/keluar). Klik Free/Reserved untuk detail lokasi.</p>
           </div>
 
           <div id="gudang-pane-fg-handover" class="gudang-pane" hidden>
@@ -13852,6 +13895,225 @@
                   </div>
                 </div>
                 <div id="whMutasiPreview" style="margin-top:0.9rem;padding:0.65rem 0.85rem;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;font-size:0.78rem;color:#475569;display:none"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE: LOT / BATCH & FEFO EXPIRY -->
+          <div id="gudang-pane-lots" class="gudang-pane" hidden>
+            <div class="inv-kpi-strip" id="invLotKpiStrip">
+              <div class="inv-kpi-box"><div class="ik-lbl">Total Lot / Batch</div><div class="ik-val" id="invLotTotalCount">0</div></div>
+              <div class="inv-kpi-box is-red"><div class="ik-lbl">Expired</div><div class="ik-val" id="invLotExpiredCount">0</div></div>
+              <div class="inv-kpi-box is-amber"><div class="ik-lbl">Kritis (&lt; 30 Hari)</div><div class="ik-val" id="invLotCritCount">0</div></div>
+              <div class="inv-kpi-box"><div class="ik-lbl">Waspada (&lt; 90 Hari)</div><div class="ik-val" id="invLotWarnCount">0</div></div>
+            </div>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="invLotFilterGroup">
+                  <button type="button" class="odoo-facet active" data-lf="all" onclick="setInvLotFilter('all')">Semua Batch</button>
+                  <button type="button" class="odoo-facet" data-lf="fefo" onclick="setInvLotFilter('fefo')">Prioritas FEFO (&gt;0)</button>
+                  <button type="button" class="odoo-facet" data-lf="warn" onclick="setInvLotFilter('warn')">Mendekati Exp (&lt;90h)</button>
+                  <button type="button" class="odoo-facet" data-lf="expired" onclick="setInvLotFilter('expired')">Expired</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <input type="search" id="invLotSearch" class="odoo-search-inp" placeholder="Cari No. Batch / Kode / Produk…" oninput="renderInvLots()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="invSyncLotsFromErp()">↻ Tarik Batch FG &amp; PO</button>
+                  <button type="button" class="btn-odoo" onclick="openInvLotModal()">+ Catat Lot / Batch</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No. Lot / Batch</th>
+                      <th>Product</th>
+                      <th>Lokasi</th>
+                      <th class="odoo-num-col">Sisa Qty</th>
+                      <th>Tgl Produksi</th>
+                      <th>Tgl Expired (FEFO)</th>
+                      <th>Status</th>
+                      <th>Sumber Ref</th>
+                      <th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invLotBody"><tr><td colspan="9" class="empty">Memuat…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE: LOCATIONS & INTERNAL TRANSFERS -->
+          <div id="gudang-pane-locations" class="gudang-pane" hidden>
+            <div class="inv-loc-grid" id="invLocCards"></div>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div>
+                  <strong style="font-size:0.88rem;color:#0f172a" id="invLocTableTitle">Distribusi Stok Per Lokasi</strong>
+                  <div style="font-size:0.74rem;color:#64748b">Klik kartu lokasi di atas untuk filter, atau lakukan Internal Transfer antar lokasi.</div>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <input type="search" id="invLocSearch" class="odoo-search-inp" placeholder="Cari produk / lokasi…" oninput="renderInvLocations()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="invAddCustomLocation()">+ Tambah Rak/Lokasi</button>
+                  <button type="button" class="btn-odoo" onclick="openInvTransferModal()">⇄ Internal Transfer</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Internal Ref</th>
+                      <th>Product</th>
+                      <th class="odoo-num-col">WH/Stock (Utama)</th>
+                      <th class="odoo-num-col">WH/Karantina</th>
+                      <th class="odoo-num-col">WH/Reject</th>
+                      <th class="odoo-num-col">Lainnya</th>
+                      <th class="odoo-num-col">Total On Hand</th>
+                      <th style="text-align:right">Transfer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invLocBody"><tr><td colspan="8" class="empty">Memuat…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="odoo-sheet" style="margin-top:0.85rem">
+              <div class="odoo-ctrl-bar">
+                <strong style="font-size:0.85rem;color:#0f172a">Riwayat Internal Transfer Lokasi</strong>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead><tr><th>Waktu</th><th>Produk</th><th>Dari Lokasi</th><th>Ke Lokasi</th><th class="odoo-num-col">Qty</th><th>Catatan</th><th>Oleh</th></tr></thead>
+                  <tbody id="invTransferLogBody"><tr><td colspan="7" class="empty">Belum ada transfer antar lokasi</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE: STOCK OPNAME (BULK INVENTORY COUNT) -->
+          <div id="gudang-pane-opname" class="gudang-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div>
+                  <strong style="font-size:0.9rem;color:#0f172a">Stock Opname Massal (Physical Inventory)</strong>
+                  <div style="font-size:0.74rem;color:#64748b">Isi Qty Hasil Hitung Fisik. Sistem menghitung selisih otomatis dan membuat penyesuaian stok ke Kartu Stok.</div>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <select id="invOpnameCat" class="odoo-select-inp" onchange="renderInvOpname()">
+                    <option value="">Semua Kategori</option>
+                    <option value="fg">Finish Good</option>
+                    <option value="bahan_baku">Bahan Baku</option>
+                    <option value="bahan_kemas">Bahan Kemas</option>
+                    <option value="bahan_penunjang">Penunjang</option>
+                  </select>
+                  <input type="search" id="invOpnameSearch" class="odoo-search-inp" placeholder="Cari produk opname…" oninput="renderInvOpname()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="invResetOpnameInputs()">Reset Hitungan</button>
+                  <button type="button" class="btn-odoo" id="btnInvApplyOpname" onclick="invApplyOpnameAdjustments()">Terapkan Selisih (0)</button>
+                </div>
+              </div>
+              <div style="padding:0.55rem 0.9rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;font-size:0.78rem">
+                <label style="font-weight:600;color:#475569">Alasan Opname:</label>
+                <input id="invOpnameReason" class="odoo-search-inp" style="min-width:260px" placeholder="Contoh: Stock Opname Bulanan Desember" value="Stock Opname Fisik Gudang" />
+                <span id="invOpnameSummary" style="color:#017e84;font-weight:700;margin-left:auto">0 item berubah</span>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Internal Ref</th>
+                      <th>Product</th>
+                      <th>UoM</th>
+                      <th class="odoo-num-col">On Hand (Sistem)</th>
+                      <th style="text-align:right">Qty Fisik (Counted)</th>
+                      <th class="odoo-num-col">Selisih (+/-)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invOpnameBody"><tr><td colspan="7" class="empty">Memuat…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE: REORDERING RULES (MIN / MAX -> PR) -->
+          <div id="gudang-pane-reordering" class="gudang-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div>
+                  <strong style="font-size:0.9rem;color:#0f172a">Reordering Rules (Stok Minimum &amp; Auto PR)</strong>
+                  <div style="font-size:0.74rem;color:#64748b">Atur batas Stok Min &amp; Max per item. Jika Free to Use &le; Min, buat Purchase Request (PR) ke PPIC/Purchase dalam 1 klik.</div>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <select id="invRuleFilter" class="odoo-select-inp" onchange="renderInvReordering()">
+                    <option value="all">Semua Item &amp; Aturan</option>
+                    <option value="need_order">Perlu Order PR (Free &le; Min)</option>
+                    <option value="configured">Sudah Diatur Min/Max</option>
+                  </select>
+                  <input type="search" id="invRuleSearch" class="odoo-search-inp" placeholder="Cari produk…" oninput="renderInvReordering()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openInvRuleModal()">+ Atur Stok Min/Max</button>
+                  <button type="button" class="btn-odoo" id="btnInvBulkPr" onclick="invCreateAllReorderPrs()">Buat PR Semua Kekurangan</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Internal Ref</th>
+                      <th>Product</th>
+                      <th class="odoo-num-col">Free Qty</th>
+                      <th class="odoo-num-col">Min Qty</th>
+                      <th class="odoo-num-col">Max Qty</th>
+                      <th class="odoo-num-col">Saran Order</th>
+                      <th>Status</th>
+                      <th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invRuleBody"><tr><td colspan="8" class="empty">Memuat…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE: VALUATION & SCRAP -->
+          <div id="gudang-pane-valuation" class="gudang-pane" hidden>
+            <div class="inv-kpi-strip" id="invValCatCards"></div>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div>
+                  <strong style="font-size:0.9rem;color:#0f172a">Inventory Valuation (Nilai Persediaan)</strong>
+                  <div style="font-size:0.74rem;color:#64748b">Estimasi harga satuan diambil otomatis dari PO Purchase terakhir atau override manual. Terhubung dengan akun Persediaan (1-3100/1-3200/1-3400).</div>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <input type="search" id="invValSearch" class="odoo-search-inp" placeholder="Cari produk valuasi…" oninput="renderInvValuation()" />
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="exportInvValuationCsv()">Export Excel/CSV</button>
+                  <button type="button" class="btn-odoo" onclick="openInvScrapModal()">+ Catat Scrap / Rusak</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Internal Ref</th>
+                      <th>Product</th>
+                      <th class="odoo-num-col">On Hand</th>
+                      <th>UoM</th>
+                      <th style="text-align:right">Harga Satuan (Rp)</th>
+                      <th class="odoo-num-col">Total Nilai (Rp)</th>
+                      <th>Sumber Harga</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invValBody"><tr><td colspan="7" class="empty">Memuat…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="odoo-sheet" style="margin-top:0.85rem">
+              <div class="odoo-ctrl-bar">
+                <strong style="font-size:0.85rem;color:#b91c1c">Riwayat Scrap / Pemusnahan Barang (stock.scrap)</strong>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openInvScrapModal()">+ Tambah Scrap</button>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead><tr><th>Waktu</th><th>Produk</th><th>Lokasi</th><th>Lot / Batch</th><th class="odoo-num-col">Qty Scrap</th><th>Alasan</th><th>Oleh</th></tr></thead>
+                  <tbody id="invScrapBody"><tr><td colspan="7" class="empty">Belum ada catatan scrap</td></tr></tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -32566,28 +32828,345 @@ function fillOperatorList(selectedEmail) {
           bHo.style.display = totHo > 0 ? "inline-flex" : "none";
         }
       } catch (eHoSum) {}
+      try { invUpdateOverviewBadges(); } catch (eInvB) {}
     }
+
+    /* ===== ODOO INVENTORY ENGINE (addons/stock) ===== */
+    var INV_META_LS = "shi_inv_meta_v1";
+    var INV_DEFAULT_LOCS = [
+      { id: "WH/Stock", name: "WH/Stock — Gudang Utama", type: "internal" },
+      { id: "WH/Karantina", name: "WH/Karantina — Inspeksi QC", type: "internal" },
+      { id: "WH/Reject", name: "WH/Reject — Retur / Rusak", type: "internal" },
+      { id: "WH/Produksi", name: "WH/Produksi — Lantai Produksi", type: "internal" },
+      { id: "WH/Transit", name: "WH/Transit — Siap Kirim", type: "internal" }
+    ];
+    var invMetaCache = null;
+    var invRemoteLoaded = false;
+    var invRemoteSaving = false;
+    var invLotFilter = "all";
+    var invSelectedLocFilter = "";
+    var invOpnameDraft = {};
+
+    function invNormalizeMeta(raw) {
+      var m = raw && typeof raw === "object" ? raw : {};
+      var locs = Array.isArray(m.locations) && m.locations.length ? m.locations.slice() : INV_DEFAULT_LOCS.slice();
+      var seenLoc = {};
+      locs.forEach(function(l) { if (l && l.id) seenLoc[l.id] = true; });
+      INV_DEFAULT_LOCS.forEach(function(dl) { if (!seenLoc[dl.id]) locs.push(Object.assign({}, dl)); });
+      return {
+        locations: locs,
+        locAlloc: m.locAlloc && typeof m.locAlloc === "object" ? m.locAlloc : {},
+        transfers: Array.isArray(m.transfers) ? m.transfers : [],
+        lots: Array.isArray(m.lots) ? m.lots : [],
+        rules: m.rules && typeof m.rules === "object" ? m.rules : {},
+        costMap: m.costMap && typeof m.costMap === "object" ? m.costMap : {},
+        scraps: Array.isArray(m.scraps) ? m.scraps : []
+      };
+    }
+
+    function invMetaLoad() {
+      if (invMetaCache) return invMetaCache;
+      try {
+        var s = localStorage.getItem(INV_META_LS);
+        invMetaCache = invNormalizeMeta(s ? JSON.parse(s) : {});
+      } catch (e) {
+        invMetaCache = invNormalizeMeta({});
+      }
+      return invMetaCache;
+    }
+
+    async function invSyncMetaFromCloud() {
+      if (!sb || invRemoteLoaded) return invMetaLoad();
+      invRemoteLoaded = true;
+      try {
+        var { data } = await sb.from("audit_logs")
+          .select("after_data,created_at")
+          .eq("module", "shi_inventory")
+          .eq("action", "meta_v1")
+          .order("created_at", { ascending: false })
+          .limit(1);
+        if (data && data.length && data[0].after_data) {
+          var ad = typeof data[0].after_data === "string" ? JSON.parse(data[0].after_data) : data[0].after_data;
+          invMetaCache = invNormalizeMeta(ad);
+          try { localStorage.setItem(INV_META_LS, JSON.stringify(invMetaCache)); } catch (eLs) {}
+        }
+      } catch (eC) {}
+      return invMetaLoad();
+    }
+
+    async function invMetaSave(note) {
+      var m = invNormalizeMeta(invMetaLoad());
+      invMetaCache = m;
+      try { localStorage.setItem(INV_META_LS, JSON.stringify(m)); } catch (eLs) {}
+      if (!sb || invRemoteSaving) return;
+      invRemoteSaving = true;
+      try {
+        await sb.from("audit_logs").insert({
+          actor: (currentUser && currentUser.email) || "",
+          module: "shi_inventory",
+          action: "meta_v1",
+          ref_id: "INV_META",
+          summary: note || "Update Inventory Odoo metadata",
+          after_data: m
+        });
+      } catch (eS) {}
+      invRemoteSaving = false;
+    }
+
+    function invRefreshProdDatalist() {
+      try {
+        var dl = $("whProdList");
+        if (dl && typeof products !== "undefined" && Array.isArray(products)) {
+          dl.innerHTML = products.slice(0, 1200).map(function(p) {
+            return '<option value="' + esc(p.product_id) + '">' + esc(p.name || "") + '</option>';
+          }).join("");
+        }
+      } catch (e) {}
+    }
+
+    function invBuildReservedMap(ships, dos, picks) {
+      var res = {};
+      var addRes = function(pid, qty) {
+        var k = String(pid || "").trim();
+        var q = Number(qty) || 0;
+        if (!k || !(q > 0)) return;
+        res[k] = (res[k] || 0) + q;
+      };
+      var linkedShips = {};
+      (dos || []).forEach(function(d) {
+        if (!d || d.status === "cancelled") return;
+        var matches = String(d.notes || "").match(/SHIP-[A-Z0-9]+/ig);
+        if (matches) matches.forEach(function(sid) { linkedShips[sid.toUpperCase()] = true; });
+        var st = String(d.status || "").toLowerCase();
+        if (st !== "delivered" && st !== "done" && st !== "sent") {
+          (d.delivery_lines || []).forEach(function(l) { addRes(l.product_id, l.qty); });
+        }
+      });
+      (ships || []).forEach(function(s) {
+        if (!s) return;
+        var st = String(s.status || "").toLowerCase();
+        if (st !== "requested" && st !== "picked") return;
+        if (s.ship_id && linkedShips[String(s.ship_id).toUpperCase()]) return;
+        (s.ship_request_lines || []).forEach(function(l) {
+          addRes(l.product_id, l.qty_requested != null ? l.qty_requested : l.qty);
+        });
+      });
+      (picks || []).forEach(function(p) {
+        if (!p) return;
+        var st = String(p.status || "").toLowerCase();
+        if (st === "picked" || st === "cancelled" || st === "draft") return;
+        (p.pick_lines || []).forEach(function(l) {
+          var req = Number(l.qty_request) || 0;
+          var prep = Number(l.qty_prepared) || 0;
+          var rem = req > prep ? (req - prep) : req;
+          if (rem > 0) addRes(l.product_id, rem);
+        });
+      });
+      return res;
+    }
+
+    function invBuildUnitCostMap(pos, meta) {
+      var out = {};
+      var latestDate = {};
+      var sortedPos = (pos || []).slice().sort(function(a, b) {
+        return String(b.po_date || b.created_at || "").localeCompare(String(a.po_date || a.created_at || ""));
+      });
+      sortedPos.forEach(function(po) {
+        if (!po || po.status === "cancelled") return;
+        var pDate = String(po.po_date || po.created_at || "");
+        (po.purchase_lines || []).forEach(function(l) {
+          var pid = String(l.product_id || "").trim();
+          if (!pid) return;
+          var up = (typeof poGetLineUnitPrice === "function")
+            ? Number(poGetLineUnitPrice(l, po, window.__poBackupAllocsMap) || 0)
+            : (Number(l.unit_price) || 0);
+          if (up > 0 && (!out[pid] || pDate >= (latestDate[pid] || ""))) {
+            out[pid] = { cost: up, source: "PO " + (po.no_po_odoo || po.po_id || "") };
+            latestDate[pid] = pDate;
+          }
+        });
+      });
+      var cmap = (meta && meta.costMap) || {};
+      Object.keys(cmap).forEach(function(pid) {
+        var ov = Number(cmap[pid]) || 0;
+        if (ov > 0) out[pid] = { cost: ov, source: "Manual / HPP" };
+      });
+      return out;
+    }
+
+    function invClassifyLotExpiry(expDateStr, refDate) {
+      var exp = String(expDateStr || "").trim().slice(0, 10);
+      if (!exp) return { status: "none", daysLeft: null, label: "Tanpa Exp", pillCls: "done" };
+      var ref = refDate instanceof Date ? refDate : (refDate ? new Date(refDate) : new Date());
+      var refDay = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate()).getTime();
+      var pts = exp.split("-");
+      if (pts.length !== 3) return { status: "none", daysLeft: null, label: exp, pillCls: "done" };
+      var expDay = new Date(Number(pts[0]), Number(pts[1]) - 1, Number(pts[2])).getTime();
+      var days = Math.round((expDay - refDay) / 86400000);
+      if (days < 0) return { status: "expired", daysLeft: days, label: "Expired (" + Math.abs(days) + "h lalu)", pillCls: "inv-exp-expired" };
+      if (days <= 30) return { status: "critical", daysLeft: days, label: "Kritis (" + days + "h lagi)", pillCls: "inv-exp-critical" };
+      if (days <= 90) return { status: "warning", daysLeft: days, label: "Waspada (" + days + "h lagi)", pillCls: "inv-exp-warning" };
+      return { status: "ok", daysLeft: days, label: "Aman (" + days + "h)", pillCls: "inv-exp-ok" };
+    }
+
+    function invSortLotsFefo(lots, refDate) {
+      return (lots || []).slice().sort(function(a, b) {
+        var qa = Number(a.qty) > 0 ? 0 : 1;
+        var qb = Number(b.qty) > 0 ? 0 : 1;
+        if (qa !== qb) return qa - qb;
+        var ea = String(a.exp_date || "9999-12-31");
+        var eb = String(b.exp_date || "9999-12-31");
+        if (ea !== eb) return ea < eb ? -1 : 1;
+        return String(a.mfg_date || a.created_at || "").localeCompare(String(b.mfg_date || b.created_at || ""));
+      });
+    }
+
+    function invComputeLocBreakdown(onHand, allocMap, locations) {
+      var res = {};
+      var otherSum = 0;
+      (locations || INV_DEFAULT_LOCS).forEach(function(l) {
+        if (!l || !l.id) return;
+        if (l.id === "WH/Stock") return;
+        var q = Number((allocMap && allocMap[l.id]) || 0);
+        if (q < 0) q = 0;
+        res[l.id] = q;
+        otherSum += q;
+      });
+      res["WH/Stock"] = (Number(onHand) || 0) - otherSum;
+      return res;
+    }
+
+    function invTransferLocBalance(onHand, allocMap, fromLoc, toLoc, qty, locations) {
+      var q = Number(qty) || 0;
+      if (!fromLoc || !toLoc || fromLoc === toLoc) return { ok: false, error: "Lokasi asal dan tujuan harus berbeda" };
+      if (!(q > 0)) return { ok: false, error: "Qty transfer harus lebih dari 0" };
+      var bk = invComputeLocBreakdown(onHand, allocMap, locations);
+      var avail = Number(bk[fromLoc] || 0);
+      if (avail < q) return { ok: false, error: "Stok di " + fromLoc + " hanya " + formatNum(avail) + ", tidak cukup untuk transfer " + formatNum(q) };
+      var next = Object.assign({}, allocMap || {});
+      if (fromLoc === "WH/Stock") {
+        next[toLoc] = (Number(next[toLoc]) || 0) + q;
+      } else if (toLoc === "WH/Stock") {
+        next[fromLoc] = Math.max(0, (Number(next[fromLoc]) || 0) - q);
+      } else {
+        next[fromLoc] = Math.max(0, (Number(next[fromLoc]) || 0) - q);
+        next[toLoc] = (Number(next[toLoc]) || 0) + q;
+      }
+      return { ok: true, alloc: next };
+    }
+
+    function invCalcOpnameDiff(onHand, counted) {
+      var sys = Number(onHand) || 0;
+      var cnt = Number(counted);
+      if (counted === "" || counted == null || isNaN(cnt)) return { changed: false, diff: 0, type: "" };
+      var diff = Number((cnt - sys).toFixed(4));
+      if (diff === 0) return { changed: false, diff: 0, type: "" };
+      return {
+        changed: true,
+        diff: diff,
+        absDiff: Math.abs(diff),
+        type: diff > 0 ? "in_adjust" : "out_adjust"
+      };
+    }
+
+    function invEvalReorderRule(freeQty, rule) {
+      if (!rule || !(Number(rule.min_qty) > 0 || Number(rule.max_qty) > 0)) {
+        return { status: "none", deficit: 0, suggestedQty: 0 };
+      }
+      var free = Number(freeQty) || 0;
+      var minQ = Number(rule.min_qty) || 0;
+      var maxQ = Math.max(minQ, Number(rule.max_qty) || 0);
+      if (free <= minQ) {
+        var sug = Math.max(0, Number((maxQ - free).toFixed(4)));
+        if (sug === 0 && minQ > 0) sug = minQ;
+        return { status: "order", deficit: Math.max(0, minQ - free), suggestedQty: sug };
+      }
+      return { status: "ok", deficit: 0, suggestedQty: 0 };
+    }
+
+    function invUpdateOverviewBadges() {
+      var meta = invMetaLoad();
+      var ships = typeof shipReqList !== "undefined" ? shipReqList : [];
+      var dos = typeof deliveryList !== "undefined" ? deliveryList : [];
+      var picks = typeof pickList !== "undefined" ? pickList : [];
+      var resMap = invBuildReservedMap(ships, dos, picks);
+      var rowByPid = {};
+      (gudangStockRows || []).forEach(function(r) { rowByPid[String(r.product_id)] = r; });
+
+      var needPr = 0;
+      Object.keys(meta.rules || {}).forEach(function(pid) {
+        var r = meta.rules[pid];
+        var oh = rowByPid[pid] ? (Number(rowByPid[pid].saldo) || 0) : 0;
+        var free = oh - (resMap[pid] || 0);
+        if (invEvalReorderRule(free, r).status === "order") needPr++;
+      });
+      if ($("gdOvNeedPr")) $("gdOvNeedPr").textContent = formatNum(needPr);
+      var bReorder = $("gdTabReorderBadge");
+      if (bReorder) {
+        bReorder.textContent = formatNum(needPr);
+        bReorder.style.display = needPr > 0 ? "inline-flex" : "none";
+      }
+
+      var warnLots = 0;
+      (meta.lots || []).forEach(function(l) {
+        if (!(Number(l.qty) > 0)) return;
+        var cl = invClassifyLotExpiry(l.exp_date);
+        if (cl.status === "expired" || cl.status === "critical" || cl.status === "warning") warnLots++;
+      });
+      var bLot = $("gdTabLotWarnBadge");
+      if (bLot) {
+        bLot.textContent = formatNum(warnLots);
+        bLot.style.display = warnLots > 0 ? "inline-flex" : "none";
+      }
+    }
+
     function setGudangTab(tab) {
       gudangActiveTab = tab || "stok";
       var bcMap = {
-        stok: "On Hand Stock",
+        stok: "On Hand Stock (Free vs Reserved)",
         fg_handover: "Serah Terima FG (Produksi ↔ Gudang)",
         terima: "Receipts (Vendor Inbound)",
         kirim: "Delivery Orders Queue",
-        mutasi: "Inventory Adjustment"
+        mutasi: "Inventory Adjustment",
+        lots: "Lots / Batch & FEFO Expiry",
+        locations: "Warehouse Locations & Internal Transfers",
+        opname: "Stock Opname (Physical Inventory)",
+        reordering: "Reordering Rules (Stok Min / Max → PR)",
+        valuation: "Inventory Valuation & Scrap"
       };
       if ($("gdBreadcrumbSub")) $("gdBreadcrumbSub").textContent = bcMap[gudangActiveTab] || "Warehouse";
       document.querySelectorAll("#gudangTabs .mod-tab").forEach(function(btn) {
         btn.classList.toggle("active", btn.getAttribute("data-gtab") === gudangActiveTab);
       });
-      ["stok", "fg_handover", "terima", "kirim", "mutasi"].forEach(function(t) {
+      ["stok", "fg_handover", "terima", "kirim", "mutasi", "lots", "locations", "opname", "reordering", "valuation"].forEach(function(t) {
         var pane = $("gudang-pane-" + (t === "fg_handover" ? "fg-handover" : t));
         if (pane) pane.hidden = t !== gudangActiveTab;
       });
       try { if (typeof syncMobileNavActive === "function") syncMobileNavActive("gudang", gudangActiveTab); } catch (eMn) {}
       refreshGudangTab();
     }
+
+    async function invEnsureSupportingCaches() {
+      try { await invSyncMetaFromCloud(); } catch (eM) {}
+      if (window.__invCacheSyncBusy) return;
+      window.__invCacheSyncBusy = true;
+      try {
+        if (typeof shipReqList !== "undefined" && !shipReqList.length && typeof loadShipRequests === "function") await loadShipRequests();
+      } catch (eS) {}
+      try {
+        if (typeof deliveryList !== "undefined" && !deliveryList.length && typeof loadDeliveries === "function") await loadDeliveries();
+      } catch (eD) {}
+      try {
+        if (typeof pickList !== "undefined" && !pickList.length && typeof loadPicks === "function") await loadPicks();
+      } catch (ePk) {}
+      try {
+        if (typeof poList !== "undefined" && !poList.length && typeof loadPurchaseOrders === "function") await loadPurchaseOrders();
+      } catch (ePo) {}
+      window.__invCacheSyncBusy = false;
+    }
+
     function refreshGudangTab() {
+      invRefreshProdDatalist();
       if (gudangActiveTab === "stok") {
         try { loadGudangStock(); } catch (e) {}
         try { if (typeof refreshFgHandoverOverviewOnly === "function") refreshFgHandoverOverviewOnly(); } catch (eHo1) {}
@@ -32599,19 +33178,26 @@ function fillOperatorList(selectedEmail) {
       } else if (gudangActiveTab === "kirim") {
         try { loadShipRequests(); } catch (e) {}
       } else if (gudangActiveTab === "mutasi") {
-        try {
-          var dl = $("whProdList");
-          if (dl) dl.innerHTML = (products || []).slice(0, 500).map(function(p) {
-            return '<option value="' + esc(p.product_id) + '">' + esc(p.name || "") + '</option>';
-          }).join("");
-        } catch (e2) {}
+        invRefreshProdDatalist();
+      } else if (gudangActiveTab === "lots") {
+        invSyncMetaFromCloud().then(function() { renderInvLots(); });
+      } else if (gudangActiveTab === "locations") {
+        (gudangStockRows.length ? Promise.resolve() : loadGudangStock()).then(function() { return invSyncMetaFromCloud(); }).then(function() { renderInvLocations(); });
+      } else if (gudangActiveTab === "opname") {
+        (gudangStockRows.length ? Promise.resolve() : loadGudangStock()).then(function() { renderInvOpname(); });
+      } else if (gudangActiveTab === "reordering") {
+        (gudangStockRows.length ? Promise.resolve() : loadGudangStock()).then(function() { return invEnsureSupportingCaches(); }).then(function() { renderInvReordering(); });
+      } else if (gudangActiveTab === "valuation") {
+        (gudangStockRows.length ? Promise.resolve() : loadGudangStock()).then(function() { return invEnsureSupportingCaches(); }).then(function() { renderInvValuation(); });
       }
     }
+
     var gudangStockRows = [];
     async function loadGudangStock() {
       if (!sb) return;
+      invRefreshProdDatalist();
       var body = $("whStockBody");
-      if (body) body.innerHTML = '<tr><td colspan="8" class="empty">Memuat…</td></tr>';
+      if (body) body.innerHTML = '<tr><td colspan="9" class="empty">Memuat…</td></tr>';
       var data = [], error = null;
       try {
         if (typeof fetchAllRows === "function") {
@@ -32627,7 +33213,7 @@ function fillOperatorList(selectedEmail) {
         error = resStFb.error;
       }
       if (error) {
-        if (body) body.innerHTML = '<tr><td colspan="8" class="empty">' + esc(error.message) + '</td></tr>';
+        if (body) body.innerHTML = '<tr><td colspan="9" class="empty">' + esc(error.message) + '</td></tr>';
         gudangStockRows = [];
         return;
       }
@@ -32653,29 +33239,79 @@ function fillOperatorList(selectedEmail) {
         return String(a.product_id).localeCompare(String(b.product_id));
       });
       renderGudangStock();
+      try {
+        if (!window.__invInitCachesDone) {
+          window.__invInitCachesDone = true;
+          invEnsureSupportingCaches().then(function() { renderGudangStock(); });
+        }
+      } catch (eMc) {}
     }
+
     function renderGudangStock() {
       try { updateGudangOverviewCards(); } catch (eOv) {}
       var body = $("whStockBody");
       if (!body) return;
+      var meta = invMetaLoad();
+      var resMap = invBuildReservedMap(
+        typeof shipReqList !== "undefined" ? shipReqList : [],
+        typeof deliveryList !== "undefined" ? deliveryList : [],
+        typeof pickList !== "undefined" ? pickList : []
+      );
+      var costMap = invBuildUnitCostMap(typeof poList !== "undefined" ? poList : [], meta);
       var q = (($("whStockSearch") && $("whStockSearch").value) || "").toLowerCase().trim();
       var prodById = {};
       try {
         (products || []).forEach(function(p) { if (p && p.product_id) prodById[String(p.product_id)] = p; });
       } catch (eP) {}
-      var list = gudangStockRows.filter(function(r) {
+
+      var totVal = 0, totOh = 0, totRes = 0, totFree = 0, lowMinCount = 0;
+      var enriched = gudangStockRows.map(function(r) {
+        var pid = String(r.product_id);
+        var onHand = Number(r.saldo) || 0;
+        var reserved = Number(resMap[pid] || 0);
+        var free = onHand - reserved;
+        var cInfo = costMap[pid] || { cost: 0, source: "" };
+        var estVal = onHand > 0 ? onHand * cInfo.cost : 0;
+        var rule = (meta.rules && meta.rules[pid]) || null;
+        var reEval = invEvalReorderRule(free, rule);
+        totOh += onHand;
+        totRes += reserved;
+        totFree += free;
+        totVal += estVal;
+        if (reEval.status === "order") lowMinCount++;
+        return Object.assign({}, r, {
+          onHand: onHand,
+          reserved: reserved,
+          free: free,
+          unitCost: cInfo.cost,
+          costSource: cInfo.source,
+          estVal: estVal,
+          rule: rule,
+          reEval: reEval
+        });
+      });
+
+      if ($("whKpiValTotal")) $("whKpiValTotal").textContent = "Rp " + formatNum(Math.round(totVal));
+      if ($("whKpiOnHand")) $("whKpiOnHand").textContent = formatNum(totOh);
+      if ($("whKpiReserved")) $("whKpiReserved").textContent = formatNum(totRes);
+      if ($("whKpiFree")) $("whKpiFree").textContent = formatNum(totFree);
+      if ($("whKpiLowMin")) $("whKpiLowMin").textContent = formatNum(lowMinCount) + " SKU";
+
+      var list = enriched.filter(function(r) {
         var p = prodById[String(r.product_id)];
         var cat = p ? String(p.category || "") : "";
         var name = p ? String(p.name || "") : "";
         if (whStockCatFilter && cat !== whStockCatFilter) return false;
-        if (whStockQtyFilter === "pos" && !(Number(r.saldo) > 0)) return false;
-        if (whStockQtyFilter === "low" && (Number(r.saldo) > 0)) return false;
+        if (whStockQtyFilter === "pos" && !(r.onHand > 0)) return false;
+        if (whStockQtyFilter === "low" && (r.onHand > 0)) return false;
+        if (whStockQtyFilter === "res" && !(r.reserved > 0)) return false;
+        if (whStockQtyFilter === "min" && r.reEval.status !== "order") return false;
         if (!q) return true;
         return (r.product_id + " " + name + " " + cat).toLowerCase().indexOf(q) >= 0;
       });
       if ($("whStockCount")) $("whStockCount").textContent = formatNum(list.length) + " produk";
       if (!list.length) {
-        body.innerHTML = '<tr><td colspan="8" class="empty">Tidak ada data stok sesuai filter</td></tr>';
+        body.innerHTML = '<tr><td colspan="9" class="empty">Tidak ada data stok sesuai filter</td></tr>';
         pageOf("stock", [], "stockPager");
         return;
       }
@@ -32685,24 +33321,974 @@ function fillOperatorList(selectedEmail) {
         var name = p ? (p.name || "") : "";
         var cat = p ? (p.category || "") : "";
         var catTxt = cat ? (typeof catLabel === "function" ? catLabel(cat) : cat) : "";
-        var saldo = Number(r.saldo) || 0;
-        var saldoColor = saldo < 0 ? "#b91c1c" : (saldo > 0 ? "#059669" : "#64748b");
-        var pillCls = saldo < 0 ? "cancel" : (saldo > 0 ? "locked" : "done");
-        var pillTxt = saldo < 0 ? "Negative" : (saldo > 0 ? "In Stock" : "Zero");
+        var saldoColor = r.onHand < 0 ? "#b91c1c" : (r.onHand > 0 ? "#0f172a" : "#64748b");
+        var freeColor = r.free < 0 ? "#b91c1c" : (r.free > 0 ? "#059669" : "#64748b");
+        var pillCls = r.reEval.status === "order" ? "cancel" : (r.onHand < 0 ? "cancel" : (r.free > 0 ? "locked" : "done"));
+        var pillTxt = r.reEval.status === "order" ? ("Perlu PR (Min " + formatNum(r.rule.min_qty) + ")") : (r.onHand < 0 ? "Negative" : (r.free > 0 ? "Available" : (r.reserved > 0 ? "Reserved" : "Zero")));
         var pidSafe = String(r.product_id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         return "<tr style=\"cursor:pointer\" onclick=\"openProductMove('" + pidSafe + "')\" title=\"Klik untuk lihat Stock Moves\">" +
           "<td><span class=\"odoo-num\" style=\"font-family:monospace;font-size:0.8rem\">" + esc(r.product_id) + "</span></td>" +
           "<td><span style=\"font-weight:500;color:#0f172a\">" + esc(name || "—") + "</span>" +
             (catTxt ? "<span class=\"odoo-cat-tag\">" + esc(catTxt) + "</span>" : "") +
           "</td>" +
-          "<td class=\"odoo-num-col\" style=\"color:#475569\">" + formatNum(r.in) + "</td>" +
-          "<td class=\"odoo-num-col\" style=\"color:#475569\">" + formatNum(r.out) + "</td>" +
-          "<td class=\"odoo-num-col\" style=\"font-weight:700;color:" + saldoColor + "\">" + formatNum(saldo) + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700;color:" + saldoColor + "\">" + formatNum(r.onHand) + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"color:" + (r.reserved > 0 ? "#d97706;font-weight:600" : "#94a3b8") + "\">" + (r.reserved > 0 ? formatNum(r.reserved) : "—") + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700;color:" + freeColor + "\">" + formatNum(r.free) + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"color:#475569;font-size:0.78rem\">" + (r.estVal > 0 ? ("Rp " + formatNum(Math.round(r.estVal))) : "—") + "</td>" +
           "<td style=\"color:#64748b;font-size:0.78rem\">" + esc(r.unit) + "</td>" +
-          "<td><span class=\"odoo-pill " + pillCls + "\">" + pillTxt + "</span></td>" +
-          "<td style=\"text-align:right\"><button type=\"button\" class=\"odoo-move-link\" onclick=\"event.stopPropagation();openProductMove('" + pidSafe + "')\">History</button></td>" +
+          "<td><span class=\"odoo-pill " + pillCls + "\">" + esc(pillTxt) + "</span></td>" +
+          "<td style=\"text-align:right;white-space:nowrap\" onclick=\"event.stopPropagation()\">" +
+            "<button type=\"button\" class=\"odoo-move-link\" onclick=\"openProductMove('" + pidSafe + "')\">Moves</button> · " +
+            "<button type=\"button\" class=\"odoo-move-link\" onclick=\"openInvTransferModal('" + pidSafe + "')\">Transfer</button> · " +
+            "<button type=\"button\" class=\"odoo-move-link\" onclick=\"openInvRuleModal('" + pidSafe + "')\">Min</button>" +
+          "</td>" +
         "</tr>";
       }).join("");
+    }
+
+    /* ===== LOT / BATCH & FEFO TRACKING ===== */
+    function setInvLotFilter(f) {
+      invLotFilter = f || "all";
+      var grp = $("invLotFilterGroup");
+      if (grp) {
+        grp.querySelectorAll("[data-lf]").forEach(function(b) {
+          b.classList.toggle("active", (b.getAttribute("data-lf") || "") === invLotFilter);
+        });
+      }
+      renderInvLots();
+    }
+
+    function renderInvLots() {
+      var body = $("invLotBody");
+      if (!body) return;
+      var meta = invMetaLoad();
+      var lots = invSortLotsFefo(meta.lots || []);
+      var prodById = {};
+      (products || []).forEach(function(p) { if (p && p.product_id) prodById[String(p.product_id)] = p; });
+
+      var tot = lots.length, expCnt = 0, critCnt = 0, warnCnt = 0;
+      lots.forEach(function(l) {
+        if (!(Number(l.qty) > 0)) return;
+        var cl = invClassifyLotExpiry(l.exp_date);
+        if (cl.status === "expired") expCnt++;
+        else if (cl.status === "critical") critCnt++;
+        else if (cl.status === "warning") warnCnt++;
+      });
+      if ($("invLotTotalCount")) $("invLotTotalCount").textContent = formatNum(tot);
+      if ($("invLotExpiredCount")) $("invLotExpiredCount").textContent = formatNum(expCnt);
+      if ($("invLotCritCount")) $("invLotCritCount").textContent = formatNum(critCnt);
+      if ($("invLotWarnCount")) $("invLotWarnCount").textContent = formatNum(warnCnt);
+
+      var q = (($("invLotSearch") && $("invLotSearch").value) || "").toLowerCase().trim();
+      var list = lots.filter(function(l) {
+        var cl = invClassifyLotExpiry(l.exp_date);
+        if (invLotFilter === "fefo" && !(Number(l.qty) > 0)) return false;
+        if (invLotFilter === "warn" && cl.status !== "warning" && cl.status !== "critical" && cl.status !== "expired") return false;
+        if (invLotFilter === "expired" && cl.status !== "expired") return false;
+        if (!q) return true;
+        var p = prodById[String(l.product_id)];
+        return (String(l.lot_no || "") + " " + String(l.product_id || "") + " " + (p && p.name ? p.name : "") + " " + String(l.source_ref || "")).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="9" class="empty">Belum ada data Lot/Batch sesuai filter. Klik "+ Catat Lot / Batch" atau "Tarik Batch FG & PO".</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(l) {
+        var p = prodById[String(l.product_id)];
+        var cl = invClassifyLotExpiry(l.exp_date);
+        var idSafe = esc(l.id).replace(/'/g, "\\'");
+        return "<tr>" +
+          "<td><strong style=\"font-family:monospace;color:#0f172a\">" + esc(l.lot_no) + "</strong></td>" +
+          "<td><span style=\"font-family:monospace;font-size:0.78rem;color:#017e84\">" + esc(l.product_id) + "</span>" + (p && p.name ? (" — " + esc(p.name)) : "") + "</td>" +
+          "<td><span class=\"odoo-pill done\">" + esc(l.location || "WH/Stock") + "</span></td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700\">" + formatNum(l.qty) + " " + esc((p && p.unit) || "pcs") + "</td>" +
+          "<td style=\"font-size:0.78rem;color:#475569\">" + esc(l.mfg_date || "—") + "</td>" +
+          "<td style=\"font-size:0.78rem;font-weight:600\">" + esc(l.exp_date || "—") + "</td>" +
+          "<td><span class=\"odoo-pill " + esc(cl.pillCls) + "\">" + esc(cl.label) + "</span></td>" +
+          "<td style=\"font-size:0.75rem;color:#64748b\">" + esc(l.source_ref || "Manual") + "</td>" +
+          "<td style=\"text-align:right;white-space:nowrap\">" +
+            "<button type=\"button\" class=\"odoo-move-link\" onclick=\"openInvLotModal('" + idSafe + "')\">Edit</button> · " +
+            "<button type=\"button\" class=\"odoo-move-link\" style=\"color:#b91c1c\" onclick=\"deleteInvLot('" + idSafe + "')\">Hapus</button>" +
+          "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function openInvLotModal(lotId) {
+      invRefreshProdDatalist();
+      var meta = invMetaLoad();
+      var locSel = $("invLotLoc");
+      if (locSel) locSel.innerHTML = (meta.locations || INV_DEFAULT_LOCS).map(function(l) {
+        return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+      }).join("");
+      var existing = lotId ? (meta.lots || []).find(function(x) { return x.id === lotId; }) : null;
+      if ($("invLotModalTitle")) $("invLotModalTitle").textContent = existing ? ("Edit Lot: " + existing.lot_no) : "Catat Lot / No. Batch";
+      if ($("invLotEditId")) $("invLotEditId").value = existing ? existing.id : "";
+      if ($("invLotPid")) $("invLotPid").value = existing ? existing.product_id : "";
+      if ($("invLotNo")) $("invLotNo").value = existing ? existing.lot_no : "";
+      if ($("invLotLoc")) $("invLotLoc").value = existing ? (existing.location || "WH/Stock") : "WH/Stock";
+      if ($("invLotQty")) $("invLotQty").value = existing ? String(existing.qty) : "";
+      if ($("invLotMfg")) $("invLotMfg").value = existing ? (existing.mfg_date || "") : new Date().toISOString().slice(0, 10);
+      if ($("invLotExp")) $("invLotExp").value = existing ? (existing.exp_date || "") : "";
+      if ($("invLotRef")) $("invLotRef").value = existing ? (existing.source_ref || "") : "";
+      var m = $("invLotModal");
+      if (m) { m.classList.add("show"); m.style.display = "flex"; }
+      document.body.classList.add("modal-open");
+    }
+
+    function closeInvLotModal() {
+      var m = $("invLotModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      document.body.classList.remove("modal-open");
+    }
+
+    async function saveInvLotModal() {
+      var editId = (($("invLotEditId") && $("invLotEditId").value) || "").trim();
+      var pid = (($("invLotPid") && $("invLotPid").value) || "").trim();
+      var lotNo = (($("invLotNo") && $("invLotNo").value) || "").trim();
+      var loc = (($("invLotLoc") && $("invLotLoc").value) || "WH/Stock").trim();
+      var qty = parseInputNum($("invLotQty") && $("invLotQty").value);
+      var mfg = ($("invLotMfg") && $("invLotMfg").value) || "";
+      var exp = ($("invLotExp") && $("invLotExp").value) || "";
+      var ref = (($("invLotRef") && $("invLotRef").value) || "").trim();
+      if (!pid) return toast("Isi kode produk", true);
+      if (!lotNo) return toast("Isi nomor lot / batch", true);
+      var meta = invMetaLoad();
+      if (editId) {
+        var idx = meta.lots.findIndex(function(x) { return x.id === editId; });
+        if (idx >= 0) {
+          meta.lots[idx] = Object.assign({}, meta.lots[idx], { product_id: pid, lot_no: lotNo, location: loc, qty: qty, mfg_date: mfg, exp_date: exp, source_ref: ref });
+        }
+      } else {
+        meta.lots.unshift({
+          id: "LOT-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          product_id: pid, lot_no: lotNo, location: loc, qty: qty,
+          mfg_date: mfg, exp_date: exp, source_ref: ref || "Manual Gudang",
+          created_at: new Date().toISOString()
+        });
+      }
+      await invMetaSave("Simpan Lot " + lotNo + " (" + pid + ")");
+      closeInvLotModal();
+      renderInvLots();
+      updateGudangOverviewCards();
+      toast("Lot " + lotNo + " disimpan");
+    }
+
+    async function deleteInvLot(lotId) {
+      if (!(await appConfirm("Hapus catatan Lot / Batch ini?", "Hapus Lot", { danger: true }))) return;
+      var meta = invMetaLoad();
+      meta.lots = (meta.lots || []).filter(function(x) { return x.id !== lotId; });
+      await invMetaSave("Hapus Lot " + lotId);
+      renderInvLots();
+      updateGudangOverviewCards();
+      toast("Lot dihapus");
+    }
+
+    async function invSyncLotsFromErp() {
+      if (!sb) return;
+      var meta = invMetaLoad();
+      var existKeys = {};
+      (meta.lots || []).forEach(function(l) {
+        existKeys[(String(l.product_id) + "|" + String(l.lot_no)).toUpperCase()] = true;
+      });
+      var added = 0;
+      try {
+        var { data: hoLogs } = await sb.from("audit_logs")
+          .select("created_at,ref_id,after_data")
+          .eq("module", "fg_handover")
+          .order("created_at", { ascending: false })
+          .limit(120);
+        (hoLogs || []).forEach(function(lg) {
+          var ad = typeof lg.after_data === "string" ? JSON.parse(lg.after_data || "{}") : (lg.after_data || {});
+          var pid = String(ad.product_id || "").trim();
+          if (!pid || !Array.isArray(ad.bets)) return;
+          ad.bets.forEach(function(b) {
+            var bNo = String((b && (b.no || b.no_bets || b.kode_bets)) || "").trim();
+            var q = Number(b && b.qty) || 0;
+            if (!bNo || !(q > 0)) return;
+            var k = (pid + "|" + bNo).toUpperCase();
+            if (existKeys[k]) return;
+            existKeys[k] = true;
+            meta.lots.push({
+              id: "LOT-" + Date.now() + "-" + added + "-" + Math.random().toString(36).slice(2, 5),
+              product_id: pid,
+              lot_no: bNo,
+              location: "WH/Stock",
+              qty: q,
+              mfg_date: String(ad.report_date || lg.created_at || "").slice(0, 10),
+              exp_date: "",
+              source_ref: "FG Handover " + (ad.no_so || ""),
+              created_at: new Date().toISOString()
+            });
+            added++;
+          });
+        });
+      } catch (eHo) {}
+      if (added > 0) {
+        await invMetaSave("Sync " + added + " Batch dari Serah Terima FG");
+        toast("Berhasil menarik " + added + " nomor batch dari Serah Terima FG");
+      } else {
+        toast("Semua batch FG terbaru sudah ada di daftar Lot");
+      }
+      renderInvLots();
+      updateGudangOverviewCards();
+    }
+
+    /* ===== LOCATIONS & INTERNAL TRANSFERS ===== */
+    function renderInvLocations() {
+      var meta = invMetaLoad();
+      var locs = meta.locations || INV_DEFAULT_LOCS;
+      var locTotals = {};
+      var locSkuCount = {};
+      locs.forEach(function(l) { locTotals[l.id] = 0; locSkuCount[l.id] = 0; });
+
+      var prodById = {};
+      (products || []).forEach(function(p) { if (p && p.product_id) prodById[String(p.product_id)] = p; });
+
+      var rows = (gudangStockRows || []).map(function(r) {
+        var pid = String(r.product_id);
+        var bk = invComputeLocBreakdown(r.saldo, meta.locAlloc[pid], locs);
+        locs.forEach(function(l) {
+          var q = Number(bk[l.id] || 0);
+          locTotals[l.id] = (locTotals[l.id] || 0) + q;
+          if (q > 0) locSkuCount[l.id] = (locSkuCount[l.id] || 0) + 1;
+        });
+        var otherSum = 0;
+        locs.forEach(function(l) {
+          if (l.id !== "WH/Stock" && l.id !== "WH/Karantina" && l.id !== "WH/Reject") {
+            otherSum += Number(bk[l.id] || 0);
+          }
+        });
+        return { product_id: pid, unit: r.unit, onHand: Number(r.saldo) || 0, bk: bk, otherSum: otherSum };
+      });
+
+      var cardsEl = $("invLocCards");
+      if (cardsEl) {
+        cardsEl.innerHTML = locs.map(function(l) {
+          var act = invSelectedLocFilter === l.id ? " is-active" : "";
+          var lidSafe = esc(l.id).replace(/'/g, "\\'");
+          return '<div class="inv-loc-card' + act + '" onclick="invToggleLocFilter(\'' + lidSafe + '\')">' +
+            '<div class="il-code">' + esc(l.id) + '</div>' +
+            '<div class="il-name">' + esc(l.name.replace(l.id + " — ", "")) + '</div>' +
+            '<div class="il-meta"><span>' + formatNum(locSkuCount[l.id] || 0) + ' SKU &gt; 0</span><strong>' + formatNum(locTotals[l.id] || 0) + ' unit</strong></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      if ($("invLocTableTitle")) {
+        $("invLocTableTitle").textContent = invSelectedLocFilter
+          ? ("Distribusi Stok — Filter Lokasi: " + invSelectedLocFilter)
+          : "Distribusi Stok Per Lokasi";
+      }
+
+      var q = (($("invLocSearch") && $("invLocSearch").value) || "").toLowerCase().trim();
+      var filt = rows.filter(function(r) {
+        if (invSelectedLocFilter && !((r.bk[invSelectedLocFilter] || 0) > 0)) return false;
+        if (!q) return true;
+        var p = prodById[r.product_id];
+        return (r.product_id + " " + (p && p.name ? p.name : "")).toLowerCase().indexOf(q) >= 0;
+      });
+      var body = $("invLocBody");
+      if (body) {
+        if (!filt.length) {
+          body.innerHTML = '<tr><td colspan="8" class="empty">Tidak ada stok di lokasi ini</td></tr>';
+        } else {
+          body.innerHTML = filt.slice(0, 120).map(function(r) {
+            var p = prodById[r.product_id];
+            var pidSafe = esc(r.product_id).replace(/'/g, "\\'");
+            return "<tr>" +
+              "<td style=\"font-family:monospace;font-size:0.8rem\">" + esc(r.product_id) + "</td>" +
+              "<td>" + esc((p && p.name) || "—") + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:700\">" + formatNum(r.bk["WH/Stock"] || 0) + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"color:#d97706\">" + formatNum(r.bk["WH/Karantina"] || 0) + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"color:#b91c1c\">" + formatNum(r.bk["WH/Reject"] || 0) + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"color:#475569\">" + formatNum(r.otherSum) + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:800;color:#0f766e\">" + formatNum(r.onHand) + " " + esc(r.unit) + "</td>" +
+              "<td style=\"text-align:right\"><button type=\"button\" class=\"odoo-move-link\" onclick=\"openInvTransferModal('" + pidSafe + "')\">Transfer</button></td>" +
+            "</tr>";
+          }).join("");
+        }
+      }
+
+      var trBody = $("invTransferLogBody");
+      if (trBody) {
+        var trs = meta.transfers || [];
+        if (!trs.length) {
+          trBody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada transfer antar lokasi</td></tr>';
+        } else {
+          trBody.innerHTML = trs.slice(0, 60).map(function(t) {
+            return "<tr>" +
+              "<td style=\"font-size:0.78rem;white-space:nowrap\">" + esc(String(t.at || "").replace("T", " ").slice(0, 16)) + "</td>" +
+              "<td><strong>" + esc(t.product_id) + "</strong></td>" +
+              "<td><span class=\"odoo-pill done\">" + esc(t.from) + "</span></td>" +
+              "<td><span class=\"odoo-pill locked\">" + esc(t.to) + "</span></td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:700\">" + formatNum(t.qty) + "</td>" +
+              "<td style=\"font-size:0.78rem;color:#475569\">" + esc(t.note || "—") + "</td>" +
+              "<td style=\"font-size:0.75rem;color:#64748b\">" + esc(t.by || "") + "</td>" +
+            "</tr>";
+          }).join("");
+        }
+      }
+    }
+
+    function invToggleLocFilter(locId) {
+      invSelectedLocFilter = (invSelectedLocFilter === locId) ? "" : locId;
+      renderInvLocations();
+    }
+
+    async function invAddCustomLocation() {
+      var code = await appPrompt({
+        title: "Tambah Rak / Lokasi Gudang",
+        message: "Masukkan kode lokasi baru (contoh: WH/Rak-A1 atau WH/ColdRoom):",
+        defaultValue: "WH/Rak-",
+        okText: "Simpan Lokasi",
+        cancelText: "Batal"
+      });
+      if (!code) return;
+      code = String(code).trim();
+      var meta = invMetaLoad();
+      if ((meta.locations || []).some(function(l) { return l.id.toLowerCase() === code.toLowerCase(); })) {
+        return toast("Kode lokasi sudah ada", true);
+      }
+      meta.locations.push({ id: code, name: code + " — Rak Custom", type: "internal" });
+      await invMetaSave("Tambah lokasi " + code);
+      renderInvLocations();
+      toast("Lokasi " + code + " ditambahkan");
+    }
+
+    function openInvTransferModal(pid) {
+      invRefreshProdDatalist();
+      var meta = invMetaLoad();
+      var opts = (meta.locations || INV_DEFAULT_LOCS).map(function(l) {
+        return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+      }).join("");
+      if ($("invTrFrom")) { $("invTrFrom").innerHTML = opts; $("invTrFrom").value = "WH/Stock"; }
+      if ($("invTrTo")) { $("invTrTo").innerHTML = opts; $("invTrTo").value = "WH/Karantina"; }
+      if ($("invTrPid")) $("invTrPid").value = pid || "";
+      if ($("invTrQty")) $("invTrQty").value = "";
+      if ($("invTrNote")) $("invTrNote").value = "";
+      updateInvTransferAvailHint();
+      var m = $("invTransferModal");
+      if (m) { m.classList.add("show"); m.style.display = "flex"; }
+      document.body.classList.add("modal-open");
+    }
+
+    function closeInvTransferModal() {
+      var m = $("invTransferModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      document.body.classList.remove("modal-open");
+    }
+
+    function updateInvTransferAvailHint() {
+      var hint = $("invTrAvailHint");
+      if (!hint) return;
+      var pid = (($("invTrPid") && $("invTrPid").value) || "").trim();
+      var fromLoc = ($("invTrFrom") && $("invTrFrom").value) || "WH/Stock";
+      if (!pid) { hint.textContent = "Pilih produk untuk melihat saldo lokasi asal"; return; }
+      var st = (gudangStockRows || []).find(function(x) { return String(x.product_id) === pid; });
+      var oh = st ? (Number(st.saldo) || 0) : 0;
+      var meta = invMetaLoad();
+      var bk = invComputeLocBreakdown(oh, meta.locAlloc[pid], meta.locations);
+      hint.textContent = "Saldo di " + fromLoc + ": " + formatNum(bk[fromLoc] || 0) + " " + ((st && st.unit) || "pcs") + " (Total On Hand: " + formatNum(oh) + ")";
+    }
+
+    async function saveInvTransferModal() {
+      var pid = (($("invTrPid") && $("invTrPid").value) || "").trim();
+      var fromLoc = ($("invTrFrom") && $("invTrFrom").value) || "WH/Stock";
+      var toLoc = ($("invTrTo") && $("invTrTo").value) || "WH/Karantina";
+      var qty = parseInputNum($("invTrQty") && $("invTrQty").value);
+      var note = (($("invTrNote") && $("invTrNote").value) || "").trim();
+      if (!pid) return toast("Isi kode produk", true);
+      var st = (gudangStockRows || []).find(function(x) { return String(x.product_id) === pid; });
+      var oh = st ? (Number(st.saldo) || 0) : 0;
+      var meta = invMetaLoad();
+      var res = invTransferLocBalance(oh, meta.locAlloc[pid], fromLoc, toLoc, qty, meta.locations);
+      if (!res.ok) return toast(res.error, true);
+      meta.locAlloc[pid] = res.alloc;
+      meta.transfers.unshift({
+        id: "TR-" + Date.now(),
+        at: new Date().toISOString(),
+        product_id: pid,
+        from: fromLoc,
+        to: toLoc,
+        qty: qty,
+        note: note || "Internal transfer gudang",
+        by: (currentUser && currentUser.email) || ""
+      });
+      await invMetaSave("Transfer " + pid + " " + qty + " " + fromLoc + " -> " + toLoc);
+      closeInvTransferModal();
+      if (gudangActiveTab === "locations") renderInvLocations();
+      toast("Berhasil transfer " + formatNum(qty) + " " + pid + " ke " + toLoc);
+    }
+
+    /* ===== STOCK OPNAME (BULK INVENTORY COUNT) ===== */
+    function renderInvOpname() {
+      var body = $("invOpnameBody");
+      if (!body) return;
+      var catF = ($("invOpnameCat") && $("invOpnameCat").value) || "";
+      var q = (($("invOpnameSearch") && $("invOpnameSearch").value) || "").toLowerCase().trim();
+      var prodById = {};
+      var rowMap = {};
+      (products || []).forEach(function(p) {
+        if (!p || !p.product_id) return;
+        prodById[String(p.product_id)] = p;
+        rowMap[String(p.product_id)] = { product_id: String(p.product_id), saldo: 0, unit: p.unit || "pcs" };
+      });
+      (gudangStockRows || []).forEach(function(r) {
+        var pid = String(r.product_id);
+        rowMap[pid] = { product_id: pid, saldo: Number(r.saldo) || 0, unit: r.unit || (prodById[pid] && prodById[pid].unit) || "pcs" };
+      });
+      var allRows = Object.keys(rowMap).map(function(k) { return rowMap[k]; }).sort(function(a, b) {
+        if ((b.saldo !== 0 ? 1 : 0) !== (a.saldo !== 0 ? 1 : 0)) return (b.saldo !== 0 ? 1 : 0) - (a.saldo !== 0 ? 1 : 0);
+        return a.product_id.localeCompare(b.product_id);
+      });
+
+      var filt = allRows.filter(function(r) {
+        var p = prodById[r.product_id];
+        var cat = p ? String(p.category || "") : "";
+        var name = p ? String(p.name || "") : "";
+        if (catF && cat !== catF) return false;
+        if (!q) return true;
+        return (r.product_id + " " + name + " " + cat).toLowerCase().indexOf(q) >= 0;
+      });
+      invUpdateOpnameSummary();
+      if (!filt.length) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">Tidak ada produk sesuai filter</td></tr>';
+        return;
+      }
+      body.innerHTML = filt.slice(0, 150).map(function(r) {
+        var p = prodById[r.product_id];
+        var pidSafe = esc(r.product_id).replace(/'/g, "\\'");
+        var draftVal = invOpnameDraft.hasOwnProperty(r.product_id) ? invOpnameDraft[r.product_id] : "";
+        var calc = invCalcOpnameDiff(r.saldo, draftVal);
+        var diffHtml = calc.changed
+          ? ('<strong style="color:' + (calc.diff > 0 ? "#059669" : "#b91c1c") + '">' + (calc.diff > 0 ? "+" : "") + formatNum(calc.diff) + '</strong>')
+          : "—";
+        var stHtml = calc.changed
+          ? ('<span class="odoo-pill ' + (calc.diff > 0 ? "locked" : "cancel") + '">' + (calc.diff > 0 ? "Lebih (+)" : "Kurang (-)") + '</span>')
+          : '<span class="odoo-pill done">Sesuai</span>';
+        return "<tr>" +
+          "<td style=\"font-family:monospace;font-size:0.8rem\">" + esc(r.product_id) + "</td>" +
+          "<td>" + esc((p && p.name) || "—") + "</td>" +
+          "<td style=\"font-size:0.78rem;color:#64748b\">" + esc(r.unit) + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700\">" + formatNum(r.saldo) + "</td>" +
+          "<td style=\"text-align:right\"><input type=\"number\" step=\"any\" class=\"inv-opname-inp" + (calc.changed ? " is-changed" : "") + "\" data-pid=\"" + esc(r.product_id) + "\" value=\"" + esc(draftVal) + "\" placeholder=\"" + formatNum(r.saldo) + "\" oninput=\"invOnOpnameInputChange('" + pidSafe + "', this.value, " + Number(r.saldo) + ", this)\" /></td>" +
+          "<td class=\"odoo-num-col\" id=\"invOpDiff_" + esc(r.product_id) + "\">" + diffHtml + "</td>" +
+          "<td id=\"invOpStat_" + esc(r.product_id) + "\">" + stHtml + "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function invOnOpnameInputChange(pid, val, sysSaldo, inpEl) {
+      if (val === "" || val == null) {
+        delete invOpnameDraft[pid];
+      } else {
+        invOpnameDraft[pid] = val;
+      }
+      var calc = invCalcOpnameDiff(sysSaldo, val);
+      if (inpEl) inpEl.classList.toggle("is-changed", calc.changed);
+      var diffCell = $("invOpDiff_" + pid);
+      var statCell = $("invOpStat_" + pid);
+      if (diffCell) {
+        diffCell.innerHTML = calc.changed
+          ? ('<strong style="color:' + (calc.diff > 0 ? "#059669" : "#b91c1c") + '">' + (calc.diff > 0 ? "+" : "") + formatNum(calc.diff) + '</strong>')
+          : "—";
+      }
+      if (statCell) {
+        statCell.innerHTML = calc.changed
+          ? ('<span class="odoo-pill ' + (calc.diff > 0 ? "locked" : "cancel") + '">' + (calc.diff > 0 ? "Lebih (+)" : "Kurang (-)") + '</span>')
+          : '<span class="odoo-pill done">Sesuai</span>';
+      }
+      invUpdateOpnameSummary();
+    }
+
+    function invUpdateOpnameSummary() {
+      var sysMap = {};
+      (gudangStockRows || []).forEach(function(r) { sysMap[String(r.product_id)] = Number(r.saldo) || 0; });
+      var chg = 0;
+      Object.keys(invOpnameDraft).forEach(function(pid) {
+        if (invCalcOpnameDiff(sysMap[pid] || 0, invOpnameDraft[pid]).changed) chg++;
+      });
+      if ($("invOpnameSummary")) $("invOpnameSummary").textContent = formatNum(chg) + " item berubah";
+      var btn = $("btnInvApplyOpname");
+      if (btn) btn.textContent = "Terapkan Selisih (" + chg + ")";
+    }
+
+    function invResetOpnameInputs() {
+      invOpnameDraft = {};
+      renderInvOpname();
+    }
+
+    async function invApplyOpnameAdjustments() {
+      if (!sb) return;
+      var sysMap = {}, unitMap = {};
+      (products || []).forEach(function(p) { if (p && p.product_id) unitMap[String(p.product_id)] = p.unit || "pcs"; });
+      (gudangStockRows || []).forEach(function(r) { sysMap[String(r.product_id)] = Number(r.saldo) || 0; if (r.unit) unitMap[String(r.product_id)] = r.unit; });
+
+      var changes = [];
+      Object.keys(invOpnameDraft).forEach(function(pid) {
+        var c = invCalcOpnameDiff(sysMap[pid] || 0, invOpnameDraft[pid]);
+        if (c.changed) changes.push({ product_id: pid, unit: unitMap[pid] || "pcs", type: c.type, qty: c.absDiff, diff: c.diff });
+      });
+      if (!changes.length) return toast("Belum ada perubahan angka fisik untuk diterapkan", true);
+      var reason = (($("invOpnameReason") && $("invOpnameReason").value) || "").trim() || "Stock Opname Fisik Gudang";
+      var ok = await appConfirm(
+        "Terapkan penyesuaian Stock Opname untuk " + changes.length + " produk?\nAlasan: " + reason,
+        "Konfirmasi Stock Opname",
+        { yesText: "Terapkan Semua (" + changes.length + ")", noText: "Batal" }
+      );
+      if (!ok) return;
+
+      var payload = changes.map(function(c) {
+        return {
+          movement_type: c.type,
+          product_id: c.product_id,
+          qty: c.qty,
+          unit: c.unit,
+          no_so: "",
+          qc_status: "passed",
+          ref_note: "[OPNAME] " + reason + " (Selisih " + (c.diff > 0 ? "+" : "") + c.diff + ")",
+          created_by: (currentUser && currentUser.email) || ""
+        };
+      });
+      var { error } = await sb.from("warehouse_movements").insert(payload);
+      if (error) return toast(error.message, true);
+      try {
+        await writeAudit({
+          module: "gudang",
+          action: "stock_opname",
+          ref_id: "OPNAME",
+          summary: reason + " · " + changes.length + " item disesuaikan"
+        });
+      } catch (eA) {}
+      invOpnameDraft = {};
+      toast("Stock Opname berhasil diterapkan ke " + changes.length + " item");
+      await loadGudangStock();
+      renderInvOpname();
+    }
+
+    /* ===== REORDERING RULES (MIN / MAX -> AUTO PR) ===== */
+    function renderInvReordering() {
+      var body = $("invRuleBody");
+      if (!body) return;
+      var meta = invMetaLoad();
+      var resMap = invBuildReservedMap(
+        typeof shipReqList !== "undefined" ? shipReqList : [],
+        typeof deliveryList !== "undefined" ? deliveryList : [],
+        typeof pickList !== "undefined" ? pickList : []
+      );
+      var prodById = {};
+      var rowMap = {};
+      (products || []).forEach(function(p) {
+        if (!p || !p.product_id) return;
+        prodById[String(p.product_id)] = p;
+        rowMap[String(p.product_id)] = { product_id: String(p.product_id), onHand: 0, unit: p.unit || "pcs" };
+      });
+      (gudangStockRows || []).forEach(function(r) {
+        var pid = String(r.product_id);
+        rowMap[pid] = { product_id: pid, onHand: Number(r.saldo) || 0, unit: r.unit || (prodById[pid] && prodById[pid].unit) || "pcs" };
+      });
+
+      var items = Object.keys(rowMap).map(function(pid) {
+        var base = rowMap[pid];
+        var free = base.onHand - (resMap[pid] || 0);
+        var rule = (meta.rules && meta.rules[pid]) || null;
+        var ev = invEvalReorderRule(free, rule);
+        return Object.assign({}, base, { free: free, rule: rule, ev: ev });
+      });
+
+      items.sort(function(a, b) {
+        var sa = a.ev.status === "order" ? 0 : (a.rule ? 1 : 2);
+        var sb2 = b.ev.status === "order" ? 0 : (b.rule ? 1 : 2);
+        if (sa !== sb2) return sa - sb2;
+        return a.product_id.localeCompare(b.product_id);
+      });
+
+      var fType = ($("invRuleFilter") && $("invRuleFilter").value) || "all";
+      var q = (($("invRuleSearch") && $("invRuleSearch").value) || "").toLowerCase().trim();
+      var filt = items.filter(function(it) {
+        if (fType === "need_order" && it.ev.status !== "order") return false;
+        if (fType === "configured" && !it.rule) return false;
+        if (!q) return true;
+        var p = prodById[it.product_id];
+        return (it.product_id + " " + (p && p.name ? p.name : "")).toLowerCase().indexOf(q) >= 0;
+      });
+
+      if (!filt.length) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">Tidak ada item sesuai filter</td></tr>';
+        return;
+      }
+      body.innerHTML = filt.slice(0, 150).map(function(it) {
+        var p = prodById[it.product_id];
+        var pidSafe = esc(it.product_id).replace(/'/g, "\\'");
+        var stBadge = it.ev.status === "order"
+          ? '<span class="odoo-pill cancel">Perlu Order PR</span>'
+          : (it.ev.status === "ok" ? '<span class="odoo-pill locked">Aman</span>' : '<span class="odoo-pill done">Belum Diatur</span>');
+        return "<tr>" +
+          "<td style=\"font-family:monospace;font-size:0.8rem\">" + esc(it.product_id) + "</td>" +
+          "<td>" + esc((p && p.name) || "—") + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700;color:" + (it.ev.status === "order" ? "#b91c1c" : "#059669") + "\">" + formatNum(it.free) + " " + esc(it.unit) + "</td>" +
+          "<td class=\"odoo-num-col\">" + (it.rule ? formatNum(it.rule.min_qty) : "—") + "</td>" +
+          "<td class=\"odoo-num-col\">" + (it.rule ? formatNum(it.rule.max_qty) : "—") + "</td>" +
+          "<td class=\"odoo-num-col\" style=\"font-weight:700;color:#017e84\">" + (it.ev.suggestedQty > 0 ? formatNum(it.ev.suggestedQty) : "—") + "</td>" +
+          "<td>" + stBadge + "</td>" +
+          "<td style=\"text-align:right;white-space:nowrap\">" +
+            "<button type=\"button\" class=\"odoo-move-link\" onclick=\"openInvRuleModal('" + pidSafe + "')\">Atur Min/Max</button>" +
+            (it.ev.status === "order"
+              ? (' · <button type="button" class="btn-odoo" style="padding:0.2rem 0.55rem;font-size:0.72rem" onclick="invCreatePrFromRule(\'' + pidSafe + '\')">Buat PR</button>')
+              : "") +
+          "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function openInvRuleModal(pid) {
+      invRefreshProdDatalist();
+      var meta = invMetaLoad();
+      var r = pid && meta.rules ? meta.rules[pid] : null;
+      var ovCost = pid && meta.costMap ? meta.costMap[pid] : "";
+      if ($("invRulePid")) $("invRulePid").value = pid || "";
+      if ($("invRuleMin")) $("invRuleMin").value = r ? String(r.min_qty) : "";
+      if ($("invRuleMax")) $("invRuleMax").value = r ? String(r.max_qty) : "";
+      if ($("invRuleCost")) $("invRuleCost").value = ovCost ? String(ovCost) : "";
+      if ($("invRuleNote")) $("invRuleNote").value = r ? (r.notes || "") : "";
+      var m = $("invRuleModal");
+      if (m) { m.classList.add("show"); m.style.display = "flex"; }
+      document.body.classList.add("modal-open");
+    }
+
+    function closeInvRuleModal() {
+      var m = $("invRuleModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      document.body.classList.remove("modal-open");
+    }
+
+    async function saveInvRuleModal() {
+      var pid = (($("invRulePid") && $("invRulePid").value) || "").trim();
+      var minQ = parseInputNum($("invRuleMin") && $("invRuleMin").value);
+      var maxQ = parseInputNum($("invRuleMax") && $("invRuleMax").value);
+      var costOv = parseInputNum($("invRuleCost") && $("invRuleCost").value);
+      var notes = (($("invRuleNote") && $("invRuleNote").value) || "").trim();
+      if (!pid) return toast("Isi kode produk", true);
+      if (maxQ < minQ) maxQ = minQ;
+      var meta = invMetaLoad();
+      if (minQ > 0 || maxQ > 0) {
+        meta.rules[pid] = { min_qty: minQ, max_qty: maxQ, notes: notes };
+      } else {
+        delete meta.rules[pid];
+      }
+      if (costOv > 0) meta.costMap[pid] = costOv;
+      else if ($("invRuleCost") && $("invRuleCost").value === "") delete meta.costMap[pid];
+
+      await invMetaSave("Atur Reordering Rule " + pid + " (Min " + minQ + ", Max " + maxQ + ")");
+      closeInvRuleModal();
+      renderGudangStock();
+      if (gudangActiveTab === "reordering") renderInvReordering();
+      if (gudangActiveTab === "valuation") renderInvValuation();
+      toast("Aturan stok minimum " + pid + " disimpan");
+    }
+
+    async function _invInsertPrLines(items, noteTitle) {
+      if (!sb || !items.length) return;
+      var prId = await newPrId();
+      var { error } = await sb.from("purchase_requests").insert({
+        pr_id: prId,
+        order_id: "",
+        no_so: "REORDER-MIN",
+        status: "open",
+        notes: noteTitle || "Auto Reorder Stok Minimum Gudang",
+        created_by: (currentUser && currentUser.email) || ""
+      });
+      if (error) return toast(error.message, true);
+      var lines = items.map(function(it) {
+        return {
+          pr_id: prId,
+          product_id: it.product_id,
+          qty_needed: it.qty,
+          unit: it.unit || "pcs",
+          for_product_id: "",
+          notes: "Reorder Min " + it.min_qty + " / Max " + it.max_qty + " (Free: " + it.free + ")"
+        };
+      });
+      var { error: eL } = await sb.from("purchase_request_lines").insert(lines);
+      if (eL) return toast(eL.message, true);
+      toast("PR " + prId + " (" + items.length + " item) berhasil dikirim ke PPIC/Purchase");
+      try { if (typeof loadPurchaseRequests === "function") loadPurchaseRequests(); } catch (ePr) {}
+    }
+
+    async function invCreatePrFromRule(pid) {
+      var meta = invMetaLoad();
+      var rule = meta.rules[pid];
+      if (!rule) return;
+      var resMap = invBuildReservedMap(shipReqList || [], deliveryList || [], typeof pickList !== "undefined" ? pickList : []);
+      var st = (gudangStockRows || []).find(function(x) { return String(x.product_id) === pid; });
+      var p = (products || []).find(function(x) { return String(x.product_id) === pid; });
+      var free = (st ? Number(st.saldo) : 0) - (resMap[pid] || 0);
+      var ev = invEvalReorderRule(free, rule);
+      if (!(ev.suggestedQty > 0)) return toast("Stok masih di atas batas minimum", true);
+      var ok = await appConfirm(
+        "Ajukan Purchase Request (PR) untuk " + pid + " sebanyak " + formatNum(ev.suggestedQty) + " " + ((st && st.unit) || (p && p.unit) || "pcs") + "?",
+        "Buat PR Reorder"
+      );
+      if (!ok) return;
+      await _invInsertPrLines([{
+        product_id: pid,
+        qty: ev.suggestedQty,
+        unit: (st && st.unit) || (p && p.unit) || "pcs",
+        min_qty: rule.min_qty,
+        max_qty: rule.max_qty,
+        free: free
+      }], "Auto Reorder Gudang: " + pid);
+    }
+
+    async function invCreateAllReorderPrs() {
+      var meta = invMetaLoad();
+      var resMap = invBuildReservedMap(shipReqList || [], deliveryList || [], typeof pickList !== "undefined" ? pickList : []);
+      var items = [];
+      Object.keys(meta.rules || {}).forEach(function(pid) {
+        var rule = meta.rules[pid];
+        var st = (gudangStockRows || []).find(function(x) { return String(x.product_id) === pid; });
+        var p = (products || []).find(function(x) { return String(x.product_id) === pid; });
+        var free = (st ? Number(st.saldo) : 0) - (resMap[pid] || 0);
+        var ev = invEvalReorderRule(free, rule);
+        if (ev.status === "order" && ev.suggestedQty > 0) {
+          items.push({
+            product_id: pid,
+            qty: ev.suggestedQty,
+            unit: (st && st.unit) || (p && p.unit) || "pcs",
+            min_qty: rule.min_qty,
+            max_qty: rule.max_qty,
+            free: free
+          });
+        }
+      });
+      if (!items.length) return toast("Tidak ada item dibawah stok minimum saat ini");
+      var ok = await appConfirm("Buat 1 dokumen PR gabungan untuk " + items.length + " item yang dibawah stok minimum?", "Buat PR Reorder Massal");
+      if (!ok) return;
+      await _invInsertPrLines(items, "Auto Reorder Massal Gudang (" + items.length + " item)");
+    }
+
+    /* ===== VALUATION & SCRAP ===== */
+    function renderInvValuation() {
+      var meta = invMetaLoad();
+      var costMap = invBuildUnitCostMap(typeof poList !== "undefined" ? poList : [], meta);
+      var prodById = {};
+      (products || []).forEach(function(p) { if (p && p.product_id) prodById[String(p.product_id)] = p; });
+
+      var catTotals = { fg: 0, bahan_baku: 0, bahan_kemas: 0, bahan_penunjang: 0, other: 0 };
+      var grandTotal = 0;
+      var rows = (gudangStockRows || []).filter(function(r) { return (Number(r.saldo) || 0) > 0; }).map(function(r) {
+        var pid = String(r.product_id);
+        var p = prodById[pid];
+        var cat = p ? String(p.category || "other") : "other";
+        var oh = Number(r.saldo) || 0;
+        var ci = costMap[pid] || { cost: 0, source: "Belum ada harga" };
+        var val = oh * (ci.cost || 0);
+        grandTotal += val;
+        catTotals[catTotals.hasOwnProperty(cat) ? cat : "other"] += val;
+        return { product_id: pid, name: (p && p.name) || "", unit: r.unit || (p && p.unit) || "pcs", onHand: oh, cost: ci.cost || 0, source: ci.source, val: val };
+      }).sort(function(a, b) { return b.val - a.val; });
+
+      var cardsEl = $("invValCatCards");
+      if (cardsEl) {
+        cardsEl.innerHTML =
+          '<div class="inv-kpi-box is-teal"><div class="ik-lbl">Total Nilai Persediaan</div><div class="ik-val">Rp ' + formatNum(Math.round(grandTotal)) + '</div></div>' +
+          '<div class="inv-kpi-box"><div class="ik-lbl">Finish Good (1-3400)</div><div class="ik-val">Rp ' + formatNum(Math.round(catTotals.fg)) + '</div></div>' +
+          '<div class="inv-kpi-box"><div class="ik-lbl">Bahan Baku (1-3100)</div><div class="ik-val">Rp ' + formatNum(Math.round(catTotals.bahan_baku)) + '</div></div>' +
+          '<div class="inv-kpi-box"><div class="ik-lbl">Bahan Kemas (1-3200)</div><div class="ik-val">Rp ' + formatNum(Math.round(catTotals.bahan_kemas)) + '</div></div>';
+      }
+
+      var q = (($("invValSearch") && $("invValSearch").value) || "").toLowerCase().trim();
+      var filt = rows.filter(function(r) {
+        if (!q) return true;
+        return (r.product_id + " " + r.name + " " + r.source).toLowerCase().indexOf(q) >= 0;
+      });
+      var body = $("invValBody");
+      if (body) {
+        if (!filt.length) {
+          body.innerHTML = '<tr><td colspan="7" class="empty">Tidak ada stok positif untuk divaluasi</td></tr>';
+        } else {
+          body.innerHTML = filt.slice(0, 150).map(function(r) {
+            var pidSafe = esc(r.product_id).replace(/'/g, "\\'");
+            return "<tr>" +
+              "<td style=\"font-family:monospace;font-size:0.8rem\">" + esc(r.product_id) + "</td>" +
+              "<td>" + esc(r.name || "—") + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:700\">" + formatNum(r.onHand) + "</td>" +
+              "<td style=\"color:#64748b;font-size:0.78rem\">" + esc(r.unit) + "</td>" +
+              "<td style=\"text-align:right\"><button type=\"button\" class=\"odoo-move-link\" onclick=\"invEditUnitCost('" + pidSafe + "'," + (r.cost || 0) + ")\" title=\"Klik untuk atur harga satuan\">Rp " + formatNum(Math.round(r.cost)) + "</button></td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:800;color:#0f766e\">Rp " + formatNum(Math.round(r.val)) + "</td>" +
+              "<td style=\"font-size:0.75rem;color:#64748b\">" + esc(r.source) + "</td>" +
+            "</tr>";
+          }).join("");
+        }
+      }
+
+      var scBody = $("invScrapBody");
+      if (scBody) {
+        var scraps = meta.scraps || [];
+        if (!scraps.length) {
+          scBody.innerHTML = '<tr><td colspan="7" class="empty">Belum ada catatan scrap</td></tr>';
+        } else {
+          scBody.innerHTML = scraps.slice(0, 60).map(function(s) {
+            return "<tr>" +
+              "<td style=\"font-size:0.78rem;white-space:nowrap\">" + esc(String(s.date || "").replace("T", " ").slice(0, 16)) + "</td>" +
+              "<td><strong>" + esc(s.product_id) + "</strong></td>" +
+              "<td><span class=\"odoo-pill cancel\">" + esc(s.location || "WH/Stock") + "</span></td>" +
+              "<td style=\"font-family:monospace;font-size:0.78rem\">" + esc(s.lot_no || "—") + "</td>" +
+              "<td class=\"odoo-num-col\" style=\"font-weight:700;color:#b91c1c\">-" + formatNum(s.qty) + "</td>" +
+              "<td style=\"font-size:0.78rem\">" + esc(s.reason) + "</td>" +
+              "<td style=\"font-size:0.75rem;color:#64748b\">" + esc(s.by || "") + "</td>" +
+            "</tr>";
+          }).join("");
+        }
+      }
+    }
+
+    async function invEditUnitCost(pid, curCost) {
+      var val = await appPrompt({
+        title: "Override Harga Satuan (" + pid + ")",
+        message: "Masukkan harga beli / HPP per unit (Rp). Isi 0 untuk kembali otomatis ke harga PO terakhir:",
+        defaultValue: String(Math.round(curCost || 0)),
+        okText: "Simpan Harga",
+        cancelText: "Batal"
+      });
+      if (val == null) return;
+      var num = parseInputNum(val);
+      var meta = invMetaLoad();
+      if (num > 0) meta.costMap[pid] = num;
+      else delete meta.costMap[pid];
+      await invMetaSave("Set harga satuan " + pid + " = " + num);
+      renderGudangStock();
+      renderInvValuation();
+      toast("Harga satuan " + pid + " diperbarui");
+    }
+
+    function openInvScrapModal() {
+      invRefreshProdDatalist();
+      var meta = invMetaLoad();
+      if ($("invScLoc")) {
+        $("invScLoc").innerHTML = (meta.locations || INV_DEFAULT_LOCS).map(function(l) {
+          return '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>';
+        }).join("");
+        $("invScLoc").value = "WH/Reject";
+      }
+      if ($("invScPid")) $("invScPid").value = "";
+      if ($("invScQty")) $("invScQty").value = "";
+      if ($("invScReason")) $("invScReason").value = "";
+      fillInvScrapLots();
+      var m = $("invScrapModal");
+      if (m) { m.classList.add("show"); m.style.display = "flex"; }
+      document.body.classList.add("modal-open");
+    }
+
+    function closeInvScrapModal() {
+      var m = $("invScrapModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      document.body.classList.remove("modal-open");
+    }
+
+    function fillInvScrapLots() {
+      var sel = $("invScLot");
+      if (!sel) return;
+      var pid = (($("invScPid") && $("invScPid").value) || "").trim();
+      var meta = invMetaLoad();
+      var lots = (meta.lots || []).filter(function(l) { return (!pid || l.product_id === pid) && Number(l.qty) > 0; });
+      sel.innerHTML = '<option value="">— Tanpa Lot —</option>' + lots.map(function(l) {
+        return '<option value="' + esc(l.id) + '">' + esc(l.lot_no + " (" + l.product_id + " · sisa " + formatNum(l.qty) + ")") + '</option>';
+      }).join("");
+    }
+
+    async function saveInvScrapModal() {
+      if (!sb) return;
+      var pid = (($("invScPid") && $("invScPid").value) || "").trim();
+      var loc = ($("invScLoc") && $("invScLoc").value) || "WH/Stock";
+      var lotId = ($("invScLot") && $("invScLot").value) || "";
+      var qty = parseInputNum($("invScQty") && $("invScQty").value);
+      var reason = (($("invScReason") && $("invScReason").value) || "").trim();
+      if (!pid) return toast("Isi kode produk", true);
+      if (!(qty > 0)) return toast("Qty scrap harus lebih dari 0", true);
+      if (!reason) return toast("Isi alasan scrap", true);
+
+      var ok = await appConfirm(
+        "Catat Scrap " + formatNum(qty) + " " + pid + " dari " + loc + "?\nStok gudang akan dikurangi permanen.\nAlasan: " + reason,
+        "Konfirmasi Scrap Barang",
+        { danger: true, yesText: "Proses Scrap", noText: "Batal" }
+      );
+      if (!ok) return;
+
+      var meta = invMetaLoad();
+      var lotNo = "";
+      if (lotId) {
+        var lot = (meta.lots || []).find(function(l) { return l.id === lotId; });
+        if (lot) {
+          lotNo = lot.lot_no || "";
+          lot.qty = Math.max(0, (Number(lot.qty) || 0) - qty);
+        }
+      }
+      if (loc !== "WH/Stock" && meta.locAlloc[pid] && meta.locAlloc[pid][loc]) {
+        meta.locAlloc[pid][loc] = Math.max(0, (Number(meta.locAlloc[pid][loc]) || 0) - qty);
+      }
+
+      var p = (products || []).find(function(x) { return String(x.product_id) === pid; });
+      var { error } = await sb.from("warehouse_movements").insert({
+        movement_type: "out_adjust",
+        product_id: pid,
+        qty: qty,
+        unit: (p && p.unit) || "pcs",
+        no_so: "",
+        qc_status: "passed",
+        ref_note: "[SCRAP] " + reason + " [LOC:" + loc + "]" + (lotNo ? (" [LOT:" + lotNo + "]") : ""),
+        created_by: (currentUser && currentUser.email) || ""
+      });
+      if (error) return toast(error.message, true);
+
+      meta.scraps.unshift({
+        id: "SCR-" + Date.now(),
+        date: new Date().toISOString(),
+        product_id: pid,
+        location: loc,
+        lot_no: lotNo,
+        qty: qty,
+        reason: reason,
+        by: (currentUser && currentUser.email) || ""
+      });
+      await invMetaSave("Scrap " + pid + " -" + qty);
+      closeInvScrapModal();
+      await loadGudangStock();
+      renderInvValuation();
+      toast("Scrap " + pid + " (-" + formatNum(qty) + ") tercatat");
+    }
+
+    function exportInvStockCsv() {
+      var meta = invMetaLoad();
+      var resMap = invBuildReservedMap(shipReqList || [], deliveryList || [], typeof pickList !== "undefined" ? pickList : []);
+      var costMap = invBuildUnitCostMap(typeof poList !== "undefined" ? poList : [], meta);
+      var prodById = {};
+      (products || []).forEach(function(p) { if (p && p.product_id) prodById[String(p.product_id)] = p; });
+      var lines = [["Internal Ref", "Product", "Category", "On Hand", "Reserved", "Free", "Unit Cost (Rp)", "Total Value (Rp)", "UoM"].join(",")];
+      (gudangStockRows || []).forEach(function(r) {
+        var p = prodById[String(r.product_id)] || {};
+        var oh = Number(r.saldo) || 0;
+        var res = Number(resMap[String(r.product_id)] || 0);
+        var free = oh - res;
+        var uc = (costMap[String(r.product_id)] && costMap[String(r.product_id)].cost) || 0;
+        var tv = oh > 0 ? Math.round(oh * uc) : 0;
+        lines.push([
+          '"' + String(r.product_id || "").replace(/"/g, '""') + '"',
+          '"' + String(p.name || "").replace(/"/g, '""') + '"',
+          '"' + String(p.category || "").replace(/"/g, '""') + '"',
+          oh, res, free, Math.round(uc), tv, '"' + String(r.unit || "pcs") + '"'
+        ].join(","));
+      });
+      var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "inventory-on-hand-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+    }
+
+    function exportInvValuationCsv() {
+      exportInvStockCsv();
     }
     function whMoveLabel(type, ref) {
       var t = String(type || "");
@@ -59285,6 +60871,10 @@ function closeOtModal() {
       if (m.id === "accSourceModal" && typeof closeAccSourceModal === "function") { closeAccSourceModal(); return true; }
       if (m.id === "accPrintModal" && typeof closeAccPrintModal === "function") { closeAccPrintModal(); return true; }
       if (m.id === "accSqlModal" && typeof closeAccSqlModal === "function") { closeAccSqlModal(); return true; }
+      if (m.id === "invLotModal" && typeof closeInvLotModal === "function") { closeInvLotModal(); return true; }
+      if (m.id === "invTransferModal" && typeof closeInvTransferModal === "function") { closeInvTransferModal(); return true; }
+      if (m.id === "invRuleModal" && typeof closeInvRuleModal === "function") { closeInvRuleModal(); return true; }
+      if (m.id === "invScrapModal" && typeof closeInvScrapModal === "function") { closeInvScrapModal(); return true; }
       var closeBtn = m.querySelector('button[onclick*="close" i], .modal-close, .odoo-x');
       if (closeBtn && typeof closeBtn.click === "function") {
         closeBtn.click();
@@ -64491,6 +66081,117 @@ function closeOtModal() {
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="closeAccSqlModal()">Tutup</button>
         <button type="button" class="btn btn-primary" onclick="copyAccSqlSnippet()">Salin SQL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ODOO INVENTORY MODALS ===== -->
+  <div id="invLotModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100285" onclick="if(event.target===this)closeInvLotModal()">
+    <div class="modal modal-sheet" style="max-width:560px;width:95vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="invLotModalTitle">Catat Lot / No. Batch</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Tracking nomor bets &amp; tanggal kadaluarsa (FEFO)</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeInvLotModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="invLotEditId" />
+        <div class="odoo-form-row"><label>Produk</label><input id="invLotPid" list="whProdList" placeholder="Ketik kode produk…" /></div>
+        <div class="odoo-form-row"><label>No. Lot / Batch</label><input id="invLotNo" placeholder="Contoh: B261201-A" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Lokasi</label><select id="invLotLoc"></select></div>
+          <div class="odoo-form-row"><label>Qty Sisa Batch</label><input id="invLotQty" class="num-input" inputmode="decimal" placeholder="0" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Tanggal Produksi</label><input type="date" id="invLotMfg" /></div>
+          <div class="odoo-form-row"><label>Tanggal Expired (FEFO)</label><input type="date" id="invLotExp" /></div>
+        </div>
+        <div class="odoo-form-row"><label>Sumber / Catatan</label><input id="invLotRef" placeholder="Contoh: SO2611... / PO/2026/..." /></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeInvLotModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveInvLotModal()">Simpan Lot</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="invTransferModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100285" onclick="if(event.target===this)closeInvTransferModal()">
+    <div class="modal modal-sheet" style="max-width:540px;width:95vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Internal Transfer Antar Lokasi</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Pindahkan stok antar lokasi gudang (Utama ↔ Karantina QC ↔ Reject ↔ Transit)</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeInvTransferModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="odoo-form-row"><label>Produk</label><input id="invTrPid" list="whProdList" placeholder="Ketik kode produk…" oninput="updateInvTransferAvailHint()" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Dari Lokasi</label><select id="invTrFrom" onchange="updateInvTransferAvailHint()"></select></div>
+          <div class="odoo-form-row"><label>Ke Lokasi</label><select id="invTrTo"></select></div>
+        </div>
+        <div id="invTrAvailHint" style="font-size:0.75rem;color:#017e84;font-weight:600;margin:-0.25rem 0 0.65rem">Saldo di lokasi asal: —</div>
+        <div class="odoo-form-row"><label>Qty Transfer</label><input id="invTrQty" class="num-input" inputmode="decimal" placeholder="0" /></div>
+        <div class="odoo-form-row"><label>Catatan Transfer</label><input id="invTrNote" placeholder="Contoh: Lolos inspeksi QC / pindah rak" /></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeInvTransferModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveInvTransferModal()">Pindahkan Stok</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="invRuleModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100285" onclick="if(event.target===this)closeInvRuleModal()">
+    <div class="modal modal-sheet" style="max-width:520px;width:95vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Atur Reordering Rule (Stok Min / Max)</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Peringatan stok menipis &amp; saran jumlah PR otomatis</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeInvRuleModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="odoo-form-row"><label>Produk</label><input id="invRulePid" list="whProdList" placeholder="Ketik kode produk…" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Stok Minimum (Min Qty)</label><input id="invRuleMin" class="num-input" inputmode="decimal" placeholder="0" /></div>
+          <div class="odoo-form-row"><label>Target Maksimum (Max Qty)</label><input id="invRuleMax" class="num-input" inputmode="decimal" placeholder="0" /></div>
+        </div>
+        <div class="odoo-form-row"><label>Harga Satuan Default / Override (Rp, opsional)</label><input id="invRuleCost" class="num-input" inputmode="decimal" placeholder="Otomatis dari PO terakhir" /></div>
+        <div class="odoo-form-row"><label>Catatan Supplier / Lead Time</label><input id="invRuleNote" placeholder="Contoh: Lead time 5 hari kerja" /></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeInvRuleModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveInvRuleModal()">Simpan Aturan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="invScrapModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100285" onclick="if(event.target===this)closeInvScrapModal()">
+    <div class="modal modal-sheet" style="max-width:520px;width:95vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Catat Scrap / Barang Rusak / Expired</h2>
+          <p style="font-size:0.76rem;color:#64748b;margin:0.15rem 0 0">Mengurangi On Hand gudang secara resmi (warehouse_movements) &amp; memotong Lot jika dipilih</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeInvScrapModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="odoo-form-row"><label>Produk</label><input id="invScPid" list="whProdList" placeholder="Ketik kode produk…" oninput="fillInvScrapLots()" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Lokasi Asal</label><select id="invScLoc"></select></div>
+          <div class="odoo-form-row"><label>Lot / Batch (opsional)</label><select id="invScLot"><option value="">— Tanpa Lot —</option></select></div>
+        </div>
+        <div class="odoo-form-row"><label>Qty Scrap</label><input id="invScQty" class="num-input" inputmode="decimal" placeholder="0" /></div>
+        <div class="odoo-form-row"><label>Alasan Scrap</label><input id="invScReason" placeholder="Contoh: Kemasan bocor / Expired / Ditolak QC" /></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeInvScrapModal()">Batal</button>
+        <button type="button" class="btn btn-danger" onclick="saveInvScrapModal()">Proses Scrap Stok</button>
       </div>
     </div>
   </div>
