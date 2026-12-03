@@ -2032,6 +2032,196 @@
     .gudang-item-row td { background: #fff; }
     .gudang-item-row td:first-child { border-left: 3px solid #86efac; }
 
+    /* Modern table ghost buttons & unified action bar */
+    .table-wrap .btn-ghost,
+    .odoo-sheet .btn-ghost {
+      background: #ffffff !important;
+      color: #334155;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+    .table-wrap .btn-ghost:hover,
+    .odoo-sheet .btn-ghost:hover {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+      color: #0f172a;
+    }
+    .act-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.34rem;
+      height: 30px;
+      padding: 0 0.72rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .act-btn-primary {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.22), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .act-btn-primary:hover {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.28);
+    }
+    .act-btn-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .act-btn-blue:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+    .act-btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .act-btn-danger:hover {
+      background: #ffe4e6;
+      border-color: #fda4af;
+    }
+    .act-btn-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    .act-btn-amber:hover {
+      background: #fef3c7;
+      border-color: #fcd34d;
+    }
+    .act-btn-outline {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .act-btn-outline:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .act-btn-more {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .act-btn-more:hover,
+    .act-btn-more[aria-expanded="true"] {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .act-wait-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 0.62rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      white-space: nowrap;
+    }
+    .act-done-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      height: 30px;
+      padding: 0 0.55rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+    .act-popover-menu {
+      position: fixed;
+      z-index: 250000;
+      min-width: 210px;
+      padding: 0.35rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      animation: actPopIn 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes actPopIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .act-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.48rem 0.65rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .act-menu-item:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .act-menu-item svg { width: 14px; height: 14px; color: #64748b; flex-shrink: 0; }
+    .act-menu-item.is-warn { color: #b45309; }
+    .act-menu-item.is-warn svg { color: #d97706; }
+    .act-menu-item.is-warn:hover { background: #fffbeb; color: #92400e; }
+    .act-menu-item.is-danger { color: #be123c; }
+    .act-menu-item.is-danger svg { color: #e11d48; }
+    .act-menu-item.is-danger:hover { background: #fff1f2; color: #9f1239; }
+    .act-menu-item.is-teal { color: #0f766e; font-weight: 600; }
+    .act-menu-item.is-teal svg { color: #0d9488; }
+    .act-menu-item.is-teal:hover { background: #f0fdfa; color: #115e59; }
+    .act-menu-sep {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 0.28rem 0.35rem;
+    }
+
     .bom-fg-meta { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 0.15rem; }
     .toast-wrap {
       position: fixed;
@@ -13517,7 +13707,7 @@
                 <table class="odoo-list">
                   <thead><tr>
                     <th>Reference</th><th>Source (SO)</th><th>Product</th><th>Vendor</th><th>Scheduled ETA</th>
-                    <th class="odoo-num-col">Demand</th><th class="odoo-num-col">Arrived</th><th class="odoo-num-col">QC Passed</th><th class="odoo-num-col">Done (Stok)</th><th>State</th><th>Action</th>
+                    <th class="odoo-num-col">Demand</th><th class="odoo-num-col">Arrived</th><th class="odoo-num-col">QC Passed</th><th class="odoo-num-col">Done (Stok)</th><th>State</th><th style="text-align:right">Action</th>
                   </tr></thead>
                   <tbody id="gudangBody"><tr><td colspan="11" class="empty">Memuat…</td></tr></tbody>
                 </table>
@@ -13681,7 +13871,7 @@
                   <th>Catatan</th>
                   <th>Status</th>
                   <th>Gudang</th>
-                  <th></th>
+                  <th style="text-align:right">Action</th>
                 </tr></thead>
                 <tbody id="qcBody"><tr><td colspan="11" class="empty">Memuat…</td></tr></tbody>
               </table>
@@ -32482,7 +32672,7 @@ function fillOperatorList(selectedEmail) {
           recvActor +
         "</td>" +
         "<td><span class='odoo-pill " + st.stPill + "'>" + esc(st.stLabel) + "</span></td>" +
-        "<td>" + gudangActionHtml(r) + "</td></tr>";
+        "<td style='text-align:right;vertical-align:middle'>" + gudangActionHtml(r) + "</td></tr>";
     }
 
     function renderGudangInbox() {
@@ -32564,7 +32754,9 @@ function fillOperatorList(selectedEmail) {
                   '<span class="gudang-eta-meta">' + doneCnt + '/' + items.length + ' selesai stok</span>' +
                   (readyStockCnt > 0 ? '<span class="odoo-pill quotation" style="font-size:0.68rem">' + readyStockCnt + ' siap validasi stok</span>' : '') +
                 '</div>' +
-                '<button type="button" class="btn-odoo" style="padding:0.24rem 0.7rem;font-size:0.74rem" onclick="event.stopPropagation();openGudangPoModal(\'' + poEsc + '\')">Proses 1 PO (Receipt)</button>' +
+                '<button type="button" class="act-btn act-btn-primary" onclick="event.stopPropagation();openGudangPoModal(\'' + poEsc + '\')">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' +
+                  '<span>Proses 1 PO (Receipt)</span></button>' +
               '</div>' +
             '</td></tr>';
           if (open) {
@@ -32636,7 +32828,40 @@ function fillOperatorList(selectedEmail) {
       });
     }
 
-    function gudangActionHtml(r) {
+    var _gdActivePopBtn = null;
+    function closeGudangActionMenu() {
+      var old = document.getElementById("gdActionPopover");
+      if (old) old.remove();
+      if (_gdActivePopBtn) {
+        _gdActivePopBtn.setAttribute("aria-expanded", "false");
+        _gdActivePopBtn = null;
+      }
+    }
+    if (!window._gdActionPopBound) {
+      window._gdActionPopBound = true;
+      document.addEventListener("click", function(ev) {
+        var pop = document.getElementById("gdActionPopover");
+        if (!pop) return;
+        if (pop.contains(ev.target)) return;
+        if (_gdActivePopBtn && _gdActivePopBtn.contains(ev.target)) return;
+        closeGudangActionMenu();
+      });
+      document.addEventListener("keydown", function(ev) {
+        if (ev.key === "Escape") closeGudangActionMenu();
+      });
+      window.addEventListener("scroll", closeGudangActionMenu, true);
+      window.addEventListener("resize", closeGudangActionMenu);
+    }
+
+    function toggleGudangActionMenu(lineId, btnEl, ev) {
+      if (ev) ev.stopPropagation();
+      var wasSame = (_gdActivePopBtn === btnEl && document.getElementById("gdActionPopover"));
+      closeGudangActionMenu();
+      if (wasSame) return;
+
+      var r = (gudangRows || []).find(function(x) { return Number(x.line_id) === Number(lineId); });
+      if (!r || !btnEl) return;
+
       var qty = Number(r.qty) || 0;
       var arrived = Number(r.qty_arrived) || 0;
       var passed = Number(r.qty_qc_passed) || 0;
@@ -32649,41 +32874,100 @@ function fillOperatorList(selectedEmail) {
       var sisaQcAntri = Math.max(0, formQty - doneQc);
       var role = (typeof currentRole === "function" ? currentRole() : "") || "";
       var poEsc = String(r.po_id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      var btns = [];
+
+      var icoBox = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+      var icoTruck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
+      var icoDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+      var icoCal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+      var icoUndo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>';
+      var icoClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+      var items = [];
+      if (r.po_id) {
+        items.push('<button type="button" class="act-menu-item is-teal" onclick="closeGudangActionMenu();openGudangPoModal(\'' + poEsc + '\')">' + icoBox + '<span>Proses 1 PO (Receipt)</span></button>');
+      }
       if (arrived < qty) {
-        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" onclick=\"gudangArrive(" + Number(r.line_id) + ")\">Barang sampai</button>");
+        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Barang Sampai</span></button>');
       } else {
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" onclick=\"gudangArrive(" + Number(r.line_id) + ")\">Datang lebih</button>");
+        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Datang Lebih</span></button>');
       }
-      if (arrived > 0 && (!formAt || formQty <= 0)) {
-        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Buat form QC</button>");
-      } else if (arrived > 0 && formAt && sisaBlmForm > 0.0001) {
-        if (sisaQcAntri > 0.0001) {
-          btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC (" + formatNum(sisaQcAntri) + ")</span>");
-        }
-        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">+ Form QC Sisa (" + formatNum(sisaBlmForm) + ")</button>");
-      } else if (arrived > 0 && formAt && sisaQcAntri > 0.0001) {
-        btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC (" + formatNum(sisaQcAntri) + ")</span>");
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.2rem;font-size:0.68rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Ubah form QC</button>");
-      } else if (formAt && (r.qc_status || "") === "partial") {
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Update form QC</button>");
-      }
-      var sisaStok = Math.max(0, passed - received);
-      if (sisaStok > 1e-6) {
-        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem;background:#047857;border-color:#047857\" onclick=\"gudangReceive(" + Number(r.line_id) + ")\">Validasi stok (" + formatNum(sisaStok) + ")</button>");
+      if (arrived > 0) {
+        var qcLbl = (!formAt || formQty <= 0)
+          ? "Buat Form QC"
+          : (sisaBlmForm > 0.0001
+            ? ("+ Form QC Sisa (" + formatNum(sisaBlmForm) + ")")
+            : (sisaQcAntri > 0.0001 ? "Ubah Form QC" : "Update Form QC"));
+        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();openGudangQcForm(' + Number(r.line_id) + ')">' + icoDoc + '<span>' + esc(qcLbl) + '</span></button>');
       }
       if (failed > 0 && !r.replace_eta && (role === "purchasing" || role === "ppic" || role === "admin")) {
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;color:#b91c1c;border-color:#fca5a5\" onclick=\"purchaseSetReplaceEta(" + Number(r.line_id) + ")\">Set ETA Ganti</button>");
-      }
-      if (r.po_id) {
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;font-size:0.68rem;padding:0.14rem 0.42rem;color:#0f766e;border-color:#99f6e4\" onclick=\"openGudangPoModal('" + poEsc + "')\">Proses 1 PO</button>");
+        items.push('<button type="button" class="act-menu-item is-danger" onclick="closeGudangActionMenu();purchaseSetReplaceEta(' + Number(r.line_id) + ')">' + icoCal + '<span>Set ETA Ganti Vendor</span></button>');
       }
       if (arrived > 0 || formAt || r.qc_at || doneQc > 0 || received > 0) {
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;font-size:0.68rem;padding:0.14rem 0.42rem;color:#b45309;border-color:#fcd34d\" onclick=\"openPoLineCorrectModal(" + Number(r.line_id) + ",'gudang')\">Koreksi / Rollback</button>");
-        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;font-size:0.68rem;padding:0.14rem 0.42rem\" onclick=\"openGudangLineLog(" + Number(r.line_id) + ")\">Riwayat Aksi</button>");
+        items.push('<div class="act-menu-sep"></div>');
+        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();openGudangLineLog(' + Number(r.line_id) + ')">' + icoClock + '<span>Riwayat Aksi</span></button>');
+        items.push('<button type="button" class="act-menu-item is-warn" onclick="closeGudangActionMenu();openPoLineCorrectModal(' + Number(r.line_id) + ',\'gudang\')">' + icoUndo + '<span>Koreksi / Rollback</span></button>');
       }
-      if (!btns.length) return "<span style=\"color:#059669;font-size:0.75rem;font-weight:700\">OK</span>";
-      return btns.join(" ");
+
+      var menu = document.createElement("div");
+      menu.id = "gdActionPopover";
+      menu.className = "act-popover-menu";
+      menu.innerHTML = items.join("");
+      menu.style.visibility = "hidden";
+      document.body.appendChild(menu);
+
+      var rect = btnEl.getBoundingClientRect();
+      var mw = menu.offsetWidth || 215;
+      var mh = menu.offsetHeight || 180;
+      var left = Math.min(window.innerWidth - mw - 12, Math.max(12, rect.right - mw));
+      var top = (rect.bottom + 6 + mh > window.innerHeight - 10)
+        ? Math.max(12, rect.top - mh - 6)
+        : (rect.bottom + 6);
+      menu.style.left = left + "px";
+      menu.style.top = top + "px";
+      menu.style.visibility = "visible";
+      btnEl.setAttribute("aria-expanded", "true");
+      _gdActivePopBtn = btnEl;
+    }
+
+    function gudangActionHtml(r) {
+      var qty = Number(r.qty) || 0;
+      var arrived = Number(r.qty_arrived) || 0;
+      var passed = Number(r.qty_qc_passed) || 0;
+      var failed = Number(r.qty_qc_failed) || 0;
+      var received = Number(r.qty_received) || 0;
+      var formAt = r.qc_form_at;
+      var formQty = Number(r.qc_form_qty) || 0;
+      var doneQc = passed + failed;
+      var sisaBlmForm = Math.max(0, arrived - formQty);
+      var sisaQcAntri = Math.max(0, formQty - doneQc);
+      var sisaStok = Math.max(0, passed - received);
+      var role = (typeof currentRole === "function" ? currentRole() : "") || "";
+      var parts = [];
+
+      var icoCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      var icoDots = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
+
+      if (sisaStok > 1e-6) {
+        parts.push('<button type="button" class="act-btn act-btn-primary" onclick="gudangReceive(' + Number(r.line_id) + ')">' + icoCheck + '<span>Validasi stok (' + formatNum(sisaStok) + ')</span></button>');
+      } else if (arrived > 0 && (!formAt || formQty <= 0)) {
+        parts.push('<button type="button" class="act-btn act-btn-primary" onclick="openGudangQcForm(' + Number(r.line_id) + ')">Buat form QC</button>');
+      } else if (arrived > 0 && formAt && sisaBlmForm > 0.0001) {
+        parts.push('<button type="button" class="act-btn act-btn-primary" onclick="openGudangQcForm(' + Number(r.line_id) + ')">+ Form QC Sisa (' + formatNum(sisaBlmForm) + ')</button>');
+      } else if (arrived < qty) {
+        parts.push('<button type="button" class="act-btn act-btn-primary" onclick="gudangArrive(' + Number(r.line_id) + ')">Barang sampai</button>');
+      } else if (sisaQcAntri > 0.0001) {
+        parts.push('<span class="act-wait-tag">Antri ACC (' + formatNum(sisaQcAntri) + ')</span>');
+      } else if (arrived >= qty && received >= passed && passed > 0 && failed <= 0) {
+        parts.push('<span class="act-done-tag">' + icoCheck + '<span>Lengkap</span></span>');
+      }
+
+      if (failed > 0 && !r.replace_eta && (role === "purchasing" || role === "ppic" || role === "admin")) {
+        parts.push('<button type="button" class="act-btn act-btn-danger" onclick="purchaseSetReplaceEta(' + Number(r.line_id) + ')">Set ETA Ganti</button>');
+      }
+
+      parts.push('<button type="button" class="act-btn-more" aria-expanded="false" title="Aksi lainnya (Datang lebih, Form QC, Proses 1 PO, Koreksi, Riwayat)" onclick="toggleGudangActionMenu(' + Number(r.line_id) + ',this,event)">' + icoDots + '</button>');
+
+      return '<div class="act-bar">' + parts.join("") + '</div>';
     }
     function openGudangLineLog(lineId) {
       var r = (gudangRows || []).find(function(x) { return Number(x.line_id) === Number(lineId); });
@@ -33618,16 +33902,22 @@ function fillOperatorList(selectedEmail) {
           var dnX = (Number(x.qty_qc_passed) || 0) + (Number(x.qty_qc_failed) || 0);
           return (fqX - dnX) > 1e-9;
         }).length;
-        var actions = canEdit
-          ? '<button type="button" class="btn btn-primary btn-sm" onclick="qcDecide(' + Number(r.line_id) + ',\'passed\')">ACC QC</button>' +
-            (samePoPendingCnt > 1 ? ' <button type="button" class="btn btn-ghost btn-sm" style="color:#047857;border-color:#a7f3d0" onclick="openQcPoModal(\'' + poEscQ + '\')">ACC 1 PO (' + samePoPendingCnt + ')</button>' : '')
-          : '<span style="font-size:0.75rem;color:' + (failN > 0 ? '#b91c1c;font-weight:700' : 'var(--text-muted)') + '">' + (remainQc > 1e-9 ? "—" : (st === "failed" ? "Ditolak" : "Selesai")) + '</span>';
+        var actions = '<div class="act-bar">';
+        if (canEdit) {
+          actions += '<button type="button" class="act-btn act-btn-primary" onclick="qcDecide(' + Number(r.line_id) + ',\'passed\')">ACC QC</button>';
+          if (samePoPendingCnt > 1) {
+            actions += '<button type="button" class="act-btn act-btn-blue" onclick="openQcPoModal(\'' + poEscQ + '\')">ACC 1 PO (' + samePoPendingCnt + ')</button>';
+          }
+        } else {
+          actions += '<span class="' + (failN > 0 ? 'act-btn act-btn-danger' : 'act-done-tag') + '" style="cursor:default">' + (remainQc > 1e-9 ? "—" : (st === "failed" ? "Ditolak" : "Selesai")) + '</span>';
+        }
         if ((Number(r.qty_qc_passed) || 0) > 0 || (Number(r.qty_qc_failed) || 0) > 0 || st !== "pending") {
-          actions += ' <button type="button" class="btn btn-ghost btn-sm" style="color:#b45309;border-color:#fcd34d" onclick="openPoLineCorrectModal(' + Number(r.line_id) + ',\'qc\')">Koreksi</button>';
+          actions += '<button type="button" class="act-btn act-btn-amber" onclick="openPoLineCorrectModal(' + Number(r.line_id) + ',\'qc\')">Koreksi</button>';
         }
         if (!r._noPhoto && (r.qc_form_photo || r.qc_form_at)) {
-          actions += ' <button type="button" class="btn btn-ghost btn-sm" onclick="openQcFormPhoto(' + Number(r.line_id) + ')">Foto</button>';
+          actions += '<button type="button" class="act-btn act-btn-outline" onclick="openQcFormPhoto(' + Number(r.line_id) + ')">Foto</button>';
         }
+        actions += '</div>';
         var gudangInfo = formatNum(r.qty_received || 0) + " / " + formatNum(r.qty_qc_passed || 0);
         var noteHtml = "";
         if (r.qc_form_notes) noteHtml += "<div style='font-size:0.72rem;color:#0369a1;line-height:1.3' title='" + esc(r.qc_form_notes) + "'>📝 " + esc(r.qc_form_notes) + "</div>";
@@ -33653,7 +33943,7 @@ function fillOperatorList(selectedEmail) {
             (timeBits.length ? "<div style='font-size:0.62rem;font-weight:500;color:var(--text-dim);margin-top:0.15rem'>" + esc(timeBits[timeBits.length - 1]) + "</div>" : "") +
           "</td>" +
           "<td style='font-size:0.8rem' title='Diterima gudang / lulus QC'>" + gudangInfo + "</td>" +
-          "<td>" + actions + "</td></tr>";
+          "<td style='text-align:right;vertical-align:middle'>" + actions + "</td></tr>";
       }).join("");
     }
     async function openQcFormPhoto(lineId) {
