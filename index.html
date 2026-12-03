@@ -35441,7 +35441,7 @@ function fillOperatorList(selectedEmail) {
       const box = $("poLines");
       if (!box) return;
       box.insertAdjacentHTML("beforeend", poLineHtml(line, poRow));
-      const card = box.querySelector("tr.po-line-card:last-of-type");
+      const card = box.querySelector("tr.po-line:last-of-type");
       if (card) {
         const isLocked = card.getAttribute("data-processed") === "1";
         card.querySelectorAll(".num-input").forEach(function(el) { try { bindThousandInput(el, true); } catch (e) {} });
@@ -58962,7 +58962,10 @@ function closeOtModal() {
         ".modal-actions .btn-primary",
         ".saas-dialog-foot .btn-primary",
         ".odoo-sheet-foot .btn-primary",
-        ".btn-primary"
+        ".sheet-foot .btn-primary",
+        ".sheet-foot .btn-odoo",
+        ".btn-primary",
+        ".btn-odoo"
       ];
       for (var s = 0; s < selectors.length; s++) {
         var candidates = modalEl.querySelectorAll(selectors[s]);
@@ -58983,7 +58986,8 @@ function closeOtModal() {
       var ctrls = Array.prototype.filter.call(
         modalEl.querySelectorAll("input, select, textarea"),
         function(el) {
-          if (!el || el.disabled || el.type === "hidden" || el.type === "file") return false;
+          if (!el || el.disabled || el.readOnly || el.type === "hidden" || el.type === "file") return false;
+          if (el.id === "otChatInput") return false;
           if (el.offsetParent === null) return false;
           return _shiIsElVisible(el);
         }
@@ -58995,6 +58999,221 @@ function closeOtModal() {
         var btn = _shiFindModalPrimaryBtn(modalEl);
         if (btn) try { btn.focus(); } catch (eB) {}
       }
+    }
+
+    var _shiLineBuilderSpecs = [
+      {
+        modalId: "otModal",
+        containerSel: "#otLines",
+        rowSel: "tr.ot-line",
+        focusSel: ".ot-prod",
+        btnId: "btnOtAddLine",
+        btnOnclick: "otAddLine(",
+        hasValue: function(row) {
+          var p = row.querySelector(".ot-prod");
+          return !!(p && String(p.value || "").trim());
+        },
+        addRow: function() { if (typeof otAddLine === "function") otAddLine(); }
+      },
+      {
+        modalId: "orderModal",
+        containerSel: "#ordLines",
+        rowSel: "tr.ord-line",
+        focusSel: ".ol-product",
+        btnOnclick: "addOrderLineRow(",
+        hasValue: function(row) {
+          var p = row.querySelector(".ol-product");
+          return !!(p && String(p.value || "").trim());
+        },
+        addRow: function() { if (typeof addOrderLineRow === "function") addOrderLineRow(); }
+      },
+      {
+        modalId: "poModal",
+        containerSel: "#poLines",
+        rowSel: "tr.po-line",
+        focusSel: ".po-combo-input",
+        btnOnclick: "addPoLine(",
+        hasValue: function(row) {
+          var p = row.querySelector(".po-combo-input");
+          var hid = row.querySelector(".pol-pid");
+          return !!((p && String(p.value || "").trim()) || (hid && String(hid.value || "").trim()));
+        },
+        addRow: function() { if (typeof addPoLine === "function") addPoLine(); }
+      },
+      {
+        modalId: "shipRequestModal",
+        containerSel: "#shipReqLines",
+        rowSel: "tr.ship-line",
+        focusSel: ".sl-pid",
+        btnOnclick: "addShipReqLine(",
+        hasValue: function(row) {
+          var p = row.querySelector(".sl-pid");
+          return !!(p && String(p.value || "").trim());
+        },
+        addRow: function() { if (typeof addShipReqLine === "function") addShipReqLine(); }
+      },
+      {
+        modalId: "bomModal",
+        containerSel: "#bomBakuBody",
+        rowSel: "tr",
+        focusSel: ".bom-line-mat",
+        btnOnclick: "bomAddLine('baku')",
+        hasValue: function(row) {
+          var p = row.querySelector(".bom-line-mat");
+          var hid = row.querySelector(".bom-line-pid");
+          return !!((p && String(p.value || "").trim()) || (hid && String(hid.value || "").trim()));
+        },
+        addRow: function() { if (typeof bomAddLine === "function") bomAddLine("baku"); }
+      },
+      {
+        modalId: "bomModal",
+        containerSel: "#bomKemasBody",
+        rowSel: "tr",
+        focusSel: ".bom-line-mat",
+        btnOnclick: "bomAddLine('kemas')",
+        hasValue: function(row) {
+          var p = row.querySelector(".bom-line-mat");
+          var hid = row.querySelector(".bom-line-pid");
+          return !!((p && String(p.value || "").trim()) || (hid && String(hid.value || "").trim()));
+        },
+        addRow: function() { if (typeof bomAddLine === "function") bomAddLine("kemas"); }
+      },
+      {
+        modalId: "prManualModal",
+        containerSel: "#prLines",
+        rowSel: ".pr-line",
+        focusSel: ".prl-pid",
+        btnOnclick: "addPrLine(",
+        hasValue: function(row) {
+          var p = row.querySelector(".prl-pid");
+          return !!(p && String(p.value || "").trim());
+        },
+        addRow: function() { if (typeof addPrLine === "function") addPrLine(); }
+      },
+      {
+        modalId: "fgHandoverModal",
+        containerSel: "#fgHoBetsBody",
+        rowSel: "tr.fgho-bet-row",
+        focusSel: ".fgho-b-no",
+        btnOnclick: "addFgHoBetRow(",
+        hasValue: function(row) {
+          var n = row.querySelector(".fgho-b-no");
+          var q = row.querySelector(".fgho-b-qty");
+          return !!((n && String(n.value || "").trim()) || (q && String(q.value || "").trim()));
+        },
+        addRow: function() { if (typeof addFgHoBetRow === "function") addFgHoBetRow(); }
+      },
+      {
+        modalId: "planProductModal",
+        containerSel: "#ppSteps",
+        rowSel: ".pp-step",
+        focusSel: ".pp-machine-input",
+        btnOnclick: "addPpManualStep(",
+        hasValue: function(row) {
+          var p = row.querySelector(".pp-machine-input");
+          return !!(p && String(p.value || "").trim());
+        },
+        addRow: function() { if (typeof addPpManualStep === "function") addPpManualStep(); }
+      },
+      {
+        modalId: "poAllocModal",
+        containerSel: "#poAllocRows",
+        rowSel: ".po-alloc-row-item",
+        focusSel: "select",
+        btnOnclick: "poAllocAddManualRow(",
+        hasValue: function(row) {
+          var s = row.querySelector("select");
+          var q = row.querySelector("input");
+          return !!((s && String(s.value || "").trim()) || (q && Number(q.value) > 0));
+        },
+        addRow: function() { if (typeof poAllocAddManualRow === "function") poAllocAddManualRow(); }
+      }
+    ];
+
+    function _shiGetRowEditableCtrls(row) {
+      if (!row) return [];
+      return Array.prototype.filter.call(
+        row.querySelectorAll("input, select, textarea"),
+        function(el) {
+          if (!el || el.disabled || el.readOnly || el.type === "hidden" || el.type === "file" || el.type === "button" || el.type === "submit") return false;
+          if (el.offsetParent === null) return false;
+          return _shiIsElVisible(el);
+        }
+      );
+    }
+
+    function _shiFocusNewRowInput(container, rowSel, focusSel) {
+      if (!container) return false;
+      var allRows = container.querySelectorAll(rowSel);
+      var newRow = allRows.length ? allRows[allRows.length - 1] : null;
+      if (!newRow) return false;
+      var target = (focusSel && newRow.querySelector(focusSel)) || _shiGetRowEditableCtrls(newRow)[0];
+      if (!target || target.disabled || target.readOnly) {
+        target = _shiGetRowEditableCtrls(newRow)[0];
+      }
+      if (!target) return false;
+      try { newRow.scrollIntoView({ block: "nearest" }); } catch (eS) {}
+      try { target.focus(); } catch (eF) {}
+      return true;
+    }
+
+    function _shiHandleLineBuilderEnter(topModal, ae, e) {
+      if (!topModal || !ae) return false;
+      for (var i = 0; i < _shiLineBuilderSpecs.length; i++) {
+        var spec = _shiLineBuilderSpecs[i];
+        if (spec.modalId !== topModal.id) continue;
+        var container = topModal.querySelector(spec.containerSel);
+        if (!container || !container.contains(ae)) continue;
+        var row = ae.closest(spec.rowSel);
+        if (!row || !container.contains(row)) continue;
+
+        e.preventDefault();
+        var allRows = Array.prototype.slice.call(container.querySelectorAll(spec.rowSel));
+        var rowIdx = allRows.indexOf(row);
+        var isLastRow = (rowIdx === allRows.length - 1);
+
+        if (e.shiftKey) {
+          if (isLastRow && !spec.hasValue(row)) {
+            _shiFocusNewRowInput(container, spec.rowSel, spec.focusSel);
+            return true;
+          }
+          spec.addRow();
+          _shiFocusNewRowInput(container, spec.rowSel, spec.focusSel);
+          return true;
+        }
+
+        var rowCtrls = _shiGetRowEditableCtrls(row);
+        var cIdx = rowCtrls.indexOf(ae);
+        if (cIdx >= 0 && cIdx + 1 < rowCtrls.length) {
+          var nextCtrl = rowCtrls[cIdx + 1];
+          try { nextCtrl.scrollIntoView({ block: "nearest" }); } catch (eS2) {}
+          try { nextCtrl.focus(); } catch (eF2) {}
+          return true;
+        }
+
+        if (!isLastRow && rowIdx >= 0 && allRows[rowIdx + 1]) {
+          var nextRow = allRows[rowIdx + 1];
+          var nextTarget = (spec.focusSel && nextRow.querySelector(spec.focusSel)) || _shiGetRowEditableCtrls(nextRow)[0];
+          if (nextTarget) {
+            try { nextRow.scrollIntoView({ block: "nearest" }); } catch (eS3) {}
+            try { nextTarget.focus(); } catch (eF3) {}
+            return true;
+          }
+        }
+
+        if (spec.hasValue(row)) {
+          spec.addRow();
+          _shiFocusNewRowInput(container, spec.rowSel, spec.focusSel);
+          return true;
+        }
+
+        var pBtn = _shiFindModalPrimaryBtn(topModal);
+        if (pBtn) {
+          try { pBtn.focus(); } catch (eB) {}
+        }
+        return true;
+      }
+      return false;
     }
 
     // --- INIT SHORTCUTS & GLOBAL HOOKS ---
@@ -59009,6 +59228,29 @@ function closeOtModal() {
           else if (e.key === "ArrowUp") { e.preventDefault(); _gsSetActiveIdx(_gsActiveIdx - 1); }
           else if (e.key === "Enter" && _gsActiveIdx >= 0) { e.preventDefault(); _gsActivateIndex(_gsActiveIdx); }
           else if (e.key === "Escape") { e.preventDefault(); closeGlobalSearch(); }
+        });
+      }
+      if (!window.__shiAddRowClickFocusBound) {
+        window.__shiAddRowClickFocusBound = true;
+        document.addEventListener("click", function(ev) {
+          var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+          if (!btn) return;
+          var topModal = _shiGetTopVisibleModal();
+          if (!topModal || !topModal.contains(btn)) return;
+          var oncl = String(btn.getAttribute("onclick") || "");
+          var bid = String(btn.id || "");
+          for (var i = 0; i < _shiLineBuilderSpecs.length; i++) {
+            var sp = _shiLineBuilderSpecs[i];
+            if (sp.modalId !== topModal.id) continue;
+            var matched = (sp.btnId && bid === sp.btnId) || (sp.btnOnclick && oncl.indexOf(sp.btnOnclick) >= 0);
+            if (matched) {
+              var container = topModal.querySelector(sp.containerSel);
+              if (container) {
+                setTimeout(function() { _shiFocusNewRowInput(container, sp.rowSel, sp.focusSel); }, 0);
+              }
+              break;
+            }
+          }
         });
       }
       if (!window.__shiCtrlKBound) {
@@ -59053,9 +59295,15 @@ function closeOtModal() {
               if (openCombo || (otCombo && otCombo.style.display !== "none")) return;
               if (tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
               if (tag === "INPUT" && (ae.type === "file" || ae.type === "button" || ae.type === "submit")) return;
-              var isMultiBuilder = (topModal.id === "poModal" || topModal.id === "orderModal" || topModal.id === "otModal" || topModal.id === "planModal" || topModal.id === "bomModal");
+              var isMultiBuilder = (
+                topModal.id === "poModal" || topModal.id === "orderModal" || topModal.id === "otModal" ||
+                topModal.id === "shipRequestModal" || topModal.id === "bomModal" || topModal.id === "prManualModal" ||
+                topModal.id === "fgHandoverModal" || topModal.id === "planModal" || topModal.id === "planProductModal" ||
+                topModal.id === "poAllocModal"
+              );
               if (isMultiBuilder && !(e.ctrlKey || e.metaKey)) {
                 if (tag === "INPUT" || tag === "SELECT") {
+                  if (_shiHandleLineBuilderEnter(topModal, ae, e)) return;
                   e.preventDefault();
                   _shiFocusNextModalControl(topModal, ae);
                 }
