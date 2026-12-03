@@ -10541,6 +10541,37 @@
     .tpl-chip.bk { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
     tr.bom-line-unmatched { background: #fffbeb; }
     tr.bom-line-unmatched .bom-line-mat { border-color: #f59e0b !important; }
+
+    /* ===== ODOO ACCOUNTING MODULE ===== */
+    .acc-num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.81rem; }
+    .acc-coa-group { background: #f8fafc; font-weight: 800; color: #0f172a; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .acc-badge-draft { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .acc-badge-posted { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .acc-badge-cancel { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .acc-pay-not_paid { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .acc-pay-partial { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .acc-pay-paid { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .acc-pay-reversed { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .acc-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0.9rem; }
+    .acc-stmt-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+    .acc-stmt-head { padding: 0.75rem 1rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .acc-stmt-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: 0.82rem; gap: 0.5rem; }
+    .acc-stmt-row.is-total { background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1; border-bottom: 2px solid #cbd5e1; font-size: 0.86rem; color: #0f172a; }
+    .acc-stmt-row.is-grand { background: #ecfdf5; font-weight: 800; color: #065f46; font-size: 0.9rem; border-top: 2px solid #10b981; }
+    .acc-move-balance-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.55rem 0.85rem; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; margin-top: 0.6rem; font-size: 0.81rem; }
+    .acc-move-balance-bar.is-ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .acc-move-balance-bar.is-err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .acc-sync-banner { background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%); border: 1px solid #a7f3d0; border-radius: 14px; padding: 0.85rem 1rem; margin-bottom: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .acc-print-sheet { background: #fff; color: #0f172a; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 0.84rem; }
+    @media print {
+      body.acc-printing > *:not(#accPrintModal) { display: none !important; }
+      body.acc-printing #accPrintModal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      body.acc-printing #accPrintModal .modal { box-shadow: none !important; max-width: 100% !important; width: 100% !important; max-height: none !important; border: none !important; }
+      body.acc-printing #accPrintModal .sheet-head,
+      body.acc-printing #accPrintModal .sheet-foot,
+      body.acc-printing #accPrintModal .sheet-handle { display: none !important; }
+      body.acc-printing #accPrintModal .acc-print-sheet { border: none !important; padding: 0 !important; }
+    }
     </style>
 </head>
 <body>
@@ -10786,6 +10817,9 @@
         <button class="nav-item" data-page="orders" data-roles="admin,ppic,marketing,korlap" data-tip="Sales Order (Odoo)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#0ea5e9" d="M6 7h14l-1.6 9H7.6z"/><path stroke="#0ea5e9" stroke-width="1.6" fill="none" d="M6 7 5 4H2"/><circle cx="9" cy="19.5" r="1.4" fill="#0369a1"/><circle cx="17" cy="19.5" r="1.4" fill="#0369a1"/></svg></span><span class="nav-txt">Sales Order (Odoo)</span></button>
         <button class="nav-item" data-page="marketing" data-roles="admin,ppic,marketing,korlap" data-tip="Instruksi Kirim (FG)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><path fill="#f43f5e" d="M4 12.5v-2l12-4v10z"/><path fill="#fb7185" d="M7 13v3.5a2 2 0 0 0 2 2h1V13z"/></svg></span><span class="nav-txt">Instruksi Kirim (FG)</span></button>
         <button class="nav-item" data-page="delivery" data-roles="admin,ppic,gudang,marketing,trading" data-tip="Delivery Order (DO)" onclick="goPage('delivery')"><span class="nav-ico"><svg viewBox="0 0 24 24"><path fill="#e11d48" d="M2 9h12v7H2z"/><path fill="#fb7185" d="M14 12h4l3 2.5V16h-7z"/><circle cx="6.5" cy="18.2" r="1.5" fill="#9f1239"/><circle cx="17.5" cy="18.2" r="1.5" fill="#9f1239"/><rect class="anim-load" x="5" y="11" width="5" height="3.5" rx="0.6" fill="#fde68a"/></svg></span><span class="nav-txt">Delivery Order (DO)</span></button>
+
+        <div class="nav-label" data-nav-group="accounting">Keuangan &amp; Akuntansi</div>
+        <button class="nav-item" data-page="accounting" data-roles="admin,marketing,trading,purchasing,ppic" data-tip="Akuntansi (Odoo)" onclick="goPage('accounting')"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0d9f6e"/><rect x="7" y="6" width="10" height="3.5" rx="0.8" fill="#d1fae5"/><circle cx="8.5" cy="13" r="1.1" fill="#fff"/><circle cx="12" cy="13" r="1.1" fill="#fff"/><circle cx="15.5" cy="13" r="1.1" fill="#fff"/><circle cx="8.5" cy="17" r="1.1" fill="#fff"/><circle cx="12" cy="17" r="1.1" fill="#fff"/><circle cx="15.5" cy="17" r="1.1" fill="#fde68a"/></svg></span><span class="nav-txt">Akuntansi (Odoo)</span><span id="accNavBadge" class="nav-badge" style="display:none">0</span></button>
 
         <div class="nav-label" data-nav-group="inventory">Pengadaan &amp; Gudang</div>
         <button class="nav-item" data-page="pr-ppic" data-roles="admin,ppic" data-tip="Permintaan Beli (PR)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><path fill="#059669" d="M7 4h10v16l-5-2.8L7 20z"/><path stroke="#fff" stroke-width="1.8" d="M12 8.5v5M9.5 11h5"/></svg></span><span class="nav-txt">Permintaan Beli (PR)</span></button>
@@ -14049,6 +14083,294 @@
           </div>
           <div id="doPager" class="pg-bar"></div>
         </section>
+
+        <section id="page-accounting" class="page" hidden>
+          <div class="odoo-inv-top">
+            <div class="odoo-inv-head">
+              <div>
+                <div class="odoo-inv-bc">
+                  <span>Accounting</span>
+                  <span>/</span>
+                  <span>Odoo Account</span>
+                  <span>/</span>
+                  <strong id="accBreadcrumbSub">Ringkasan Keuangan</strong>
+                </div>
+                <h1 class="odoo-inv-title">Akuntansi &amp; Keuangan (Odoo)</h1>
+                <p class="odoo-inv-sub">Double-entry general ledger terintegrasi SO, Order Trading, DO, PO &amp; Gudang.</p>
+              </div>
+              <div class="odoo-inv-actions">
+                <button type="button" class="btn-odoo" onclick="openAccMoveModal('out_invoice')">+ Customer Invoice</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal('in_invoice')">+ Vendor Bill</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal('entry')">+ Jurnal Umum</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal('all')">Tarik SO / OT / PO</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="loadAccountingPage(true)">Refresh</button>
+              </div>
+            </div>
+            <div class="mod-tabs odoo-inv-tabs" id="accTabs" role="tablist">
+              <button type="button" class="mod-tab active" data-atab="overview" onclick="setAccTab('overview')">Ringkasan</button>
+              <button type="button" class="mod-tab" data-atab="invoices" onclick="setAccTab('invoices')">Customer Invoices <span class="odoo-pill progress" id="accTabInvBadge" style="display:none;margin-left:0.35rem;font-size:0.65rem">0</span></button>
+              <button type="button" class="mod-tab" data-atab="bills" onclick="setAccTab('bills')">Vendor Bills <span class="odoo-pill progress" id="accTabBillBadge" style="display:none;margin-left:0.35rem;font-size:0.65rem">0</span></button>
+              <button type="button" class="mod-tab" data-atab="payments" onclick="setAccTab('payments')">Pembayaran &amp; Kas/Bank</button>
+              <button type="button" class="mod-tab" data-atab="journals" onclick="setAccTab('journals')">Jurnal Entri</button>
+              <button type="button" class="mod-tab" data-atab="coa" onclick="setAccTab('coa')">Daftar Akun (COA)</button>
+              <button type="button" class="mod-tab" data-atab="reports" onclick="setAccTab('reports')">Laporan Keuangan</button>
+            </div>
+          </div>
+
+          <div class="odoo-inv-overview cols-5" id="accOverviewCards">
+            <div class="odoo-op-card op-emerald is-click" onclick="setAccTab('payments')">
+              <div class="odoo-op-head">
+                <div><h3 class="odoo-op-title">Kas &amp; Bank</h3><div class="odoo-op-sub">1-11xx &amp; 1-12xx</div></div>
+                <span class="odoo-pill locked">Likuid</span>
+              </div>
+              <div class="odoo-op-body">
+                <div class="odoo-op-val" id="accKpiCash" style="font-size:1.15rem">Rp 0</div>
+                <div class="odoo-op-stats" id="accKpiCashSub">Saldo Kas + BCA + Mandiri</div>
+              </div>
+            </div>
+            <div class="odoo-op-card op-blue is-click" onclick="setAccTab('invoices')">
+              <div class="odoo-op-head">
+                <div><h3 class="odoo-op-title" style="color:#0369a1">Piutang Usaha (AR)</h3><div class="odoo-op-sub">1-2100 · Sisa Tagihan</div></div>
+                <span class="odoo-pill quotation" id="accKpiArCnt">0 Open</span>
+              </div>
+              <div class="odoo-op-body">
+                <div class="odoo-op-val" id="accKpiAr" style="font-size:1.15rem;color:#0369a1">Rp 0</div>
+                <div class="odoo-op-stats" id="accKpiArSub">Jatuh tempo: Rp 0</div>
+              </div>
+            </div>
+            <div class="odoo-op-card op-amber is-click" onclick="setAccTab('bills')">
+              <div class="odoo-op-head">
+                <div><h3 class="odoo-op-title" style="color:#b45309">Hutang Usaha (AP)</h3><div class="odoo-op-sub">2-1100 · Tagihan Vendor</div></div>
+                <span class="odoo-pill progress" id="accKpiApCnt">0 Open</span>
+              </div>
+              <div class="odoo-op-body">
+                <div class="odoo-op-val" id="accKpiAp" style="font-size:1.15rem;color:#b45309">Rp 0</div>
+                <div class="odoo-op-stats" id="accKpiApSub">Jatuh tempo: Rp 0</div>
+              </div>
+            </div>
+            <div class="odoo-op-card op-teal is-click" onclick="setAccTab('reports');setAccReportType('pnl')">
+              <div class="odoo-op-head">
+                <div><h3 class="odoo-op-title">Laba Bersih (YTD)</h3><div class="odoo-op-sub">4-xxxx − (5 &amp; 6-xxxx)</div></div>
+                <span class="odoo-pill invoice-full" id="accKpiMargin">0%</span>
+              </div>
+              <div class="odoo-op-body">
+                <div class="odoo-op-val" id="accKpiProfit" style="font-size:1.15rem;color:#047857">Rp 0</div>
+                <div class="odoo-op-stats" id="accKpiRevSub">Omzet: Rp 0</div>
+              </div>
+            </div>
+            <div class="odoo-op-card op-plum is-click" onclick="openAccSourceModal('all')">
+              <div class="odoo-op-head">
+                <div><h3 class="odoo-op-title">Antrian Tarik ERP</h3><div class="odoo-op-sub">SO / OT / PO Belum Billed</div></div>
+                <span class="odoo-pill progress" id="accKpiQueueCnt">0 Doc</span>
+              </div>
+              <div class="odoo-op-body">
+                <button type="button" class="btn-odoo-teal" onclick="event.stopPropagation();openAccSourceModal('all')">Sinkronkan Sekarang</button>
+                <div class="odoo-op-stats" id="accKpiQueueSub">Cek SO, OT &amp; PO aktif</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-overview" class="acc-pane">
+            <div class="acc-sync-banner">
+              <div>
+                <strong style="font-size:0.9rem;color:#065f46">Odoo Accounting Terintegrasi ERP Sentra Herbal</strong>
+                <div style="font-size:0.78rem;color:#334155;margin-top:0.15rem" id="accSyncStatusNote">Setiap Customer Invoice, Vendor Bill, dan Pembayaran otomatis membentuk Jurnal Double-Entry (Debit = Kredit) ke Buku Besar, Neraca Saldo, Laba Rugi, dan Neraca.</div>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openAccSourceModal('sales')">Tarik SO / OT / DO ➔ Invoice</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal('purchase')">Tarik PO Odoo ➔ Vendor Bill</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSqlModal()">SQL Supabase</button>
+              </div>
+            </div>
+            <div class="acc-report-grid">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem">
+                  <div>
+                    <h3 style="margin:0;font-size:0.96rem">Ringkasan Jurnal Odoo</h3>
+                    <p style="margin:0.15rem 0 0;font-size:0.76rem;color:var(--text-muted)">Aktivitas per buku jurnal (INV, BILL, BNK, CSH, STJ, MISC)</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="setAccTab('journals')">Semua Jurnal</button>
+                </div>
+                <div id="accOverviewJournals"></div>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem">
+                  <div>
+                    <h3 style="margin:0;font-size:0.96rem">Dokumen ERP Siap Ditagih / Dicatat</h3>
+                    <p style="margin:0.15rem 0 0;font-size:0.76rem;color:var(--text-muted)">SO, Order Trading &amp; PO yang belum dibuatkan Invoice / Vendor Bill</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal('all')">Lihat Semua</button>
+                </div>
+                <div id="accOverviewPending"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-invoices" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accInvFacetGroup">
+                  <button type="button" class="odoo-facet active" data-accst="" onclick="setAccFilter('inv','status','')">Semua</button>
+                  <button type="button" class="odoo-facet" data-accst="draft" onclick="setAccFilter('inv','status','draft')">Draft</button>
+                  <button type="button" class="odoo-facet" data-accst="not_paid" onclick="setAccFilter('inv','status','not_paid')">Belum Lunas</button>
+                  <button type="button" class="odoo-facet" data-accst="partial" onclick="setAccFilter('inv','status','partial')">Sebagian</button>
+                  <button type="button" class="odoo-facet" data-accst="paid" onclick="setAccFilter('inv','status','paid')">Lunas</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal('sales')">+ Tarik dari SO / OT / DO</button>
+                  <button type="button" class="btn-odoo" onclick="openAccMoveModal('out_invoice')">+ Buat Invoice</button>
+                  <input type="search" id="accInvSearch" class="odoo-search-inp" placeholder="Cari no invoice / customer / SO / OT..." oninput="renderAccInvoices()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No Invoice</th><th>Tanggal &amp; Jatuh Tempo</th><th>Customer</th><th>Sumber (SO/OT/DO)</th><th style="text-align:right">Total</th><th style="text-align:right">Sisa Tagihan</th><th>Status</th><th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accInvBody"><tr><td colspan="8" class="empty">Memuat data…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-bills" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accBillFacetGroup">
+                  <button type="button" class="odoo-facet active" data-accst="" onclick="setAccFilter('bill','status','')">Semua</button>
+                  <button type="button" class="odoo-facet" data-accst="draft" onclick="setAccFilter('bill','status','draft')">Draft</button>
+                  <button type="button" class="odoo-facet" data-accst="not_paid" onclick="setAccFilter('bill','status','not_paid')">Belum Dibayar</button>
+                  <button type="button" class="odoo-facet" data-accst="partial" onclick="setAccFilter('bill','status','partial')">Sebagian</button>
+                  <button type="button" class="odoo-facet" data-accst="paid" onclick="setAccFilter('bill','status','paid')">Lunas</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal('purchase')">+ Tarik dari PO Odoo</button>
+                  <button type="button" class="btn-odoo" onclick="openAccMoveModal('in_invoice')">+ Buat Vendor Bill</button>
+                  <input type="search" id="accBillSearch" class="odoo-search-inp" placeholder="Cari no bill / vendor / PO..." oninput="renderAccBills()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No Vendor Bill</th><th>Tanggal &amp; Jatuh Tempo</th><th>Vendor / Supplier</th><th>Sumber (PO Odoo)</th><th style="text-align:right">Total</th><th style="text-align:right">Sisa Hutang</th><th>Status</th><th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accBillBody"><tr><td colspan="8" class="empty">Memuat data…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-payments" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accPayFacetGroup">
+                  <button type="button" class="odoo-facet active" data-accst="" onclick="setAccFilter('pay','type','')">Semua</button>
+                  <button type="button" class="odoo-facet" data-accst="inbound" onclick="setAccFilter('pay','type','inbound')">Uang Masuk (Customer)</button>
+                  <button type="button" class="odoo-facet" data-accst="outbound" onclick="setAccFilter('pay','type','outbound')">Uang Keluar (Vendor)</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn-odoo" onclick="openAccPayModal(null,'inbound')">+ Terima Pembayaran / DP</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openAccPayModal(null,'outbound')">+ Bayar Hutang / Biaya</button>
+                  <input type="search" id="accPaySearch" class="odoo-search-inp" placeholder="Cari ref / partner / bank..." oninput="renderAccPayments()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No Pembayaran</th><th>Tanggal</th><th>Jenis</th><th>Jurnal Kas/Bank</th><th>Partner</th><th>Ref Dokumen</th><th style="text-align:right">Nominal</th><th>Jurnal Terkait</th><th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accPayBody"><tr><td colspan="9" class="empty">Memuat data…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-journals" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accJrnFacetGroup">
+                  <button type="button" class="odoo-facet active" data-accst="" onclick="setAccFilter('jrn','journal','')">Semua Jurnal</button>
+                  <button type="button" class="odoo-facet" data-accst="INV" onclick="setAccFilter('jrn','journal','INV')">INV (Sales)</button>
+                  <button type="button" class="odoo-facet" data-accst="BILL" onclick="setAccFilter('jrn','journal','BILL')">BILL (Purchase)</button>
+                  <button type="button" class="odoo-facet" data-accst="BNK1" onclick="setAccFilter('jrn','journal','BNK1')">Bank</button>
+                  <button type="button" class="odoo-facet" data-accst="CSH1" onclick="setAccFilter('jrn','journal','CSH1')">Kas</button>
+                  <button type="button" class="odoo-facet" data-accst="STJ" onclick="setAccFilter('jrn','journal','STJ')">Stok/HPP</button>
+                  <button type="button" class="odoo-facet" data-accst="MISC" onclick="setAccFilter('jrn','journal','MISC')">Umum</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn-odoo" onclick="openAccMoveModal('entry')">+ Buat Jurnal Entri</button>
+                  <input type="search" id="accJrnSearch" class="odoo-search-inp" placeholder="Cari nomor / referensi / akun..." oninput="renderAccJournals()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No Jurnal</th><th>Tanggal</th><th>Jurnal</th><th>Partner / Referensi</th><th style="text-align:right">Total Debit</th><th style="text-align:right">Total Kredit</th><th>Status</th><th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accJrnBody"><tr><td colspan="8" class="empty">Memuat data…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-coa" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accCoaFacetGroup">
+                  <button type="button" class="odoo-facet active" data-accst="" onclick="setAccFilter('coa','group','')">Semua Akun</button>
+                  <button type="button" class="odoo-facet" data-accst="asset" onclick="setAccFilter('coa','group','asset')">Aset (1)</button>
+                  <button type="button" class="odoo-facet" data-accst="liability" onclick="setAccFilter('coa','group','liability')">Kewajiban (2)</button>
+                  <button type="button" class="odoo-facet" data-accst="equity" onclick="setAccFilter('coa','group','equity')">Ekuitas (3)</button>
+                  <button type="button" class="odoo-facet" data-accst="income" onclick="setAccFilter('coa','group','income')">Pendapatan (4)</button>
+                  <button type="button" class="odoo-facet" data-accst="expense" onclick="setAccFilter('coa','group','expense')">HPP &amp; Beban (5-6)</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn-odoo" onclick="openAccAccountModal()">+ Tambah Akun (COA)</button>
+                  <input type="search" id="accCoaSearch" class="odoo-search-inp" placeholder="Cari kode / nama akun..." oninput="renderAccCoa()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Kode</th><th>Nama Akun</th><th>Tipe Odoo</th><th style="text-align:right">Debit (Posted)</th><th style="text-align:right">Kredit (Posted)</th><th style="text-align:right">Saldo Akhir</th><th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accCoaBody"><tr><td colspan="7" class="empty">Memuat COA…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-pane-reports" class="acc-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="accRepTypeGroup">
+                  <button type="button" class="odoo-facet active" data-rep="pnl" onclick="setAccReportType('pnl')">Laba Rugi (P&amp;L)</button>
+                  <button type="button" class="odoo-facet" data-rep="bs" onclick="setAccReportType('bs')">Neraca (Balance Sheet)</button>
+                  <button type="button" class="odoo-facet" data-rep="tb" onclick="setAccReportType('tb')">Neraca Saldo (Trial Balance)</button>
+                  <button type="button" class="odoo-facet" data-rep="gl" onclick="setAccReportType('gl')">Buku Besar (General Ledger)</button>
+                  <button type="button" class="odoo-facet" data-rep="aged" onclick="setAccReportType('aged')">Umur Piutang &amp; Hutang</button>
+                </div>
+                <div class="odoo-ctrl-right" style="flex-wrap:wrap">
+                  <label style="font-size:0.75rem;color:#64748b">Dari <input type="date" id="accRepFrom" class="odoo-select-inp" onchange="renderAccReports()" /></label>
+                  <label style="font-size:0.75rem;color:#64748b">s/d <input type="date" id="accRepTo" class="odoo-select-inp" onchange="renderAccReports()" /></label>
+                  <select id="accRepAccount" class="odoo-select-inp" style="display:none;max-width:240px" onchange="renderAccReports()"></select>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="exportAccReportXlsx()">Export Excel</button>
+                </div>
+              </div>
+              <div id="accReportBody" style="padding:1rem"></div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile"></nav>
@@ -14085,6 +14407,7 @@
     <symbol id="ico-rank" viewBox="0 0 24 24"><rect x="5" y="12" width="3.5" height="8" rx="1" fill="#34d399"/><rect x="10.2" y="6" width="3.5" height="14" rx="1" fill="#059669"/><rect x="15.5" y="9" width="3.5" height="11" rx="1" fill="#6ee7b7"/></symbol>
     <symbol id="ico-edit" viewBox="0 0 24 24"><path fill="#f59e0b" d="M16 4.2 19.8 8 8 19.8 3.5 21l1.2-4.5z"/></symbol>
     <symbol id="ico-idea" viewBox="0 0 24 24"><path fill="#fbbf24" d="M9 17h6v2H9zM10 20h4v1.5h-4z"/><path fill="#f59e0b" d="M12 3.5a5.5 5.5 0 0 1 3.2 10c-.6.6-1 1.3-1.1 2.1H9.9c-.1-.8-.5-1.5-1.1-2.1A5.5 5.5 0 0 1 12 3.5z"/></symbol>
+    <symbol id="ico-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0d9f6e"/><rect x="7" y="6" width="10" height="3.5" rx="0.8" fill="#d1fae5"/><circle cx="8.5" cy="13" r="1.1" fill="#fff"/><circle cx="12" cy="13" r="1.1" fill="#fff"/><circle cx="15.5" cy="13" r="1.1" fill="#fff"/><circle cx="8.5" cy="17" r="1.1" fill="#fff"/><circle cx="12" cy="17" r="1.1" fill="#fff"/><circle cx="15.5" cy="17" r="1.1" fill="#fde68a"/></symbol>
   </svg>
 
   <div id="productModal" class="modal-bg">
@@ -16826,8 +17149,9 @@
       input._scGetItems = getItems;
       input._scOpts = opts;
       if (!input.placeholder || opts.placeholder) input.placeholder = opts.placeholder || "Ketik untuk mencari...";
-      if (input.dataset.scBound === "1") return;
       input.dataset.scBound = "1";
+      if (input._scListenersAttached) return;
+      input._scListenersAttached = true;
       input.setAttribute("autocomplete", "off");
 
       let wrap = input.closest(".search-combo");
@@ -16844,12 +17168,23 @@
         wrap.appendChild(list);
       }
 
+      function isPickedState() {
+        return !!(input.dataset.scId && input.dataset.scPickedVal && input.value === input.dataset.scPickedVal);
+      }
       function filter(q) {
         q = String(q || "").toLowerCase().trim();
         let items = (typeof input._scGetItems === "function" ? input._scGetItems() : []) || [];
-        if (q) items = items.filter(function(it) {
-          return String(it.search || it.label || it.id).toLowerCase().indexOf(q) >= 0;
-        });
+        if (q) {
+          const qNorm = q.replace(/\s*[—·]\s*/g, " ").replace(/\s+/g, " ").trim();
+          const leftPart = q.indexOf(" — ") >= 0 ? q.split(" — ")[0].trim() : (q.indexOf(" · ") >= 0 ? q.split(" · ")[0].trim() : "");
+          items = items.filter(function(it) {
+            const raw = String(it.search || it.label || it.id).toLowerCase();
+            const rawNorm = raw.replace(/\s*[—·]\s*/g, " ").replace(/\s+/g, " ");
+            if (raw.indexOf(q) >= 0 || (qNorm && rawNorm.indexOf(qNorm) >= 0)) return true;
+            if (leftPart && String(it.id || "").toLowerCase() === leftPart) return true;
+            return false;
+          });
+        }
         // sort: starts with first
         items.sort(function(a, b) {
           const as = String(a.id).toLowerCase().indexOf(q) === 0 ? 0 : 1;
@@ -16899,9 +17234,11 @@
                 else if (curOpts.valueMode === "id-name" && res.label) input.value = res.id + " — " + res.label;
                 else input.value = res.id;
                 input.dataset.scId = res.id;
+                input.dataset.scPickedVal = input.value;
               } else if (raw) {
                 input.value = raw;
                 input.dataset.scId = raw;
+                input.dataset.scPickedVal = input.value;
               }
               try {
                 input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -16920,20 +17257,49 @@
           input.value = id || label || "";
         }
         input.dataset.scId = id || "";
+        input.dataset.scPickedVal = input.value;
         list.classList.remove("show");
         if (typeof curOpts.onPick === "function") {
           try { curOpts.onPick(id, label, input); } catch (e) {}
         }
+        input.dataset.scPickedVal = input.value;
         try {
           input.dispatchEvent(new Event("change", { bubbles: true }));
           input.dispatchEvent(new Event("input", { bubbles: true }));
         } catch (e2) {}
       }
-      input.addEventListener("focus", function() { render(input.value); });
-      input.addEventListener("input", function() { render(input.value); });
+      if (input.value && !input.dataset.scPickedVal) {
+        if (input.dataset.scId) {
+          input.dataset.scPickedVal = input.value;
+        } else if (typeof resolveProductId === "function" && input.value.indexOf(" — ") >= 0) {
+          var prePid = resolveProductId(input.value);
+          if (prePid) {
+            input.dataset.scId = prePid;
+            input.dataset.scPickedVal = input.value;
+          }
+        }
+      }
+      var wasFocusedOnDown = false;
+      input.addEventListener("mousedown", function() {
+        wasFocusedOnDown = (document.activeElement === input);
+      });
+      input.addEventListener("focus", function() {
+        if (!isPickedState()) render(input.value);
+      });
+      input.addEventListener("click", function() {
+        if (!isPickedState() || wasFocusedOnDown) render(input.value);
+        wasFocusedOnDown = false;
+      });
+      input.addEventListener("input", function() {
+        if (isPickedState()) return;
+        delete input.dataset.scPickedVal;
+        if (input.dataset.scId) input.dataset.scId = "";
+        render(input.value);
+      });
       input.addEventListener("keydown", function(e) {
         if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.classList.contains("show")) {
           e.preventDefault();
+          e.stopPropagation();
           render(input.value);
           return;
         }
@@ -16952,10 +17318,17 @@
         } else if (e.key === "Enter") {
           const act = list.querySelector(".search-combo-item.active") || items[0];
           if (list.classList.contains("show")) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (act) pick(act.getAttribute("data-id"), act.getAttribute("data-label"));
-            else list.classList.remove("show");
+            if (act) {
+              e.preventDefault();
+              e.stopPropagation();
+              pick(act.getAttribute("data-id"), act.getAttribute("data-label"));
+            } else {
+              list.classList.remove("show");
+              if (curOpts.allowFree === false) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            }
           }
         } else if (e.key === "Escape") {
           if (list.classList.contains("show")) {
@@ -16966,7 +17339,9 @@
         }
       });
       input.addEventListener("blur", function() {
-        setTimeout(function() { list.classList.remove("show"); }, 160);
+        setTimeout(function() {
+          if (document.activeElement !== input) list.classList.remove("show");
+        }, 160);
       });
     }
 
@@ -19995,7 +20370,8 @@ function fillOperatorList(selectedEmail) {
             { page: "marketing", label: "Output FG Kemarin", ico: "ico-report", tab: "kemarin" },
             { page: "marketing", label: "Stok Finish Good", ico: "ico-box", tab: "stok" },
             { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
-            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
+            { page: "accounting", label: "Akuntansi (Odoo)", ico: "ico-calc" }
           ]},
           { group: "Operasional & Master", items: [
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
@@ -20018,6 +20394,7 @@ function fillOperatorList(selectedEmail) {
           { group: "Penjualan & Invoice", items: [
             { page: "order-trading", label: "Order Trading", ico: "ico-ot" },
             { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
+            { page: "accounting", label: "Akuntansi (Odoo)", ico: "ico-calc" },
             { page: "customers", label: "Customer", ico: "ico-user" }
           ]},
           { group: "Operasional & Usulan", items: [
@@ -20052,7 +20429,8 @@ function fillOperatorList(selectedEmail) {
             { page: "orders", label: "Sales Order", ico: "ico-so" },
             { page: "marketing", label: "Instruksi Kirim (FG)", ico: "ico-mkt", tab: "infogudang" },
             { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
-            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
+            { page: "accounting", label: "Akuntansi (Odoo)", ico: "ico-calc" }
           ]},
           { group: "Pengadaan & Gudang", items: [
             { page: "pr-ppic", label: "Permintaan Beli (PR)", ico: "ico-pr" },
@@ -20086,6 +20464,7 @@ function fillOperatorList(selectedEmail) {
           { group: "Procurement", items: [
             { page: "purchasing", label: "Inbox PR (Buat PO)", ico: "ico-pr", tab: "inbox" },
             { page: "purchasing", label: "Purchase Order (PO)", ico: "ico-cart", tab: "po" },
+            { page: "accounting", label: "Akuntansi (Vendor Bill)", ico: "ico-calc" },
             { page: "vendors", label: "Vendor / Supplier", ico: "ico-truck" },
             { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
@@ -20168,7 +20547,8 @@ function fillOperatorList(selectedEmail) {
             { page: "marketing", label: "Info Gudang (FG)", ico: "ico-mkt", tab: "infogudang" },
             { page: "marketing", label: "Instruksi Kirim", ico: "ico-mkt", tab: "kirim" },
             { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
-            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" }
+            { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
+            { page: "accounting", label: "Akuntansi (Odoo)", ico: "ico-calc" }
           ]},
           { group: "Pengadaan & Gudang", items: [
             { page: "pr-ppic", label: "Permintaan Beli (PR)", ico: "ico-pr" },
@@ -28876,7 +29256,8 @@ function fillOperatorList(selectedEmail) {
       "page-marketing": ["ship_requests", "ship_request_lines", "fg_korlap_reports", "reports", "orders", "audit_logs"],
       "page-wip": ["wip_stock"],
       "page-absences": ["absences", "attendance_logs", "attendance_settings", "audit_logs"],
-      "page-revisions": ["plan_revision_requests", "plans"]
+      "page-revisions": ["plan_revision_requests", "plans"],
+      "page-accounting": ["orders", "order_trading", "purchase_orders", "deliveries", "audit_logs"]
     };
     function invalidatePagesByTable(table) {
       if (!table) return;
@@ -28963,6 +29344,7 @@ function fillOperatorList(selectedEmail) {
           else if (pid === "page-wip") loadWipStock();
           else if (pid === "page-absences") { if (typeof loadAttendancePage === "function") loadAttendancePage(true); else loadAbsences(); }
           else if (pid === "page-revisions") { if (typeof loadRevisions === "function") loadRevisions(); }
+          else if (pid === "page-accounting") { if (typeof loadAccountingPage === "function") loadAccountingPage(true); }
         } catch (e3) { console.warn("refreshLive", reason, e3); }
       }, 1500);
     }
@@ -35234,9 +35616,13 @@ function fillOperatorList(selectedEmail) {
       q = String(q || "").toLowerCase().trim();
       let list = (products || []).slice();
       if (q) {
+        const qNorm = q.replace(/\s*[—·]\s*/g, " ").replace(/\s+/g, " ").trim();
+        const leftPart = q.indexOf(" — ") >= 0 ? q.split(" — ")[0].trim() : (q.indexOf(" · ") >= 0 ? q.split(" · ")[0].trim() : "");
         list = list.filter(function(p) {
           const blob = [p.product_id, p.name, p.category].join(" ").toLowerCase();
-          return blob.indexOf(q) >= 0;
+          if (blob.indexOf(q) >= 0 || (qNorm && blob.indexOf(qNorm) >= 0)) return true;
+          if (leftPart && String(p.product_id || "").toLowerCase() === leftPart) return true;
+          return false;
         });
       }
       list.sort(function(a, b) {
@@ -35353,6 +35739,9 @@ function fillOperatorList(selectedEmail) {
       const list = combo.querySelector(".po-combo-list");
       if (!hidden || !input || !list) return;
 
+      function isPoPicked() {
+        return !!(hidden.value && input._poPickedVal && input.value === input._poPickedVal);
+      }
       function renderList(q) {
         const items = filterProductsQuery(q);
         if (!items.length) {
@@ -35381,17 +35770,34 @@ function fillOperatorList(selectedEmail) {
         const p = (products || []).find(x => String(x.product_id) === String(id));
         hidden.value = id || "";
         input.value = p ? productSearchLabel(p) : (id || "");
+        input._poPickedVal = input.value;
         list.classList.remove("show");
         if (p && p.unit) {
           const u = card.querySelector(".pol-unit");
           if (u && !u.dataset.touched) u.value = p.unit;
         }
       }
-      input.addEventListener("focus", function() { renderList(input.value); });
-      input.addEventListener("input", function() { hidden.value = ""; renderList(input.value); });
+      if (hidden.value && input.value) input._poPickedVal = input.value;
+      var wasFocusedOnDown = false;
+      input.addEventListener("mousedown", function() {
+        wasFocusedOnDown = (document.activeElement === input);
+      });
+      input.addEventListener("focus", function() {
+        if (!isPoPicked()) renderList(input.value);
+      });
+      input.addEventListener("click", function() {
+        if (!isPoPicked() || wasFocusedOnDown) renderList(input.value);
+        wasFocusedOnDown = false;
+      });
+      input.addEventListener("input", function() {
+        hidden.value = "";
+        input._poPickedVal = "";
+        renderList(input.value);
+      });
       input.addEventListener("keydown", function(e) {
         if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.classList.contains("show")) {
           e.preventDefault();
+          e.stopPropagation();
           renderList(input.value);
           return;
         }
@@ -35399,6 +35805,8 @@ function fillOperatorList(selectedEmail) {
         if (!items.length) {
           if (e.key === "Escape" && list.classList.contains("show")) {
             e.preventDefault(); e.stopPropagation(); list.classList.remove("show");
+          } else if (e.key === "Enter" && list.classList.contains("show")) {
+            list.classList.remove("show");
           }
           return;
         }
@@ -35429,7 +35837,9 @@ function fillOperatorList(selectedEmail) {
         }
       });
       input.addEventListener("blur", function() {
-        setTimeout(function() { list.classList.remove("show"); }, 150);
+        setTimeout(function() {
+          if (document.activeElement !== input) list.classList.remove("show");
+        }, 150);
         if (!hidden.value && input.value.trim()) {
           const q = input.value.trim();
           const exact = (products || []).find(x => String(x.product_id).toLowerCase() === q.toLowerCase());
@@ -44665,6 +45075,7 @@ var id = await newPickId();
       else if (m === "assign") { bg = "#dbeafe"; fg = "#1e40af"; }
       else if (m === "report") { bg = "#ccfbf1"; fg = "#0f766e"; }
       else if (m === "wip") { bg = "#ffedd5"; fg = "#9a3412"; }
+      else if (m === "shi_accounting") { bg = "#ecfdf5"; fg = "#047857"; }
       return '<span class="pill" style="background:' + bg + ';color:' + fg + '">' + esc(m) + "</span>";
     }
     async function loadAuditLogs() {
@@ -44795,13 +45206,13 @@ var id = await newPickId();
     }
 
     function goPage(page, navOpts) {
-      if (currentRole() === "operator" && (page === "plans" || page === "plan-import" || page === "operasional" || page === "products" || page === "machines" || page === "routes" || page === "bom" || page === "purchasing" || page === "accounts")) {
+      if (currentRole() === "operator" && (page === "plans" || page === "plan-import" || page === "operasional" || page === "products" || page === "machines" || page === "routes" || page === "bom" || page === "purchasing" || page === "accounts" || page === "accounting")) {
         page = "home";
       }
       if (currentRole() === "karyawan" && ["home", "absences", "improvements"].indexOf(page) < 0) {
         page = "home";
       }
-      if (currentRole() === "gudang" && page === "purchasing") page = "gudang";
+      if (currentRole() === "gudang" && (page === "purchasing" || page === "accounting")) page = "gudang";
       if (currentRole() === "purchasing" && page === "gudang") page = "purchasing";
       if (currentRole() === "operator" && page === "delivery") page = "home";
       const navBtn = document.querySelector('.nav-item[data-page="' + page + '"]');
@@ -44899,6 +45310,13 @@ var id = await newPickId();
       if (page === "hpp-calc") { try { initHppCalcPage(); } catch (eHp) { console.warn(eHp); } }
       if (page === "korlap" && _shouldFetch("korlap", 15000)) { try { loadKorlapHourly(); } catch (e) {} }
       if (page === "wip" && _shouldFetch("wip", 20000)) { try { loadWipStock(); } catch (e) {} }
+      if (page === "accounting") {
+        if (_shouldFetch("accounting", 15000) || !(window.accState && window.accState._loaded)) {
+          try { if (typeof loadAccountingPage === "function") loadAccountingPage(); } catch (eAc) {}
+        } else {
+          try { if (typeof renderAccountingAll === "function") renderAccountingAll(); } catch (eAc2) {}
+        }
+      }
     }
 
     function applyUserChip() {
@@ -45548,7 +45966,6 @@ async function otCreateCustomer(name) {
         otHideCombo();
         var res = await opts.onCreate(raw);
         if (res && res.id) {
-          input.value = opts.valueMode === "label" ? (res.label || res.id) : (res.label && opts.valueMode === "id-name" ? (res.id + " — " + res.label.replace(/^.*?—\s*/, "") || res.label) : res.id);
           if (opts.valueMode === "id-name" && res.id && res.label) {
             var nm = res.label.indexOf(" — ") >= 0 ? res.label.split(" — ").slice(1).join(" — ") : res.label;
             input.value = res.id + (nm && nm !== res.id ? " — " + nm : "");
@@ -45557,6 +45974,8 @@ async function otCreateCustomer(name) {
           } else {
             input.value = res.id;
           }
+          input.dataset.scId = res.id;
+          input.dataset.scPickedVal = input.value;
         } else if (raw) {
           input.value = raw;
         }
@@ -45564,28 +45983,45 @@ async function otCreateCustomer(name) {
       }
       if (opts.valueMode === "label") input.value = label || id || "";
       else if (opts.valueMode === "id-name" && label && label !== id) {
-        // label may already be "id — name"
         input.value = label.indexOf(id) === 0 ? label : (id + " — " + label);
       } else input.value = id || label || "";
       input.dataset.scId = (id && id !== "__create__") ? id : "";
+      input.dataset.scPickedVal = input.dataset.scId ? input.value : "";
       otHideCombo();
       if (typeof opts.onPick === "function") {
         try { opts.onPick(id, label, input); } catch (eP) {}
       }
+      if (input.dataset.scId) input.dataset.scPickedVal = input.value;
     }
     function otFilterItems(all, q) {
       q = String(q || "").toLowerCase().trim();
       var items = all.slice();
+      var leftPart = q.indexOf(" — ") >= 0 ? q.split(" — ")[0].trim() : (q.indexOf(" · ") >= 0 ? q.split(" · ")[0].trim() : "");
+      var qNorm = q.replace(/\s*[—·]\s*/g, " ").replace(/\s+/g, " ").trim();
       if (q) {
         items = items.filter(function(it) {
-          return String(it.search || it.label || it.id).toLowerCase().indexOf(q) >= 0;
+          var raw = String(it.search || it.label || it.id).toLowerCase();
+          var rawNorm = raw.replace(/\s*[—·]\s*/g, " ").replace(/\s+/g, " ");
+          if (raw.indexOf(q) >= 0 || (qNorm && rawNorm.indexOf(qNorm) >= 0)) return true;
+          if (leftPart && String(it.id || "").toLowerCase() === leftPart) return true;
+          return false;
         });
       }
       items = items.slice(0, 40);
       if (q) {
         var exact = items.some(function(it) {
-          return String(it.id).toLowerCase() === q || String(it.label || "").toLowerCase() === q;
+          var itId = String(it.id || "").toLowerCase();
+          var itLbl = String(it.label || "").toLowerCase();
+          if (itId === q || itLbl === q) return true;
+          if (leftPart && itId === leftPart) return true;
+          return false;
         });
+        if (!exact && typeof resolveProductId === "function" && leftPart) {
+          var rpid = String(resolveProductId(q) || "").toLowerCase();
+          if (rpid && items.some(function(it) { return String(it.id || "").toLowerCase() === rpid; })) {
+            exact = true;
+          }
+        }
         if (!exact) {
           items = [{ id: "__create__", label: "+ Buat baru: " + q, sub: "Tambahkan ke master" }].concat(items);
         }
@@ -45593,20 +46029,42 @@ async function otCreateCustomer(name) {
       return items;
     }
     function otBindCombo(input, getItems, opts) {
-      if (!input || input.dataset.otCombo === "1") return;
+      if (!input) return;
+      input._otGetItems = getItems;
+      input._otOpts = opts || {};
       input.dataset.otCombo = "1";
+      if (input._otListenersAttached) return;
+      input._otListenersAttached = true;
       input.setAttribute("autocomplete", "off");
-      function refresh() {
-        var all = (typeof getItems === "function" ? getItems() : []) || [];
-        var items = otFilterItems(all, input.value);
-        otShowCombo(input, items, opts);
+      function isPickedState() {
+        return !!(input.dataset.scId && input.dataset.scPickedVal && input.value === input.dataset.scPickedVal);
       }
-      input.addEventListener("focus", function() { refresh(); });
-      input.addEventListener("input", function() { refresh(); });
-      input.addEventListener("click", function() { refresh(); });
+      function refresh() {
+        var g = input._otGetItems;
+        var all = (typeof g === "function" ? g() : []) || [];
+        var items = otFilterItems(all, input.value);
+        otShowCombo(input, items, input._otOpts || {});
+      }
+      var wasFocusedOnDown = false;
+      input.addEventListener("mousedown", function() {
+        wasFocusedOnDown = (document.activeElement === input);
+      });
+      input.addEventListener("focus", function() {
+        if (!isPickedState()) refresh();
+      });
+      input.addEventListener("input", function() {
+        if (isPickedState()) return;
+        delete input.dataset.scPickedVal;
+        if (input.dataset.scId) input.dataset.scId = "";
+        refresh();
+      });
+      input.addEventListener("click", function() {
+        if (!isPickedState() || wasFocusedOnDown) refresh();
+        wasFocusedOnDown = false;
+      });
       input.addEventListener("keydown", function(e) {
         var el = otEnsureComboList();
-        var isOpen = el && el.style.display !== "none";
+        var isOpen = !!(el && el.style.display !== "none" && el._input === input);
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           e.preventDefault();
           e.stopPropagation();
@@ -45637,24 +46095,32 @@ async function otCreateCustomer(name) {
           e.preventDefault();
           e.stopPropagation();
           if (act) {
-            otPickCombo(input, act.getAttribute("data-id"), act.getAttribute("data-label"), opts);
+            otPickCombo(input, act.getAttribute("data-id"), act.getAttribute("data-label"), input._otOpts || {});
           } else {
             otHideCombo();
           }
         }
       });
       input.addEventListener("blur", function() {
-        setTimeout(otHideCombo, 180);
+        setTimeout(function() {
+          var el = otEnsureComboList();
+          if (document.activeElement !== input && (!el._input || el._input === input)) {
+            otHideCombo();
+          }
+        }, 180);
       });
     }
     function otBindLineProduct(input, wrap) {
       if (!input) return;
       wrap = wrap || input.closest(".ot-line");
-      delete input.dataset.otCombo;
       // initial name from current value
       try {
         var pid0 = resolveProductId(input.value) || (input.dataset.scId || "");
-        if (pid0) otUpdateLineProdName(wrap, pid0);
+        if (pid0) {
+          otUpdateLineProdName(wrap, pid0);
+          if (input.value && !input.dataset.scId) input.dataset.scId = pid0;
+          if (input.value && !input.dataset.scPickedVal) input.dataset.scPickedVal = input.value;
+        }
       } catch (e0) {}
       otBindCombo(input, function() {
         return (typeof scItemsProduct === "function") ? scItemsProduct() : [];
@@ -45662,26 +46128,31 @@ async function otCreateCustomer(name) {
         valueMode: "id-name",
         onCreate: function(raw) { return otCreateProduct(raw); },
         onPick: function(id, label, inp) {
+          var lineWrap = (inp && inp.closest(".ot-line")) || wrap;
           if (inp) {
             inp.dataset.scId = id;
             var d = otProductDisplay(id);
             inp.value = d.input || label || id;
+            inp.dataset.scPickedVal = inp.value;
           }
-          otUpdateLineProdName(wrap, id);
-          try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(wrap, id); } catch (eH) {}
+          otUpdateLineProdName(lineWrap, id);
+          try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(lineWrap, id); } catch (eH) {}
           try { if (typeof shiDraftSchedule === "function") shiDraftSchedule("ot"); } catch (eDr) {}
         }
       });
-      input.addEventListener("change", function() {
-        var pid = resolveProductId(input.value) || input.dataset.scId || "";
-        otUpdateLineProdName(wrap, pid);
-        try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(wrap, pid); } catch (eH2) {}
-      });
+      if (!input.dataset.otLineChangeBound) {
+        input.dataset.otLineChangeBound = "1";
+        input.addEventListener("change", function() {
+          var lineWrap = input.closest(".ot-line") || wrap;
+          var pid = resolveProductId(input.value) || input.dataset.scId || "";
+          otUpdateLineProdName(lineWrap, pid);
+          try { if (typeof shiCheckOtLineProductHint === "function") shiCheckOtLineProductHint(lineWrap, pid); } catch (eH2) {}
+        });
+      }
     }
     function otBindCustomerInput() {
       var input = $("otCustomer");
       if (!input) return;
-      delete input.dataset.otCombo;
       // pastikan list customer terbaru
       otBindCombo(input, function() {
         return (typeof scItemsCustomer === "function") ? scItemsCustomer() : [];
@@ -45825,6 +46296,10 @@ function otProductDisplay(productId) {
       try {
         bindAllThousandInputs();
         var prodInp = wrap.querySelector(".ot-prod");
+        if (prodInp && pid) {
+          prodInp.dataset.scId = pid;
+          prodInp.dataset.scPickedVal = disp.input || "";
+        }
         otBindLineProduct(prodInp, wrap);
         if (showPrice) otBindLineSubtotal(wrap);
         else otUpdateTotalsFooter();
@@ -45967,7 +46442,11 @@ function closeOtModal() {
       if ($("otModalTitle")) $("otModalTitle").textContent = otId ? "Order Trading" : "Order Trading Baru";
       if ($("otModalSub")) $("otModalSub").textContent = otId ? "Form Odoo · status · lampiran · tek-tok" : "Isi customer, produk & upload lampiran awal";
       if ($("otModalStatusPill")) { $("otModalStatusPill").style.display = "none"; }
-      if ($("otCustomer")) $("otCustomer").value = "";
+      if ($("otCustomer")) {
+        $("otCustomer").value = "";
+        delete $("otCustomer").dataset.scId;
+        delete $("otCustomer").dataset.scPickedVal;
+      }
       if ($("otNote")) $("otNote").value = "";
       if ($("otSoTradingNo")) $("otSoTradingNo").value = "";
       if ($("otSoTradingNote")) $("otSoTradingNote").value = "";
@@ -46017,7 +46496,13 @@ function closeOtModal() {
           row = res.data;
         }
         var effSt = otEffectiveStatus(row);
-        if ($("otCustomer")) $("otCustomer").value = row.customer_name || "";
+        if ($("otCustomer")) {
+          $("otCustomer").value = row.customer_name || "";
+          if (row.customer_name) {
+            $("otCustomer").dataset.scId = row.customer_name;
+            $("otCustomer").dataset.scPickedVal = row.customer_name;
+          }
+        }
         if ($("otModalStatusPill")) {
           $("otModalStatusPill").style.display = "";
           $("otModalStatusPill").className = otStatusClass(effSt);
@@ -46085,9 +46570,7 @@ function closeOtModal() {
       try {
         document.querySelectorAll("#otLines .ot-line").forEach(function(wrap) {
           var inp = wrap.querySelector(".ot-prod");
-          if (!inp) return;
-          delete inp.dataset.otCombo;
-          otBindLineProduct(inp, wrap);
+          if (inp) otBindLineProduct(inp, wrap);
         });
       } catch (e2) {}
       try {
@@ -58366,6 +58849,24 @@ function closeOtModal() {
           if (doHits.length) groups.push({ label: "Delivery Order (DO)", items: doHits.slice(0, 8) });
         }
 
+        // 3b. Akuntansi Odoo (Invoices, Bills & Journals)
+        if (_gsCanPage("accounting") && typeof accGetMoves === "function") {
+          var accHits = [];
+          (accGetMoves() || []).forEach(function(m) {
+            if (!m) return;
+            var blob = [m.name, m.partner_name, m.ref, m.source_ref, m.journal_id, m.move_type].join(" ").toLowerCase();
+            if (blob.indexOf(qLow) < 0) return;
+            var badge = m.move_type === "out_invoice" ? "INV" : (m.move_type === "in_invoice" ? "BILL" : "JRN");
+            accHits.push({
+              title: (m.name || m.id) + (m.partner_name ? " · " + m.partner_name : ""),
+              sub: "Tgl " + (m.date || "-") + " · Rp " + formatNum(Math.round(m.amount_total || 0)) + " · " + (m.state === "posted" ? "Posted" : (m.state === "cancel" ? "Batal" : "Draft")),
+              badge: badge,
+              action: function() { goPage("accounting"); openAccMoveModal(m.move_type || "entry", m.id); }
+            });
+          });
+          if (accHits.length) groups.push({ label: "Akuntansi (Invoice / Bill / Jurnal)", items: accHits.slice(0, 8) });
+        }
+
         // 4. Instruksi Kirim
         if (_gsCanPage("marketing")) {
           var shMap = {};
@@ -58778,6 +59279,12 @@ function closeOtModal() {
       if (m.id === "qcPoModal" && typeof closeQcPoModal === "function") { closeQcPoModal(); return true; }
       if (m.id === "qcDecideModal" && typeof closeQcDecideModal === "function") { closeQcDecideModal(); return true; }
       if (m.id === "poLineCorrectModal" && typeof closePoLineCorrectModal === "function") { closePoLineCorrectModal(); return true; }
+      if (m.id === "accMoveModal" && typeof closeAccMoveModal === "function") { closeAccMoveModal(); return true; }
+      if (m.id === "accPayModal" && typeof closeAccPayModal === "function") { closeAccPayModal(); return true; }
+      if (m.id === "accAccountModal" && typeof closeAccAccountModal === "function") { closeAccAccountModal(); return true; }
+      if (m.id === "accSourceModal" && typeof closeAccSourceModal === "function") { closeAccSourceModal(); return true; }
+      if (m.id === "accPrintModal" && typeof closeAccPrintModal === "function") { closeAccPrintModal(); return true; }
+      if (m.id === "accSqlModal" && typeof closeAccSqlModal === "function") { closeAccSqlModal(); return true; }
       var closeBtn = m.querySelector('button[onclick*="close" i], .modal-close, .odoo-x');
       if (closeBtn && typeof closeBtn.click === "function") {
         closeBtn.click();
@@ -58804,7 +59311,7 @@ function closeOtModal() {
         else pop.remove();
         return true;
       }
-      var otList = document.getElementById("otComboList");
+      var otList = document.getElementById("otComboPortal");
       if (otList && otList.style.display !== "none" && otList.innerHTML) {
         if (typeof otHideCombo === "function") otHideCombo();
         else otList.style.display = "none";
@@ -59127,6 +59634,20 @@ function closeOtModal() {
           return !!((s && String(s.value || "").trim()) || (q && Number(q.value) > 0));
         },
         addRow: function() { if (typeof poAllocAddManualRow === "function") poAllocAddManualRow(); }
+      },
+      {
+        modalId: "accMoveModal",
+        containerSel: "#accMoveLines",
+        rowSel: "tr.acc-edit-line",
+        focusSel: ".acc-ln-acc, .acc-ln-label",
+        btnId: "btnAccAddLine",
+        btnOnclick: "accAddMoveLineRow(",
+        hasValue: function(row) {
+          var lbl = row.querySelector(".acc-ln-label");
+          var amt = row.querySelector(".acc-ln-price, .acc-ln-debit, .acc-ln-credit");
+          return !!((lbl && String(lbl.value || "").trim()) || (amt && parseFloat(String(amt.value || "0").replace(/\./g, "").replace(",", ".")) > 0));
+        },
+        addRow: function() { if (typeof accAddMoveLineRow === "function") accAddMoveLineRow(); }
       }
     ];
 
@@ -59184,7 +59705,14 @@ function closeOtModal() {
 
         var rowCtrls = _shiGetRowEditableCtrls(row);
         var cIdx = rowCtrls.indexOf(ae);
-        if (cIdx >= 0 && cIdx + 1 < rowCtrls.length) {
+        if (cIdx < 0) {
+          if (rowCtrls.length) {
+            try { rowCtrls[0].focus(); } catch (eF0) {}
+            return true;
+          }
+          return false;
+        }
+        if (cIdx + 1 < rowCtrls.length) {
           var nextCtrl = rowCtrls[cIdx + 1];
           try { nextCtrl.scrollIntoView({ block: "nearest" }); } catch (eS2) {}
           try { nextCtrl.focus(); } catch (eF2) {}
@@ -59201,7 +59729,7 @@ function closeOtModal() {
           }
         }
 
-        if (spec.hasValue(row)) {
+        if (isLastRow && cIdx === rowCtrls.length - 1 && spec.hasValue(row)) {
           spec.addRow();
           _shiFocusNewRowInput(container, spec.rowSel, spec.focusSel);
           return true;
@@ -59290,8 +59818,9 @@ function closeOtModal() {
           var topModal = _shiGetTopVisibleModal();
           if (topModal) {
             if (e.key === "Enter") {
+              if (e.isComposing || e.keyCode === 229) return;
               var openCombo = document.querySelector(".search-combo-list.show, .po-combo-list.show");
-              var otCombo = document.getElementById("otComboList");
+              var otCombo = document.getElementById("otComboPortal");
               if (openCombo || (otCombo && otCombo.style.display !== "none")) return;
               if (tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
               if (tag === "INPUT" && (ae.type === "file" || ae.type === "button" || ae.type === "submit")) return;
@@ -60689,6 +61218,2186 @@ function closeOtModal() {
         }
       } catch (e) {}
     }
+
+    /* =========================================================================
+       ODOO ACCOUNTING MODULE (addons/account adapted for PT Sentra Herbal)
+       Chart of Accounts, Journals, Double-Entry Moves, Invoices, Vendor Bills,
+       Payments, Auto-Sync (SO/OT/DO/PO), and Live Financial Statements
+       ========================================================================= */
+    var ACC_STORAGE_KEY = "shi_accounting_v1";
+
+    var ACC_DEFAULT_ACCOUNTS = [
+      { code: "1-1100", name: "Kas Operasional", account_type: "asset_cash", reconcile: false, active: true },
+      { code: "1-1200", name: "Bank BCA Operasional", account_type: "asset_cash", reconcile: false, active: true },
+      { code: "1-1210", name: "Bank Mandiri Operasional", account_type: "asset_cash", reconcile: false, active: true },
+      { code: "1-2100", name: "Piutang Usaha (AR)", account_type: "asset_receivable", reconcile: true, active: true },
+      { code: "1-3100", name: "Persediaan Bahan Baku", account_type: "asset_current", reconcile: false, active: true },
+      { code: "1-3200", name: "Persediaan Bahan Kemas", account_type: "asset_current", reconcile: false, active: true },
+      { code: "1-3300", name: "Persediaan WIP (Dalam Proses)", account_type: "asset_current", reconcile: false, active: true },
+      { code: "1-3400", name: "Persediaan Barang Jadi (FG)", account_type: "asset_current", reconcile: false, active: true },
+      { code: "1-4100", name: "PPN Masukan (VAT In)", account_type: "asset_current", reconcile: false, active: true },
+      { code: "1-5100", name: "Mesin & Peralatan Produksi", account_type: "asset_fixed", reconcile: false, active: true },
+      { code: "2-1100", name: "Hutang Usaha / Supplier (AP)", account_type: "liability_payable", reconcile: true, active: true },
+      { code: "2-1200", name: "Uang Muka Penjualan (DP Customer)", account_type: "liability_current", reconcile: true, active: true },
+      { code: "2-2100", name: "PPN Keluaran (VAT Out)", account_type: "liability_current", reconcile: false, active: true },
+      { code: "2-3100", name: "Hutang Gaji & Operasional", account_type: "liability_current", reconcile: false, active: true },
+      { code: "3-1000", name: "Modal Disetor", account_type: "equity", reconcile: false, active: true },
+      { code: "3-2000", name: "Laba Ditahan", account_type: "equity", reconcile: false, active: true },
+      { code: "4-1000", name: "Pendapatan Penjualan Produksi (SO)", account_type: "income", reconcile: false, active: true },
+      { code: "4-2000", name: "Pendapatan Penjualan Trading", account_type: "income", reconcile: false, active: true },
+      { code: "4-9000", name: "Pendapatan Lain-lain", account_type: "income_other", reconcile: false, active: true },
+      { code: "5-1000", name: "Harga Pokok Penjualan (HPP)", account_type: "expense_direct_cost", reconcile: false, active: true },
+      { code: "6-1000", name: "Beban Gaji & Upah Karyawan", account_type: "expense", reconcile: false, active: true },
+      { code: "6-2000", name: "Beban Listrik, Air & Utilitas Pabrik", account_type: "expense", reconcile: false, active: true },
+      { code: "6-3000", name: "Beban Ekspedisi & Pengiriman", account_type: "expense", reconcile: false, active: true },
+      { code: "6-4000", name: "Beban Administrasi, ATK & Umum", account_type: "expense", reconcile: false, active: true }
+    ];
+
+    var ACC_DEFAULT_JOURNALS = [
+      { id: "INV", code: "INV", name: "Customer Invoices", type: "sale", default_account_code: "4-1000" },
+      { id: "BILL", code: "BILL", name: "Vendor Bills", type: "purchase", default_account_code: "1-3100" },
+      { id: "CSH1", code: "CSH", name: "Kas Tunai Operasional", type: "cash", default_account_code: "1-1100" },
+      { id: "BNK1", code: "BNK", name: "Bank BCA Operasional", type: "bank", default_account_code: "1-1200" },
+      { id: "BNK2", code: "BMDR", name: "Bank Mandiri Operasional", type: "bank", default_account_code: "1-1210" },
+      { id: "STJ", code: "STJ", name: "Inventory & HPP Valuation", type: "general", default_account_code: "5-1000" },
+      { id: "MISC", code: "MISC", name: "Jurnal Umum & Penyesuaian", type: "general", default_account_code: "6-4000" }
+    ];
+
+    var ACC_TYPE_META = {
+      asset_cash: { label: "Cash & Bank", group: "asset", sign: 1 },
+      asset_receivable: { label: "Receivable (Piutang)", group: "asset", sign: 1 },
+      asset_current: { label: "Current Asset", group: "asset", sign: 1 },
+      asset_fixed: { label: "Fixed Asset", group: "asset", sign: 1 },
+      liability_payable: { label: "Payable (Hutang)", group: "liability", sign: -1 },
+      liability_current: { label: "Current Liability", group: "liability", sign: -1 },
+      equity: { label: "Equity (Modal)", group: "equity", sign: -1 },
+      income: { label: "Income (Pendapatan)", group: "income", sign: -1 },
+      income_other: { label: "Other Income", group: "income", sign: -1 },
+      expense_direct_cost: { label: "Cost of Revenue (HPP)", group: "expense", sign: 1 },
+      expense: { label: "Expense (Beban)", group: "expense", sign: 1 }
+    };
+
+    var accState = {
+      _loaded: false,
+      _syncAt: "",
+      _lastSavedAt: "",
+      accounts: [],
+      journals: [],
+      moves: [],
+      payments: [],
+      seq: { INV: 0, BILL: 0, CSH: 0, BNK: 0, BMDR: 0, STJ: 0, MISC: 0, PAY: 0 }
+    };
+
+    var accUiState = {
+      tab: "overview",
+      report: "pnl",
+      sourceMode: "all",
+      filters: {
+        inv: { status: "" },
+        bill: { status: "" },
+        pay: { type: "" },
+        jrn: { journal: "" },
+        coa: { group: "" }
+      },
+      draftLines: []
+    };
+
+    function accClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function accToday() {
+      try { return todayStr(); } catch (e) {}
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function accAddDays(dateStr, days) {
+      var d = dateStr ? new Date(dateStr + "T00:00:00") : new Date();
+      if (isNaN(d.getTime())) d = new Date();
+      d.setDate(d.getDate() + (Number(days) || 0));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function accParseNum(val) {
+      if (typeof val === "number") return isFinite(val) ? val : 0;
+      if (typeof parseInputNum === "function") {
+        var n = parseInputNum(val);
+        return isFinite(n) ? n : 0;
+      }
+      var s = String(val || "").replace(/[^\d,.\-]/g, "").replace(/\./g, "").replace(",", ".");
+      var num = parseFloat(s);
+      return isFinite(num) ? num : 0;
+    }
+
+    function accRp(n) {
+      var v = Math.round(Number(n) || 0);
+      if (v < 0) return "-Rp " + formatNum(Math.abs(v));
+      return "Rp " + formatNum(v);
+    }
+
+    function accFormatMoneyInput(el) {
+      if (!el) return;
+      var raw = accParseNum(el.value);
+      if (typeof formatInputNum === "function") {
+        formatInputNum(el);
+      } else {
+        el.value = raw ? formatNum(raw) : "";
+      }
+    }
+
+    function accEnsureDefaults(stateObj) {
+      var s = stateObj && typeof stateObj === "object" ? stateObj : {};
+      if (!Array.isArray(s.accounts) || !s.accounts.length) {
+        s.accounts = accClone(ACC_DEFAULT_ACCOUNTS);
+      } else {
+        var hasCode = {};
+        s.accounts.forEach(function(a) { if (a && a.code) hasCode[a.code] = true; });
+        ACC_DEFAULT_ACCOUNTS.forEach(function(da) {
+          if (!hasCode[da.code]) s.accounts.push(accClone(da));
+        });
+      }
+      if (!Array.isArray(s.journals) || !s.journals.length) {
+        s.journals = accClone(ACC_DEFAULT_JOURNALS);
+      } else {
+        var hasJ = {};
+        s.journals.forEach(function(j) { if (j && j.id) hasJ[j.id] = true; });
+        ACC_DEFAULT_JOURNALS.forEach(function(dj) {
+          if (!hasJ[dj.id]) s.journals.push(accClone(dj));
+        });
+      }
+      if (!Array.isArray(s.moves)) s.moves = [];
+      if (!Array.isArray(s.payments)) s.payments = [];
+      if (!s.seq || typeof s.seq !== "object") s.seq = {};
+      ["INV", "BILL", "CSH", "BNK", "BMDR", "STJ", "MISC", "PAY"].forEach(function(k) {
+        if (typeof s.seq[k] !== "number") s.seq[k] = 0;
+      });
+      return s;
+    }
+
+    function accGetMoves() {
+      return accState.moves || [];
+    }
+
+    function accGetAccount(code) {
+      return (accState.accounts || []).find(function(a) { return String(a.code) === String(code); }) || null;
+    }
+
+    function accGetJournal(id) {
+      return (accState.journals || []).find(function(j) { return String(j.id) === String(id); }) || accState.journals[0] || { id: "MISC", code: "MISC", name: "Jurnal Umum", type: "general", default_account_code: "6-4000" };
+    }
+
+    function accNextNumber(prefixKey, dateStr) {
+      var p = String(prefixKey || "MISC").toUpperCase();
+      accState.seq[p] = (Number(accState.seq[p]) || 0) + 1;
+      var yr = String(dateStr || accToday()).slice(0, 4) || String(new Date().getFullYear());
+      var seqStr = String(accState.seq[p]);
+      while (seqStr.length < 4) seqStr = "0" + seqStr;
+      var candidate = p + "/" + yr + "/" + seqStr;
+      while ((accState.moves || []).some(function(m) { return m.name === candidate; }) ||
+             (accState.payments || []).some(function(pay) { return pay.name === candidate; })) {
+        accState.seq[p] += 1;
+        seqStr = String(accState.seq[p]);
+        while (seqStr.length < 4) seqStr = "0" + seqStr;
+        candidate = p + "/" + yr + "/" + seqStr;
+      }
+      return candidate;
+    }
+
+    function accSaveLocal() {
+      try {
+        localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify({
+          accounts: accState.accounts,
+          journals: accState.journals,
+          moves: accState.moves,
+          payments: accState.payments,
+          seq: accState.seq,
+          updated_at: new Date().toISOString()
+        }));
+      } catch (e) {}
+    }
+
+    async function accPersistSave(auditAction, auditRef, auditSummary) {
+      accState._lastSavedAt = new Date().toISOString();
+      accSaveLocal();
+      if (!sb) return;
+      try {
+        var snapshot = {
+          accounts: accState.accounts,
+          journals: accState.journals,
+          moves: accState.moves,
+          payments: accState.payments,
+          seq: accState.seq,
+          updated_at: accState._lastSavedAt
+        };
+        var email = (currentUser && currentUser.email) || "";
+        var name = (currentProfile && currentProfile.name) || email;
+        var res = await sb.from("audit_logs").insert({
+          user_email: email,
+          user_name: name || email,
+          user_role: currentRole() || "",
+          module: "shi_accounting",
+          action: "state_v1",
+          ref_id: String(auditRef || "ACC_SNAPSHOT").slice(0, 120),
+          summary: String(auditSummary || (auditAction || "Update Akuntansi")).slice(0, 480),
+          after_data: snapshot
+        });
+        if (res && res.error) console.warn("accPersistSave", res.error.message || res.error);
+      } catch (e) {
+        console.warn("accPersistSave", e);
+      }
+    }
+
+    async function accPersistLoad(forceRemote) {
+      var localObj = null;
+      try {
+        var raw = localStorage.getItem(ACC_STORAGE_KEY);
+        if (raw) localObj = JSON.parse(raw);
+      } catch (e) {}
+
+      var remoteObj = null;
+      if (sb) {
+        try {
+          var q = await sb.from("audit_logs")
+            .select("created_at,after_data")
+            .eq("module", "shi_accounting")
+            .eq("action", "state_v1")
+            .order("created_at", { ascending: false })
+            .limit(1);
+          if (q && !q.error && q.data && q.data.length && q.data[0].after_data) {
+            remoteObj = q.data[0].after_data;
+            if (typeof remoteObj === "string") {
+              try { remoteObj = JSON.parse(remoteObj); } catch (eP) { remoteObj = null; }
+            }
+          }
+        } catch (eSb) {}
+      }
+
+      var chosen = localObj;
+      if (remoteObj) {
+        var rTime = Date.parse(remoteObj.updated_at || "") || 0;
+        var lTime = Date.parse((localObj && localObj.updated_at) || "") || 0;
+        if (forceRemote || !localObj || rTime >= lTime) chosen = remoteObj;
+      }
+      var merged = accEnsureDefaults(chosen || {});
+      accState.accounts = merged.accounts;
+      accState.journals = merged.journals;
+      accState.moves = merged.moves;
+      accState.payments = merged.payments;
+      accState.seq = merged.seq;
+      accState._loaded = true;
+      accSaveLocal();
+    }
+
+    function accBuildMovePostLines(move) {
+      if (!move) return { ok: false, error: "Dokumen tidak ditemukan", lines: [], totalDebit: 0, totalCredit: 0 };
+      var mt = move.move_type || "entry";
+      var partner = String(move.partner_name || "");
+      var out = [];
+
+      if (mt === "entry") {
+        var rawLines = Array.isArray(move.lines) ? move.lines : [];
+        rawLines.forEach(function(l) {
+          var dr = Math.round(accParseNum(l.debit) * 100) / 100;
+          var cr = Math.round(accParseNum(l.credit) * 100) / 100;
+          if (!l.account_code || (dr === 0 && cr === 0)) return;
+          out.push({
+            account_code: String(l.account_code),
+            name: String(l.name || move.name || "Jurnal"),
+            partner_name: String(l.partner_name || partner),
+            debit: dr,
+            credit: cr
+          });
+        });
+      } else {
+        var itemLines = Array.isArray(move.items) ? move.items : [];
+        var taxPct = Number(move.tax_pct) || 0;
+        var dpAmt = Math.max(0, Math.round(accParseNum(move.dp_amount)));
+        var subTotal = 0;
+        var isSale = (mt === "out_invoice" || mt === "out_refund");
+        var isRefund = (mt === "out_refund" || mt === "in_refund");
+
+        itemLines.forEach(function(it) {
+          var qty = accParseNum(it.qty);
+          var price = accParseNum(it.price_unit);
+          var amt = Math.round(qty * price);
+          if (!(amt > 0)) return;
+          subTotal += amt;
+          var accCode = String(it.account_code || (isSale ? "4-1000" : "1-3100"));
+          if (isSale) {
+            out.push({
+              account_code: accCode,
+              name: String(it.label || "Penjualan"),
+              partner_name: partner,
+              debit: isRefund ? amt : 0,
+              credit: isRefund ? 0 : amt
+            });
+          } else {
+            out.push({
+              account_code: accCode,
+              name: String(it.label || "Pembelian"),
+              partner_name: partner,
+              debit: isRefund ? 0 : amt,
+              credit: isRefund ? amt : 0
+            });
+          }
+        });
+
+        var taxAmt = Math.round(subTotal * (taxPct / 100));
+        if (taxAmt > 0) {
+          if (isSale) {
+            out.push({
+              account_code: "2-2100",
+              name: "PPN Keluaran " + taxPct + "%",
+              partner_name: partner,
+              debit: isRefund ? taxAmt : 0,
+              credit: isRefund ? 0 : taxAmt
+            });
+          } else {
+            out.push({
+              account_code: "1-4100",
+              name: "PPN Masukan " + taxPct + "%",
+              partner_name: partner,
+              debit: isRefund ? 0 : taxAmt,
+              credit: isRefund ? taxAmt : 0
+            });
+          }
+        }
+
+        var grossTotal = subTotal + taxAmt;
+        var appliedDp = isSale ? Math.min(dpAmt, grossTotal) : 0;
+        if (appliedDp > 0 && !isRefund) {
+          out.push({
+            account_code: "2-1200",
+            name: "Alokasi Uang Muka / DP Customer",
+            partner_name: partner,
+            debit: appliedDp,
+            credit: 0
+          });
+        }
+
+        var netReceivableOrPayable = Math.max(0, grossTotal - appliedDp);
+        if (netReceivableOrPayable > 0) {
+          if (isSale) {
+            out.push({
+              account_code: "1-2100",
+              name: "Piutang Usaha · " + (move.name || ""),
+              partner_name: partner,
+              debit: isRefund ? 0 : netReceivableOrPayable,
+              credit: isRefund ? netReceivableOrPayable : 0
+            });
+          } else {
+            out.push({
+              account_code: "2-1100",
+              name: "Hutang Usaha · " + (move.name || ""),
+              partner_name: partner,
+              debit: isRefund ? netReceivableOrPayable : 0,
+              credit: isRefund ? 0 : netReceivableOrPayable
+            });
+          }
+        }
+
+        // Optional COGS & Inventory Valuation recognition on Sales Invoice
+        if (isSale && !isRefund && move.auto_cogs) {
+          var totalHpp = 0;
+          itemLines.forEach(function(it) {
+            var q = accParseNum(it.qty);
+            var h = accParseNum(it.hpp_unit);
+            if (q > 0 && h > 0) totalHpp += Math.round(q * h);
+          });
+          if (totalHpp > 0) {
+            out.push({
+              account_code: "5-1000",
+              name: "HPP Penjualan · " + (move.name || ""),
+              partner_name: partner,
+              debit: totalHpp,
+              credit: 0
+            });
+            out.push({
+              account_code: "1-3400",
+              name: "Pengurangan Persediaan Barang Jadi · " + (move.name || ""),
+              partner_name: partner,
+              debit: 0,
+              credit: totalHpp
+            });
+          }
+        }
+      }
+
+      var totalDr = 0, totalCr = 0;
+      out.forEach(function(l) {
+        totalDr += Number(l.debit) || 0;
+        totalCr += Number(l.credit) || 0;
+      });
+      totalDr = Math.round(totalDr * 100) / 100;
+      totalCr = Math.round(totalCr * 100) / 100;
+      var diff = Math.abs(totalDr - totalCr);
+      if (out.length < 2) return { ok: false, error: "Minimal 2 baris jurnal (Debit & Kredit)", lines: out, totalDebit: totalDr, totalCredit: totalCr };
+      if (!(totalDr > 0)) return { ok: false, error: "Total nilai jurnal harus > 0", lines: out, totalDebit: totalDr, totalCredit: totalCr };
+      if (diff >= 1) return { ok: false, error: "Jurnal tidak seimbang (selisih " + accRp(diff) + ")", lines: out, totalDebit: totalDr, totalCredit: totalCr };
+      return { ok: true, error: "", lines: out, totalDebit: totalDr, totalCredit: totalCr };
+    }
+
+    function accComputeInvoiceTotals(move) {
+      if (!move) return { untaxed: 0, tax: 0, dp: 0, total: 0 };
+      if (move.move_type === "entry") {
+        var built = accBuildMovePostLines(move);
+        return { untaxed: built.totalDebit, tax: 0, dp: 0, total: built.totalDebit };
+      }
+      var sub = 0;
+      (move.items || []).forEach(function(it) {
+        sub += Math.round(accParseNum(it.qty) * accParseNum(it.price_unit));
+      });
+      var tax = Math.round(sub * ((Number(move.tax_pct) || 0) / 100));
+      var gross = sub + tax;
+      var dp = (move.move_type === "out_invoice" || move.move_type === "out_refund")
+        ? Math.min(Math.max(0, Math.round(accParseNum(move.dp_amount))), gross)
+        : 0;
+      return { untaxed: sub, tax: tax, dp: dp, total: Math.max(0, gross - dp), gross: gross };
+    }
+
+    function accSyncMoveAmountsAndResidual(move) {
+      if (!move) return move;
+      var tot = accComputeInvoiceTotals(move);
+      move.amount_untaxed = tot.untaxed;
+      move.amount_tax = tot.tax;
+      move.amount_total = tot.total;
+      if (move.move_type === "entry") {
+        move.amount_residual = 0;
+        move.payment_state = "not_paid";
+      } else {
+        var paidSum = (accState.payments || []).reduce(function(s, p) {
+          if (p.state === "posted" && p.move_id === move.id) return s + (Number(p.amount) || 0);
+          return s;
+        }, 0);
+        move.amount_residual = Math.max(0, Math.round(move.amount_total - paidSum));
+        if (move.state === "cancel") move.payment_state = "reversed";
+        else if (move.state !== "posted") move.payment_state = "not_paid";
+        else if (move.amount_total > 0 && move.amount_residual <= 0) move.payment_state = "paid";
+        else if (paidSum > 0 && move.amount_residual > 0) move.payment_state = "partial";
+        else move.payment_state = "not_paid";
+      }
+      var built = accBuildMovePostLines(move);
+      if (move.state === "posted" && built.ok) {
+        move.posted_lines = built.lines;
+      } else if (move.state !== "posted") {
+        move.posted_lines = built.lines;
+      }
+      return move;
+    }
+
+    function accComputeAccountStats(dateFrom, dateTo) {
+      var stats = {};
+      (accState.accounts || []).forEach(function(a) {
+        stats[a.code] = { account: a, debit: 0, credit: 0, balance: 0, opening: 0 };
+      });
+      (accState.moves || []).forEach(function(m) {
+        if (!m || m.state !== "posted") return;
+        var dt = String(m.date || "");
+        var lines = (m.posted_lines && m.posted_lines.length) ? m.posted_lines : accBuildMovePostLines(m).lines;
+        lines.forEach(function(l) {
+          if (!stats[l.account_code]) {
+            stats[l.account_code] = {
+              account: accGetAccount(l.account_code) || { code: l.account_code, name: l.account_code, account_type: "expense" },
+              debit: 0, credit: 0, balance: 0, opening: 0
+            };
+          }
+          var st = stats[l.account_code];
+          var meta = ACC_TYPE_META[st.account.account_type] || { sign: 1 };
+          var dr = Number(l.debit) || 0;
+          var cr = Number(l.credit) || 0;
+          var net = (dr - cr) * meta.sign;
+          if (dateFrom && dt && dt < dateFrom) {
+            st.opening += net;
+          } else if ((!dateFrom || !dt || dt >= dateFrom) && (!dateTo || !dt || dt <= dateTo)) {
+            st.debit += dr;
+            st.credit += cr;
+            st.balance += net;
+          }
+        });
+      });
+      Object.keys(stats).forEach(function(code) {
+        stats[code].closing = stats[code].opening + stats[code].balance;
+      });
+      return stats;
+    }
+
+    async function accEnsureErpSourcesLoaded() {
+      var Tasks = [];
+      if (sb) {
+        if (!(typeof allOrdersFull !== "undefined" && allOrdersFull && allOrdersFull.length) && typeof loadOrdersPage === "function") {
+          Tasks.push(loadOrdersPage());
+        }
+        if (!(typeof otCache !== "undefined" && otCache && otCache.length) && typeof loadOrderTrading === "function") {
+          Tasks.push(loadOrderTrading());
+        }
+        if (!(typeof deliveryList !== "undefined" && deliveryList && deliveryList.length) && typeof loadDeliveries === "function") {
+          Tasks.push(loadDeliveries());
+        }
+        if (!(typeof poList !== "undefined" && poList && poList.length) && typeof loadPurchaseOrders === "function") {
+          Tasks.push(loadPurchaseOrders());
+        }
+        if (!(typeof vendors !== "undefined" && vendors && vendors.length) && typeof loadVendors === "function") {
+          Tasks.push(loadVendors());
+        }
+      }
+      if (Tasks.length) {
+        try { await Promise.all(Tasks); } catch (e) {}
+      }
+    }
+
+    function accIsSourceInvoiced(sourceType, sourceRef) {
+      var refKey = String(sourceRef || "").trim().toUpperCase();
+      if (!refKey) return null;
+      return (accState.moves || []).find(function(m) {
+        if (!m || m.state === "cancel") return false;
+        var mr = String(m.source_ref || "").trim().toUpperCase();
+        var rf = String(m.ref || "").trim().toUpperCase();
+        return (mr === refKey || rf === refKey) && (!sourceType || m.source_type === sourceType || m.move_type === (sourceType === "purchase" ? "in_invoice" : "out_invoice"));
+      }) || null;
+    }
+
+    function accCollectErpSources() {
+      var salesSources = [];
+      var purchaseSources = [];
+
+      // 1. Order Trading (otCache + otLinesCache)
+      (typeof otCache !== "undefined" ? (otCache || []) : []).forEach(function(ot) {
+        if (!ot || !ot.ot_id) return;
+        var st = typeof otEffectiveStatus === "function" ? String(otEffectiveStatus(ot) || "").toLowerCase() : String(ot.status || "").toLowerCase();
+        if (st === "cancelled" || st === "batal") return;
+        var lines = (typeof otLinesCache !== "undefined" && otLinesCache[ot.ot_id]) || [];
+        var total = 0;
+        var items = lines.map(function(l) {
+          var q = Number(l.qty) || 0;
+          var h = typeof lineHargaValue === "function" ? lineHargaValue(l) : (Number(l.harga) || 0);
+          var hpp = Number(l.hpp) || 0;
+          total += Math.round(q * h);
+          var prod = (typeof products !== "undefined" ? products : []).find(function(p) { return String(p.product_id) === String(l.product_id); });
+          return {
+            product_id: l.product_id || "",
+            label: (l.product_id ? "[" + l.product_id + "] " : "") + ((prod && prod.name) || l.product_name || l.product_id || "Produk Trading"),
+            account_code: "4-2000",
+            qty: q,
+            price_unit: h,
+            hpp_unit: hpp
+          };
+        });
+        var refCode = ot.no_so || ot.so_trading_no || ot.ot_id;
+        var existingInv = accIsSourceInvoiced("ot", ot.ot_id) || (ot.no_so ? accIsSourceInvoiced(null, ot.no_so) : null);
+        salesSources.push({
+          kind: "ot",
+          badge: "OT Trading",
+          id: ot.ot_id,
+          ref: refCode,
+          date: String(ot.order_date || ot.created_at || accToday()).slice(0, 10),
+          partner: ot.customer_name || "Customer Trading",
+          dp_hint: ot.dp_amount ? Number(ot.dp_amount) : 0,
+          status: st || "-",
+          total: total,
+          items: items,
+          existing: existingInv
+        });
+      });
+
+      // 2. Sales Orders (allOrdersFull)
+      (typeof allOrdersFull !== "undefined" ? (allOrdersFull || []) : []).forEach(function(o) {
+        if (!o || !o.order_id) return;
+        var st = String(o.status || "").toLowerCase();
+        if (st === "cancelled") return;
+        var lines = o.order_lines || [];
+        var total = 0;
+        var items = lines.map(function(l) {
+          var q = Number(l.qty) || 0;
+          var h = typeof lineHargaValue === "function" ? lineHargaValue(l) : 0;
+          total += Math.round(q * h);
+          var prod = (typeof products !== "undefined" ? products : []).find(function(p) { return String(p.product_id) === String(l.product_id); });
+          return {
+            product_id: l.product_id || "",
+            label: (l.product_id ? "[" + l.product_id + "] " : "") + ((prod && prod.name) || l.product_id || "Produk SO"),
+            account_code: "4-1000",
+            qty: q,
+            price_unit: h,
+            hpp_unit: 0
+          };
+        });
+        var refCode = o.no_so || o.order_id;
+        var existingInv = accIsSourceInvoiced(null, refCode) || accIsSourceInvoiced("so", o.order_id);
+        salesSources.push({
+          kind: "so",
+          badge: "Sales Order",
+          id: o.order_id,
+          ref: refCode,
+          date: String(o.order_date || o.created_at || accToday()).slice(0, 10),
+          partner: o.customer_name || "Customer SO",
+          dp_hint: 0,
+          status: st || "confirmed",
+          total: total,
+          items: items,
+          existing: existingInv
+        });
+      });
+
+      // 3. Purchase Orders Odoo (poList)
+      var bkMap = typeof poBackupAllocMap !== "undefined" ? poBackupAllocMap : null;
+      (typeof poList !== "undefined" ? (poList || []) : []).forEach(function(po) {
+        if (!po || !po.po_id) return;
+        var st = String(po.status || "").toLowerCase();
+        if (st === "cancelled") return;
+        var lines = po.purchase_lines || [];
+        var total = 0;
+        var vendorName = po.vendor_name || "";
+        var items = lines.map(function(l) {
+          if (!vendorName && l.vendor_name) vendorName = l.vendor_name;
+          var qcQty = Number(l.qty_qc_passed) || Number(l.qty_received) || Number(l.qty_arrived) || 0;
+          var orderQty = Number(l.qty) || 0;
+          var billQty = qcQty > 0 ? qcQty : orderQty;
+          var unitPrice = typeof poGetLineUnitPrice === "function" ? poGetLineUnitPrice(l, po, bkMap) : 0;
+          total += Math.round(billQty * unitPrice);
+          var prod = (typeof products !== "undefined" ? products : []).find(function(p) { return String(p.product_id) === String(l.product_id); });
+          var pidUp = String(l.product_id || "").toUpperCase();
+          var cat = String(l.kategori || (prod && prod.category) || "").toLowerCase();
+          var accCode = (cat.indexOf("kemas") >= 0 || pidUp.indexOf("BK") === 0) ? "1-3200" : "1-3100";
+          return {
+            product_id: l.product_id || "",
+            label: (l.product_id ? "[" + l.product_id + "] " : "") + ((prod && prod.name) || l.product_id || "Bahan PO") + (qcQty > 0 ? " (QC: " + formatNum(qcQty) + ")" : ""),
+            account_code: accCode,
+            qty: billQty,
+            price_unit: unitPrice,
+            hpp_unit: 0
+          };
+        });
+        var refCode = po.no_po_odoo || po.po_id;
+        var existingBill = accIsSourceInvoiced("po", refCode) || accIsSourceInvoiced(null, refCode) || accIsSourceInvoiced("po", po.po_id);
+        purchaseSources.push({
+          kind: "po",
+          badge: "PO Odoo",
+          id: po.po_id,
+          ref: refCode,
+          date: String(po.po_date || po.created_at || accToday()).slice(0, 10),
+          partner: vendorName || "Vendor Supplier",
+          status: st || "ordered",
+          total: total,
+          items: items,
+          existing: existingBill
+        });
+      });
+
+      return { sales: salesSources, purchase: purchaseSources };
+    }
+
+    function accRefreshPartnerDatalist() {
+      var dl = $("accPartnerDatalist");
+      if (!dl) return;
+      var names = {};
+      (typeof customers !== "undefined" ? (customers || []) : []).forEach(function(c) {
+        if (c && c.name) names[c.name] = true;
+      });
+      (typeof vendors !== "undefined" ? (vendors || []) : []).forEach(function(v) {
+        if (v && v.name) names[v.name] = true;
+      });
+      (accState.moves || []).forEach(function(m) {
+        if (m && m.partner_name) names[m.partner_name] = true;
+      });
+      dl.innerHTML = Object.keys(names).sort().map(function(n) {
+        return '<option value="' + esc(n) + '"></option>';
+      }).join("");
+    }
+
+    async function loadAccountingPage(forceRemote) {
+      await accPersistLoad(!!forceRemote);
+      await accEnsureErpSourcesLoaded();
+      accRefreshPartnerDatalist();
+      accSyncDateReportInputs();
+      renderAccountingAll();
+    }
+
+    function accSyncDateReportInputs() {
+      var y = String(new Date().getFullYear());
+      if ($("accRepFrom") && !$("accRepFrom").value) $("accRepFrom").value = y + "-01-01";
+      if ($("accRepTo") && !$("accRepTo").value) $("accRepTo").value = accToday();
+      var sel = $("accRepAccount");
+      if (sel) {
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">Semua Akun</option>' + (accState.accounts || []).slice().sort(function(a, b) {
+          return String(a.code).localeCompare(String(b.code));
+        }).map(function(a) {
+          return '<option value="' + esc(a.code) + '">' + esc(a.code + " — " + a.name) + '</option>';
+        }).join("");
+        if (cur) sel.value = cur;
+      }
+    }
+
+    function setAccTab(tab) {
+      accUiState.tab = tab || "overview";
+      var labels = {
+        overview: "Ringkasan Keuangan",
+        invoices: "Customer Invoices",
+        bills: "Vendor Bills",
+        payments: "Pembayaran & Kas/Bank",
+        journals: "Jurnal Entri",
+        coa: "Daftar Akun (COA)",
+        reports: "Laporan Keuangan"
+      };
+      if ($("accBreadcrumbSub")) $("accBreadcrumbSub").textContent = labels[accUiState.tab] || "Akuntansi";
+      document.querySelectorAll("#accTabs .mod-tab").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-atab") === accUiState.tab);
+      });
+      ["overview", "invoices", "bills", "payments", "journals", "coa", "reports"].forEach(function(k) {
+        var el = $("acc-pane-" + k);
+        if (el) el.hidden = (k !== accUiState.tab);
+      });
+      renderAccountingAll();
+    }
+
+    function setAccFilter(bucket, key, val) {
+      if (!accUiState.filters[bucket]) accUiState.filters[bucket] = {};
+      accUiState.filters[bucket][key] = val;
+      var mapGroup = { inv: "accInvFacetGroup", bill: "accBillFacetGroup", pay: "accPayFacetGroup", jrn: "accJrnFacetGroup", coa: "accCoaFacetGroup" };
+      var gid = mapGroup[bucket];
+      if (gid && $(gid)) {
+        $(gid).querySelectorAll(".odoo-facet").forEach(function(b) {
+          b.classList.toggle("active", (b.getAttribute("data-accst") || "") === String(val || ""));
+        });
+      }
+      if (bucket === "inv") renderAccInvoices();
+      else if (bucket === "bill") renderAccBills();
+      else if (bucket === "pay") renderAccPayments();
+      else if (bucket === "jrn") renderAccJournals();
+      else if (bucket === "coa") renderAccCoa();
+    }
+
+    function setAccReportType(rep) {
+      accUiState.report = rep || "pnl";
+      if ($("accRepTypeGroup")) {
+        $("accRepTypeGroup").querySelectorAll(".odoo-facet").forEach(function(b) {
+          b.classList.toggle("active", b.getAttribute("data-rep") === accUiState.report);
+        });
+      }
+      if ($("accRepAccount")) $("accRepAccount").style.display = (accUiState.report === "gl") ? "" : "none";
+      renderAccReports();
+    }
+
+    function renderAccountingAll() {
+      if (!accState._loaded) return;
+      renderAccOverviewKpis();
+      if (accUiState.tab === "overview") renderAccOverviewPanes();
+      if (accUiState.tab === "invoices") renderAccInvoices();
+      if (accUiState.tab === "bills") renderAccBills();
+      if (accUiState.tab === "payments") renderAccPayments();
+      if (accUiState.tab === "journals") renderAccJournals();
+      if (accUiState.tab === "coa") renderAccCoa();
+      if (accUiState.tab === "reports") renderAccReports();
+    }
+
+    function renderAccOverviewKpis() {
+      var stats = accComputeAccountStats();
+      var cashBal = 0;
+      var revenue = 0;
+      var expense = 0;
+      Object.keys(stats).forEach(function(code) {
+        var st = stats[code];
+        var t = st.account.account_type;
+        if (t === "asset_cash") cashBal += st.closing;
+        if (t === "income" || t === "income_other") revenue += st.closing;
+        if (t === "expense" || t === "expense_direct_cost") expense += st.closing;
+      });
+      var profit = revenue - expense;
+      var margin = revenue > 0 ? Math.round((profit / revenue) * 100) : 0;
+
+      var today = accToday();
+      var openAr = 0, openArCnt = 0, overdueAr = 0;
+      var openAp = 0, openApCnt = 0, overdueAp = 0;
+      (accState.moves || []).forEach(function(m) {
+        if (!m || m.state !== "posted") return;
+        accSyncMoveAmountsAndResidual(m);
+        if (m.move_type === "out_invoice" && m.amount_residual > 0) {
+          openAr += m.amount_residual;
+          openArCnt++;
+          if (m.due_date && m.due_date < today) overdueAr += m.amount_residual;
+        } else if (m.move_type === "in_invoice" && m.amount_residual > 0) {
+          openAp += m.amount_residual;
+          openApCnt++;
+          if (m.due_date && m.due_date < today) overdueAp += m.amount_residual;
+        }
+      });
+
+      var sources = accCollectErpSources();
+      var pendingSales = sources.sales.filter(function(s) { return !s.existing; }).length;
+      var pendingPo = sources.purchase.filter(function(s) { return !s.existing; }).length;
+      var totalQueue = pendingSales + pendingPo;
+
+      if ($("accKpiCash")) $("accKpiCash").textContent = accRp(cashBal);
+      if ($("accKpiAr")) $("accKpiAr").textContent = accRp(openAr);
+      if ($("accKpiArCnt")) $("accKpiArCnt").textContent = openArCnt + " Open";
+      if ($("accKpiArSub")) $("accKpiArSub").textContent = "Jatuh tempo: " + accRp(overdueAr);
+      if ($("accKpiAp")) $("accKpiAp").textContent = accRp(openAp);
+      if ($("accKpiApCnt")) $("accKpiApCnt").textContent = openApCnt + " Open";
+      if ($("accKpiApSub")) $("accKpiApSub").textContent = "Jatuh tempo: " + accRp(overdueAp);
+      if ($("accKpiProfit")) {
+        $("accKpiProfit").textContent = accRp(profit);
+        $("accKpiProfit").style.color = profit < 0 ? "#dc2626" : "#047857";
+      }
+      if ($("accKpiMargin")) $("accKpiMargin").textContent = margin + "%";
+      if ($("accKpiRevSub")) $("accKpiRevSub").textContent = "Omzet: " + accRp(revenue);
+      if ($("accKpiQueueCnt")) $("accKpiQueueCnt").textContent = totalQueue + " Doc";
+      if ($("accKpiQueueSub")) $("accKpiQueueSub").textContent = pendingSales + " SO/OT · " + pendingPo + " PO menunggu";
+
+      if ($("accTabInvBadge")) {
+        $("accTabInvBadge").textContent = String(openArCnt);
+        $("accTabInvBadge").style.display = openArCnt > 0 ? "" : "none";
+      }
+      if ($("accTabBillBadge")) {
+        $("accTabBillBadge").textContent = String(openApCnt);
+        $("accTabBillBadge").style.display = openApCnt > 0 ? "" : "none";
+      }
+      if ($("accNavBadge")) {
+        $("accNavBadge").textContent = String(openArCnt + openApCnt);
+        $("accNavBadge").style.display = (openArCnt + openApCnt) > 0 ? "" : "none";
+      }
+    }
+
+    function renderAccOverviewPanes() {
+      var jBox = $("accOverviewJournals");
+      if (jBox) {
+        jBox.innerHTML = (accState.journals || []).map(function(j) {
+          var moves = (accState.moves || []).filter(function(m) { return m.journal_id === j.id; });
+          var posted = moves.filter(function(m) { return m.state === "posted"; });
+          var drafts = moves.filter(function(m) { return m.state === "draft"; }).length;
+          var sumVal = posted.reduce(function(s, m) { return s + (Number(m.amount_total) || 0); }, 0);
+          return '<div class="acc-stmt-row">' +
+            '<div><strong>' + esc(j.name) + '</strong> <span class="mono" style="font-size:0.72rem;color:#64748b">(' + esc(j.code) + ')</span>' +
+            '<div style="font-size:0.72rem;color:#64748b">' + posted.length + ' posted · ' + drafts + ' draft</div></div>' +
+            '<div style="display:flex;align-items:center;gap:0.5rem">' +
+              '<span class="acc-num" style="font-weight:700">' + accRp(sumVal) + '</span>' +
+              '<button type="button" class="btn btn-ghost btn-sm" onclick="setAccTab(\'journals\');setAccFilter(\'jrn\',\'journal\',\'' + esc(j.id) + '\')">Lihat</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      var pBox = $("accOverviewPending");
+      if (pBox) {
+        var srcs = accCollectErpSources();
+        var pending = [];
+        srcs.sales.filter(function(s) { return !s.existing; }).slice(0, 5).forEach(function(s) {
+          pending.push({ side: "sales", s: s });
+        });
+        srcs.purchase.filter(function(s) { return !s.existing; }).slice(0, 5).forEach(function(s) {
+          pending.push({ side: "purchase", s: s });
+        });
+        if (!pending.length) {
+          pBox.innerHTML = '<div class="empty" style="padding:1.2rem">Semua dokumen SO, Order Trading, dan PO aktif sudah tercatat di Akuntansi.</div>';
+        } else {
+          pBox.innerHTML = pending.map(function(item) {
+            var s = item.s;
+            return '<div class="acc-stmt-row">' +
+              '<div><span class="odoo-pill ' + (item.side === "sales" ? "invoice-full" : "progress") + '" style="font-size:0.65rem;margin-right:0.35rem">' + esc(s.badge) + '</span>' +
+              '<strong>' + esc(s.ref) + '</strong> · ' + esc(s.partner) +
+              '<div style="font-size:0.72rem;color:#64748b">' + esc(s.date) + ' · ' + s.items.length + ' item · Est. ' + accRp(s.total) + '</div></div>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="accCreateMoveFromSource(\'' + esc(s.kind) + '\',\'' + esc(s.id) + '\')">' + (item.side === "sales" ? "Buat Invoice" : "Buat Bill") + '</button>' +
+            '</div>';
+          }).join("");
+        }
+      }
+    }
+
+    function accStatusBadgesHtml(m) {
+      var stLbl = m.state === "posted" ? "Posted" : (m.state === "cancel" ? "Batal" : "Draft");
+      var stCls = "acc-badge-" + (m.state || "draft");
+      var html = '<span class="odoo-pill ' + stCls + '">' + esc(stLbl) + '</span>';
+      if (m.state === "posted" && m.move_type !== "entry") {
+        var ps = m.payment_state || "not_paid";
+        var pLbl = ps === "paid" ? "Lunas" : (ps === "partial" ? "Sebagian" : (ps === "reversed" ? "Dibalik" : "Belum Lunas"));
+        if (ps !== "paid" && m.due_date && m.due_date < accToday()) {
+          pLbl = "Jatuh Tempo";
+        }
+        html += ' <span class="odoo-pill acc-pay-' + esc(ps) + '">' + esc(pLbl) + '</span>';
+      }
+      return html;
+    }
+
+    function renderAccInvoices() {
+      var body = $("accInvBody");
+      if (!body) return;
+      var q = String(($("accInvSearch") && $("accInvSearch").value) || "").toLowerCase().trim();
+      var flt = (accUiState.filters.inv && accUiState.filters.inv.status) || "";
+      var list = (accState.moves || []).filter(function(m) {
+        if (!m || (m.move_type !== "out_invoice" && m.move_type !== "out_refund")) return false;
+        accSyncMoveAmountsAndResidual(m);
+        if (flt === "draft" && m.state !== "draft") return false;
+        if ((flt === "not_paid" || flt === "partial" || flt === "paid") && (m.state !== "posted" || m.payment_state !== flt)) return false;
+        if (q) {
+          var blob = [m.name, m.partner_name, m.ref, m.source_ref].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice().sort(function(a, b) {
+        return String(b.date || "").localeCompare(String(a.date || "")) || String(b.name || "").localeCompare(String(a.name || ""));
+      });
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada Customer Invoice di filter ini. Klik "+ Tarik dari SO / OT / DO" atau "+ Buat Invoice".</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(m) {
+        var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal(\'' + esc(m.move_type) + '\',\'' + esc(m.id) + '\')">Buka</button>';
+        if (m.state === "draft") {
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="accPostMoveById(\'' + esc(m.id) + '\')">Post</button>';
+        } else if (m.state === "posted" && m.amount_residual > 0) {
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="openAccPayModal(\'' + esc(m.id) + '\')">Terima Bayar</button>';
+        }
+        acts += ' <button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak</button>';
+        return '<tr>' +
+          '<td><strong class="mono">' + esc(m.name) + '</strong></td>' +
+          '<td><div>' + esc(m.date || "-") + '</div><div style="font-size:0.71rem;color:#64748b">JT: ' + esc(m.due_date || "-") + '</div></td>' +
+          '<td><strong>' + esc(m.partner_name || "—") + '</strong></td>' +
+          '<td>' + (m.source_type ? '<span class="odoo-pill done" style="font-size:0.65rem">' + esc(String(m.source_type).toUpperCase()) + '</span> ' : '') + '<span class="mono" style="font-size:0.78rem">' + esc(m.ref || m.source_ref || "—") + '</span></td>' +
+          '<td class="acc-num"><strong>' + accRp(m.amount_total) + '</strong></td>' +
+          '<td class="acc-num" style="color:' + (m.amount_residual > 0 ? "#c2410c" : "#047857") + '">' + accRp(m.amount_residual) + '</td>' +
+          '<td>' + accStatusBadgesHtml(m) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' + acts + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderAccBills() {
+      var body = $("accBillBody");
+      if (!body) return;
+      var q = String(($("accBillSearch") && $("accBillSearch").value) || "").toLowerCase().trim();
+      var flt = (accUiState.filters.bill && accUiState.filters.bill.status) || "";
+      var list = (accState.moves || []).filter(function(m) {
+        if (!m || (m.move_type !== "in_invoice" && m.move_type !== "in_refund")) return false;
+        accSyncMoveAmountsAndResidual(m);
+        if (flt === "draft" && m.state !== "draft") return false;
+        if ((flt === "not_paid" || flt === "partial" || flt === "paid") && (m.state !== "posted" || m.payment_state !== flt)) return false;
+        if (q) {
+          var blob = [m.name, m.partner_name, m.ref, m.source_ref].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice().sort(function(a, b) {
+        return String(b.date || "").localeCompare(String(a.date || "")) || String(b.name || "").localeCompare(String(a.name || ""));
+      });
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada Vendor Bill di filter ini. Klik "+ Tarik dari PO Odoo" atau "+ Buat Vendor Bill".</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(m) {
+        var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal(\'' + esc(m.move_type) + '\',\'' + esc(m.id) + '\')">Buka</button>';
+        if (m.state === "draft") {
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="accPostMoveById(\'' + esc(m.id) + '\')">Post</button>';
+        } else if (m.state === "posted" && m.amount_residual > 0) {
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="openAccPayModal(\'' + esc(m.id) + '\')">Bayar</button>';
+        }
+        acts += ' <button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak</button>';
+        return '<tr>' +
+          '<td><strong class="mono">' + esc(m.name) + '</strong></td>' +
+          '<td><div>' + esc(m.date || "-") + '</div><div style="font-size:0.71rem;color:#64748b">JT: ' + esc(m.due_date || "-") + '</div></td>' +
+          '<td><strong>' + esc(m.partner_name || "—") + '</strong></td>' +
+          '<td>' + (m.source_type ? '<span class="odoo-pill progress" style="font-size:0.65rem">' + esc(String(m.source_type).toUpperCase()) + '</span> ' : '') + '<span class="mono" style="font-size:0.78rem">' + esc(m.ref || m.source_ref || "—") + '</span></td>' +
+          '<td class="acc-num"><strong>' + accRp(m.amount_total) + '</strong></td>' +
+          '<td class="acc-num" style="color:' + (m.amount_residual > 0 ? "#b45309" : "#047857") + '">' + accRp(m.amount_residual) + '</td>' +
+          '<td>' + accStatusBadgesHtml(m) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' + acts + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderAccPayments() {
+      var body = $("accPayBody");
+      if (!body) return;
+      var q = String(($("accPaySearch") && $("accPaySearch").value) || "").toLowerCase().trim();
+      var flt = (accUiState.filters.pay && accUiState.filters.pay.type) || "";
+      var list = (accState.payments || []).filter(function(p) {
+        if (!p) return false;
+        if (flt && p.payment_type !== flt) return false;
+        if (q) {
+          var blob = [p.name, p.partner_name, p.memo, p.move_name, p.journal_name].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice().sort(function(a, b) {
+        return String(b.date || "").localeCompare(String(a.date || "")) || String(b.name || "").localeCompare(String(a.name || ""));
+      });
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="9" class="empty">Belum ada transaksi pembayaran kas/bank.</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(p) {
+        var jrn = accGetJournal(p.journal_id);
+        var linkedMove = p.move_id ? (accState.moves || []).find(function(m) { return m.id === p.move_id; }) : null;
+        var jrnEntry = p.journal_move_id ? (accState.moves || []).find(function(m) { return m.id === p.journal_move_id; }) : null;
+        return '<tr>' +
+          '<td><strong class="mono">' + esc(p.name) + '</strong></td>' +
+          '<td>' + esc(p.date || "-") + '</td>' +
+          '<td><span class="odoo-pill ' + (p.payment_type === "inbound" ? "invoice-full" : "progress") + '">' + (p.payment_type === "inbound" ? "Masuk" : "Keluar") + '</span></td>' +
+          '<td>' + esc(jrn.name || p.journal_id) + '</td>' +
+          '<td><strong>' + esc(p.partner_name || "—") + '</strong></td>' +
+          '<td style="font-size:0.78rem">' + (linkedMove ? '<span class="mono">' + esc(linkedMove.name) + '</span>' : esc(p.memo || "—")) + '</td>' +
+          '<td class="acc-num" style="font-weight:700;color:' + (p.payment_type === "inbound" ? "#047857" : "#b45309") + '">' + accRp(p.amount) + '</td>' +
+          '<td>' + (jrnEntry ? '<a href="javascript:void(0)" class="mono" style="color:#0284c7" onclick="openAccMoveModal(\'entry\',\'' + esc(jrnEntry.id) + '\')">' + esc(jrnEntry.name) + '</a>' : '—') + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' + (p.state === "posted" ? '<button type="button" class="btn btn-ghost btn-sm" style="color:#dc2626" onclick="accCancelPayment(\'' + esc(p.id) + '\')">Batalkan</button>' : '<span class="odoo-pill acc-badge-cancel">Batal</span>') + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderAccJournals() {
+      var body = $("accJrnBody");
+      if (!body) return;
+      var q = String(($("accJrnSearch") && $("accJrnSearch").value) || "").toLowerCase().trim();
+      var jFlt = (accUiState.filters.jrn && accUiState.filters.jrn.journal) || "";
+      var list = (accState.moves || []).filter(function(m) {
+        if (!m) return false;
+        if (jFlt && m.journal_id !== jFlt) return false;
+        if (q) {
+          var lineBlob = (m.posted_lines || []).map(function(l) { return l.account_code + " " + l.name; }).join(" ");
+          var blob = [m.name, m.partner_name, m.ref, m.journal_id, lineBlob].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice().sort(function(a, b) {
+        return String(b.date || "").localeCompare(String(a.date || "")) || String(b.name || "").localeCompare(String(a.name || ""));
+      });
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada jurnal entri di filter ini.</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(m) {
+        var jrn = accGetJournal(m.journal_id);
+        var built = accBuildMovePostLines(m);
+        return '<tr>' +
+          '<td><strong class="mono">' + esc(m.name) + '</strong></td>' +
+          '<td>' + esc(m.date || "-") + '</td>' +
+          '<td><span class="odoo-pill quotation" style="font-size:0.68rem">' + esc(jrn.code || m.journal_id) + '</span> ' + esc(jrn.name || "") + '</td>' +
+          '<td><strong>' + esc(m.partner_name || "—") + '</strong>' + (m.ref ? '<div style="font-size:0.72rem;color:#64748b">Ref: ' + esc(m.ref) + '</div>' : '') + '</td>' +
+          '<td class="acc-num">' + accRp(built.totalDebit) + '</td>' +
+          '<td class="acc-num">' + accRp(built.totalCredit) + '</td>' +
+          '<td>' + accStatusBadgesHtml(m) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal(\'' + esc(m.move_type || "entry") + '\',\'' + esc(m.id) + '\')">Detail</button> ' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak</button>' +
+          '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderAccCoa() {
+      var body = $("accCoaBody");
+      if (!body) return;
+      var q = String(($("accCoaSearch") && $("accCoaSearch").value) || "").toLowerCase().trim();
+      var gFlt = (accUiState.filters.coa && accUiState.filters.coa.group) || "";
+      var stats = accComputeAccountStats();
+      var rows = (accState.accounts || []).slice().sort(function(a, b) {
+        return String(a.code).localeCompare(String(b.code));
+      }).filter(function(a) {
+        var meta = ACC_TYPE_META[a.account_type] || { group: "expense" };
+        if (gFlt && meta.group !== gFlt) return false;
+        if (q) {
+          var blob = [a.code, a.name, meta.label].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="7" class="empty">Tidak ada akun sesuai filter.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(function(a) {
+        var meta = ACC_TYPE_META[a.account_type] || { label: a.account_type, group: "expense" };
+        var st = stats[a.code] || { debit: 0, credit: 0, closing: 0 };
+        return '<tr>' +
+          '<td class="mono"><strong>' + esc(a.code) + '</strong></td>' +
+          '<td><strong>' + esc(a.name) + '</strong>' + (a.reconcile ? ' <span class="odoo-pill locked" style="font-size:0.62rem">Rekonsiliasi</span>' : '') + '</td>' +
+          '<td style="font-size:0.78rem;color:#475569">' + esc(meta.label) + '</td>' +
+          '<td class="acc-num">' + accRp(st.debit) + '</td>' +
+          '<td class="acc-num">' + accRp(st.credit) + '</td>' +
+          '<td class="acc-num" style="font-weight:700;color:' + (st.closing < 0 ? "#dc2626" : "#0f172a") + '">' + accRp(st.closing) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="setAccTab(\'reports\');setAccReportType(\'gl\');if($(\'accRepAccount\')){$(\'accRepAccount\').value=\'' + esc(a.code) + '\';renderAccReports();}">Buku Besar</button> ' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccAccountModal(\'' + esc(a.code) + '\')">Edit</button>' +
+          '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function renderAccReports() {
+      var box = $("accReportBody");
+      if (!box) return;
+      accSyncDateReportInputs();
+      var from = ($("accRepFrom") && $("accRepFrom").value) || "";
+      var to = ($("accRepTo") && $("accRepTo").value) || accToday();
+      var rep = accUiState.report || "pnl";
+
+      if (rep === "pnl") {
+        var stats = accComputeAccountStats(from, to);
+        var incRows = [], cogsRows = [], expRows = [];
+        var totInc = 0, totCogs = 0, totExp = 0;
+        Object.keys(stats).sort().forEach(function(code) {
+          var st = stats[code];
+          var t = st.account.account_type;
+          if (Math.round(st.balance) === 0 && st.debit === 0 && st.credit === 0) return;
+          if (t === "income" || t === "income_other") { incRows.push(st); totInc += st.balance; }
+          else if (t === "expense_direct_cost") { cogsRows.push(st); totCogs += st.balance; }
+          else if (t === "expense") { expRows.push(st); totExp += st.balance; }
+        });
+        var grossProfit = totInc - totCogs;
+        var netProfit = grossProfit - totExp;
+        var rowHtml = function(st) {
+          return '<div class="acc-stmt-row"><span><span class="mono" style="color:#64748b">' + esc(st.account.code) + '</span> ' + esc(st.account.name) + '</span><span class="acc-num">' + accRp(st.balance) + '</span></div>';
+        };
+        box.innerHTML =
+          '<div class="acc-stmt-card">' +
+            '<div class="acc-stmt-head"><div><strong>Laporan Laba Rugi (Profit &amp; Loss)</strong><div style="font-size:0.74rem;color:#64748b">Periode ' + esc(from || "Awal") + ' s/d ' + esc(to) + '</div></div><span class="odoo-pill invoice-full">Margin ' + (totInc > 0 ? Math.round((netProfit / totInc) * 100) : 0) + '%</span></div>' +
+            '<div class="acc-stmt-row acc-coa-group"><span>Pendapatan Usaha (Revenue)</span><span></span></div>' +
+            (incRows.length ? incRows.map(rowHtml).join("") : '<div class="acc-stmt-row" style="color:#94a3b8"><span>Belum ada pendapatan diposting</span><span>Rp 0</span></div>') +
+            '<div class="acc-stmt-row is-total"><span>Total Pendapatan</span><span class="acc-num">' + accRp(totInc) + '</span></div>' +
+            '<div class="acc-stmt-row acc-coa-group"><span>Harga Pokok Penjualan (COGS / HPP)</span><span></span></div>' +
+            (cogsRows.length ? cogsRows.map(rowHtml).join("") : '<div class="acc-stmt-row" style="color:#94a3b8"><span>Belum ada HPP tercatat</span><span>Rp 0</span></div>') +
+            '<div class="acc-stmt-row is-total"><span>Laba Kotor (Gross Profit)</span><span class="acc-num">' + accRp(grossProfit) + '</span></div>' +
+            '<div class="acc-stmt-row acc-coa-group"><span>Beban Operasional</span><span></span></div>' +
+            (expRows.length ? expRows.map(rowHtml).join("") : '<div class="acc-stmt-row" style="color:#94a3b8"><span>Belum ada beban operasional tercatat</span><span>Rp 0</span></div>') +
+            '<div class="acc-stmt-row is-total"><span>Total Beban Operasional</span><span class="acc-num">' + accRp(totExp) + '</span></div>' +
+            '<div class="acc-stmt-row is-grand"><span>LABA / (RUGI) BERSIH</span><span class="acc-num" style="color:' + (netProfit < 0 ? "#b91c1c" : "#065f46") + '">' + accRp(netProfit) + '</span></div>' +
+          '</div>';
+        return;
+      }
+
+      if (rep === "bs") {
+        var bsStats = accComputeAccountStats("", to);
+        var assets = [], liabs = [], eqs = [];
+        var totAssets = 0, totLiabs = 0, totEqs = 0, revAll = 0, expAll = 0;
+        Object.keys(bsStats).sort().forEach(function(code) {
+          var st = bsStats[code];
+          var t = st.account.account_type;
+          var meta = ACC_TYPE_META[t] || { group: "expense" };
+          if (t === "income" || t === "income_other") revAll += st.closing;
+          else if (t === "expense" || t === "expense_direct_cost") expAll += st.closing;
+          if (Math.round(st.closing) === 0) return;
+          if (meta.group === "asset") { assets.push(st); totAssets += st.closing; }
+          else if (meta.group === "liability") { liabs.push(st); totLiabs += st.closing; }
+          else if (meta.group === "equity") { eqs.push(st); totEqs += st.closing; }
+        });
+        var curEarnings = revAll - expAll;
+        var totLiabEq = totLiabs + totEqs + curEarnings;
+        var rowBs = function(st) {
+          return '<div class="acc-stmt-row"><span><span class="mono" style="color:#64748b">' + esc(st.account.code) + '</span> ' + esc(st.account.name) + '</span><span class="acc-num">' + accRp(st.closing) + '</span></div>';
+        };
+        box.innerHTML =
+          '<div class="acc-report-grid">' +
+            '<div class="acc-stmt-card">' +
+              '<div class="acc-stmt-head"><strong>ASET (ASSETS) · per ' + esc(to) + '</strong></div>' +
+              (assets.length ? assets.map(rowBs).join("") : '<div class="acc-stmt-row" style="color:#94a3b8"><span>Belum ada saldo aset</span><span>Rp 0</span></div>') +
+              '<div class="acc-stmt-row is-grand"><span>TOTAL ASET</span><span class="acc-num">' + accRp(totAssets) + '</span></div>' +
+            '</div>' +
+            '<div class="acc-stmt-card">' +
+              '<div class="acc-stmt-head"><strong>KEWAJIBAN &amp; EKUITAS · per ' + esc(to) + '</strong></div>' +
+              '<div class="acc-stmt-row acc-coa-group"><span>Kewajiban (Liabilities)</span><span></span></div>' +
+              (liabs.length ? liabs.map(rowBs).join("") : '<div class="acc-stmt-row" style="color:#94a3b8"><span>Belum ada saldo kewajiban</span><span>Rp 0</span></div>') +
+              '<div class="acc-stmt-row is-total"><span>Total Kewajiban</span><span class="acc-num">' + accRp(totLiabs) + '</span></div>' +
+              '<div class="acc-stmt-row acc-coa-group"><span>Ekuitas (Equity)</span><span></span></div>' +
+              eqs.map(rowBs).join("") +
+              '<div class="acc-stmt-row"><span>Laba / (Rugi) Tahun Berjalan (Unallocated)</span><span class="acc-num">' + accRp(curEarnings) + '</span></div>' +
+              '<div class="acc-stmt-row is-grand"><span>TOTAL KEWAJIBAN + EKUITAS</span><span class="acc-num">' + accRp(totLiabEq) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:0.65rem;font-size:0.78rem;color:' + (Math.abs(totAssets - totLiabEq) < 2 ? "#047857" : "#b91c1c") + ';font-weight:700">' +
+            (Math.abs(totAssets - totLiabEq) < 2 ? "Neraca Seimbang (Aset = Kewajiban + Ekuitas)" : "Selisih Neraca: " + accRp(totAssets - totLiabEq)) +
+          '</div>';
+        return;
+      }
+
+      if (rep === "tb") {
+        var tbStats = accComputeAccountStats(from, to);
+        var sumDr = 0, sumCr = 0;
+        var rowsHtml = Object.keys(tbStats).sort().map(function(code) {
+          var st = tbStats[code];
+          if (st.debit === 0 && st.credit === 0 && st.opening === 0) return "";
+          sumDr += st.debit;
+          sumCr += st.credit;
+          return '<tr><td class="mono">' + esc(code) + '</td><td>' + esc(st.account.name) + '</td>' +
+            '<td class="acc-num">' + accRp(st.opening) + '</td>' +
+            '<td class="acc-num">' + accRp(st.debit) + '</td>' +
+            '<td class="acc-num">' + accRp(st.credit) + '</td>' +
+            '<td class="acc-num"><strong>' + accRp(st.closing) + '</strong></td></tr>';
+        }).filter(Boolean).join("");
+        box.innerHTML =
+          '<div class="table-wrap"><table class="odoo-list"><thead><tr>' +
+          '<th>Kode</th><th>Nama Akun</th><th style="text-align:right">Saldo Awal</th><th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th><th style="text-align:right">Saldo Akhir</th>' +
+          '</tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="6" class="empty">Belum ada mutasi jurnal Posted</td></tr>') +
+          '</tbody><tfoot><tr class="acc-coa-group"><td colspan="3">TOTAL NERACA SALDO</td><td class="acc-num">' + accRp(sumDr) + '</td><td class="acc-num">' + accRp(sumCr) + '</td><td class="acc-num">' + (Math.abs(sumDr - sumCr) < 1 ? "SEIMBANG" : "Selisih " + accRp(sumDr - sumCr)) + '</td></tr></tfoot></table></div>';
+        return;
+      }
+
+      if (rep === "gl") {
+        var accFilter = ($("accRepAccount") && $("accRepAccount").value) || "";
+        var glStats = accComputeAccountStats(from, to);
+        var glRows = [];
+        (accState.moves || []).slice().sort(function(a, b) {
+          return String(a.date || "").localeCompare(String(b.date || "")) || String(a.name || "").localeCompare(String(b.name || ""));
+        }).forEach(function(m) {
+          if (!m || m.state !== "posted") return;
+          var dt = String(m.date || "");
+          if (from && dt && dt < from) return;
+          if (to && dt && dt > to) return;
+          var lines = (m.posted_lines && m.posted_lines.length) ? m.posted_lines : accBuildMovePostLines(m).lines;
+          lines.forEach(function(l) {
+            if (accFilter && l.account_code !== accFilter) return;
+            glRows.push({ move: m, line: l });
+          });
+        });
+        var runBal = accFilter && glStats[accFilter] ? glStats[accFilter].opening : 0;
+        var runSign = accFilter ? ((ACC_TYPE_META[(accGetAccount(accFilter) || {}).account_type] || {}).sign || 1) : 1;
+        box.innerHTML =
+          (accFilter ? '<div style="margin-bottom:0.55rem;font-size:0.82rem">Saldo Awal Akun <strong>' + esc(accFilter) + '</strong>: <strong>' + accRp(runBal) + '</strong></div>' : '') +
+          '<div class="table-wrap"><table class="odoo-list"><thead><tr>' +
+          '<th>Tanggal</th><th>No Jurnal</th><th>Akun</th><th>Partner</th><th>Keterangan</th><th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th>' +
+          (accFilter ? '<th style="text-align:right">Saldo</th>' : '') +
+          '</tr></thead><tbody>' +
+          (glRows.length ? glRows.map(function(r) {
+            var accObj = accGetAccount(r.line.account_code);
+            runBal += ((Number(r.line.debit) || 0) - (Number(r.line.credit) || 0)) * runSign;
+            return '<tr>' +
+              '<td>' + esc(r.move.date || "-") + '</td>' +
+              '<td><a href="javascript:void(0)" class="mono" style="color:#0284c7" onclick="openAccMoveModal(\'' + esc(r.move.move_type || "entry") + '\',\'' + esc(r.move.id) + '\')">' + esc(r.move.name) + '</a></td>' +
+              '<td><span class="mono">' + esc(r.line.account_code) + '</span> ' + esc((accObj && accObj.name) || "") + '</td>' +
+              '<td>' + esc(r.line.partner_name || r.move.partner_name || "—") + '</td>' +
+              '<td>' + esc(r.line.name || "—") + '</td>' +
+              '<td class="acc-num">' + accRp(r.line.debit) + '</td>' +
+              '<td class="acc-num">' + accRp(r.line.credit) + '</td>' +
+              (accFilter ? '<td class="acc-num"><strong>' + accRp(runBal) + '</strong></td>' : '') +
+            '</tr>';
+          }).join("") : '<tr><td colspan="' + (accFilter ? 8 : 7) + '" class="empty">Belum ada baris transaksi Buku Besar di periode ini.</td></tr>') +
+          '</tbody></table></div>';
+        return;
+      }
+
+      // Aged AR & AP
+      var asOf = to || accToday();
+      var asOfMs = Date.parse(asOf + "T00:00:00") || Date.now();
+      var buildAgedTable = function(title, moveType) {
+        var byPartner = {};
+        (accState.moves || []).forEach(function(m) {
+          if (!m || m.state !== "posted" || m.move_type !== moveType) return;
+          accSyncMoveAmountsAndResidual(m);
+          if (!(m.amount_residual > 0)) return;
+          var pn = m.partner_name || "Lainnya";
+          if (!byPartner[pn]) byPartner[pn] = { partner: pn, cur: 0, b30: 0, b60: 0, b90: 0, b90p: 0, total: 0 };
+          var dueMs = m.due_date ? Date.parse(m.due_date + "T00:00:00") : Date.parse((m.date || asOf) + "T00:00:00");
+          var ageDays = Math.floor((asOfMs - dueMs) / 86400000);
+          var rem = m.amount_residual;
+          if (ageDays <= 0) byPartner[pn].cur += rem;
+          else if (ageDays <= 30) byPartner[pn].b30 += rem;
+          else if (ageDays <= 60) byPartner[pn].b60 += rem;
+          else if (ageDays <= 90) byPartner[pn].b90 += rem;
+          else byPartner[pn].b90p += rem;
+          byPartner[pn].total += rem;
+        });
+        var rows = Object.keys(byPartner).sort().map(function(k) { return byPartner[k]; });
+        return '<div class="acc-stmt-card" style="margin-bottom:0.85rem"><div class="acc-stmt-head"><strong>' + esc(title) + '</strong></div>' +
+          '<div class="table-wrap"><table class="odoo-list" style="margin:0"><thead><tr>' +
+          '<th>Partner</th><th style="text-align:right">Belum JT</th><th style="text-align:right">1–30 Hari</th><th style="text-align:right">31–60 Hari</th><th style="text-align:right">61–90 Hari</th><th style="text-align:right">&gt; 90 Hari</th><th style="text-align:right">Total</th>' +
+          '</tr></thead><tbody>' +
+          (rows.length ? rows.map(function(r) {
+            return '<tr><td><strong>' + esc(r.partner) + '</strong></td>' +
+              '<td class="acc-num">' + accRp(r.cur) + '</td>' +
+              '<td class="acc-num">' + accRp(r.b30) + '</td>' +
+              '<td class="acc-num">' + accRp(r.b60) + '</td>' +
+              '<td class="acc-num">' + accRp(r.b90) + '</td>' +
+              '<td class="acc-num">' + accRp(r.b90p) + '</td>' +
+              '<td class="acc-num"><strong>' + accRp(r.total) + '</strong></td></tr>';
+          }).join("") : '<tr><td colspan="7" class="empty">Tidak ada saldo terbuka.</td></tr>') +
+          '</tbody></table></div></div>';
+      };
+      box.innerHTML = buildAgedTable("Umur Piutang Customer (Aged Receivable)", "out_invoice") +
+        buildAgedTable("Umur Hutang Vendor (Aged Payable)", "in_invoice");
+    }
+
+    function exportAccReportXlsx() {
+      var rep = accUiState.report || "pnl";
+      var from = ($("accRepFrom") && $("accRepFrom").value) || "";
+      var to = ($("accRepTo") && $("accRepTo").value) || accToday();
+      var stats = accComputeAccountStats(rep === "bs" ? "" : from, to);
+      var rows = Object.keys(stats).sort().map(function(code) {
+        var st = stats[code];
+        return {
+          Kode: code,
+          Nama_Akun: st.account.name,
+          Tipe: (ACC_TYPE_META[st.account.account_type] || {}).label || st.account.account_type,
+          Saldo_Awal: Math.round(st.opening),
+          Debit: Math.round(st.debit),
+          Kredit: Math.round(st.credit),
+          Saldo_Akhir: Math.round(st.closing)
+        };
+      });
+      if (typeof XLSX !== "undefined" && XLSX.utils) {
+        var wb = XLSX.utils.book_new();
+        var ws = XLSX.utils.json_to_sheet(rows);
+        XLSX.utils.book_append_sheet(wb, ws, "Laporan_" + rep.toUpperCase());
+        XLSX.writeFile(wb, "Akuntansi_Odoo_" + rep + "_" + accToday() + ".xlsx");
+        toast("File Excel berhasil diekspor");
+      } else {
+        var csv = ["Kode,Nama_Akun,Tipe,Saldo_Awal,Debit,Kredit,Saldo_Akhir"].concat(
+          rows.map(function(r) {
+            return [r.Kode, '"' + String(r.Nama_Akun).replace(/"/g, '""') + '"', '"' + r.Tipe + '"', r.Saldo_Awal, r.Debit, r.Kredit, r.Saldo_Akhir].join(",");
+          })
+        ).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Akuntansi_Odoo_" + rep + "_" + accToday() + ".csv";
+        a.click();
+        toast("File CSV berhasil diekspor");
+      }
+    }
+
+    /* ----- MOVE MODAL (INVOICE / VENDOR BILL / JOURNAL ENTRY) ----- */
+    function openAccMoveModal(moveType, editId, preset) {
+      var m = $("accMoveModal");
+      if (!m) return;
+      accRefreshPartnerDatalist();
+      var existing = editId ? (accState.moves || []).find(function(x) { return x.id === editId; }) : null;
+      var mt = (existing && existing.move_type) || moveType || "out_invoice";
+      var readOnly = existing && existing.state !== "draft";
+
+      $("accMoveEditId").value = existing ? existing.id : "";
+      $("accMoveTypeVal").value = mt;
+      $("accMoveSourceType").value = (existing && existing.source_type) || (preset && preset.source_type) || "";
+      $("accMoveSourceRef").value = (existing && existing.source_ref) || (preset && preset.source_ref) || "";
+
+      var tagMap = {
+        out_invoice: "Customer Invoice",
+        out_refund: "Credit Note Customer",
+        in_invoice: "Vendor Bill",
+        in_refund: "Vendor Refund",
+        entry: "Jurnal Entri Umum"
+      };
+      $("accMoveTypeTag").textContent = tagMap[mt] || "Jurnal";
+      var st = existing ? existing.state : "draft";
+      $("accMoveStatePill").className = "odoo-pill acc-badge-" + st;
+      $("accMoveStatePill").textContent = st === "posted" ? "Posted" : (st === "cancel" ? "Batal" : "Draft");
+
+      var payPill = $("accMovePayPill");
+      if (existing && st === "posted" && mt !== "entry") {
+        accSyncMoveAmountsAndResidual(existing);
+        payPill.style.display = "";
+        payPill.className = "odoo-pill acc-pay-" + (existing.payment_state || "not_paid");
+        payPill.textContent = existing.payment_state === "paid" ? "Lunas" : (existing.payment_state === "partial" ? "Sebagian (Sisa " + accRp(existing.amount_residual) + ")" : "Belum Lunas");
+      } else {
+        payPill.style.display = "none";
+      }
+
+      $("accMoveModalTitle").textContent = existing ? existing.name : ("Buat " + (tagMap[mt] || "Dokumen") + " Baru");
+      $("accMoveNumber").value = existing ? existing.name : "";
+      $("accMoveNumber").disabled = !!readOnly;
+      $("accMovePartnerLabel").textContent = (mt === "in_invoice" || mt === "in_refund") ? "Vendor / Supplier" : (mt === "entry" ? "Partner (Opsional)" : "Customer");
+      $("accMovePartner").value = (existing && existing.partner_name) || (preset && preset.partner_name) || "";
+      $("accMovePartner").disabled = !!readOnly;
+      $("accMoveDate").value = (existing && existing.date) || (preset && preset.date) || accToday();
+      $("accMoveDate").disabled = !!readOnly;
+      $("accMoveDueField").style.display = mt === "entry" ? "none" : "";
+      $("accMoveDueDate").value = (existing && existing.due_date) || (preset && preset.due_date) || accAddDays($("accMoveDate").value, 14);
+      $("accMoveDueDate").disabled = !!readOnly;
+      $("accMoveRef").value = (existing && existing.ref) || (preset && preset.ref) || "";
+      $("accMoveRef").disabled = !!readOnly;
+
+      // Journal dropdown
+      var jSel = $("accMoveJournal");
+      jSel.innerHTML = (accState.journals || []).map(function(j) {
+        return '<option value="' + esc(j.id) + '">' + esc(j.code + " — " + j.name) + '</option>';
+      }).join("");
+      var defJ = mt === "out_invoice" || mt === "out_refund" ? "INV" : (mt === "in_invoice" || mt === "in_refund" ? "BILL" : "MISC");
+      jSel.value = (existing && existing.journal_id) || (preset && preset.journal_id) || defJ;
+      jSel.disabled = !!readOnly;
+
+      // Tax / DP / Auto COGS visibility
+      var taxRow = $("accMoveTaxDpRow");
+      taxRow.style.display = mt === "entry" ? "none" : "flex";
+      $("accMoveTaxPct").value = String((existing && existing.tax_pct != null) ? existing.tax_pct : ((preset && preset.tax_pct) || 0));
+      $("accMoveTaxPct").disabled = !!readOnly;
+      $("accMoveDpWrap").style.display = (mt === "out_invoice" || mt === "out_refund") ? "flex" : "none";
+      $("accMoveDpAmt").value = formatNum(Math.round((existing && existing.dp_amount) || (preset && preset.dp_amount) || 0));
+      $("accMoveDpAmt").disabled = !!readOnly;
+      $("accMoveCogsWrap").style.display = mt === "out_invoice" ? "flex" : "none";
+      $("accMoveAutoCogs").checked = !!(existing ? existing.auto_cogs : (preset && preset.auto_cogs));
+      $("accMoveAutoCogs").disabled = !!readOnly;
+
+      $("btnAccAddLine").style.display = readOnly ? "none" : "";
+      $("accMoveLinesHeading").textContent = mt === "entry" ? "Baris Jurnal (Debit & Kredit)" : "Baris Produk / Jasa & Akun";
+
+      // Head
+      if (mt === "entry") {
+        $("accMoveLinesHead").innerHTML = '<tr><th>Akun COA</th><th>Keterangan</th><th style="width:150px;text-align:right">Debit</th><th style="width:150px;text-align:right">Kredit</th><th style="width:42px"></th></tr>';
+        accUiState.draftLines = existing && Array.isArray(existing.lines) && existing.lines.length
+          ? accClone(existing.lines)
+          : (preset && preset.lines ? accClone(preset.lines) : [{ account_code: "6-4000", name: "", debit: 0, credit: 0 }, { account_code: "1-1200", name: "", debit: 0, credit: 0 }]);
+      } else {
+        var extraHppTh = mt === "out_invoice" ? '<th style="width:120px;text-align:right">HPP / unit</th>' : '';
+        $("accMoveLinesHead").innerHTML = '<tr><th>Deskripsi / Produk</th><th>Akun ' + (mt.indexOf("out_") === 0 ? "Pendapatan" : "Stok/Beban") + '</th><th style="width:95px;text-align:right">Qty</th><th style="width:130px;text-align:right">Harga Satuan</th>' + extraHppTh + '<th style="width:130px;text-align:right">Subtotal</th><th style="width:42px"></th></tr>';
+        var defAcc = mt.indexOf("out_") === 0 ? "4-1000" : "1-3100";
+        accUiState.draftLines = existing && Array.isArray(existing.items) && existing.items.length
+          ? accClone(existing.items)
+          : (preset && preset.items && preset.items.length ? accClone(preset.items) : [{ label: "", account_code: defAcc, qty: 1, price_unit: 0, hpp_unit: 0 }]);
+      }
+
+      accRenderMoveModalLines(readOnly);
+      accRenderMoveModalFooter(existing);
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccMoveModal() {
+      var m = $("accMoveModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function onAccMoveJournalChange() {
+      accRecalcMoveModal();
+    }
+
+    function accAccountOptionsHtml(selectedCode) {
+      return (accState.accounts || []).slice().sort(function(a, b) {
+        return String(a.code).localeCompare(String(b.code));
+      }).map(function(a) {
+        var sel = String(a.code) === String(selectedCode) ? " selected" : "";
+        return '<option value="' + esc(a.code) + '"' + sel + '>' + esc(a.code + " — " + a.name) + '</option>';
+      }).join("");
+    }
+
+    function accRenderMoveModalLines(readOnly) {
+      var body = $("accMoveLines");
+      if (!body) return;
+      var mt = $("accMoveTypeVal").value || "out_invoice";
+      var dis = readOnly ? " disabled" : "";
+
+      if (mt === "entry") {
+        body.innerHTML = accUiState.draftLines.map(function(l, idx) {
+          return '<tr class="acc-edit-line" data-idx="' + idx + '">' +
+            '<td><select class="acc-ln-acc" onchange="accOnMoveLineInput(' + idx + ')"' + dis + ' style="width:100%">' + accAccountOptionsHtml(l.account_code) + '</select></td>' +
+            '<td><input class="acc-ln-label" value="' + esc(l.name || "") + '" placeholder="Keterangan baris" oninput="accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            '<td><input class="acc-ln-debit acc-num" value="' + formatNum(l.debit || 0) + '" oninput="accFormatMoneyInput(this);accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            '<td><input class="acc-ln-credit acc-num" value="' + formatNum(l.credit || 0) + '" oninput="accFormatMoneyInput(this);accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            '<td>' + (readOnly ? '' : '<button type="button" class="btn btn-ghost btn-sm" tabindex="-1" onclick="accRemoveMoveLineRow(' + idx + ')">&times;</button>') + '</td>' +
+          '</tr>';
+        }).join("");
+      } else {
+        body.innerHTML = accUiState.draftLines.map(function(l, idx) {
+          var sub = Math.round(accParseNum(l.qty) * accParseNum(l.price_unit));
+          var hppCell = mt === "out_invoice"
+            ? '<td><input class="acc-ln-hpp acc-num" value="' + formatNum(l.hpp_unit || 0) + '" oninput="accFormatMoneyInput(this);accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>'
+            : '';
+          return '<tr class="acc-edit-line" data-idx="' + idx + '">' +
+            '<td><input class="acc-ln-label" value="' + esc(l.label || "") + '" placeholder="Nama produk / uraian" oninput="accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            '<td><select class="acc-ln-acc" onchange="accOnMoveLineInput(' + idx + ')"' + dis + ' style="width:100%">' + accAccountOptionsHtml(l.account_code) + '</select></td>' +
+            '<td><input class="acc-ln-qty acc-num" value="' + formatNum(l.qty || 0) + '" oninput="accFormatMoneyInput(this);accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            '<td><input class="acc-ln-price acc-num" value="' + formatNum(l.price_unit || 0) + '" oninput="accFormatMoneyInput(this);accOnMoveLineInput(' + idx + ')"' + dis + ' /></td>' +
+            hppCell +
+            '<td class="acc-num"><strong class="acc-ln-sub">' + accRp(sub) + '</strong></td>' +
+            '<td>' + (readOnly ? '' : '<button type="button" class="btn btn-ghost btn-sm" tabindex="-1" onclick="accRemoveMoveLineRow(' + idx + ')">&times;</button>') + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+      accRecalcMoveModal();
+    }
+
+    function accAddMoveLineRow() {
+      var mt = $("accMoveTypeVal").value || "out_invoice";
+      if (mt === "entry") {
+        accUiState.draftLines.push({ account_code: "6-4000", name: "", debit: 0, credit: 0 });
+      } else {
+        accUiState.draftLines.push({ label: "", account_code: mt.indexOf("out_") === 0 ? "4-1000" : "1-3100", qty: 1, price_unit: 0, hpp_unit: 0 });
+      }
+      accRenderMoveModalLines(false);
+    }
+
+    function accRemoveMoveLineRow(idx) {
+      if (accUiState.draftLines.length <= 1) return;
+      accUiState.draftLines.splice(idx, 1);
+      accRenderMoveModalLines(false);
+    }
+
+    function accOnMoveLineInput(idx) {
+      var row = document.querySelector('#accMoveLines tr[data-idx="' + idx + '"]');
+      if (!row || !accUiState.draftLines[idx]) return;
+      var mt = $("accMoveTypeVal").value || "out_invoice";
+      var d = accUiState.draftLines[idx];
+      d.account_code = (row.querySelector(".acc-ln-acc") || {}).value || d.account_code;
+      if (mt === "entry") {
+        d.name = (row.querySelector(".acc-ln-label") || {}).value || "";
+        d.debit = accParseNum((row.querySelector(".acc-ln-debit") || {}).value);
+        d.credit = accParseNum((row.querySelector(".acc-ln-credit") || {}).value);
+      } else {
+        d.label = (row.querySelector(".acc-ln-label") || {}).value || "";
+        d.qty = accParseNum((row.querySelector(".acc-ln-qty") || {}).value);
+        d.price_unit = accParseNum((row.querySelector(".acc-ln-price") || {}).value);
+        var hppEl = row.querySelector(".acc-ln-hpp");
+        if (hppEl) d.hpp_unit = accParseNum(hppEl.value);
+        var subEl = row.querySelector(".acc-ln-sub");
+        if (subEl) subEl.textContent = accRp(Math.round(d.qty * d.price_unit));
+      }
+      accRecalcMoveModal();
+    }
+
+    function accReadModalAsMoveObj() {
+      var mt = $("accMoveTypeVal").value || "out_invoice";
+      return {
+        id: $("accMoveEditId").value || "PREVIEW",
+        name: ($("accMoveNumber").value || "").trim() || "(Nomor Otomatis)",
+        move_type: mt,
+        journal_id: $("accMoveJournal").value || "MISC",
+        partner_name: ($("accMovePartner").value || "").trim(),
+        date: $("accMoveDate").value || accToday(),
+        due_date: $("accMoveDueDate").value || accToday(),
+        ref: ($("accMoveRef").value || "").trim(),
+        source_type: $("accMoveSourceType").value || "",
+        source_ref: $("accMoveSourceRef").value || "",
+        tax_pct: Number($("accMoveTaxPct").value) || 0,
+        dp_amount: accParseNum($("accMoveDpAmt").value),
+        auto_cogs: !!$("accMoveAutoCogs").checked,
+        items: mt === "entry" ? [] : accClone(accUiState.draftLines),
+        lines: mt === "entry" ? accClone(accUiState.draftLines) : []
+      };
+    }
+
+    function accRecalcMoveModal() {
+      var previewMove = accReadModalAsMoveObj();
+      var built = accBuildMovePostLines(previewMove);
+      var tot = accComputeInvoiceTotals(previewMove);
+      var bar = $("accMoveTotalsBar");
+      if (bar) {
+        bar.className = "acc-move-balance-bar " + (built.ok ? "is-ok" : "is-err");
+        if (previewMove.move_type === "entry") {
+          bar.innerHTML = '<span>Debit: <strong>' + accRp(built.totalDebit) + '</strong> · Kredit: <strong>' + accRp(built.totalCredit) + '</strong></span>' +
+            '<strong>' + (built.ok ? "Seimbang (Siap Post)" : esc(built.error)) + '</strong>';
+        } else {
+          bar.innerHTML = '<span>DPP: <strong>' + accRp(tot.untaxed) + '</strong> · PPN (' + previewMove.tax_pct + '%): <strong>' + accRp(tot.tax) + '</strong>' +
+            (tot.dp > 0 ? ' · Potongan DP: <strong>-' + accRp(tot.dp) + '</strong>' : '') + '</span>' +
+            '<span style="font-size:0.95rem">Total Tagihan: <strong>' + accRp(tot.total) + '</strong></span>';
+        }
+      }
+      var jPrev = $("accMoveJournalPreview");
+      if (jPrev) {
+        if (!built.lines.length) {
+          jPrev.innerHTML = "";
+        } else {
+          jPrev.innerHTML = '<details style="border:1px solid #e2e8f0;border-radius:10px;padding:0.5rem 0.75rem;background:#f8fafc"><summary style="cursor:pointer;font-size:0.78rem;font-weight:700;color:#334155">Pratinjau Journal Items Double-Entry (' + built.lines.length + ' baris)</summary>' +
+            '<table class="odoo-list" style="margin-top:0.5rem;font-size:0.76rem"><thead><tr><th>Akun</th><th>Keterangan</th><th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th></tr></thead><tbody>' +
+            built.lines.map(function(l) {
+              var a = accGetAccount(l.account_code);
+              return '<tr><td><span class="mono">' + esc(l.account_code) + '</span> ' + esc((a && a.name) || "") + '</td><td>' + esc(l.name) + '</td><td class="acc-num">' + accRp(l.debit) + '</td><td class="acc-num">' + accRp(l.credit) + '</td></tr>';
+            }).join("") +
+            '</tbody></table></details>';
+        }
+      }
+    }
+
+    function accRenderMoveModalFooter(existing) {
+      var left = $("accMoveFootLeft");
+      var right = $("accMoveFootRight");
+      if (!left || !right) return;
+      var st = existing ? existing.state : "draft";
+      var leftHtml = "";
+      if (existing) {
+        leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(existing.id) + '\')">Cetak</button>';
+        if (st === "posted") {
+          leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="accReverseMoveById(\'' + esc(existing.id) + '\')">Jurnal Balik (Reverse)</button>';
+          leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="accResetDraftById(\'' + esc(existing.id) + '\')">Reset ke Draft</button>';
+        } else if (st === "draft") {
+          leftHtml += '<button type="button" class="btn btn-ghost btn-sm" style="color:#dc2626" onclick="accCancelMoveById(\'' + esc(existing.id) + '\')">Batalkan</button>';
+        }
+      }
+      left.innerHTML = leftHtml;
+
+      var rightHtml = '<button type="button" class="btn btn-ghost" onclick="closeAccMoveModal()">Tutup</button>';
+      if (st === "draft") {
+        rightHtml += '<button type="button" class="btn btn-ghost" onclick="accSaveMove(false)">Simpan Draft</button>';
+        rightHtml += '<button type="button" class="btn btn-primary" data-kb-submit="1" onclick="accSaveMove(true)">Konfirmasi &amp; Post</button>';
+      } else if (st === "posted" && existing && existing.move_type !== "entry" && existing.amount_residual > 0) {
+        rightHtml += '<button type="button" class="btn btn-primary" onclick="closeAccMoveModal();openAccPayModal(\'' + esc(existing.id) + '\')">Register Payment (' + accRp(existing.amount_residual) + ')</button>';
+      }
+      right.innerHTML = rightHtml;
+    }
+
+    async function accSaveMove(postNow) {
+      var obj = accReadModalAsMoveObj();
+      var mt = obj.move_type;
+      if (mt !== "entry" && !obj.partner_name) {
+        toast("Isi nama Customer / Vendor terlebih dahulu", true);
+        return;
+      }
+      var built = accBuildMovePostLines(obj);
+      if (postNow && !built.ok) {
+        toast(built.error || "Jurnal belum valid untuk diposting", true);
+        return;
+      }
+      var jrn = accGetJournal(obj.journal_id);
+      var existing = $("accMoveEditId").value
+        ? (accState.moves || []).find(function(x) { return x.id === $("accMoveEditId").value; })
+        : null;
+
+      if (!existing) {
+        obj.id = "AM_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        if (!($("accMoveNumber").value || "").trim()) {
+          obj.name = accNextNumber(jrn.code || obj.journal_id || "MISC", obj.date);
+        } else {
+          obj.name = $("accMoveNumber").value.trim();
+        }
+        obj.state = postNow ? "posted" : "draft";
+        obj.created_at = new Date().toISOString();
+        accSyncMoveAmountsAndResidual(obj);
+        accState.moves.push(obj);
+      } else {
+        if (existing.state !== "draft") {
+          toast("Dokumen yang sudah Posted/Batal harus di-Reset ke Draft terlebih dahulu", true);
+          return;
+        }
+        existing.name = ($("accMoveNumber").value || "").trim() || existing.name;
+        existing.journal_id = obj.journal_id;
+        existing.partner_name = obj.partner_name;
+        existing.date = obj.date;
+        existing.due_date = obj.due_date;
+        existing.ref = obj.ref;
+        existing.source_type = obj.source_type;
+        existing.source_ref = obj.source_ref;
+        existing.tax_pct = obj.tax_pct;
+        existing.dp_amount = obj.dp_amount;
+        existing.auto_cogs = obj.auto_cogs;
+        existing.items = obj.items;
+        existing.lines = obj.lines;
+        existing.state = postNow ? "posted" : "draft";
+        accSyncMoveAmountsAndResidual(existing);
+        obj = existing;
+      }
+
+      await accPersistSave(postNow ? "post_move" : "save_draft", obj.name, (postNow ? "Posting " : "Draft ") + obj.name + " (" + accRp(obj.amount_total) + ")");
+      closeAccMoveModal();
+      renderAccountingAll();
+      toast(postNow ? ("Berhasil Posting " + obj.name) : ("Draft " + obj.name + " tersimpan"));
+    }
+
+    async function accPostMoveById(id) {
+      var m = (accState.moves || []).find(function(x) { return x.id === id; });
+      if (!m) return;
+      var built = accBuildMovePostLines(m);
+      if (!built.ok) {
+        toast(built.error || "Jurnal belum seimbang", true);
+        return;
+      }
+      m.state = "posted";
+      accSyncMoveAmountsAndResidual(m);
+      await accPersistSave("post_move", m.name, "Posting " + m.name);
+      renderAccountingAll();
+      toast("Berhasil Posting " + m.name);
+    }
+
+    async function accResetDraftById(id) {
+      var m = (accState.moves || []).find(function(x) { return x.id === id; });
+      if (!m) return;
+      var hasPaid = (accState.payments || []).some(function(p) { return p.state === "posted" && p.move_id === id; });
+      if (hasPaid) {
+        toast("Dokumen sudah memiliki pembayaran tercatat. Batalkan pembayarannya terlebih dahulu.", true);
+        return;
+      }
+      m.state = "draft";
+      accSyncMoveAmountsAndResidual(m);
+      await accPersistSave("reset_draft", m.name, "Reset Draft " + m.name);
+      closeAccMoveModal();
+      renderAccountingAll();
+      toast(m.name + " dikembalikan ke Draft");
+    }
+
+    async function accCancelMoveById(id) {
+      var m = (accState.moves || []).find(function(x) { return x.id === id; });
+      if (!m) return;
+      m.state = "cancel";
+      accSyncMoveAmountsAndResidual(m);
+      await accPersistSave("cancel_move", m.name, "Batalkan " + m.name);
+      closeAccMoveModal();
+      renderAccountingAll();
+      toast(m.name + " dibatalkan");
+    }
+
+    async function accReverseMoveById(id) {
+      var orig = (accState.moves || []).find(function(x) { return x.id === id; });
+      if (!orig) return;
+      var built = accBuildMovePostLines(orig);
+      if (!built.ok) { toast("Tidak ada baris jurnal untuk dibalik", true); return; }
+      var revLines = built.lines.map(function(l) {
+        return {
+          account_code: l.account_code,
+          name: "Jurnal Balik: " + (l.name || orig.name),
+          partner_name: l.partner_name || orig.partner_name || "",
+          debit: Number(l.credit) || 0,
+          credit: Number(l.debit) || 0
+        };
+      });
+      var jrn = accGetJournal(orig.journal_id);
+      var today = accToday();
+      var rev = {
+        id: "AM_REV_" + Date.now(),
+        name: accNextNumber(jrn.code || orig.journal_id || "MISC", today),
+        move_type: "entry",
+        journal_id: orig.journal_id,
+        partner_name: orig.partner_name || "",
+        date: today,
+        due_date: today,
+        ref: "Reversal of " + orig.name,
+        lines: revLines,
+        items: [],
+        state: "posted",
+        created_at: new Date().toISOString()
+      };
+      accSyncMoveAmountsAndResidual(rev);
+      accState.moves.push(rev);
+      await accPersistSave("reverse_move", rev.name, "Jurnal Balik dari " + orig.name);
+      closeAccMoveModal();
+      setAccTab("journals");
+      toast("Jurnal Balik " + rev.name + " berhasil diposting");
+    }
+
+    /* ----- PAYMENT MODAL ----- */
+    function openAccPayModal(moveId, forcedType) {
+      var m = $("accPayModal");
+      if (!m) return;
+      accRefreshPartnerDatalist();
+      var target = moveId ? (accState.moves || []).find(function(x) { return x.id === moveId; }) : null;
+      var pType = forcedType || (target && target.move_type === "in_invoice" ? "outbound" : "inbound");
+      $("accPayMoveId").value = target ? target.id : "";
+      $("accPayType").value = pType;
+      $("accPayModalTitle").textContent = pType === "inbound" ? "Catat Penerimaan Kas/Bank" : "Catat Pengeluaran Kas/Bank";
+
+      var jSel = $("accPayJournal");
+      jSel.innerHTML = (accState.journals || []).filter(function(j) {
+        return j.type === "bank" || j.type === "cash";
+      }).map(function(j) {
+        return '<option value="' + esc(j.id) + '">' + esc(j.name + " (" + j.default_account_code + ")") + '</option>';
+      }).join("");
+
+      var sumBox = $("accPayMoveSummary");
+      if (target) {
+        accSyncMoveAmountsAndResidual(target);
+        sumBox.style.display = "";
+        sumBox.innerHTML = 'Dokumen: <strong>' + esc(target.name) + '</strong> · Partner: <strong>' + esc(target.partner_name || "-") + '</strong><br>Total Tagihan: <strong>' + accRp(target.amount_total) + '</strong> · Sisa Terbuka: <strong style="color:#c2410c">' + accRp(target.amount_residual) + '</strong>';
+        $("accPayPartner").value = target.partner_name || "";
+        $("accPayAmount").value = formatNum(target.amount_residual);
+        $("accPayMemo").value = "Pembayaran " + target.name + (target.ref ? " (" + target.ref + ")" : "");
+        $("accPayOffsetAccWrap").style.display = "none";
+      } else {
+        sumBox.style.display = "none";
+        $("accPayPartner").value = "";
+        $("accPayAmount").value = "";
+        $("accPayMemo").value = "";
+        $("accPayOffsetAccWrap").style.display = "";
+        var offSel = $("accPayOffsetAcc");
+        offSel.innerHTML = accAccountOptionsHtml(pType === "inbound" ? "2-1200" : "6-4000");
+      }
+      $("accPayDate").value = accToday();
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccPayModal() {
+      var m = $("accPayModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    async function saveAccPayment() {
+      var moveId = $("accPayMoveId").value || "";
+      var pType = $("accPayType").value || "inbound";
+      var journalId = $("accPayJournal").value || "BNK1";
+      var jrn = accGetJournal(journalId);
+      var cashAcc = jrn.default_account_code || "1-1200";
+      var partner = ($("accPayPartner").value || "").trim();
+      var amt = Math.round(accParseNum($("accPayAmount").value));
+      var dt = $("accPayDate").value || accToday();
+      var memo = ($("accPayMemo").value || "").trim();
+
+      if (!(amt > 0)) { toast("Nominal pembayaran harus lebih besar dari 0", true); return; }
+      var linked = moveId ? (accState.moves || []).find(function(x) { return x.id === moveId; }) : null;
+      if (linked) {
+        accSyncMoveAmountsAndResidual(linked);
+        if (amt > linked.amount_residual) {
+          toast("Nominal melebihi sisa tagihan (" + accRp(linked.amount_residual) + ")", true);
+          return;
+        }
+      }
+
+      var payNo = accNextNumber("PAY", dt);
+      var jMoveNo = accNextNumber(jrn.code || journalId || "BNK", dt);
+      var offsetAcc = linked
+        ? (linked.move_type === "in_invoice" ? "2-1100" : "1-2100")
+        : ($("accPayOffsetAcc").value || (pType === "inbound" ? "2-1200" : "6-4000"));
+
+      var jLines = pType === "inbound"
+        ? [
+            { account_code: cashAcc, name: memo || ("Terima " + payNo), partner_name: partner, debit: amt, credit: 0 },
+            { account_code: offsetAcc, name: memo || ("Pelunasan " + payNo), partner_name: partner, debit: 0, credit: amt }
+          ]
+        : [
+            { account_code: offsetAcc, name: memo || ("Bayar " + payNo), partner_name: partner, debit: amt, credit: 0 },
+            { account_code: cashAcc, name: memo || ("Keluar " + payNo), partner_name: partner, debit: 0, credit: amt }
+          ];
+
+      var jMove = {
+        id: "AM_PAY_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: jMoveNo,
+        move_type: "entry",
+        journal_id: journalId,
+        partner_name: partner,
+        date: dt,
+        due_date: dt,
+        ref: payNo + (linked ? " · " + linked.name : ""),
+        lines: jLines,
+        items: [],
+        state: "posted",
+        created_at: new Date().toISOString()
+      };
+      accSyncMoveAmountsAndResidual(jMove);
+      accState.moves.push(jMove);
+
+      var payRec = {
+        id: "APAY_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: payNo,
+        payment_type: pType,
+        journal_id: journalId,
+        journal_name: jrn.name,
+        partner_name: partner || (linked && linked.partner_name) || "-",
+        amount: amt,
+        date: dt,
+        memo: memo,
+        move_id: linked ? linked.id : "",
+        move_name: linked ? linked.name : "",
+        journal_move_id: jMove.id,
+        state: "posted",
+        created_at: new Date().toISOString()
+      };
+      accState.payments.push(payRec);
+      if (linked) accSyncMoveAmountsAndResidual(linked);
+
+      await accPersistSave("payment", payNo, "Pembayaran " + payNo + " (" + accRp(amt) + ")");
+      closeAccPayModal();
+      renderAccountingAll();
+      toast("Pembayaran " + payNo + " berhasil diposting ke " + jMoveNo);
+    }
+
+    async function accCancelPayment(payId) {
+      var p = (accState.payments || []).find(function(x) { return x.id === payId; });
+      if (!p || p.state !== "posted") return;
+      p.state = "cancel";
+      if (p.journal_move_id) {
+        var jm = (accState.moves || []).find(function(m) { return m.id === p.journal_move_id; });
+        if (jm) { jm.state = "cancel"; accSyncMoveAmountsAndResidual(jm); }
+      }
+      if (p.move_id) {
+        var inv = (accState.moves || []).find(function(m) { return m.id === p.move_id; });
+        if (inv) accSyncMoveAmountsAndResidual(inv);
+      }
+      await accPersistSave("cancel_payment", p.name, "Batalkan pembayaran " + p.name);
+      renderAccountingAll();
+      toast("Pembayaran " + p.name + " dibatalkan");
+    }
+
+    /* ----- COA MODAL ----- */
+    function openAccAccountModal(editCode) {
+      var m = $("accAccountModal");
+      if (!m) return;
+      var acc = editCode ? accGetAccount(editCode) : null;
+      $("accCoaModalTitle").textContent = acc ? ("Edit Akun " + acc.code) : "Tambah Akun Baru (COA)";
+      $("accCoaEditOrigCode").value = acc ? acc.code : "";
+      $("accCoaCode").value = acc ? acc.code : "";
+      $("accCoaName").value = acc ? acc.name : "";
+      $("accCoaType").value = acc ? acc.account_type : "expense";
+      $("accCoaReconcile").checked = !!(acc && acc.reconcile);
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccAccountModal() {
+      var m = $("accAccountModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    async function saveAccAccount() {
+      var orig = ($("accCoaEditOrigCode").value || "").trim();
+      var code = ($("accCoaCode").value || "").trim();
+      var name = ($("accCoaName").value || "").trim();
+      var type = $("accCoaType").value || "expense";
+      var reconcile = !!$("accCoaReconcile").checked;
+      if (!code || !name) { toast("Kode dan Nama Akun wajib diisi", true); return; }
+
+      if (!orig) {
+        if (accGetAccount(code)) { toast("Kode akun " + code + " sudah terdaftar", true); return; }
+        accState.accounts.push({ code: code, name: name, account_type: type, reconcile: reconcile, active: true });
+      } else {
+        var acc = accGetAccount(orig);
+        if (!acc) return;
+        acc.code = code;
+        acc.name = name;
+        acc.account_type = type;
+        acc.reconcile = reconcile;
+      }
+      accSyncDateReportInputs();
+      await accPersistSave("save_coa", code, "Simpan akun " + code + " " + name);
+      closeAccAccountModal();
+      renderAccountingAll();
+      toast("Akun " + code + " berhasil disimpan");
+    }
+
+    /* ----- ERP SOURCE PICKER MODAL (SO / OT / PO) ----- */
+    async function openAccSourceModal(mode) {
+      accUiState.sourceMode = mode || "all";
+      await accEnsureErpSourcesLoaded();
+      setAccSourceMode(accUiState.sourceMode);
+      var m = $("accSourceModal");
+      if (!m) return;
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccSourceModal() {
+      var m = $("accSourceModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function setAccSourceMode(mode) {
+      accUiState.sourceMode = mode || "all";
+      if ($("accSourceFilterGroup")) {
+        $("accSourceFilterGroup").querySelectorAll(".odoo-facet").forEach(function(b) {
+          b.classList.toggle("active", (b.getAttribute("data-src") || "all") === accUiState.sourceMode);
+        });
+      }
+      renderAccSourceList();
+    }
+
+    function renderAccSourceList() {
+      var box = $("accSourceList");
+      if (!box) return;
+      var q = String(($("accSourceSearch") && $("accSourceSearch").value) || "").toLowerCase().trim();
+      var srcs = accCollectErpSources();
+      var rows = [];
+      if (accUiState.sourceMode === "all" || accUiState.sourceMode === "sales") {
+        srcs.sales.forEach(function(s) { rows.push({ side: "sales", s: s }); });
+      }
+      if (accUiState.sourceMode === "all" || accUiState.sourceMode === "purchase") {
+        srcs.purchase.forEach(function(s) { rows.push({ side: "purchase", s: s }); });
+      }
+      rows = rows.filter(function(r) {
+        if (!q) return true;
+        var blob = [r.s.badge, r.s.id, r.s.ref, r.s.partner, r.s.status].join(" ").toLowerCase();
+        return blob.indexOf(q) < 0 ? false : true;
+      });
+      // Uninvoiced first
+      rows.sort(function(a, b) {
+        var ea = a.s.existing ? 1 : 0;
+        var eb = b.s.existing ? 1 : 0;
+        if (ea !== eb) return ea - eb;
+        return String(b.s.date || "").localeCompare(String(a.s.date || ""));
+      });
+
+      if (!rows.length) {
+        box.innerHTML = '<div class="empty" style="padding:1.5rem">Tidak ada dokumen SO, Order Trading, atau PO yang cocok.</div>';
+        return;
+      }
+      box.innerHTML = rows.slice(0, 80).map(function(r) {
+        var s = r.s;
+        var btn = s.existing
+          ? '<span class="odoo-pill acc-badge-posted" style="margin-right:0.35rem">Sudah: ' + esc(s.existing.name) + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="closeAccSourceModal();openAccMoveModal(\'' + esc(s.existing.move_type) + '\',\'' + esc(s.existing.id) + '\')">Buka</button>'
+          : '<button type="button" class="btn btn-primary btn-sm" onclick="accCreateMoveFromSource(\'' + esc(s.kind) + '\',\'' + esc(s.id) + '\')">' + (r.side === "sales" ? "+ Buat Invoice" : "+ Buat Vendor Bill") + '</button>';
+        return '<div class="acc-stmt-row" style="padding:0.65rem 0.75rem;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:0.45rem;background:' + (s.existing ? "#f8fafc" : "#fff") + '">' +
+          '<div>' +
+            '<span class="odoo-pill ' + (r.side === "sales" ? "invoice-full" : "progress") + '" style="font-size:0.68rem;margin-right:0.4rem">' + esc(s.badge) + '</span>' +
+            '<strong class="mono">' + esc(s.ref) + '</strong> · <strong>' + esc(s.partner) + '</strong>' +
+            '<div style="font-size:0.75rem;color:#64748b;margin-top:0.15rem">Tgl: ' + esc(s.date) + ' · Status: ' + esc(s.status) + ' · ' + s.items.length + ' baris · Nilai: <strong>' + accRp(s.total) + '</strong></div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:0.35rem;flex-shrink:0">' + btn + '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function accCreateMoveFromSource(kind, docId) {
+      var srcs = accCollectErpSources();
+      var all = srcs.sales.concat(srcs.purchase);
+      var hit = all.find(function(s) { return s.kind === kind && String(s.id) === String(docId); });
+      if (!hit) { toast("Dokumen sumber tidak ditemukan", true); return; }
+      closeAccSourceModal();
+      var moveType = kind === "po" ? "in_invoice" : "out_invoice";
+      var hasHpp = (hit.items || []).some(function(it) { return Number(it.hpp_unit) > 0; });
+      openAccMoveModal(moveType, null, {
+        partner_name: hit.partner,
+        date: accToday(),
+        due_date: accAddDays(accToday(), 14),
+        ref: hit.ref,
+        source_type: hit.kind,
+        source_ref: hit.ref,
+        journal_id: moveType === "in_invoice" ? "BILL" : "INV",
+        dp_amount: hit.dp_hint || 0,
+        auto_cogs: hasHpp,
+        items: (hit.items && hit.items.length)
+          ? hit.items
+          : [{ label: hit.badge + " " + hit.ref, account_code: moveType === "in_invoice" ? "1-3100" : "4-1000", qty: 1, price_unit: hit.total || 0, hpp_unit: 0 }]
+      });
+    }
+
+    /* ----- PRINT PREVIEW MODAL ----- */
+    function openAccPrintModal(moveId) {
+      var m = (accState.moves || []).find(function(x) { return x.id === moveId; });
+      if (!m) return;
+      accSyncMoveAmountsAndResidual(m);
+      var built = accBuildMovePostLines(m);
+      var pm = $("accPrintModal");
+      if (!pm) return;
+      var comp = (currentProfile && currentProfile.company) || "PT. Sentra Herbal Internasional";
+      var titleLbl = m.move_type === "out_invoice" ? "INVOICE PENJUALAN" : (m.move_type === "in_invoice" ? "VENDOR BILL / TAGIHAN SUPPLIER" : "VOUCHER JURNAL AKUNTANSI");
+      $("accPrintTitle").textContent = titleLbl + " · " + m.name;
+
+      var rowsHtml = "";
+      if (m.move_type === "entry") {
+        rowsHtml = '<thead><tr><th>Kode Akun</th><th>Uraian</th><th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th></tr></thead><tbody>' +
+          built.lines.map(function(l) {
+            var a = accGetAccount(l.account_code);
+            return '<tr><td class="mono">' + esc(l.account_code) + ' · ' + esc((a && a.name) || "") + '</td><td>' + esc(l.name) + '</td><td class="acc-num">' + accRp(l.debit) + '</td><td class="acc-num">' + accRp(l.credit) + '</td></tr>';
+          }).join("") +
+          '</tbody>';
+      } else {
+        rowsHtml = '<thead><tr><th>Produk / Deskripsi</th><th style="text-align:right">Qty</th><th style="text-align:right">Harga</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>' +
+          (m.items || []).map(function(it) {
+            var q = accParseNum(it.qty);
+            var p = accParseNum(it.price_unit);
+            return '<tr><td>' + esc(it.label || "-") + '</td><td class="acc-num">' + formatNum(q) + '</td><td class="acc-num">' + accRp(p) + '</td><td class="acc-num">' + accRp(Math.round(q * p)) + '</td></tr>';
+          }).join("") +
+          '</tbody>';
+      }
+
+      $("accPrintContent").innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:0.75rem;margin-bottom:0.9rem">' +
+          '<div><div style="font-size:1.1rem;font-weight:800;color:#065f46">' + esc(comp) + '</div><div style="font-size:0.76rem;color:#64748b">Odoo Accounting Voucher · ERP Terpadu</div></div>' +
+          '<div style="text-align:right"><div style="font-size:1rem;font-weight:800">' + esc(titleLbl) + '</div><div class="mono" style="font-size:0.88rem;font-weight:700">' + esc(m.name) + '</div></div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.9rem;font-size:0.8rem">' +
+          '<div>Partner: <strong>' + esc(m.partner_name || "—") + '</strong><br>Referensi: <span class="mono">' + esc(m.ref || m.source_ref || "—") + '</span></div>' +
+          '<div style="text-align:right">Tanggal: <strong>' + esc(m.date || "-") + '</strong><br>Jatuh Tempo: <strong>' + esc(m.due_date || "-") + '</strong></div>' +
+        '</div>' +
+        '<table class="odoo-list" style="width:100%;border:1px solid #cbd5e1">' + rowsHtml + '</table>' +
+        '<div style="margin-top:0.85rem;text-align:right;font-size:0.86rem">' +
+          (m.move_type !== "entry" ? ('Subtotal: <strong>' + accRp(m.amount_untaxed) + '</strong><br>PPN (' + (m.tax_pct || 0) + '%): <strong>' + accRp(m.amount_tax) + '</strong><br>' +
+            (m.dp_amount > 0 ? 'Potongan DP: <strong>-' + accRp(m.dp_amount) + '</strong><br>' : '') +
+            '<div style="font-size:1rem;margin-top:0.25rem;color:#065f46">TOTAL: <strong>' + accRp(m.amount_total) + '</strong> · Sisa: <strong>' + accRp(m.amount_residual) + '</strong></div>') :
+            ('Total Seimbang: <strong>' + accRp(built.totalDebit) + '</strong>')) +
+        '</div>';
+
+      pm.style.display = "flex";
+      pm.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccPrintModal() {
+      var pm = $("accPrintModal");
+      if (!pm) return;
+      pm.classList.remove("show");
+      pm.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function triggerAccBrowserPrint() {
+      document.body.classList.add("acc-printing");
+      try { window.print(); } catch (e) {}
+      setTimeout(function() {
+        document.body.classList.remove("acc-printing");
+      }, 400);
+    }
+
+    /* ----- OPTIONAL SUPABASE SQL MODAL ----- */
+    var ACC_NATIVE_SQL = [
+      "-- Skema Opsional Tabel Akuntansi Odoo untuk Supabase",
+      "create table if not exists acc_accounts (",
+      "  code text primary key,",
+      "  name text not null,",
+      "  account_type text not null,",
+      "  reconcile boolean default false,",
+      "  active boolean default true,",
+      "  created_at timestamptz default now()",
+      ");",
+      "create table if not exists acc_journals (",
+      "  id text primary key,",
+      "  code text not null,",
+      "  name text not null,",
+      "  type text not null,",
+      "  default_account_code text references acc_accounts(code)",
+      ");",
+      "create table if not exists acc_moves (",
+      "  id text primary key,",
+      "  name text not null,",
+      "  move_type text not null,",
+      "  journal_id text references acc_journals(id),",
+      "  partner_name text,",
+      "  date date not null,",
+      "  due_date date,",
+      "  ref text,",
+      "  source_type text,",
+      "  source_ref text,",
+      "  state text default 'draft',",
+      "  payment_state text default 'not_paid',",
+      "  amount_untaxed numeric default 0,",
+      "  amount_tax numeric default 0,",
+      "  amount_total numeric default 0,",
+      "  amount_residual numeric default 0,",
+      "  payload jsonb,",
+      "  created_at timestamptz default now()",
+      ");",
+      "alter table acc_accounts enable row level security;",
+      "alter table acc_journals enable row level security;",
+      "alter table acc_moves enable row level security;",
+      "create policy acc_accounts_all on acc_accounts for all using (true) with check (true);",
+      "create policy acc_journals_all on acc_journals for all using (true) with check (true);",
+      "create policy acc_moves_all on acc_moves for all using (true) with check (true);"
+    ].join("\n");
+
+    function openAccSqlModal() {
+      var m = $("accSqlModal");
+      if (!m) return;
+      if ($("accSqlPreview")) $("accSqlPreview").textContent = ACC_NATIVE_SQL;
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAccSqlModal() {
+      var m = $("accSqlModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function copyAccSqlSnippet() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ACC_NATIVE_SQL).then(function() {
+          toast("SQL Tabel Akuntansi disalin");
+        }, function() {
+          toast("Gagal menyalin otomatis, blok teks SQL secara manual", true);
+        });
+      }
+    }
     </script>
 
   <div id="appConfirmModal" class="modal-bg" style="z-index:100200;display:none">
@@ -61557,6 +64266,231 @@ function closeOtModal() {
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="closePoWaModal()">Tutup</button>
         <button type="button" class="btn btn-primary" onclick="copyPoWaMessage()">Salin Pesan WA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ODOO ACCOUNTING MODALS ===== -->
+  <div id="accMoveModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100270" onclick="if(event.target===this)closeAccMoveModal()">
+    <div class="modal modal-sheet" style="max-width:960px;width:96vw;max-height:94vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <span id="accMoveTypeTag" class="odoo-pill quotation">Customer Invoice</span>
+            <span id="accMoveStatePill" class="odoo-pill acc-badge-draft">Draft</span>
+            <span id="accMovePayPill" class="odoo-pill acc-pay-not_paid" style="display:none">Belum Lunas</span>
+          </div>
+          <h2 id="accMoveModalTitle" style="margin:0.25rem 0 0">Dokumen Akuntansi Baru</h2>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeAccMoveModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="accMoveEditId" />
+        <input type="hidden" id="accMoveTypeVal" value="out_invoice" />
+        <input type="hidden" id="accMoveSourceType" value="" />
+        <input type="hidden" id="accMoveSourceRef" value="" />
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.65rem;margin-bottom:0.85rem">
+          <div class="field" style="margin:0">
+            <label>Nomor Dokumen</label>
+            <input id="accMoveNumber" placeholder="Otomatis saat dibuat" />
+          </div>
+          <div class="field" style="margin:0" id="accMovePartnerField">
+            <label id="accMovePartnerLabel">Partner / Customer</label>
+            <input id="accMovePartner" list="accPartnerDatalist" placeholder="Nama Customer / Vendor..." />
+            <datalist id="accPartnerDatalist"></datalist>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Jurnal</label>
+            <select id="accMoveJournal" onchange="onAccMoveJournalChange()"></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Tanggal Transaksi</label>
+            <input type="date" id="accMoveDate" />
+          </div>
+          <div class="field" style="margin:0" id="accMoveDueField">
+            <label>Jatuh Tempo</label>
+            <input type="date" id="accMoveDueDate" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>Referensi (SO / PO / DO)</label>
+            <input id="accMoveRef" placeholder="cth: SO/2026/01125" />
+          </div>
+        </div>
+
+        <div id="accMoveTaxDpRow" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;padding:0.55rem 0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:0.75rem">
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem">
+            PPN (%):
+            <select id="accMoveTaxPct" onchange="accRecalcMoveModal()" style="border:1px solid #cbd5e1;border-radius:6px;padding:0.22rem 0.45rem;font-size:0.78rem">
+              <option value="0">0% (Tanpa PPN)</option>
+              <option value="11">11% (PPN)</option>
+              <option value="12">12% (PPN)</option>
+            </select>
+          </label>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem" id="accMoveDpWrap">
+            Potongan Uang Muka / DP (Rp):
+            <input id="accMoveDpAmt" type="text" value="0" oninput="accRecalcMoveModal()" style="width:130px;border:1px solid #cbd5e1;border-radius:6px;padding:0.22rem 0.5rem;font-size:0.78rem;text-align:right" />
+          </label>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem;cursor:pointer" id="accMoveCogsWrap">
+            <input type="checkbox" id="accMoveAutoCogs" onchange="accRecalcMoveModal()" />
+            Catat Jurnal HPP &amp; Pengurangan Persediaan FG otomatis
+          </label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;gap:0.5rem;flex-wrap:wrap">
+          <strong style="font-size:0.84rem" id="accMoveLinesHeading">Baris Item &amp; Akun</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnAccAddLine" onclick="accAddMoveLineRow()">+ Tambah Baris</button>
+        </div>
+        <div class="table-wrap" style="border:1px solid #e2e8f0;border-radius:10px">
+          <table class="odoo-list" style="margin:0">
+            <thead id="accMoveLinesHead"></thead>
+            <tbody id="accMoveLines"></tbody>
+          </table>
+        </div>
+        <div id="accMoveTotalsBar" class="acc-move-balance-bar"></div>
+        <div id="accMoveJournalPreview" style="margin-top:0.75rem"></div>
+      </div>
+      <div class="sheet-foot" style="justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap" id="accMoveFootLeft"></div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap" id="accMoveFootRight"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="accPayModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100275" onclick="if(event.target===this)closeAccPayModal()">
+    <div class="modal modal-sheet" style="max-width:540px;width:95vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="accPayModalTitle">Catat Pembayaran</h2>
+          <p id="accPayModalSub" style="font-size:0.77rem;color:#64748b;margin:0.15rem 0 0">Otomatis membentuk Jurnal Bank/Kas dan memperbarui status tagihan</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeAccPayModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="accPayMoveId" />
+        <input type="hidden" id="accPayType" value="inbound" />
+        <div id="accPayMoveSummary" style="display:none;padding:0.6rem 0.8rem;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:0.8rem;margin-bottom:0.75rem"></div>
+        <div class="field"><label>Jurnal Kas / Bank</label><select id="accPayJournal"></select></div>
+        <div class="field"><label>Partner (Customer / Vendor)</label><input id="accPayPartner" list="accPartnerDatalist" placeholder="Nama Customer / Vendor" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="field"><label>Nominal (Rp)</label><input id="accPayAmount" type="text" placeholder="0" oninput="accFormatMoneyInput(this)" /></div>
+          <div class="field"><label>Tanggal Pembayaran</label><input id="accPayDate" type="date" /></div>
+        </div>
+        <div class="field" id="accPayOffsetAccWrap" style="display:none">
+          <label>Akun Lawan (Jika bukan pelunasan Invoice/Bill)</label>
+          <select id="accPayOffsetAcc"></select>
+        </div>
+        <div class="field"><label>Memo / Referensi Transfer</label><input id="accPayMemo" placeholder="cth: Transfer BCA / DP 50%" /></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAccPayModal()">Batal</button>
+        <button type="button" class="btn btn-primary" data-kb-submit="1" onclick="saveAccPayment()">Validasi &amp; Posting Pembayaran</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accAccountModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100275" onclick="if(event.target===this)closeAccAccountModal()">
+    <div class="modal modal-sheet" style="max-width:480px;width:94vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><h2 id="accCoaModalTitle">Tambah Akun (COA)</h2></div>
+        <button type="button" class="ot-close-x" onclick="closeAccAccountModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="accCoaEditOrigCode" />
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:0.65rem">
+          <div class="field"><label>Kode Akun</label><input id="accCoaCode" placeholder="1-1300" /></div>
+          <div class="field"><label>Nama Akun</label><input id="accCoaName" placeholder="Kas Kecil Pabrik" /></div>
+        </div>
+        <div class="field">
+          <label>Tipe Akun (Odoo Account Type)</label>
+          <select id="accCoaType">
+            <option value="asset_cash">Cash &amp; Bank (Kas / Bank)</option>
+            <option value="asset_receivable">Receivable (Piutang)</option>
+            <option value="asset_current">Current Asset (Persediaan / Aset Lancar)</option>
+            <option value="asset_fixed">Fixed Asset (Aktiva Tetap)</option>
+            <option value="liability_payable">Payable (Hutang Usaha)</option>
+            <option value="liability_current">Current Liability (Hutang Pajak / DP)</option>
+            <option value="equity">Equity (Modal &amp; Laba Ditahan)</option>
+            <option value="income">Income (Pendapatan Usaha)</option>
+            <option value="income_other">Other Income (Pendapatan Lain)</option>
+            <option value="expense_direct_cost">Cost of Revenue (HPP)</option>
+            <option value="expense">Expense (Beban Operasional)</option>
+          </select>
+        </div>
+        <label style="font-size:0.8rem;display:flex;align-items:center;gap:0.4rem">
+          <input type="checkbox" id="accCoaReconcile" />
+          Allow Reconciliation (untuk Piutang / Hutang)
+        </label>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAccAccountModal()">Batal</button>
+        <button type="button" class="btn btn-primary" data-kb-submit="1" onclick="saveAccAccount()">Simpan Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accSourceModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100272" onclick="if(event.target===this)closeAccSourceModal()">
+    <div class="modal modal-sheet" style="max-width:860px;width:96vw;max-height:92vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Tarik Dokumen ERP ke Akuntansi Odoo</h2>
+          <p style="font-size:0.77rem;color:#64748b;margin:0.15rem 0 0">Buat Customer Invoice dari SO / Order Trading / DO atau Vendor Bill dari PO Odoo dalam 1 klik</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeAccSourceModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="odoo-ctrl-bar" style="padding:0 0 0.75rem;border:0">
+          <div class="odoo-facet-group" id="accSourceFilterGroup">
+            <button type="button" class="odoo-facet active" data-src="all" onclick="setAccSourceMode('all')">Semua</button>
+            <button type="button" class="odoo-facet" data-src="sales" onclick="setAccSourceMode('sales')">Penjualan (SO / OT / DO)</button>
+            <button type="button" class="odoo-facet" data-src="purchase" onclick="setAccSourceMode('purchase')">Pembelian (PO Odoo)</button>
+          </div>
+          <input type="search" id="accSourceSearch" class="odoo-search-inp" placeholder="Cari nomor SO / OT / DO / PO / partner..." oninput="renderAccSourceList()" />
+        </div>
+        <div id="accSourceList" style="max-height:58vh;overflow-y:auto"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAccSourceModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accPrintModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100280" onclick="if(event.target===this)closeAccPrintModal()">
+    <div class="modal modal-sheet" style="max-width:780px;width:95vw;max-height:94vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><h2 id="accPrintTitle">Pratinjau Dokumen Akuntansi</h2></div>
+        <button type="button" class="ot-close-x" onclick="closeAccPrintModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div id="accPrintContent" class="acc-print-sheet"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAccPrintModal()">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="triggerAccBrowserPrint()">Cetak / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accSqlModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100280" onclick="if(event.target===this)closeAccSqlModal()">
+    <div class="modal modal-sheet" style="max-width:740px;width:95vw;max-height:90vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Skema SQL Tabel Akuntansi (Opsional)</h2>
+          <p style="font-size:0.77rem;color:#64748b;margin:0.15rem 0 0">Data Akuntansi saat ini sudah tersimpan otomatis di Supabase (<code>audit_logs</code>) &amp; cache lokal. Jalankan SQL ini di Supabase SQL Editor bila ingin tabel relasional khusus.</p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeAccSqlModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <pre id="accSqlPreview" style="margin:0;padding:0.75rem;background:#0f172a;color:#e2e8f0;border-radius:10px;font-size:0.72rem;overflow:auto;max-height:54vh"></pre>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeAccSqlModal()">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="copyAccSqlSnippet()">Salin SQL</button>
       </div>
     </div>
   </div>
