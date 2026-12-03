@@ -2221,6 +2221,41 @@
       background: #f1f5f9;
       margin: 0.28rem 0.35rem;
     }
+    .act-menu-item:focus-visible,
+    .act-menu-item:focus {
+      outline: none;
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: inset 3px 0 0 #059669;
+    }
+    .ot-combo-item:hover,
+    .ot-combo-item.active {
+      background: #ecfdf5 !important;
+      box-shadow: inset 3px 0 0 #059669;
+    }
+    .nav-item:focus-visible,
+    .mod-tab:focus-visible,
+    .act-btn:focus-visible,
+    .act-btn-more:focus-visible,
+    .btn:focus-visible,
+    .btn-login:focus-visible,
+    .su-comp-trigger:focus-visible,
+    .su-comp-opt:focus-visible,
+    .more-item:focus-visible,
+    .notif-tab:focus-visible,
+    .gs-row:focus-visible {
+      outline: 2px solid #059669 !important;
+      outline-offset: 2px;
+    }
+    .page tbody tr.kb-row-active {
+      outline: none;
+    }
+    .page tbody tr.kb-row-active > td {
+      background: rgba(5, 150, 105, 0.085) !important;
+    }
+    .page tbody tr.kb-row-active > td:first-child {
+      box-shadow: inset 3px 0 0 #059669;
+    }
 
     .bom-fg-meta { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 0.15rem; }
     .toast-wrap {
@@ -4234,7 +4269,8 @@
       vertical-align: -2px;
       margin-right: 0.35rem;
     }
-    #bomImportProgWrap {
+    #bomImportProgWrap,
+    #poImportProgWrap {
       display: none;
       margin: 0.45rem 0 0.6rem;
       padding: 0.65rem 0.8rem;
@@ -4258,7 +4294,8 @@
       color: #065f46;
       min-width: 0;
     }
-    #bomImportProgSpin {
+    #bomImportProgSpin,
+    #poImportProgSpin {
       display: inline-block;
       flex: 0 0 auto;
       width: 15px;
@@ -4268,12 +4305,14 @@
       border-radius: 50%;
       animation: bomSpin 0.7s linear infinite;
     }
-    #bomImportProgText {
+    #bomImportProgText,
+    #poImportProgText {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    #bomImportProgPct {
+    #bomImportProgPct,
+    #poImportProgPct {
       font-size: 0.78rem;
       font-weight: 800;
       color: #047857;
@@ -15790,7 +15829,7 @@
       <div class="sheet-head">
         <div>
           <h2>Import PO Odoo &amp; Auto-Tautkan ke Produksi</h2>
-          <p style="font-size:0.78rem;color:#64748b;margin:0.2rem 0 0">Upload Excel (.xlsx / .csv) export Odoo atau copy-paste langsung — sistem otomatis menebak SO &amp; Produk FG dari Master BOM</p>
+          <p style="font-size:0.78rem;color:#64748b;margin:0.2rem 0 0">Langsung upload file Excel (.xlsx / .csv) export Odoo (PO / Incoming Materials) tanpa perlu edit baris grup tanggal — sistem otomatis membersihkan &amp; mencocokkan Master Produk</p>
         </div>
         <button type="button" class="ot-close-x" onclick="closePoImportModal()" aria-label="Tutup">&times;</button>
       </div>
@@ -15799,7 +15838,7 @@
           <div class="field" style="margin:0">
             <label>Upload File Export Odoo (.xlsx / .xls / .csv / .tsv)</label>
             <input type="file" id="poImportFile" accept=".xlsx,.xls,.csv,.tsv,.txt,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="width:100%" />
-            <p style="font-size:0.71rem;color:#64748b;margin:0.25rem 0 0">Mendukung header Odoo asli: Reference / Order Reference, Vendor / Partner, Product (termasuk format <code>[BB144] Nama</code>), Quantity, UoM, Unit Price, Expected Arrival, Source Document, Status.</p>
+            <p style="font-size:0.71rem;color:#64748b;margin:0.25rem 0 0">Mendukung langsung file Odoo <b>Incoming Materials</b> (<code>PO, Internal Reference, Remaining, Expected Arrival, Vendor</code>) maupun export <b>Purchase Order</b> standar (<code>Order Reference, Product, Quantity, UoM, Unit Price, Source Document</code>). Baris grup seperti <code>03 Dec 2026 (34)</code> dilewati otomatis.</p>
           </div>
           <div class="field" style="margin:0">
             <label>Mode Import</label>
@@ -15811,16 +15850,32 @@
               <input type="checkbox" id="poImportAutoMatchChk" checked onchange="previewPoImport()" />
               Auto-cocokkan ke SO &amp; Produk FG aktif via Master BOM (jika Excel Odoo tanpa No. SO)
             </label>
+            <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.76rem;color:#0f766e;margin-top:0.32rem;font-weight:600;cursor:pointer">
+              <input type="checkbox" id="poImportCreateMissingChk" checked onchange="previewPoImport()" />
+              Auto-daftarkan kode produk yang belum ada di Master Produk (cegah error import)
+            </label>
           </div>
         </div>
         <div class="field" style="margin-bottom:0.55rem">
           <label>Atau Tempel Data Tabel dari Excel / Odoo</label>
-          <textarea id="poImportArea" rows="5" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:0.65rem;font-family:ui-monospace,monospace;font-size:0.76rem;outline:none;resize:vertical" placeholder="Order Reference&#9;Vendor&#9;Product&#9;Quantity&#9;UoM&#9;Unit Price&#9;Expected Arrival&#9;Source Document&#10;PO/2026/01841&#9;Anang Jati cina&#9;[BB144] Serbuk Kayu Bajakah Curah /gr&#9;20500&#9;g&#9;0&#9;2026-10-05&#9;"></textarea>
+          <textarea id="poImportArea" rows="5" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:0.65rem;font-family:ui-monospace,monospace;font-size:0.76rem;outline:none;resize:vertical" placeholder="PO&#9;Internal Reference&#9;Remaining&#9;Expected Arrival&#9;Vendor&#10;PO/2026/02431&#9;BK231&#9;8,000.00&#9;2026-11-30 13:25:07&#9;Pak Budi Percetakan"></textarea>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.45rem">
           <div id="poImportPreview" style="font-size:0.78rem;color:#334155;font-weight:600">Tempel atau pilih file export Odoo untuk melihat preview &amp; auto-match BOM.</div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
             <button type="button" class="btn btn-ghost btn-sm" id="poImportAutoFifoBtn" style="display:none;border-color:#0d9f6e;color:#047857;font-weight:600" onclick="poImportAutoAllocateAllFifo()">Auto-Bagi Semua ke SO (FIFO)</button>
+          </div>
+        </div>
+        <div id="poImportProgWrap" style="display:none" role="status" aria-live="polite">
+          <div class="bom-prog-head">
+            <div class="bom-prog-title">
+              <span id="poImportProgSpin" aria-hidden="true"></span>
+              <span id="poImportProgText">Mempersiapkan import PO Odoo…</span>
+            </div>
+            <span id="poImportProgPct">0%</span>
+          </div>
+          <div class="bom-prog-track">
+            <div id="poImportProgBar" class="bom-prog-fill" style="width:0%"></div>
           </div>
         </div>
         <div id="poImportPreviewTableWrap" style="max-height:42vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;display:none"></div>
@@ -16185,18 +16240,66 @@
         }
         bg.hidden = false;
         _confirmResolver = resolve;
+        const prevFocus = document.activeElement;
+        function visibleBtns() {
+          return [alt, no, yes].filter(function(b) {
+            return b && b.style.display !== "none" && !b.disabled;
+          });
+        }
+        function onConfirmKey(e) {
+          if (bg.hidden) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            done(false);
+            return;
+          }
+          if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "ArrowRight" || e.key === "ArrowDown") {
+            var btns = visibleBtns();
+            if (!btns.length) return;
+            e.preventDefault();
+            e.stopPropagation();
+            var idx = btns.indexOf(document.activeElement);
+            var dir = (e.key === "ArrowRight" || e.key === "ArrowDown") ? 1 : -1;
+            var next = idx < 0 ? btns.length - 1 : (idx + dir + btns.length) % btns.length;
+            try { btns[next].focus(); } catch (eF) {}
+            return;
+          }
+          if (e.key === "Enter") {
+            e.preventDefault();
+            e.stopPropagation();
+            var ae = document.activeElement;
+            if (ae === no) done(false);
+            else if (ae === alt && alt && alt.style.display !== "none") done("fix");
+            else done(true);
+          }
+        }
+        document.addEventListener("keydown", onConfirmKey, true);
         function done(val) {
+          document.removeEventListener("keydown", onConfirmKey, true);
           bg.hidden = true;
           _confirmResolver = null;
-          if (yes) { yes.textContent = "Ya"; yes.classList.remove("btn-danger"); }
-          if (no) no.textContent = "Tidak";
-          if (alt) { alt.style.display = "none"; alt.textContent = "Perbaiki"; }
+          if (yes) { yes.textContent = "Ya"; yes.classList.remove("btn-danger"); yes.onclick = null; }
+          if (no) { no.textContent = "Tidak"; no.onclick = null; }
+          if (alt) { alt.style.display = "none"; alt.textContent = "Perbaiki"; alt.onclick = null; }
+          bg.onclick = null;
+          try {
+            if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === "function") {
+              prevFocus.focus({ preventScroll: true });
+            }
+          } catch (ePF) {}
           resolve(val);
         }
         if (yes) yes.onclick = function() { done(true); };
         if (no) no.onclick = function() { done(false); };
         if (alt) alt.onclick = function() { done("fix"); };
         bg.onclick = function(e) { if (e.target === bg) done(false); };
+        setTimeout(function() {
+          try {
+            if (!bg.hidden && yes && !yes.disabled) yes.focus({ preventScroll: true });
+            else if (!bg.hidden && no) no.focus({ preventScroll: true });
+          } catch (eFY) {}
+        }, 25);
       });
     }
     function showMsg(text, isErr) {
@@ -16776,6 +16879,11 @@
             e.preventDefault();
             pick(el.getAttribute("data-id"), el.getAttribute("data-label"));
           };
+          el.onmouseenter = function() {
+            list.querySelectorAll(".search-combo-item").forEach(function(x) {
+              x.classList.toggle("active", x === el);
+            });
+          };
         });
       }
       function pick(id, label) {
@@ -16824,26 +16932,37 @@
       input.addEventListener("focus", function() { render(input.value); });
       input.addEventListener("input", function() { render(input.value); });
       input.addEventListener("keydown", function(e) {
+        if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.classList.contains("show")) {
+          e.preventDefault();
+          render(input.value);
+          return;
+        }
         const items = list.querySelectorAll(".search-combo-item");
         let idx = Array.prototype.findIndex.call(items, function(el) { return el.classList.contains("active"); });
         if (e.key === "ArrowDown" && items.length) {
           e.preventDefault();
-          idx = Math.min(items.length - 1, (idx < 0 ? -1 : idx) + 1);
+          idx = (idx < 0) ? 0 : Math.min(items.length - 1, idx + 1);
           items.forEach(function(el, i) { el.classList.toggle("active", i === idx); });
           items[idx].scrollIntoView({ block: "nearest" });
         } else if (e.key === "ArrowUp" && items.length) {
           e.preventDefault();
-          idx = Math.max(0, idx - 1);
+          idx = (idx <= 0) ? 0 : idx - 1;
           items.forEach(function(el, i) { el.classList.toggle("active", i === idx); });
           items[idx].scrollIntoView({ block: "nearest" });
         } else if (e.key === "Enter") {
           const act = list.querySelector(".search-combo-item.active") || items[0];
-          if (act && list.classList.contains("show")) {
+          if (list.classList.contains("show")) {
             e.preventDefault();
-            pick(act.getAttribute("data-id"), act.getAttribute("data-label"));
+            e.stopPropagation();
+            if (act) pick(act.getAttribute("data-id"), act.getAttribute("data-label"));
+            else list.classList.remove("show");
           }
         } else if (e.key === "Escape") {
-          list.classList.remove("show");
+          if (list.classList.contains("show")) {
+            e.preventDefault();
+            e.stopPropagation();
+            list.classList.remove("show");
+          }
         }
       });
       input.addEventListener("blur", function() {
@@ -32829,12 +32948,17 @@ function fillOperatorList(selectedEmail) {
     }
 
     var _gdActivePopBtn = null;
-    function closeGudangActionMenu() {
+    function closeGudangActionMenu(restoreFocus) {
+      var prevBtn = _gdActivePopBtn;
       var old = document.getElementById("gdActionPopover");
+      var wasFocusedInMenu = !!(old && document.activeElement && old.contains(document.activeElement));
       if (old) old.remove();
       if (_gdActivePopBtn) {
         _gdActivePopBtn.setAttribute("aria-expanded", "false");
         _gdActivePopBtn = null;
+      }
+      if (restoreFocus && wasFocusedInMenu && prevBtn && prevBtn.isConnected) {
+        try { prevBtn.focus({ preventScroll: true }); } catch (e) {}
       }
     }
     if (!window._gdActionPopBound) {
@@ -32844,19 +32968,22 @@ function fillOperatorList(selectedEmail) {
         if (!pop) return;
         if (pop.contains(ev.target)) return;
         if (_gdActivePopBtn && _gdActivePopBtn.contains(ev.target)) return;
-        closeGudangActionMenu();
+        closeGudangActionMenu(false);
       });
       document.addEventListener("keydown", function(ev) {
-        if (ev.key === "Escape") closeGudangActionMenu();
+        if (ev.key === "Escape" && document.getElementById("gdActionPopover")) {
+          ev.preventDefault();
+          closeGudangActionMenu(true);
+        }
       });
-      window.addEventListener("scroll", closeGudangActionMenu, true);
-      window.addEventListener("resize", closeGudangActionMenu);
+      window.addEventListener("scroll", function() { closeGudangActionMenu(false); }, true);
+      window.addEventListener("resize", function() { closeGudangActionMenu(false); });
     }
 
     function toggleGudangActionMenu(lineId, btnEl, ev) {
       if (ev) ev.stopPropagation();
       var wasSame = (_gdActivePopBtn === btnEl && document.getElementById("gdActionPopover"));
-      closeGudangActionMenu();
+      closeGudangActionMenu(false);
       if (wasSame) return;
 
       var r = (gudangRows || []).find(function(x) { return Number(x.line_id) === Number(lineId); });
@@ -32884,12 +33011,12 @@ function fillOperatorList(selectedEmail) {
 
       var items = [];
       if (r.po_id) {
-        items.push('<button type="button" class="act-menu-item is-teal" onclick="closeGudangActionMenu();openGudangPoModal(\'' + poEsc + '\')">' + icoBox + '<span>Proses 1 PO (Receipt)</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item is-teal" onclick="closeGudangActionMenu();openGudangPoModal(\'' + poEsc + '\')">' + icoBox + '<span>Proses 1 PO (Receipt)</span></button>');
       }
       if (arrived < qty) {
-        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Barang Sampai</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Barang Sampai</span></button>');
       } else {
-        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Datang Lebih</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item" onclick="closeGudangActionMenu();gudangArrive(' + Number(r.line_id) + ')">' + icoTruck + '<span>Catat Datang Lebih</span></button>');
       }
       if (arrived > 0) {
         var qcLbl = (!formAt || formQty <= 0)
@@ -32897,20 +33024,21 @@ function fillOperatorList(selectedEmail) {
           : (sisaBlmForm > 0.0001
             ? ("+ Form QC Sisa (" + formatNum(sisaBlmForm) + ")")
             : (sisaQcAntri > 0.0001 ? "Ubah Form QC" : "Update Form QC"));
-        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();openGudangQcForm(' + Number(r.line_id) + ')">' + icoDoc + '<span>' + esc(qcLbl) + '</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item" onclick="closeGudangActionMenu();openGudangQcForm(' + Number(r.line_id) + ')">' + icoDoc + '<span>' + esc(qcLbl) + '</span></button>');
       }
       if (failed > 0 && !r.replace_eta && (role === "purchasing" || role === "ppic" || role === "admin")) {
-        items.push('<button type="button" class="act-menu-item is-danger" onclick="closeGudangActionMenu();purchaseSetReplaceEta(' + Number(r.line_id) + ')">' + icoCal + '<span>Set ETA Ganti Vendor</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item is-danger" onclick="closeGudangActionMenu();purchaseSetReplaceEta(' + Number(r.line_id) + ')">' + icoCal + '<span>Set ETA Ganti Vendor</span></button>');
       }
       if (arrived > 0 || formAt || r.qc_at || doneQc > 0 || received > 0) {
         items.push('<div class="act-menu-sep"></div>');
-        items.push('<button type="button" class="act-menu-item" onclick="closeGudangActionMenu();openGudangLineLog(' + Number(r.line_id) + ')">' + icoClock + '<span>Riwayat Aksi</span></button>');
-        items.push('<button type="button" class="act-menu-item is-warn" onclick="closeGudangActionMenu();openPoLineCorrectModal(' + Number(r.line_id) + ',\'gudang\')">' + icoUndo + '<span>Koreksi / Rollback</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item" onclick="closeGudangActionMenu();openGudangLineLog(' + Number(r.line_id) + ')">' + icoClock + '<span>Riwayat Aksi</span></button>');
+        items.push('<button type="button" role="menuitem" class="act-menu-item is-warn" onclick="closeGudangActionMenu();openPoLineCorrectModal(' + Number(r.line_id) + ',\'gudang\')">' + icoUndo + '<span>Koreksi / Rollback</span></button>');
       }
 
       var menu = document.createElement("div");
       menu.id = "gdActionPopover";
       menu.className = "act-popover-menu";
+      menu.setAttribute("role", "menu");
       menu.innerHTML = items.join("");
       menu.style.visibility = "hidden";
       document.body.appendChild(menu);
@@ -32927,6 +33055,30 @@ function fillOperatorList(selectedEmail) {
       menu.style.visibility = "visible";
       btnEl.setAttribute("aria-expanded", "true");
       _gdActivePopBtn = btnEl;
+      var menuBtns = menu.querySelectorAll(".act-menu-item");
+      menu.addEventListener("keydown", function(ke) {
+        if (!menuBtns.length) return;
+        var idx = Array.prototype.indexOf.call(menuBtns, document.activeElement);
+        if (ke.key === "ArrowDown") {
+          ke.preventDefault(); ke.stopPropagation();
+          menuBtns[(idx + 1) % menuBtns.length].focus({ preventScroll: true });
+        } else if (ke.key === "ArrowUp") {
+          ke.preventDefault(); ke.stopPropagation();
+          menuBtns[(idx <= 0 ? menuBtns.length - 1 : idx - 1)].focus({ preventScroll: true });
+        } else if (ke.key === "Home") {
+          ke.preventDefault(); ke.stopPropagation();
+          menuBtns[0].focus({ preventScroll: true });
+        } else if (ke.key === "End") {
+          ke.preventDefault(); ke.stopPropagation();
+          menuBtns[menuBtns.length - 1].focus({ preventScroll: true });
+        } else if (ke.key === "Escape") {
+          ke.preventDefault(); ke.stopPropagation();
+          closeGudangActionMenu(true);
+        }
+      });
+      if (menuBtns.length) {
+        try { menuBtns[0].focus({ preventScroll: true }); } catch (eF) {}
+      }
     }
 
     function gudangActionHtml(r) {
@@ -35218,6 +35370,11 @@ function fillOperatorList(selectedEmail) {
             e.preventDefault();
             pick(item.getAttribute("data-id"));
           };
+          item.onmouseenter = function() {
+            list.querySelectorAll(".po-combo-item").forEach(function(x) {
+              x.classList.toggle("active", x === item);
+            });
+          };
         });
       }
       function pick(id) {
@@ -35233,25 +35390,42 @@ function fillOperatorList(selectedEmail) {
       input.addEventListener("focus", function() { renderList(input.value); });
       input.addEventListener("input", function() { hidden.value = ""; renderList(input.value); });
       input.addEventListener("keydown", function(e) {
+        if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.classList.contains("show")) {
+          e.preventDefault();
+          renderList(input.value);
+          return;
+        }
         const items = list.querySelectorAll(".po-combo-item");
-        if (!items.length) return;
+        if (!items.length) {
+          if (e.key === "Escape" && list.classList.contains("show")) {
+            e.preventDefault(); e.stopPropagation(); list.classList.remove("show");
+          }
+          return;
+        }
         let idx = Array.prototype.findIndex.call(items, function(el) { return el.classList.contains("active"); });
         if (e.key === "ArrowDown") {
           e.preventDefault();
-          idx = Math.min(items.length - 1, idx + 1);
+          idx = idx < 0 ? 0 : Math.min(items.length - 1, idx + 1);
           items.forEach(function(el, i) { el.classList.toggle("active", i === idx); });
           items[idx].scrollIntoView({ block: "nearest" });
         } else if (e.key === "ArrowUp") {
           e.preventDefault();
-          idx = Math.max(0, idx - 1);
+          idx = idx <= 0 ? 0 : idx - 1;
           items.forEach(function(el, i) { el.classList.toggle("active", i === idx); });
           items[idx].scrollIntoView({ block: "nearest" });
         } else if (e.key === "Enter") {
-          e.preventDefault();
-          const act = list.querySelector(".po-combo-item.active") || items[0];
-          if (act) pick(act.getAttribute("data-id"));
+          if (list.classList.contains("show")) {
+            e.preventDefault();
+            e.stopPropagation();
+            const act = list.querySelector(".po-combo-item.active") || items[0];
+            if (act) pick(act.getAttribute("data-id"));
+          }
         } else if (e.key === "Escape") {
-          list.classList.remove("show");
+          if (list.classList.contains("show")) {
+            e.preventDefault();
+            e.stopPropagation();
+            list.classList.remove("show");
+          }
         }
       });
       input.addEventListener("blur", function() {
@@ -35677,8 +35851,9 @@ function fillOperatorList(selectedEmail) {
 
     function poImportExcelDateToIso(val) {
       if (val == null || val === "") return "";
-      if (val instanceof Date && !isNaN(val.getTime())) {
-        return val.getFullYear() + "-" + String(val.getMonth() + 1).padStart(2, "0") + "-" + String(val.getDate()).padStart(2, "0");
+      if (Object.prototype.toString.call(val) === "[object Date]" && !isNaN(val.getTime())) {
+        var dSafe = new Date(val.getTime() + 5000);
+        return dSafe.getFullYear() + "-" + String(dSafe.getMonth() + 1).padStart(2, "0") + "-" + String(dSafe.getDate()).padStart(2, "0");
       }
       if (typeof val === "number" && val > 25000 && val < 90000) {
         var utcDays = Math.floor(val - 25569);
@@ -35687,6 +35862,10 @@ function fillOperatorList(selectedEmail) {
       }
       var s = String(val).trim();
       if (!s) return "";
+      var iso = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (iso) {
+        return iso[1] + "-" + iso[2].padStart(2, "0") + "-" + iso[3].padStart(2, "0");
+      }
       var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
       if (m) {
         var dd = m[1].padStart(2, "0"), mm = m[2].padStart(2, "0"), yy = m[3];
@@ -35694,8 +35873,16 @@ function fillOperatorList(selectedEmail) {
         if (Number(mm) > 12 && Number(dd) <= 12) { var tmp = dd; dd = mm; mm = tmp; }
         return yy + "-" + mm + "-" + dd;
       }
-      var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (iso) return iso[0];
+      var mMon = s.match(/^(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s\-]+(\d{2,4})/);
+      if (mMon) {
+        var monMap = { jan: "01", feb: "02", mar: "03", apr: "04", may: "05", mei: "05", jun: "06", jul: "07", aug: "08", agu: "08", ags: "08", sep: "09", oct: "10", okt: "10", nov: "11", nop: "11", dec: "12", des: "12" };
+        var mmKey = mMon[2].slice(0, 3).toLowerCase();
+        var mmNum = monMap[mmKey];
+        if (mmNum) {
+          var yyMon = mMon[3].length === 2 ? ("20" + mMon[3]) : mMon[3];
+          return yyMon + "-" + mmNum + "-" + mMon[1].padStart(2, "0");
+        }
+      }
       return "";
     }
 
@@ -35706,7 +35893,16 @@ function fillOperatorList(selectedEmail) {
       if ($("poImportPreviewTableWrap")) { $("poImportPreviewTableWrap").style.display = "none"; $("poImportPreviewTableWrap").innerHTML = ""; }
       if ($("poImportAutoFifoBtn")) $("poImportAutoFifoBtn").style.display = "none";
       if ($("poImportMode")) $("poImportMode").value = "upsert";
+      if ($("poImportCreateMissingChk")) $("poImportCreateMissingChk").checked = true;
+      if ($("poImportProgWrap")) $("poImportProgWrap").style.display = "none";
+      if ($("poImportProgBar")) { $("poImportProgBar").style.width = "0%"; $("poImportProgBar").classList.remove("done"); }
+      if ($("poImportProgPct")) $("poImportProgPct").textContent = "0%";
+      if ($("poImportProgSpin")) $("poImportProgSpin").style.display = "inline-block";
+      if ($("poImportSubmitBtn")) { $("poImportSubmitBtn").disabled = false; $("poImportSubmitBtn").textContent = "Import & Simpan ke Purchasing"; }
       window.__poImportRows = [];
+      if (!(products && products.length) && typeof loadProducts === "function") {
+        try { loadProducts(); } catch (eLp) {}
+      }
       var m = $("poImportModal");
       if (m) { m.classList.add("show"); m.style.display = "flex"; }
       document.body.classList.add("modal-open");
@@ -35729,7 +35925,8 @@ function fillOperatorList(selectedEmail) {
                 }).map(function(row) {
                   return row.map(function(cell) {
                     if (cell instanceof Date) return poImportExcelDateToIso(cell);
-                    return String(cell != null ? cell : "").replace(/\t|\r?\n/g, " ").trim();
+                    var s = String(cell != null ? cell : "").replace(/\t|\r?\n/g, " ").trim();
+                    return s;
                   }).join("\t");
                 }).join("\n");
                 if ($("poImportArea")) $("poImportArea").value = tsv;
@@ -35761,23 +35958,32 @@ function fillOperatorList(selectedEmail) {
     }
     function poImportNormalizeHeader(h) {
       h = String(h || "").toLowerCase().trim().replace(/^\uFEFF/, "");
-      h = h.replace(/\s+/g, "_").replace(/[^\w]/g, "");
+      h = h.replace(/[\/\s]+/g, "_").replace(/[^\w]/g, "").replace(/_+/g, "_").replace(/^_|_$/g, "");
       var map = {
         po_odoo: "po_odoo", po: "po_odoo", reference: "po_odoo", order_reference: "po_odoo",
         no_po_odoo: "po_odoo", purchase_order: "po_odoo", po_number: "po_odoo",
-        product_id: "product_id", product: "product_id", default_code: "product_id",
-        product_code: "product_id", kode_produk: "product_id", internal_reference: "product_id",
-        order_linesproduct: "product_id", order_lines_product: "product_id", order_linesdescription: "desc",
+        po_ref: "po_odoo", po_reference: "po_odoo", no_po: "po_odoo", order: "po_odoo",
+        internal_reference: "internal_reference", default_code: "internal_reference",
+        product_internal_reference: "internal_reference", product_code: "internal_reference",
+        kode_produk: "internal_reference", kode_bahan: "internal_reference", sku: "internal_reference",
+        product_id: "product_id", product: "product_id",
+        order_linesproduct: "product_id", order_lines_product: "product_id",
+        order_linesdescription: "desc", description: "desc", product_name: "desc", nama_produk: "desc",
         qty: "qty", quantity: "qty", product_qty: "qty", qty_ordered: "qty", demand: "qty",
         order_linesquantity: "qty", order_lines_quantity: "qty",
-        unit: "unit", uom: "unit", product_uom: "unit", satuan: "unit",
+        remaining: "qty", remaining_qty: "qty", qty_remaining: "qty", sisa: "qty", sisa_qty: "qty",
+        to_receive: "qty", qty_to_receive: "qty", open_qty: "qty", incoming_qty: "qty", balance: "qty",
+        unit: "unit", uom: "unit", product_uom: "unit", satuan: "unit", unit_of_measure: "unit",
         order_linesunit_of_measure: "unit", order_lines_unit_of_measure: "unit", order_linesuom: "unit",
         unit_price: "unit_price", price_unit: "unit_price", harga: "unit_price", price: "unit_price",
         order_linesunit_price: "unit_price", order_lines_unit_price: "unit_price",
         vendor: "vendor", partner: "vendor", supplier: "vendor", vendor_name: "vendor",
-        partner_name: "vendor", supplier_name: "vendor",
+        partner_name: "vendor", supplier_name: "vendor", vendor_display_name: "vendor",
         eta_date: "eta_date", eta: "eta_date", scheduled_date: "eta_date", date_planned: "eta_date",
-        expected_date: "eta_date", expected_arrival: "eta_date", arrival_date: "eta_date", deadline: "eta_date", receipt_date: "eta_date",
+        expected_date: "eta_date", expected_arrival: "eta_date", arrival_date: "eta_date",
+        expected_arrival_date: "eta_date", arrival: "eta_date", scheduled_arrival: "eta_date",
+        eta_odoo: "eta_date", tanggal_eta: "eta_date", tgl_eta: "eta_date",
+        deadline: "eta_date", receipt_date: "eta_date",
         no_so: "no_so", so: "no_so", sales_order: "no_so", source_document: "no_so", origin: "no_so",
         po_date: "po_date", order_date: "po_date", date_order: "po_date", order_deadline: "po_date", confirmation_date: "po_date",
         status: "status", state: "status"
@@ -35796,44 +36002,107 @@ function fillOperatorList(selectedEmail) {
     function parsePoImportText(raw) {
       raw = String(raw || "").replace(/^\uFEFF/, "").trim();
       if (!raw) return { error: "Data kosong", rows: [] };
-      var lines = raw.split(/\r?\n/).filter(function(l) { return String(l).trim().length; });
-      if (lines.length < 2) return { error: "Minimal header + 1 baris data", rows: [] };
-      var delim = (lines[0].indexOf("\t") >= 0) ? "\t" : (lines[0].indexOf(";") >= 0 ? ";" : ",");
-      function splitLine(line) {
-        if (delim === "\t" || delim === ";") return line.split(delim).map(function(c) { return c.trim(); });
-        var out = [], cur = "", q = false;
-        for (var i = 0; i < line.length; i++) {
-          var ch = line[i];
-          if (ch === '"') { q = !q; continue; }
-          if (ch === "," && !q) { out.push(cur.trim()); cur = ""; continue; }
-          cur += ch;
+      var firstNl = raw.search(/\r?\n/);
+      var firstLine = firstNl >= 0 ? raw.slice(0, firstNl) : raw;
+      var delim = (firstLine.indexOf("\t") >= 0) ? "\t" : (firstLine.indexOf(";") >= 0 ? ";" : ",");
+      var grid = (typeof parseDelimitedGridWithQuotes === "function")
+        ? parseDelimitedGridWithQuotes(raw, delim)
+        : raw.split(/\r?\n/).filter(function(l) { return String(l).trim().length; }).map(function(l) { return l.split(delim); });
+      if (grid.length < 2) return { error: "Minimal header + 1 baris data", rows: [] };
+
+      // Cari baris header otomatis (jika ada baris judul export Odoo di baris teratas)
+      var hdrIdx = 0;
+      var headers = [];
+      for (var hi = 0; hi < Math.min(10, grid.length); hi++) {
+        var cand = (grid[hi] || []).map(poImportNormalizeHeader);
+        var hasPo = cand.indexOf("po_odoo") >= 0;
+        var hasProd = cand.indexOf("internal_reference") >= 0 || cand.indexOf("product_id") >= 0;
+        var hasQty = cand.indexOf("qty") >= 0;
+        if (hasPo && hasProd && hasQty) {
+          hdrIdx = hi;
+          headers = cand;
+          break;
         }
-        out.push(cur.trim());
-        return out;
       }
-      var headers = splitLine(lines[0]).map(poImportNormalizeHeader);
-      var need = ["po_odoo", "product_id", "qty"];
-      var missing = need.filter(function(k) { return headers.indexOf(k) < 0; });
+      if (!headers.length) headers = (grid[0] || []).map(poImportNormalizeHeader);
+
+      var hasProdCol = headers.indexOf("internal_reference") >= 0 || headers.indexOf("product_id") >= 0;
+      var missing = [];
+      if (headers.indexOf("po_odoo") < 0) missing.push("PO / Order Reference");
+      if (!hasProdCol) missing.push("Internal Reference / Product");
+      if (headers.indexOf("qty") < 0) missing.push("Remaining / Quantity");
       if (missing.length) {
         return { error: "Header wajib tidak ketemu: " + missing.join(", ") + ". Terdeteksi: " + headers.join(" | "), rows: [] };
       }
+
+      var hasUnitCol = headers.indexOf("unit") >= 0;
+      function parsePoProdCodeAndName(val) {
+        val = String(val || "").replace(/\s+/g, " ").trim();
+        var code = val, name = "";
+        var m = val.match(/^\[([^\]]+)\]\s*(.*)$/);
+        if (m) {
+          code = m[1].trim();
+          name = (m[2] || "").replace(/\s*\/(gr|g|ml|pcs|kg)\s*$/i, "").trim();
+        } else {
+          var mAny = val.match(/\[([^\]]+)\]/);
+          if (mAny) {
+            code = mAny[1].trim();
+            name = val.replace(mAny[0], "").trim();
+          } else if (val.indexOf("—") >= 0) {
+            var sp1 = val.split("—");
+            code = sp1[0].trim();
+            name = sp1.slice(1).join("—").trim();
+          }
+        }
+        return { raw: val, code: code, name: name };
+      }
+
       var rows = [];
+      var skippedGroupRows = 0;
       var lastPo = "", lastVendor = "", lastPoDate = "", lastEta = "", lastSo = "", lastStatus = "";
-      for (var li = 1; li < lines.length; li++) {
-        var cols = splitLine(lines[li]);
-        if (!cols.length) continue;
+      for (var li = hdrIdx + 1; li < grid.length; li++) {
+        var cols = grid[li];
+        if (!cols || !cols.length) continue;
         var obj = {};
         headers.forEach(function(h, i) { obj[h] = cols[i] != null ? String(cols[i]).trim() : ""; });
-        var poOdoo = obj.po_odoo || "";
+
+        var poOdoo = String(obj.po_odoo || "").trim();
+        var rawRef = String(obj.internal_reference || "").trim();
+        var rawProdCol = String(obj.product_id || "").trim();
+        var rawProd = rawRef || rawProdCol;
+
+        // Lewati baris total/subtotal atau header grup Odoo (mis. "30 Nov 2026 (1)", "03 Dec 2026 (34)", "Vendor (5)")
+        if (poOdoo && /^(total|subtotal|grand\s*total|jumlah|undefined)\b/i.test(poOdoo) && !rawProd) {
+          skippedGroupRows++;
+          continue;
+        }
+        if (poOdoo && !rawProd && /\(\d+\)\s*$/.test(poOdoo)) {
+          skippedGroupRows++;
+          var baseGrp = poOdoo.replace(/\s*\(\d+\)\s*$/, "").trim();
+          if (/^PO[\/\-]|^[A-Z]{2,5}\/\d{4}\//i.test(baseGrp)) {
+            lastPo = baseGrp;
+            lastVendor = obj.vendor || "";
+            lastPoDate = obj.po_date || "";
+            lastEta = obj.eta_date || "";
+            lastSo = obj.no_so || "";
+            lastStatus = obj.status || "";
+          }
+          continue;
+        }
+        if (poOdoo && !rawProd && !obj.vendor && !obj.eta_date) {
+          skippedGroupRows++;
+          continue;
+        }
+
         // Dukungan format grouped export Odoo (baris item ke-2 dst kolom PO Reference kosong)
-        if (!poOdoo && lastPo && obj.product_id) {
+        if (!poOdoo && lastPo && rawProd) {
           poOdoo = lastPo;
           if (!obj.vendor) obj.vendor = lastVendor;
           if (!obj.po_date) obj.po_date = lastPoDate;
           if (!obj.eta_date) obj.eta_date = lastEta;
           if (!obj.no_so) obj.no_so = lastSo;
           if (!obj.status) obj.status = lastStatus;
-        } else if (poOdoo) {
+        } else if (poOdoo && rawProd) {
           lastPo = poOdoo;
           lastVendor = obj.vendor || "";
           lastPoDate = obj.po_date || "";
@@ -35841,21 +36110,37 @@ function fillOperatorList(selectedEmail) {
           lastSo = obj.no_so || "";
           lastStatus = obj.status || "";
         }
-        var rawProd = (obj.product_id || "").trim();
-        var resolved = resolveProductId(rawProd);
-        var pid = resolved || rawProd;
+
+        var prodInfo = parsePoProdCodeAndName(rawProd);
+        var altProdInfo = parsePoProdCodeAndName(rawProdCol);
+        var resolved = resolveProductId(rawProd) || resolveProductId(prodInfo.code) || (rawProdCol ? (resolveProductId(rawProdCol) || resolveProductId(altProdInfo.code)) : "");
+        var pid = resolved || prodInfo.code || rawProd;
+        var prodMaster = resolved ? (products || []).find(function(x) { return String(x.product_id) === String(resolved); }) : null;
         var qty = (typeof parseExcelOrOdooNum === "function") ? parseExcelOrOdooNum(obj.qty) : parseInputNum(obj.qty);
         if (!poOdoo || !pid || !(qty > 0)) continue;
+
         var eta = poImportExcelDateToIso(obj.eta_date);
         var poDate = poImportExcelDateToIso(obj.po_date);
         var unitPrice = (typeof parseExcelOrOdooNum === "function") ? parseExcelOrOdooNum(obj.unit_price || 0) : parseInputNum(obj.unit_price || 0);
+        var rowUnit = (obj.unit || "").trim() || (prodMaster && prodMaster.unit ? String(prodMaster.unit).trim() : "") || "pcs";
+        var rowKat = "baku";
+        if (prodMaster && prodMaster.category) {
+          rowKat = /kemas/i.test(String(prodMaster.category)) ? "kemas" : "baku";
+        } else if (/^BK/i.test(pid)) {
+          rowKat = "kemas";
+        }
+        var suggestedName = (prodMaster && prodMaster.name) || prodInfo.name || (altProdInfo.name && altProdInfo.code !== pid ? altProdInfo.name : "") || (obj.desc || "").trim() || pid;
+
         rows.push({
           po_odoo: poOdoo,
           product_id: pid,
           raw_product: rawProd,
+          prod_name: suggestedName,
           matched_master: !!resolved,
           qty: qty,
-          unit: (obj.unit || "pcs").trim() || "pcs",
+          unit: rowUnit,
+          has_unit_col: hasUnitCol && !!(obj.unit || "").trim(),
+          kategori: rowKat,
           unit_price: unitPrice > 0 ? unitPrice : 0,
           vendor: (obj.vendor || "").trim(),
           eta_date: eta || null,
@@ -35867,13 +36152,17 @@ function fillOperatorList(selectedEmail) {
           sugCount: 0
         });
       }
-      if (!rows.length) return { error: "Tidak ada baris valid (cek Product & Quantity)", rows: [] };
-      return { error: null, rows: rows };
+      if (!rows.length) return { error: "Tidak ada baris valid (cek kolom PO, Internal Reference / Product, & Remaining / Quantity)", rows: [] };
+      return { error: null, rows: rows, skippedGroupRows: skippedGroupRows };
     }
 
     var _poImpPrevSeq = 0;
     async function previewPoImport() {
       var seq = ++_poImpPrevSeq;
+      if (!(products && products.length) && typeof loadProducts === "function") {
+        try { await loadProducts(); } catch (eLp) {}
+        if (seq !== _poImpPrevSeq) return;
+      }
       var parsed = parsePoImportText(($("poImportArea") && $("poImportArea").value) || "");
       var el = $("poImportPreview");
       var wrap = $("poImportPreviewTableWrap");
@@ -35935,17 +36224,20 @@ function fillOperatorList(selectedEmail) {
 
       window.__poImportRows = rows;
       var pos = {};
-      var autoCnt = 0, candCnt = 0, unmatchCnt = 0;
+      var autoCnt = 0, candCnt = 0, unmatchCodes = {};
       rows.forEach(function(r) {
         pos[r.po_odoo] = true;
         if (r.allocs && r.allocs.length) autoCnt++;
         if (r.allocMode === "multi_cand") candCnt++;
-        if (!r.matched_master) unmatchCnt++;
+        if (!r.matched_master) unmatchCodes[r.product_id] = true;
       });
+      var unmatchCnt = Object.keys(unmatchCodes).length;
+      var createMissing = !($("poImportCreateMissingChk")) || !!$("poImportCreateMissingChk").checked;
       el.innerHTML = '<strong>' + rows.length + ' baris</strong> · <strong>' + Object.keys(pos).length + ' PO Odoo</strong>' +
+        (parsed.skippedGroupRows ? ' · <span style="color:#64748b">' + parsed.skippedGroupRows + ' baris grup dilewati</span>' : '') +
         ' · <span style="color:#047857">' + autoCnt + ' tertaut SO/FG</span>' +
         (candCnt ? ' · <span style="color:#b45309">' + candCnt + ' ada kandidat multi-SO (klik Auto-Bagi FIFO)</span>' : '') +
-        (unmatchCnt ? ' · <span style="color:#b91c1c">' + unmatchCnt + ' kode blm di Master</span>' : '');
+        (unmatchCnt ? (' · <span style="color:' + (createMissing ? '#0f766e' : '#b91c1c') + '">' + unmatchCnt + ' kode baru ' + (createMissing ? '(otomatis masuk Master)' : 'blm di Master') + '</span>') : '');
       if (fifoBtn) fifoBtn.style.display = "";
       renderPoImportPreviewTable();
     }
@@ -35989,6 +36281,7 @@ function fillOperatorList(selectedEmail) {
       var rows = window.__poImportRows || [];
       if (!wrap) return;
       if (!rows.length) { wrap.style.display = "none"; return; }
+      var createMissing = !($("poImportCreateMissingChk")) || !!$("poImportCreateMissingChk").checked;
       wrap.style.display = "";
       wrap.innerHTML = '<table class="po-import-prev-table"><thead><tr>' +
         '<th>PO Odoo</th><th>Vendor</th><th>Produk (Master)</th><th style="text-align:right">Qty</th><th>ETA</th><th>Tautan SO &amp; Produk FG</th><th></th>' +
@@ -35997,7 +36290,7 @@ function fillOperatorList(selectedEmail) {
           var pObj = (products || []).find(function(x) { return String(x.product_id) === String(r.product_id); });
           var prodHtml = r.matched_master
             ? '<strong>' + esc(r.product_id) + '</strong> <span style="color:#475569">' + esc((pObj && pObj.name) || "") + '</span>'
-            : '<span style="color:#b91c1c;font-weight:700">' + esc(r.raw_product || r.product_id) + '</span> <div style="font-size:0.68rem;color:#b91c1c">Belum cocok Master Produk</div>';
+            : '<span style="color:' + (createMissing ? '#0f766e' : '#b91c1c') + ';font-weight:700">' + esc(r.product_id || r.raw_product) + '</span> <div style="font-size:0.68rem;color:' + (createMissing ? '#0f766e' : '#b91c1c') + '">' + (createMissing ? 'Akan auto-didaftarkan' : 'Belum cocok Master Produk') + '</div>';
           var allocHtml = "";
           if (r.allocs && r.allocs.length) {
             allocHtml = r.allocs.map(function(a) {
@@ -36020,184 +36313,289 @@ function fillOperatorList(selectedEmail) {
         }).join("") + '</tbody></table>';
     }
 
+    function poSetImportProgress(pct, label, state) {
+      var wrap = $("poImportProgWrap");
+      var bar = $("poImportProgBar");
+      var txt = $("poImportProgText");
+      var pctEl = $("poImportProgPct");
+      var spin = $("poImportProgSpin");
+      var btn = $("poImportSubmitBtn");
+      var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+      if (wrap) wrap.style.display = "block";
+      if (bar) {
+        bar.style.width = p + "%";
+        bar.classList.toggle("done", state === "done");
+      }
+      if (txt && label != null) txt.textContent = label;
+      if (pctEl) pctEl.textContent = p + "%";
+      if (spin) spin.style.display = (state === "done" || state === "error") ? "none" : "inline-block";
+      if (btn) {
+        if (state === "done") btn.innerHTML = '<span style="font-weight:700">&#10003; Selesai (' + p + '%)</span>';
+        else btn.innerHTML = '<span class="bom-spin-sm" aria-hidden="true"></span> Mengimport… ' + p + '%';
+      }
+    }
+
     async function runPoImport() {
       if (!sb) return;
-      var rows = (window.__poImportRows && window.__poImportRows.length) ? window.__poImportRows : null;
-      if (!rows) {
-        var parsed = parsePoImportText(($("poImportArea") && $("poImportArea").value) || "");
-        if (parsed.error) return toast(parsed.error, true);
-        rows = parsed.rows;
-      }
-      var mode = ($("poImportMode") && $("poImportMode").value) || "upsert";
-      var groups = {};
-      rows.forEach(function(r) {
-        if (!groups[r.po_odoo]) groups[r.po_odoo] = [];
-        groups[r.po_odoo].push(r);
-      });
-      var odooNos = Object.keys(groups);
-      var existingByOdoo = {};
+      var btn = $("poImportSubmitBtn");
+      var origLabel = btn ? btn.textContent : "Import & Simpan ke Purchasing";
+      var tickPaint = function() { return new Promise(function(res) { setTimeout(res, 16); }); };
+      if (btn) btn.disabled = true;
+      poSetImportProgress(4, "Membaca & memvalidasi file export Odoo…");
+      await tickPaint();
       try {
-        for (var i = 0; i < odooNos.length; i += 50) {
-          var chunk = odooNos.slice(i, i + 50);
-          var { data } = await sb.from("purchase_orders")
-            .select("po_id,no_po_odoo,order_id,no_so,status,supplier_name,purchase_lines(id,product_id,qty,eta_date,vendor_name,unit,for_product_id,notes)")
-            .in("no_po_odoo", chunk)
-            .limit(200);
-          (data || []).forEach(function(po) {
-            if (po.no_po_odoo) existingByOdoo[String(po.no_po_odoo)] = po;
-          });
+        if (!(products && products.length) && typeof loadProducts === "function") {
+          try { await loadProducts(); } catch (eLp) {}
         }
-      } catch (eL) { console.warn(eL); }
-
-      var okPo = 0, okLine = 0, okEta = 0, skip = 0, errs = [];
-      for (var gi = 0; gi < odooNos.length; gi++) {
-        var odooNo = odooNos[gi];
-        var glist = groups[odooNo];
-        var existing = existingByOdoo[odooNo];
-        if (mode === "eta_only") {
-          if (!existing) { skip += glist.length; continue; }
-          for (var j = 0; j < glist.length; j++) {
-            var r = glist[j];
-            if (!r.eta_date) { skip++; continue; }
-            var line = (existing.purchase_lines || []).find(function(l) { return String(l.product_id) === String(r.product_id); });
-            if (!line) { skip++; continue; }
-            var { error: eEta } = await sb.from("purchase_lines").update({ eta_date: r.eta_date }).eq("id", line.id);
-            if (eEta) errs.push(odooNo + "/" + r.product_id + ": " + eEta.message);
-            else okEta++;
+        var rows = (window.__poImportRows && window.__poImportRows.length) ? window.__poImportRows : null;
+        if (!rows) {
+          var parsed = parsePoImportText(($("poImportArea") && $("poImportArea").value) || "");
+          if (parsed.error) {
+            if ($("poImportProgWrap")) $("poImportProgWrap").style.display = "none";
+            toast(parsed.error, true);
+            return;
           }
-          continue;
+          rows = parsed.rows;
         }
+        var mode = ($("poImportMode") && $("poImportMode").value) || "upsert";
+        var createMissing = !($("poImportCreateMissingChk")) || !!$("poImportCreateMissingChk").checked;
 
-        // Hitung ringkasan SO header dari alokasi seluruh baris
-        var allOrds = [], allNos = [];
-        glist.forEach(function(it) {
-          (it.allocs || []).forEach(function(a) {
-            if (a.order_id && allOrds.indexOf(a.order_id) < 0) allOrds.push(a.order_id);
-            if (a.no_so && allNos.indexOf(a.no_so) < 0) allNos.push(a.no_so);
+        // 1) Auto-daftarkan kode produk yang belum ada di Master Produk agar tidak gagal FK constraint
+        var prodCreated = 0;
+        if (createMissing && mode !== "eta_only") {
+          var existingSet = {};
+          (products || []).forEach(function(p) {
+            if (p && p.product_id) existingSet[String(p.product_id).trim().toUpperCase()] = true;
           });
-          if (it.no_so && allNos.indexOf(it.no_so) < 0) allNos.push(it.no_so);
-        });
-        var hdrOrdId = allOrds.length === 1 ? allOrds[0] : null;
-        var hdrNoSo = allNos.join(", ").slice(0, 180) || null;
-
-        if (existing) {
-          var bkEntries = [];
-          for (var j2 = 0; j2 < glist.length; j2++) {
-            var r2 = glist[j2];
-            var line2 = (existing.purchase_lines || []).find(function(l) { return String(l.product_id) === String(r2.product_id); });
-            var fgs2 = Array.from(new Set((r2.allocs || []).map(function(a) { return a.fg_product_id; }).filter(Boolean)));
-            var encodedNotes = poEncodeLineNotesMeta(line2 ? poCleanNotes(line2.notes) : "", r2.unit_price, r2.allocs);
-            if (line2) {
-              var patch = {};
-              if (r2.eta_date) patch.eta_date = r2.eta_date;
-              if (r2.qty > 0) patch.qty = r2.qty;
-              if (r2.vendor) patch.vendor_name = r2.vendor;
-              if (r2.unit) patch.unit = r2.unit;
-              if (fgs2.length) patch.for_product_id = fgs2[0];
-              if (encodedNotes) patch.notes = encodedNotes;
-              var { error: eU } = await sb.from("purchase_lines").update(patch).eq("id", line2.id);
-              if (eU && /notes|column/i.test(String(eU.message || ""))) {
-                delete patch.notes;
-                eU = (await sb.from("purchase_lines").update(patch).eq("id", line2.id)).error;
-              }
-              if (eU) errs.push(odooNo + "/" + r2.product_id + ": " + eU.message);
-              else { okEta++; okLine++; bkEntries.push({ id: line2.id, product_id: r2.product_id, unit_price: r2.unit_price, allocs: r2.allocs }); }
-            } else {
-              var ins = {
-                po_id: existing.po_id,
-                product_id: r2.product_id,
-                qty: r2.qty,
-                unit: r2.unit || "pcs",
-                qty_received: 0,
-                vendor_name: r2.vendor || existing.supplier_name || "",
-                eta_date: r2.eta_date || null,
-                for_product_id: fgs2[0] || "",
-                kategori: "baku",
-                notes: encodedNotes || null
+          var toCreate = {};
+          rows.forEach(function(r) {
+            var pk = String(r.product_id || "").trim().toUpperCase();
+            if (pk && !existingSet[pk] && !toCreate[pk]) {
+              var catSlug = /^BP/i.test(pk) ? "bahan_penunjang" : (r.kategori === "kemas" || /^BK/i.test(pk) ? "bahan_kemas" : (/^FG/i.test(pk) ? "fg" : "bahan_baku"));
+              toCreate[pk] = {
+                product_id: r.product_id,
+                name: r.prod_name || r.product_id,
+                unit: r.unit || "pcs",
+                category: catSlug,
+                active: true
               };
-              var { data: dI, error: eI } = await sb.from("purchase_lines").insert(ins).select("id").maybeSingle();
-              if (eI && /notes|column/i.test(String(eI.message || ""))) {
-                delete ins.notes;
-                var rFb = await sb.from("purchase_lines").insert(ins).select("id").maybeSingle();
-                eI = rFb.error; dI = rFb.data;
-              }
-              if (eI) errs.push(odooNo + "/" + r2.product_id + ": " + eI.message);
-              else { okLine++; bkEntries.push({ id: dI && dI.id, product_id: r2.product_id, unit_price: r2.unit_price, allocs: r2.allocs }); }
             }
-          }
-          if (hdrOrdId || hdrNoSo) {
-            await sb.from("purchase_orders").update({ order_id: hdrOrdId || existing.order_id || null, no_so: hdrNoSo || existing.no_so || null }).eq("po_id", existing.po_id);
-          }
-          await poSaveBackupAllocForPo(existing.po_id, bkEntries);
-          okPo++;
-        } else {
-          var vendor = (glist.find(function(x) { return x.vendor; }) || {}).vendor || "";
-          var poDate = (glist.find(function(x) { return x.po_date; }) || {}).po_date || todayStr();
-          var poSt = (glist[0] && glist[0].status) || "ordered";
-          var po_id = await newPoId();
-          var header = {
-            po_id: po_id,
-            order_id: hdrOrdId,
-            no_so: hdrNoSo,
-            no_po_odoo: odooNo,
-            po_date: poDate,
-            supplier_name: vendor,
-            status: poSt,
-            notes: "Import dari Odoo",
-            created_by: (currentUser && currentUser.email) || "",
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString()
-          };
-          var { error: eH } = await sb.from("purchase_orders").insert(header);
-          if (eH && /order_id/i.test(String(eH.message || ""))) {
-            delete header.order_id;
-            eH = (await sb.from("purchase_orders").insert(header)).error;
-          }
-          if (eH && /no_po_odoo/i.test(String(eH.message || ""))) {
-            delete header.no_po_odoo;
-            header.notes = "Import Odoo PO: " + odooNo;
-            eH = (await sb.from("purchase_orders").insert(header)).error;
-          }
-          if (eH) { errs.push(odooNo + ": " + eH.message); continue; }
-          var bkNew = [];
-          var lineRows = glist.map(function(r3) {
-            var fgs3 = Array.from(new Set((r3.allocs || []).map(function(a) { return a.fg_product_id; }).filter(Boolean)));
-            var enc3 = poEncodeLineNotesMeta("", r3.unit_price, r3.allocs);
-            bkNew.push({ product_id: r3.product_id, unit_price: r3.unit_price, allocs: r3.allocs });
-            return {
-              po_id: po_id,
-              product_id: r3.product_id,
-              qty: r3.qty,
-              unit: r3.unit || "pcs",
-              qty_received: 0,
-              vendor_name: r3.vendor || vendor,
-              eta_date: r3.eta_date || null,
-              for_product_id: fgs3[0] || "",
-              kategori: "baku",
-              notes: enc3 || null
-            };
           });
-          var { error: eL2 } = await sb.from("purchase_lines").insert(lineRows);
-          if (eL2 && /notes|column/i.test(String(eL2.message || ""))) {
-            lineRows.forEach(function(lr) { delete lr.notes; });
-            eL2 = (await sb.from("purchase_lines").insert(lineRows)).error;
+          var newProds = Object.keys(toCreate).map(function(k) { return toCreate[k]; });
+          if (newProds.length) {
+            poSetImportProgress(12, "Mendaftarkan " + newProds.length + " produk baru ke Master Produk…");
+            await tickPaint();
+            for (var pi = 0; pi < newProds.length; pi += 50) {
+              var pChunk = newProds.slice(pi, pi + 50);
+              var upP = await sb.from("products").upsert(pChunk, { onConflict: "product_id", ignoreDuplicates: true });
+              if (!upP.error) {
+                prodCreated += pChunk.length;
+              } else {
+                for (var psi = 0; psi < pChunk.length; psi++) {
+                  var pr = pChunk[psi];
+                  var r1 = await sb.from("products").upsert({ product_id: pr.product_id, name: pr.name, unit: pr.unit, category: pr.category }, { onConflict: "product_id", ignoreDuplicates: true });
+                  if (!r1.error) prodCreated++;
+                }
+              }
+            }
+            try { await loadProducts(); } catch (eLp2) {}
           }
-          if (eL2) errs.push(odooNo + " lines: " + eL2.message);
-          else { okPo++; okLine += lineRows.length; await poSaveBackupAllocForPo(po_id, bkNew); }
         }
+
+        var groups = {};
+        rows.forEach(function(r) {
+          if (!groups[r.po_odoo]) groups[r.po_odoo] = [];
+          groups[r.po_odoo].push(r);
+        });
+        var odooNos = Object.keys(groups);
+        poSetImportProgress(20, "Mengecek " + odooNos.length + " PO Odoo di database…");
+        await tickPaint();
+
+        var existingByOdoo = {};
+        try {
+          for (var i = 0; i < odooNos.length; i += 50) {
+            var chunk = odooNos.slice(i, i + 50);
+            var { data } = await sb.from("purchase_orders")
+              .select("po_id,no_po_odoo,order_id,no_so,status,supplier_name,purchase_lines(id,product_id,qty,eta_date,vendor_name,unit,for_product_id,notes)")
+              .in("no_po_odoo", chunk)
+              .limit(200);
+            (data || []).forEach(function(po) {
+              if (po.no_po_odoo) existingByOdoo[String(po.no_po_odoo).trim()] = po;
+            });
+          }
+        } catch (eL) { console.warn(eL); }
+
+        var okPo = 0, okLine = 0, okEta = 0, skip = 0, errs = [];
+        var totalPos = Math.max(1, odooNos.length);
+        for (var gi = 0; gi < odooNos.length; gi++) {
+          var odooNo = odooNos[gi];
+          var glist = groups[odooNo];
+          var pct = 22 + Math.round(((gi + 1) / totalPos) * 72);
+          poSetImportProgress(pct, "Menyimpan PO " + (gi + 1) + "/" + odooNos.length + " (" + odooNo + ")…");
+          if (gi % 3 === 0) await tickPaint();
+
+          var existing = existingByOdoo[String(odooNo).trim()];
+          if (mode === "eta_only") {
+            if (!existing) { skip += glist.length; continue; }
+            var matchedEtaIds = {};
+            for (var j = 0; j < glist.length; j++) {
+              var r = glist[j];
+              if (!r.eta_date) { skip++; continue; }
+              var line = (existing.purchase_lines || []).find(function(l) {
+                return String(l.product_id) === String(r.product_id) && !matchedEtaIds[l.id];
+              });
+              if (!line) { skip++; continue; }
+              matchedEtaIds[line.id] = true;
+              var { error: eEta } = await sb.from("purchase_lines").update({ eta_date: r.eta_date }).eq("id", line.id);
+              if (eEta) errs.push(odooNo + "/" + r.product_id + ": " + eEta.message);
+              else okEta++;
+            }
+            continue;
+          }
+
+          // Hitung ringkasan SO header dari alokasi seluruh baris
+          var allOrds = [], allNos = [];
+          glist.forEach(function(it) {
+            (it.allocs || []).forEach(function(a) {
+              if (a.order_id && allOrds.indexOf(a.order_id) < 0) allOrds.push(a.order_id);
+              if (a.no_so && allNos.indexOf(a.no_so) < 0) allNos.push(a.no_so);
+            });
+            if (it.no_so && allNos.indexOf(it.no_so) < 0) allNos.push(it.no_so);
+          });
+          var hdrOrdId = allOrds.length === 1 ? allOrds[0] : null;
+          var hdrNoSo = allNos.join(", ").slice(0, 180) || null;
+
+          if (existing) {
+            var bkEntries = [];
+            var matchedLineIds = {};
+            for (var j2 = 0; j2 < glist.length; j2++) {
+              var r2 = glist[j2];
+              var line2 = (existing.purchase_lines || []).find(function(l) {
+                return String(l.product_id) === String(r2.product_id) && !matchedLineIds[l.id];
+              });
+              var fgs2 = Array.from(new Set((r2.allocs || []).map(function(a) { return a.fg_product_id; }).filter(Boolean)));
+              var encodedNotes = poEncodeLineNotesMeta(line2 ? poCleanNotes(line2.notes) : "", r2.unit_price, r2.allocs);
+              if (line2) {
+                matchedLineIds[line2.id] = true;
+                var patch = {};
+                if (r2.eta_date) patch.eta_date = r2.eta_date;
+                if (r2.qty > 0) patch.qty = r2.qty;
+                if (r2.vendor) patch.vendor_name = r2.vendor;
+                if (r2.has_unit_col || !line2.unit) patch.unit = r2.unit || "pcs";
+                if (fgs2.length) patch.for_product_id = fgs2[0];
+                if (encodedNotes) patch.notes = encodedNotes;
+                var { error: eU } = await sb.from("purchase_lines").update(patch).eq("id", line2.id);
+                if (eU && /notes|column/i.test(String(eU.message || ""))) {
+                  delete patch.notes;
+                  eU = (await sb.from("purchase_lines").update(patch).eq("id", line2.id)).error;
+                }
+                if (eU) errs.push(odooNo + "/" + r2.product_id + ": " + eU.message);
+                else { okEta++; okLine++; bkEntries.push({ id: line2.id, product_id: r2.product_id, unit_price: r2.unit_price, allocs: r2.allocs }); }
+              } else {
+                var ins = {
+                  po_id: existing.po_id,
+                  product_id: r2.product_id,
+                  qty: r2.qty,
+                  unit: r2.unit || "pcs",
+                  qty_received: 0,
+                  vendor_name: r2.vendor || existing.supplier_name || "",
+                  eta_date: r2.eta_date || null,
+                  for_product_id: fgs2[0] || "",
+                  kategori: r2.kategori || "baku",
+                  notes: encodedNotes || null
+                };
+                var { data: dI, error: eI } = await sb.from("purchase_lines").insert(ins).select("id").maybeSingle();
+                if (eI && /notes|column/i.test(String(eI.message || ""))) {
+                  delete ins.notes;
+                  var rFb = await sb.from("purchase_lines").insert(ins).select("id").maybeSingle();
+                  eI = rFb.error; dI = rFb.data;
+                }
+                if (eI) errs.push(odooNo + "/" + r2.product_id + ": " + eI.message);
+                else { okLine++; bkEntries.push({ id: dI && dI.id, product_id: r2.product_id, unit_price: r2.unit_price, allocs: r2.allocs }); }
+              }
+            }
+            if (hdrOrdId || hdrNoSo) {
+              await sb.from("purchase_orders").update({ order_id: hdrOrdId || existing.order_id || null, no_so: hdrNoSo || existing.no_so || null }).eq("po_id", existing.po_id);
+            }
+            await poSaveBackupAllocForPo(existing.po_id, bkEntries);
+            okPo++;
+          } else {
+            var vendor = (glist.find(function(x) { return x.vendor; }) || {}).vendor || "";
+            var poDate = (glist.find(function(x) { return x.po_date; }) || {}).po_date || todayStr();
+            var poSt = (glist[0] && glist[0].status) || "ordered";
+            var po_id = await newPoId();
+            var header = {
+              po_id: po_id,
+              order_id: hdrOrdId,
+              no_so: hdrNoSo,
+              no_po_odoo: odooNo,
+              po_date: poDate,
+              supplier_name: vendor,
+              status: poSt,
+              notes: "Import dari Odoo",
+              created_by: (currentUser && currentUser.email) || "",
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            };
+            var { error: eH } = await sb.from("purchase_orders").insert(header);
+            if (eH && /order_id/i.test(String(eH.message || ""))) {
+              delete header.order_id;
+              eH = (await sb.from("purchase_orders").insert(header)).error;
+            }
+            if (eH && /no_po_odoo/i.test(String(eH.message || ""))) {
+              delete header.no_po_odoo;
+              header.notes = "Import Odoo PO: " + odooNo;
+              eH = (await sb.from("purchase_orders").insert(header)).error;
+            }
+            if (eH) { errs.push(odooNo + ": " + eH.message); continue; }
+            var bkNew = [];
+            var lineRows = glist.map(function(r3) {
+              var fgs3 = Array.from(new Set((r3.allocs || []).map(function(a) { return a.fg_product_id; }).filter(Boolean)));
+              var enc3 = poEncodeLineNotesMeta("", r3.unit_price, r3.allocs);
+              bkNew.push({ product_id: r3.product_id, unit_price: r3.unit_price, allocs: r3.allocs });
+              return {
+                po_id: po_id,
+                product_id: r3.product_id,
+                qty: r3.qty,
+                unit: r3.unit || "pcs",
+                qty_received: 0,
+                vendor_name: r3.vendor || vendor,
+                eta_date: r3.eta_date || null,
+                for_product_id: fgs3[0] || "",
+                kategori: r3.kategori || "baku",
+                notes: enc3 || null
+              };
+            });
+            var { error: eL2 } = await sb.from("purchase_lines").insert(lineRows);
+            if (eL2 && /notes|column/i.test(String(eL2.message || ""))) {
+              lineRows.forEach(function(lr) { delete lr.notes; });
+              eL2 = (await sb.from("purchase_lines").insert(lineRows)).error;
+            }
+            if (eL2) errs.push(odooNo + " lines: " + eL2.message);
+            else { okPo++; okLine += lineRows.length; await poSaveBackupAllocForPo(po_id, bkNew); }
+          }
+        }
+        poSetImportProgress(100, "Selesai mengimport " + okPo + " PO & " + okLine + " item!", "done");
+        await new Promise(function(res) { setTimeout(res, 420); });
+        var msg = "Import Odoo selesai: " + okPo + " PO · " + okLine + " baris · " + okEta + " update ETA" +
+          (prodCreated ? " · " + prodCreated + " produk baru didaftarkan" : "");
+        if (skip) msg += " · " + skip + " dilewati";
+        toast(msg);
+        if (errs.length) {
+          console.warn("PO import errors", errs);
+          toast(errs.slice(0, 2).join(" | "), true);
+        }
+        closePoImportModal();
+        try { setModTab("purchasing", "po"); } catch (eTab) {}
+        try { await loadPurchaseOrders(); } catch (e1) {}
+        try { await loadGudangInbox(); } catch (e2) {}
+        try { await loadPurchaseDash(); } catch (e3) {}
+      } catch (eRun) {
+        poSetImportProgress(100, "Terjadi error: " + String((eRun && eRun.message) || eRun), "error");
+        toast(String((eRun && eRun.message) || eRun || "Gagal import PO"), true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
       }
-      var msg = "Import Odoo selesai: " + okPo + " PO · " + okLine + " baris · " + okEta + " update ETA";
-      if (skip) msg += " · " + skip + " dilewati";
-      toast(msg);
-      if (errs.length) {
-        console.warn("PO import errors", errs);
-        toast(errs.slice(0, 2).join(" | "), true);
-      }
-      closePoImportModal();
-      try { setModTab("purchasing", "po"); } catch (eTab) {}
-      try { await loadPurchaseOrders(); } catch (e1) {}
-      try { await loadGudangInbox(); } catch (e2) {}
-      try { await loadPurchaseDash(); } catch (e3) {}
     }
 
     async function _fetchPoLinesLight(poId) {
@@ -38539,6 +38937,10 @@ function fillOperatorList(selectedEmail) {
       menu.classList.toggle("is-open", willOpen);
       btn.classList.toggle("is-open", willOpen);
       btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen && (!ev || ev.detail === 0)) {
+        var sel = menu.querySelector(".su-comp-opt.is-selected") || menu.querySelector(".su-comp-opt");
+        if (sel) { try { sel.focus({ preventScroll: true }); } catch (eF) {} }
+      }
     }
 
     function selectSuCompany(val) {
@@ -38573,8 +38975,48 @@ function fillOperatorList(selectedEmail) {
         if (wrap && !wrap.contains(e.target)) closeSuCompanyMenu();
       });
       document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape") closeSuCompanyMenu();
+        if (e.key === "Escape") {
+          var menu = $("suCompanyMenu");
+          if (menu && menu.classList.contains("is-open")) {
+            closeSuCompanyMenu();
+            if ($("suCompanyBtn")) try { $("suCompanyBtn").focus({ preventScroll: true }); } catch (eF) {}
+          }
+        }
       });
+      var _suBtn = $("suCompanyBtn");
+      var _suMenu = $("suCompanyMenu");
+      if (_suBtn) {
+        _suBtn.addEventListener("keydown", function(e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (_suMenu && !_suMenu.classList.contains("is-open")) toggleSuCompanyMenu();
+            else if (_suMenu) {
+              var firstOpt = _suMenu.querySelector(".su-comp-opt.is-selected") || _suMenu.querySelector(".su-comp-opt");
+              if (firstOpt) try { firstOpt.focus({ preventScroll: true }); } catch (eF) {}
+            }
+          }
+        });
+      }
+      if (_suMenu) {
+        _suMenu.addEventListener("keydown", function(e) {
+          var opts = _suMenu.querySelectorAll(".su-comp-opt");
+          if (!opts.length) return;
+          var idx = Array.prototype.indexOf.call(opts, document.activeElement);
+          if (e.key === "ArrowDown") {
+            e.preventDefault(); e.stopPropagation();
+            opts[(idx + 1) % opts.length].focus({ preventScroll: true });
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault(); e.stopPropagation();
+            opts[(idx <= 0 ? opts.length - 1 : idx - 1)].focus({ preventScroll: true });
+          } else if (e.key === "Home") {
+            e.preventDefault(); e.stopPropagation();
+            opts[0].focus({ preventScroll: true });
+          } else if (e.key === "End") {
+            e.preventDefault(); e.stopPropagation();
+            opts[opts.length - 1].focus({ preventScroll: true });
+          }
+        });
+      }
     }
 
     function onSuCompanyChange() {
@@ -38841,6 +39283,7 @@ function fillOperatorList(selectedEmail) {
       } catch (eHome) {
         console.warn("home auto-load", eHome);
       }
+      try { if (typeof _shiInitHistoryNav === "function") _shiInitHistoryNav(_shiCurPage || "home"); } catch (eHist) {}
     }
 
     $("btnLogin").onclick = async () => {
@@ -38911,6 +39354,7 @@ function fillOperatorList(selectedEmail) {
       if (sb) await sb.auth.signOut();
       currentUser = null;
       currentProfile = null;
+      if (typeof _shiHistGuardReady !== "undefined") _shiHistGuardReady = false;
       $("app").classList.remove("show");
       $("authScreen").style.display = "flex";
       setAuthMode(false);
@@ -44350,7 +44794,7 @@ var id = await newPickId();
       document.body.classList.remove("modal-open");
     }
 
-    function goPage(page) {
+    function goPage(page, navOpts) {
       if (currentRole() === "operator" && (page === "plans" || page === "plan-import" || page === "operasional" || page === "products" || page === "machines" || page === "routes" || page === "bom" || page === "purchasing" || page === "accounts")) {
         page = "home";
       }
@@ -44365,11 +44809,17 @@ var id = await newPickId();
       var pageDom = page;
       if (page === "pick-prod" || page === "pick-wh" || page === "pick") pageDom = "pick";
       document.querySelectorAll(".page").forEach(el => { el.hidden = el.id !== "page-" + pageDom; });
+      document.querySelectorAll("tr.kb-row-active").forEach(function(tr) { tr.classList.remove("kb-row-active"); });
       document.querySelectorAll(".nav-item").forEach(el => {
         var dp = el.getAttribute("data-page");
         el.classList.toggle("active", dp === page);
       });
       try { if (typeof syncMobileNavActive === "function") syncMobileNavActive(page); } catch (eMn) {}
+      try {
+        if (typeof _shiRecordPageHistory === "function") {
+          _shiRecordPageHistory(page, !!(navOpts && navOpts.fromPopstate));
+        }
+      } catch (eHp) {}
       var _nowNav = Date.now();
       var _shouldFetch = function(k, ttlMs) {
         ttlMs = ttlMs || 20000;
@@ -45068,7 +45518,7 @@ async function otCreateCustomer(name) {
       } else {
         el.innerHTML = items.map(function(it, i) {
           var isCreate = it.id === "__create__";
-          return '<div class="ot-combo-item" data-id="' + esc(it.id) + '" data-label="' + esc(it.label || it.id) + '" style="padding:0.55rem 0.85rem;cursor:pointer;border-bottom:1px solid #f1f5f4;' +
+          return '<div class="ot-combo-item' + (i === 0 ? " active" : "") + '" data-id="' + esc(it.id) + '" data-label="' + esc(it.label || it.id) + '" style="padding:0.55rem 0.85rem;cursor:pointer;border-bottom:1px solid #f1f5f4;' +
             (isCreate ? "color:#059669;font-weight:700;background:rgba(16,185,129,0.08);" : "") + '">' +
             '<div style="font-weight:600;font-size:0.85rem">' + esc(it.label || it.id) + '</div>' +
             (it.sub ? '<div style="font-size:0.72rem;color:#64748b">' + esc(it.sub) + '</div>' : "") +
@@ -45083,6 +45533,11 @@ async function otCreateCustomer(name) {
           var id = row.getAttribute("data-id");
           var label = row.getAttribute("data-label");
           otPickCombo(input, id, label, opts);
+        };
+        row.onmouseenter = function() {
+          el.querySelectorAll(".ot-combo-item").forEach(function(x) {
+            x.classList.toggle("active", x === row);
+          });
         };
       });
     }
@@ -45150,13 +45605,41 @@ async function otCreateCustomer(name) {
       input.addEventListener("input", function() { refresh(); });
       input.addEventListener("click", function() { refresh(); });
       input.addEventListener("keydown", function(e) {
-        if (e.key === "Escape") otHideCombo();
-        if (e.key === "Enter") {
-          var el = otEnsureComboList();
-          var first = el.querySelector(".ot-combo-item");
-          if (first && el.style.display !== "none") {
-            e.preventDefault();
-            first.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+        var el = otEnsureComboList();
+        var isOpen = el && el.style.display !== "none";
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!isOpen) {
+            refresh();
+            return;
+          }
+          var rows = el.querySelectorAll(".ot-combo-item");
+          if (!rows.length) return;
+          var idx = Array.prototype.findIndex.call(rows, function(x) { return x.classList.contains("active"); });
+          if (e.key === "ArrowDown") {
+            idx = idx < 0 ? 0 : Math.min(rows.length - 1, idx + 1);
+          } else {
+            idx = idx <= 0 ? 0 : idx - 1;
+          }
+          rows.forEach(function(x, i) { x.classList.toggle("active", i === idx); });
+          rows[idx].scrollIntoView({ block: "nearest" });
+          return;
+        }
+        if (e.key === "Escape" && isOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          otHideCombo();
+          return;
+        }
+        if (e.key === "Enter" && isOpen) {
+          var act = el.querySelector(".ot-combo-item.active") || el.querySelector(".ot-combo-item");
+          e.preventDefault();
+          e.stopPropagation();
+          if (act) {
+            otPickCombo(input, act.getAttribute("data-id"), act.getAttribute("data-label"), opts);
+          } else {
+            otHideCombo();
           }
         }
       });
@@ -58256,6 +58739,264 @@ function closeOtModal() {
       '</div>';
     }
 
+    // --- SPA BROWSER BACK GUARD & KEYBOARD NAVIGATION ENGINE ---
+    var _shiCurPage = "home";
+    var _shiHistGuardReady = false;
+    var _shiLastHomeBackToastAt = 0;
+
+    function _shiIsElVisible(el) {
+      if (!el || el.hidden) return false;
+      var st = window.getComputedStyle ? getComputedStyle(el) : null;
+      if (st && (st.display === "none" || st.visibility === "hidden")) return false;
+      return true;
+    }
+
+    function _shiGetTopVisibleModal() {
+      var list = document.querySelectorAll(".modal-bg");
+      var top = null;
+      var topZ = -1;
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i];
+        if (!m || m.id === "appConfirmModal" || m.id === "appPromptModal" || m.id === "globalSearchModal") continue;
+        var isShown = m.classList.contains("show") || (m.style.display && m.style.display !== "none");
+        if (!isShown || !_shiIsElVisible(m)) continue;
+        var zi = parseInt((window.getComputedStyle && getComputedStyle(m).zIndex) || m.style.zIndex || "1000", 10);
+        if (isNaN(zi)) zi = 1000;
+        if (!top || zi >= topZ) { top = m; topZ = zi; }
+      }
+      return top;
+    }
+
+    function _shiCloseModalEl(m) {
+      if (!m) return false;
+      if (m.id === "moreSheet" && typeof closeMoreSheet === "function") { closeMoreSheet(); return true; }
+      if (m.id === "poModal" && typeof closePoModal === "function") { closePoModal(); return true; }
+      if (m.id === "planModal" && typeof closePlanModal === "function") { closePlanModal(); return true; }
+      if (m.id === "otModal" && typeof closeOtModal === "function") { closeOtModal(); return true; }
+      if (m.id === "orderModal" && typeof closeOrderModal === "function") { closeOrderModal(); return true; }
+      if (m.id === "gudangPoModal" && typeof closeGudangPoModal === "function") { closeGudangPoModal(); return true; }
+      if (m.id === "qcPoModal" && typeof closeQcPoModal === "function") { closeQcPoModal(); return true; }
+      if (m.id === "qcDecideModal" && typeof closeQcDecideModal === "function") { closeQcDecideModal(); return true; }
+      if (m.id === "poLineCorrectModal" && typeof closePoLineCorrectModal === "function") { closePoLineCorrectModal(); return true; }
+      var closeBtn = m.querySelector('button[onclick*="close" i], .modal-close, .odoo-x');
+      if (closeBtn && typeof closeBtn.click === "function") {
+        closeBtn.click();
+        return true;
+      }
+      var btns = m.querySelectorAll(".modal-actions button, .saas-dialog-foot button, .odoo-sheet-foot button");
+      for (var i = 0; i < btns.length; i++) {
+        var txt = String(btns[i].textContent || "").trim().toLowerCase();
+        if (txt === "batal" || txt === "tutup" || txt === "kembali") {
+          btns[i].click();
+          return true;
+        }
+      }
+      m.classList.remove("show");
+      if (m.style.display && m.style.display !== "none") m.style.display = "none";
+      document.body.classList.remove("modal-open");
+      return true;
+    }
+
+    function _shiCloseTopmostOverlay() {
+      var pop = document.getElementById("gdActionPopover");
+      if (pop) {
+        if (typeof closeGudangActionMenu === "function") closeGudangActionMenu(true);
+        else pop.remove();
+        return true;
+      }
+      var otList = document.getElementById("otComboList");
+      if (otList && otList.style.display !== "none" && otList.innerHTML) {
+        if (typeof otHideCombo === "function") otHideCombo();
+        else otList.style.display = "none";
+        return true;
+      }
+      var scShown = document.querySelectorAll(".search-combo-list.show, .po-combo-list.show");
+      if (scShown.length) {
+        scShown.forEach(function(el) { el.classList.remove("show"); });
+        return true;
+      }
+      var suMenu = document.getElementById("suCompanyMenu");
+      if (suMenu && suMenu.classList.contains("is-open")) {
+        if (typeof closeSuCompanyMenu === "function") closeSuCompanyMenu();
+        return true;
+      }
+      var notif = document.getElementById("notifPanel");
+      if (notif && !notif.hasAttribute("hidden")) {
+        if (typeof closeNotifPanel === "function") closeNotifPanel();
+        else notif.setAttribute("hidden", "");
+        return true;
+      }
+      var lb = document.getElementById("pickImgLightbox");
+      if (lb && !lb.hidden) {
+        if (typeof closePickImgLightbox === "function") closePickImgLightbox();
+        else lb.hidden = true;
+        return true;
+      }
+      var cbg = document.getElementById("appConfirmBg");
+      if (cbg && !cbg.hidden) {
+        var noBtn = document.getElementById("appConfirmNo");
+        if (noBtn) noBtn.click();
+        else cbg.hidden = true;
+        return true;
+      }
+      var prm = document.getElementById("appPromptModal");
+      if (prm && (prm.classList.contains("show") || (prm.style.display && prm.style.display !== "none"))) {
+        var cancelBtn = document.getElementById("appPromptCancel");
+        if (cancelBtn) cancelBtn.click();
+        else { prm.classList.remove("show"); prm.style.display = "none"; }
+        return true;
+      }
+      var gsm = document.getElementById("globalSearchModal");
+      if (gsm && gsm.classList.contains("show")) {
+        if (typeof closeGlobalSearch === "function") closeGlobalSearch();
+        else gsm.classList.remove("show");
+        return true;
+      }
+      var topModal = _shiGetTopVisibleModal();
+      if (topModal) return _shiCloseModalEl(topModal);
+      return false;
+    }
+
+    function _shiInitHistoryNav(startPage) {
+      if (!window.history || !window.history.pushState) return;
+      var targetPage = startPage || _shiCurPage || "home";
+      _shiCurPage = targetPage;
+      if (_shiHistGuardReady) return;
+      _shiHistGuardReady = true;
+      try {
+        var st = history.state;
+        if (!st || (!st.shiApp && !st.shiGuard)) {
+          history.replaceState({ shiGuard: true, page: "home" }, "");
+          history.pushState({ shiApp: true, page: targetPage }, "");
+        } else if (st.shiGuard) {
+          history.pushState({ shiApp: true, page: targetPage }, "");
+        }
+      } catch (eH) {}
+    }
+
+    function _shiRecordPageHistory(page, fromPopstate) {
+      _shiCurPage = page || "home";
+      if (!window.history || !window.history.pushState) return;
+      var appEl = document.getElementById("app");
+      if (!appEl || !appEl.classList.contains("show")) return;
+      if (!_shiHistGuardReady) {
+        _shiInitHistoryNav(_shiCurPage);
+        return;
+      }
+      if (fromPopstate) return;
+      try {
+        var st = history.state;
+        if (!st || !st.shiApp || st.page !== _shiCurPage) {
+          history.pushState({ shiApp: true, page: _shiCurPage }, "");
+        }
+      } catch (ePush) {}
+    }
+
+    if (!window.__shiPopstateBound) {
+      window.__shiPopstateBound = true;
+      window.addEventListener("popstate", function(ev) {
+        var appEl = document.getElementById("app");
+        if (!appEl || !appEl.classList.contains("show")) return;
+        if (_shiCloseTopmostOverlay()) {
+          try { history.pushState({ shiApp: true, page: _shiCurPage || "home" }, ""); } catch (eR) {}
+          return;
+        }
+        var st = ev && ev.state;
+        if (st && st.shiApp && st.page) {
+          goPage(st.page, { fromPopstate: true });
+          return;
+        }
+        if (_shiCurPage && _shiCurPage !== "home") {
+          goPage("home", { fromPopstate: true });
+          try { history.pushState({ shiApp: true, page: "home" }, ""); } catch (eH2) {}
+          return;
+        }
+        try { history.pushState({ shiApp: true, page: "home" }, ""); } catch (eG) {}
+        var now = Date.now();
+        if (now - _shiLastHomeBackToastAt > 2000) {
+          _shiLastHomeBackToastAt = now;
+          try { toast("Sudah di halaman Beranda"); } catch (eT) {}
+        }
+      });
+    }
+
+    function _shiGetActivePageEl() {
+      var pages = document.querySelectorAll(".page");
+      for (var i = 0; i < pages.length; i++) {
+        if (!pages[i].hidden && _shiIsElVisible(pages[i])) return pages[i];
+      }
+      return null;
+    }
+
+    function _shiGetDataRows(pageEl) {
+      if (!pageEl) return [];
+      var all = pageEl.querySelectorAll("tbody tr");
+      var out = [];
+      for (var i = 0; i < all.length; i++) {
+        var tr = all[i];
+        if (!tr || !_shiIsElVisible(tr)) continue;
+        if (tr.offsetHeight === 0 && tr.offsetWidth === 0) continue;
+        if (tr.querySelector("td[colspan]") && !tr.classList.contains("gudang-eta-row") && !tr.querySelector("button, a[href], input")) continue;
+        out.push(tr);
+      }
+      return out;
+    }
+
+    function _shiSetActiveTableRow(tr, focusRow) {
+      if (!tr) return;
+      document.querySelectorAll("tr.kb-row-active").forEach(function(el) {
+        if (el !== tr) el.classList.remove("kb-row-active");
+      });
+      tr.classList.add("kb-row-active");
+      if (!tr.hasAttribute("tabindex")) tr.setAttribute("tabindex", "-1");
+      if (focusRow) {
+        try { tr.focus({ preventScroll: true }); } catch (eF) {}
+      }
+      try { tr.scrollIntoView({ block: "nearest" }); } catch (eS) {}
+    }
+
+    function _shiFindModalPrimaryBtn(modalEl) {
+      if (!modalEl) return null;
+      var selectors = [
+        "[data-kb-submit]",
+        ".modal-actions .btn-primary",
+        ".saas-dialog-foot .btn-primary",
+        ".odoo-sheet-foot .btn-primary",
+        ".btn-primary"
+      ];
+      for (var s = 0; s < selectors.length; s++) {
+        var candidates = modalEl.querySelectorAll(selectors[s]);
+        for (var i = 0; i < candidates.length; i++) {
+          var b = candidates[i];
+          if (!b || b.disabled || !_shiIsElVisible(b)) continue;
+          if (b.offsetParent === null && (!window.getComputedStyle || getComputedStyle(b).position !== "fixed")) continue;
+          var txt = String(b.textContent || "").trim().toLowerCase();
+          if (txt === "tutup" || txt === "batal") continue;
+          return b;
+        }
+      }
+      return null;
+    }
+
+    function _shiFocusNextModalControl(modalEl, currentEl) {
+      if (!modalEl) return;
+      var ctrls = Array.prototype.filter.call(
+        modalEl.querySelectorAll("input, select, textarea"),
+        function(el) {
+          if (!el || el.disabled || el.type === "hidden" || el.type === "file") return false;
+          if (el.offsetParent === null) return false;
+          return _shiIsElVisible(el);
+        }
+      );
+      var idx = ctrls.indexOf(currentEl);
+      if (idx >= 0 && idx + 1 < ctrls.length) {
+        try { ctrls[idx + 1].focus(); } catch (eF) {}
+      } else {
+        var btn = _shiFindModalPrimaryBtn(modalEl);
+        if (btn) try { btn.focus(); } catch (eB) {}
+      }
+    }
+
     // --- INIT SHORTCUTS & GLOBAL HOOKS ---
     (function _initProductivityShortcuts() {
       try { _shiBindDraftListeners(); } catch (eD) {}
@@ -58280,17 +59021,162 @@ function closeOtModal() {
             else openGlobalSearch();
             return;
           }
+          if (e.defaultPrevented) return;
+
+          var ae = document.activeElement;
+          var tag = ae && ae.tagName ? ae.tagName.toUpperCase() : "";
+          var isTextInput = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ae && ae.isContentEditable));
+
+          // 1. Escape closes topmost overlay/modal/popover/dropdown
           if (e.key === "Escape") {
-            if ($("globalSearchModal") && $("globalSearchModal").classList.contains("show")) {
-              closeGlobalSearch();
-            } else if ($("soTimelineModal") && $("soTimelineModal").classList.contains("show")) {
-              closeSoTimelineModal();
-            } else if ($("presetTemplateModal") && $("presetTemplateModal").classList.contains("show")) {
-              closePresetTemplateModal();
-            } else if ($("hppOtPriceModal") && $("hppOtPriceModal").classList.contains("show")) {
-              closeHppOtPriceModal();
-            } else if ($("hppCopyBomModal") && $("hppCopyBomModal").classList.contains("show")) {
-              closeHppCopyBomModal();
+            if (_shiCloseTopmostOverlay()) {
+              e.preventDefault();
+            }
+            return;
+          }
+
+          // 2. If confirm/prompt/popover/combo is open, let their scoped handlers take care
+          var cbg = $("appConfirmBg");
+          var prm = $("appPromptModal");
+          if ((cbg && !cbg.hidden) || (prm && (prm.classList.contains("show") || (prm.style.display && prm.style.display !== "none")))) {
+            return;
+          }
+          if (document.getElementById("gdActionPopover")) return;
+          if ($("globalSearchModal") && $("globalSearchModal").classList.contains("show")) return;
+
+          // 3. Inside an open Modal (.modal-bg) -> Enter / Ctrl+Enter handling
+          var topModal = _shiGetTopVisibleModal();
+          if (topModal) {
+            if (e.key === "Enter") {
+              var openCombo = document.querySelector(".search-combo-list.show, .po-combo-list.show");
+              var otCombo = document.getElementById("otComboList");
+              if (openCombo || (otCombo && otCombo.style.display !== "none")) return;
+              if (tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+              if (tag === "INPUT" && (ae.type === "file" || ae.type === "button" || ae.type === "submit")) return;
+              var isMultiBuilder = (topModal.id === "poModal" || topModal.id === "orderModal" || topModal.id === "otModal" || topModal.id === "planModal" || topModal.id === "bomModal");
+              if (isMultiBuilder && !(e.ctrlKey || e.metaKey)) {
+                if (tag === "INPUT" || tag === "SELECT") {
+                  e.preventDefault();
+                  _shiFocusNextModalControl(topModal, ae);
+                }
+                return;
+              }
+              var pBtn = _shiFindModalPrimaryBtn(topModal);
+              if (pBtn) {
+                e.preventDefault();
+                pBtn.click();
+              }
+            }
+            return;
+          }
+
+          // 4. Sidebar Menu Arrow Navigation
+          if (ae && ae.classList && ae.classList.contains("nav-item")) {
+            var sbEl = ae.closest(".sidebar");
+            if (sbEl && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
+              var navs = Array.prototype.filter.call(sbEl.querySelectorAll(".nav-item[data-page]"), function(b) {
+                return b.style.display !== "none" && b.offsetParent !== null;
+              });
+              if (navs.length) {
+                e.preventDefault();
+                var ni = navs.indexOf(ae);
+                if (e.key === "ArrowDown") ni = (ni + 1) % navs.length;
+                else if (e.key === "ArrowUp") ni = (ni <= 0 ? navs.length - 1 : ni - 1);
+                else if (e.key === "Home") ni = 0;
+                else if (e.key === "End") ni = navs.length - 1;
+                navs[ni].focus({ preventScroll: false });
+                try { navs[ni].scrollIntoView({ block: "nearest" }); } catch (eNs) {}
+              }
+              return;
+            }
+          }
+
+          // 5. Module Tabs Arrow Navigation (.mod-tabs .mod-tab)
+          if (ae && ae.classList && ae.classList.contains("mod-tab")) {
+            var tabWrap = ae.closest(".mod-tabs") || ae.parentElement;
+            if (tabWrap && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End")) {
+              var tabs = Array.prototype.filter.call(tabWrap.querySelectorAll(".mod-tab"), function(t) {
+                return t.style.display !== "none" && t.offsetParent !== null;
+              });
+              if (tabs.length) {
+                e.preventDefault();
+                var ti = tabs.indexOf(ae);
+                if (e.key === "ArrowRight") ti = (ti + 1) % tabs.length;
+                else if (e.key === "ArrowLeft") ti = (ti <= 0 ? tabs.length - 1 : ti - 1);
+                else if (e.key === "Home") ti = 0;
+                else if (e.key === "End") ti = tabs.length - 1;
+                tabs[ti].focus({ preventScroll: true });
+              }
+              return;
+            }
+          }
+
+          // 6. Active Page Toolbar Search Input -> ArrowDown / Enter jumps to first table row
+          var activePage = _shiGetActivePageEl();
+          if (!activePage) return;
+          if (isTextInput) {
+            if (tag === "INPUT" && !ae.closest(".search-combo, .po-combo, form") && (e.key === "ArrowDown" || e.key === "Enter")) {
+              var isSearchBox = (ae.type === "search" || ae.classList.contains("odoo-search-inp") || /search/i.test(ae.id || "") || /cari/i.test(ae.placeholder || ""));
+              if (isSearchBox && !ae.closest("#authScreen")) {
+                var pageRows = _shiGetDataRows(activePage);
+                if (pageRows.length) {
+                  e.preventDefault();
+                  _shiSetActiveTableRow(pageRows[0], true);
+                }
+              }
+            }
+            return;
+          }
+
+          // 7. Row Action Buttons Horizontal Arrow Navigation
+          var focusedRowBtn = (ae && ae.closest && ae.closest("tr") && (ae.tagName === "BUTTON" || ae.tagName === "A")) ? ae : null;
+          if (focusedRowBtn && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+            var rowEl = focusedRowBtn.closest("tr");
+            var rowBtns = Array.prototype.filter.call(rowEl.querySelectorAll("button:not([disabled]), a[href]"), function(b) {
+              return _shiIsElVisible(b) && b.offsetParent !== null;
+            });
+            var bi = rowBtns.indexOf(focusedRowBtn);
+            if (rowBtns.length > 1 && bi >= 0) {
+              e.preventDefault();
+              var nextBi = (e.key === "ArrowRight") ? (bi + 1) % rowBtns.length : (bi - 1 + rowBtns.length) % rowBtns.length;
+              rowBtns[nextBi].focus({ preventScroll: true });
+              return;
+            }
+          }
+
+          // 8. Active Page Data Table Vertical Row Navigation + Enter Action
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            var rows = _shiGetDataRows(activePage);
+            if (!rows.length) return;
+            e.preventDefault();
+            var curRow = (ae && ae.closest ? ae.closest("tr") : null) || activePage.querySelector("tr.kb-row-active");
+            var ri = rows.indexOf(curRow);
+            var nextIdx = ri < 0
+              ? (e.key === "ArrowDown" ? 0 : rows.length - 1)
+              : (e.key === "ArrowDown" ? Math.min(rows.length - 1, ri + 1) : Math.max(0, ri - 1));
+            _shiSetActiveTableRow(rows[nextIdx], true);
+            return;
+          }
+
+          if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && ae && ae.tagName === "TR" && ae.classList.contains("gudang-eta-row")) {
+            var isOpenRow = ae.classList.contains("is-open") || ae.getAttribute("aria-expanded") === "true" || (ae.textContent && ae.textContent.indexOf("▼") >= 0);
+            if ((e.key === "ArrowRight" && !isOpenRow) || (e.key === "ArrowLeft" && isOpenRow)) {
+              e.preventDefault();
+              ae.click();
+            }
+            return;
+          }
+
+          if (e.key === "Enter" && ae && ae.tagName === "TR" && ae.classList.contains("kb-row-active")) {
+            e.preventDefault();
+            var primaryRowBtn = ae.querySelector(".act-btn-primary:not([disabled]), .act-btn:not([disabled]):not(.act-btn-more), button:not([disabled]):not(.act-btn-more)");
+            if (primaryRowBtn && _shiIsElVisible(primaryRowBtn)) {
+              primaryRowBtn.click();
+            } else if (ae.classList.contains("gudang-eta-row") || typeof ae.onclick === "function") {
+              ae.click();
+            } else {
+              var anyBtn = ae.querySelector("button:not([disabled]), a[href]");
+              if (anyBtn) anyBtn.click();
             }
           }
         });
