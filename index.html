@@ -13496,9 +13496,14 @@
           <div id="gudang-pane-terima" class="gudang-pane" hidden>
             <div class="odoo-sheet">
               <div class="odoo-ctrl-bar">
-                <div class="odoo-facet-group">
+                <div class="odoo-facet-group" style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center">
+                  <select id="gudangGroupBy" onchange="renderGudangInbox()" style="border:1px solid #cbd5e1;border-radius:8px;padding:0.38rem 0.65rem;font-size:0.8rem;background:#fff;font-weight:600;color:#065f46">
+                    <option value="po" selected>Kelompok: Per PO (Odoo Receipt)</option>
+                    <option value="eta">Kelompok: Per Jadwal ETA</option>
+                  </select>
                   <select id="gudangFilter" onchange="renderGudangInbox()" style="border:1px solid #cbd5e1;border-radius:8px;padding:0.38rem 0.65rem;font-size:0.8rem;background:#fff">
                     <option value="open">To Process (Belum lengkap)</option>
+                    <option value="ready_stock">Siap Validasi Stok (Lulus QC)</option>
                     <option value="rejected">Ditolak QC (Ada Reject)</option>
                     <option value="eta">Scheduled (Ada ETA)</option>
                     <option value="all">All Receipts (Semua)</option>
@@ -15485,6 +15490,106 @@
       <div class="sheet-foot">
         <button class="btn btn-ghost" type="button" onclick="closePoLineCorrectModal()">Batal</button>
         <button class="btn btn-danger" type="button" onclick="runPoLineRollback()">Jalankan Koreksi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gudangPoModal" class="modal-bg" style="display:none;z-index:10045" onclick="if(event.target===this)closeGudangPoModal()">
+    <div class="modal modal-sheet" style="max-width:min(980px,96vw);width:min(980px,96vw);max-height:92vh">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="gdpTitle">Proses Terima PO (Odoo Receipt)</h2>
+          <p id="gdpSub" style="font-size:0.78rem;color:var(--text-muted);margin:0.2rem 0 0"></p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeGudangPoModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="gdpPoId" />
+        <div id="gdpSummaryBar" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;padding:0.6rem 0.75rem;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:0.7rem">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="gdpFillRemainingAll('arrive')">Penuhi Semua Sisa PO</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="gdpFillRemainingAll('zero')">Kosongkan Qty Datang</button>
+            <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.78rem;font-weight:600;color:#065f46;cursor:pointer;margin-left:0.25rem">
+              <input type="checkbox" id="gdpAutoQcForm" checked style="width:auto" />
+              Langsung buat Form QC untuk qty yang datang
+            </label>
+          </div>
+          <input id="gdpReceiptNote" placeholder="No. Surat Jalan / catatan datang (opsional)" style="min-width:230px;flex:1;max-width:320px;border:1px solid #cbd5e1;border-radius:8px;padding:0.36rem 0.55rem;font-size:0.78rem" />
+        </div>
+        <div id="gdpValidStockBanner" style="display:none;margin-bottom:0.7rem;padding:0.65rem 0.8rem;border-radius:10px;background:#ecfdf5;border:1px solid #86efac;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+          <div style="font-size:0.8rem;color:#065f46;line-height:1.35">
+            <strong id="gdpValidStockText">Ada barang lulus QC siap masuk Saldo Stok Gudang</strong>
+            <div style="font-size:0.72rem;color:#047857">Validasi akan menambah On Hand Warehouse &amp; memperbarui kesiapan bahan di Jadwal Bulanan (Grid).</div>
+          </div>
+          <button type="button" class="btn-odoo" id="gdpValidStockBtn" onclick="saveGudangPoValidateStock()">✓ Validasi Semua Lulus QC ke Stok</button>
+        </div>
+        <div class="table-wrap" style="max-height:46vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px">
+          <table class="odoo-list">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th class="odoo-num-col">PO</th>
+                <th class="odoo-num-col">Datang</th>
+                <th class="odoo-num-col">Form QC</th>
+                <th class="odoo-num-col">Lulus QC</th>
+                <th class="odoo-num-col">Stok</th>
+                <th style="width:130px;text-align:right">Datang Sekarang</th>
+              </tr>
+            </thead>
+            <tbody id="gdpLinesBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sheet-foot" style="justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+        <span style="font-size:0.74rem;color:var(--text-muted)">Mendukung datang parsial (gelombang 1, 2, dst.) maupun datang sekaligus 1 PO.</span>
+        <div style="display:flex;gap:0.45rem">
+          <button class="btn btn-ghost" type="button" onclick="closeGudangPoModal()">Tutup</button>
+          <button class="btn btn-primary" type="button" id="gdpSaveArriveBtn" onclick="saveGudangPoArrive()">Simpan Kedatangan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qcPoModal" class="modal-bg" style="display:none;z-index:10046" onclick="if(event.target===this)closeQcPoModal()">
+    <div class="modal modal-sheet" style="max-width:min(960px,96vw);width:min(960px,96vw);max-height:92vh">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="qcpTitle">ACC QC per PO</h2>
+          <p id="qcpSub" style="font-size:0.78rem;color:var(--text-muted);margin:0.2rem 0 0"></p>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeQcPoModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="qcpPoId" />
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;padding:0.55rem 0.75rem;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:0.7rem">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost btn-sm" style="border-color:#86efac;color:#065f46;background:#f0fdf4" onclick="qcpPresetAll('pass')">✓ Lulus Semua Sisa</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="border-color:#fca5a5;color:#b91c1c;background:#fef2f2" onclick="qcpPresetAll('fail')">✕ Tolak Semua Sisa</button>
+          </div>
+          <input id="qcpBatchNotes" placeholder="Catatan QC umum untuk PO ini (opsional)" style="min-width:220px;flex:1;max-width:340px;border:1px solid #cbd5e1;border-radius:8px;padding:0.36rem 0.55rem;font-size:0.78rem;background:#fff" />
+        </div>
+        <div class="table-wrap" style="max-height:46vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px">
+          <table class="odoo-list">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th class="odoo-num-col">Form QC</th>
+                <th class="odoo-num-col">Sudah ACC</th>
+                <th class="odoo-num-col">Sisa Antri</th>
+                <th style="width:110px;text-align:right">Qty Lulus</th>
+                <th style="width:110px;text-align:right">Qty Tolak</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="qcpLinesBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-ghost" type="button" onclick="closeQcPoModal()">Batal</button>
+        <button class="btn btn-primary" type="button" id="qcpSaveBtn" onclick="saveQcPoBatch()">Simpan ACC Semua</button>
       </div>
     </div>
   </div>
@@ -24741,7 +24846,9 @@ function fillOperatorList(selectedEmail) {
       if (g && g.matInfo && st !== "DONE") {
         var mi = g.matInfo;
         if (mi.state === "ready") {
-          matHtml = '<div class="ops-mat-meta mat-ready" title="Semua komponen BOM sudah lulus QC">' + esc("Bahan Siap (" + mi.readyCount + "/" + mi.totalCount + ")") + '</div>';
+          matHtml = '<div class="ops-mat-meta mat-ready" title="' + esc(mi.tip || "Semua komponen BOM sudah lulus QC & masuk Stok Gudang") + '">' + esc("Bahan Siap (" + mi.readyCount + "/" + mi.totalCount + ")") + '</div>';
+        } else if (mi.state === "qc_wait_wh") {
+          matHtml = '<div class="ops-mat-meta mat-po" style="color:#0f766e" title="' + esc(mi.tip || "Lulus QC, menunggu Gudang validasi masuk stok") + '">' + esc("Lulus QC · Validasi Stok") + '</div>';
         } else if (mi.state === "po_wait") {
           matHtml = '<div class="ops-mat-meta mat-po" title="' + esc(mi.tip || "") + '">' + esc("PO " + (mi.etaShort || "Jalan")) + '</div>';
         } else if (mi.state === "shortage") {
@@ -25097,6 +25204,20 @@ function fillOperatorList(selectedEmail) {
       var poRes = await sb.from("purchase_orders").select("po_id,no_po_odoo,order_id,no_so,po_date,status,supplier_name,purchase_lines(id,eta_date,replace_eta,for_product_id,product_id,qty,qty_qc_passed,qty_received,qc_status,vendor_name,notes)").neq("status", "cancelled").limit(600);
       if (poRes.error) {
         poRes = await sb.from("purchase_orders").select("po_id,order_id,no_so,po_date,status,purchase_lines(eta_date,for_product_id,product_id,vendor_name)").neq("status", "cancelled").limit(500);
+      }
+      var whMovRows = [];
+      try {
+        if (typeof fetchAllRows === "function") {
+          whMovRows = await fetchAllRows("warehouse_movements", null, "product_id,qty,movement_type");
+        } else {
+          var whRes = await sb.from("warehouse_movements").select("product_id,qty,movement_type").limit(10000);
+          whMovRows = (whRes && whRes.data) || [];
+        }
+      } catch (eWhOps) {
+        try {
+          var whResFb = await sb.from("warehouse_movements").select("product_id,qty,movement_type").limit(10000);
+          whMovRows = (whResFb && whResFb.data) || [];
+        } catch (eWhOps2) {}
       }
       if (e1) {
         toast(e1.message, true);
@@ -25682,7 +25803,7 @@ function fillOperatorList(selectedEmail) {
         console.warn("ops remaining PO", eLife);
       }
 
-      // Tandai rentang PO → ETA + hitung status kesiapan bahan BOM di setiap baris SO/FG (grid)
+      // Tandai rentang PO → ETA di setiap baris SO/FG (grid)
       Object.keys(groups).forEach(function(k) {
         var g = groups[k];
         g.po_mark_days = g.po_mark_days || {};
@@ -25694,11 +25815,6 @@ function fillOperatorList(selectedEmail) {
         if (bySo) Object.keys(bySo).forEach(function(d) { g.po_mark_days[d] = true; });
         if (bySoFg) Object.keys(bySoFg).forEach(function(d) { g.po_mark_days[d] = true; });
         if (byFg) Object.keys(byFg).forEach(function(d) { g.po_mark_days[d] = true; });
-        try {
-          if (typeof opsComputeGroupMatInfo === "function") {
-            g.matInfo = opsComputeGroupMatInfo(g, poListAll, poBackupAllocs);
-          }
-        } catch (eMi) {}
       });
 
       Object.keys(groups).forEach(function(k) {
@@ -25757,6 +25873,23 @@ function fillOperatorList(selectedEmail) {
           });
         });
       })();
+
+      // Hitung kesiapan bahan BOM (Stok Gudang bebas + PO tertaut QC/Stok) secara FIFO sesuai urutan tanggal SO
+      try {
+        if (typeof opsComputeGroupMatInfo === "function") {
+          var whFreePool = (typeof opsBuildFreeStockPool === "function")
+            ? opsBuildFreeStockPool(whMovRows, poListAll, poBackupAllocs, orders)
+            : {};
+          var sortedGroupKeys = Object.keys(groups).sort(function(ka, kb) {
+            return String(groups[ka].order_date || "").localeCompare(String(groups[kb].order_date || ""));
+          });
+          sortedGroupKeys.forEach(function(k) {
+            var g = groups[k];
+            if (g.status === "DONE" || g.line_closed) return;
+            g.matInfo = opsComputeGroupMatInfo(g, poListAll, poBackupAllocs, whFreePool);
+          });
+        }
+      } catch (eMi) { console.warn("opsComputeGroupMatInfo", eMi); }
 
       opsRows = Object.values(groups).filter(function(g) {
         if (isMaterialProductId(g.product_id) && !(g._planFg > 0)) return false;
@@ -28423,13 +28556,13 @@ function fillOperatorList(selectedEmail) {
     var _pageLoadAt = {};
     var RT_PAGE_TABLES = {
       "page-home": ["plans", "reports", "hourly_reports", "purchase_orders", "purchase_lines", "ship_requests", "orders"],
-      "page-operasional": ["plans", "reports", "orders", "purchase_orders", "purchase_lines"],
+      "page-operasional": ["plans", "reports", "orders", "purchase_orders", "purchase_lines", "warehouse_movements"],
       "page-plans": ["plans", "orders"],
       "page-reports": ["reports", "plans"],
       "page-korlap": ["hourly_reports", "plans", "reports"],
-      "page-purchasing": ["purchase_orders", "purchase_lines"],
-      "page-gudang": ["purchase_orders", "purchase_lines", "ship_requests", "ship_request_lines", "fg_korlap_reports", "reports", "audit_logs"],
-      "page-qc": ["purchase_lines"],
+      "page-purchasing": ["purchase_orders", "purchase_lines", "warehouse_movements"],
+      "page-gudang": ["purchase_orders", "purchase_lines", "warehouse_movements", "ship_requests", "ship_request_lines", "fg_korlap_reports", "reports", "audit_logs"],
+      "page-qc": ["purchase_lines", "purchase_orders"],
       "page-delivery": ["ship_requests", "ship_request_lines", "deliveries", "delivery_lines"],
       "page-marketing": ["ship_requests", "ship_request_lines", "fg_korlap_reports", "reports", "orders", "audit_logs"],
       "page-wip": ["wip_stock"],
@@ -31787,12 +31920,23 @@ function fillOperatorList(selectedEmail) {
     async function loadGudangStock() {
       if (!sb) return;
       var body = $("whStockBody");
-      if (body) body.innerHTML = '<tr><td colspan="6" class="empty">Memuat…</td></tr>';
-      var { data, error } = await sb.from("warehouse_movements")
-        .select("product_id,qty,unit,movement_type")
-        .limit(5000);
+      if (body) body.innerHTML = '<tr><td colspan="8" class="empty">Memuat…</td></tr>';
+      var data = [], error = null;
+      try {
+        if (typeof fetchAllRows === "function") {
+          data = await fetchAllRows("warehouse_movements", null, "product_id,qty,unit,movement_type");
+        } else {
+          var resSt = await sb.from("warehouse_movements").select("product_id,qty,unit,movement_type").limit(10000);
+          data = resSt.data || [];
+          error = resSt.error;
+        }
+      } catch (eSt) {
+        var resStFb = await sb.from("warehouse_movements").select("product_id,qty,unit,movement_type").limit(10000);
+        data = resStFb.data || [];
+        error = resStFb.error;
+      }
       if (error) {
-        if (body) body.innerHTML = '<tr><td colspan="6" class="empty">' + esc(error.message) + '</td></tr>';
+        if (body) body.innerHTML = '<tr><td colspan="8" class="empty">' + esc(error.message) + '</td></tr>';
         gudangStockRows = [];
         return;
       }
@@ -32011,6 +32155,8 @@ function fillOperatorList(selectedEmail) {
         (po.purchase_lines || []).forEach(function(l) {
           gudangRows.push({
             po_id: po.po_id,
+            po_date: po.po_date ? String(po.po_date).slice(0, 10) : "",
+            po_status: po.status || "ordered",
             no_so: po.no_so || "",
             no_po_odoo: po.no_po_odoo || (function() {
               // fallback dari notes "PO Odoo: xxx"
@@ -32190,37 +32336,74 @@ function fillOperatorList(selectedEmail) {
     }
     var gudangEtaExpanded = {}; // eta key -> bool
 
+    var gudangPoExpanded = {}; // po_id -> bool
+
+    async function syncPoStatusAfterWhOrQc(poId) {
+      if (!sb || !poId) return;
+      try {
+        var rPo = await sb.from("purchase_orders")
+          .select("po_id,status,purchase_lines(id,qty,qty_arrived,qty_received,qty_qc_passed,qty_qc_failed)")
+          .eq("po_id", poId)
+          .maybeSingle();
+        if (!rPo || rPo.error || !rPo.data) return;
+        var po = rPo.data;
+        if (po.status === "cancelled") return;
+        var lines = po.purchase_lines || [];
+        if (!lines.length) return;
+        var allRecv = lines.every(function(l) {
+          var q = Number(l.qty) || 0;
+          return q > 0 ? ((Number(l.qty_received) || 0) + 1e-6 >= q) : true;
+        });
+        var anyProgress = lines.some(function(l) {
+          return (Number(l.qty_arrived) || 0) > 0 || (Number(l.qty_received) || 0) > 0 || (Number(l.qty_qc_passed) || 0) > 0;
+        });
+        var nextSt = allRecv ? "received" : (anyProgress ? "partial" : (po.status === "draft" ? "draft" : "ordered"));
+        if (nextSt !== po.status) {
+          await sb.from("purchase_orders").update({ status: nextSt, updated_at: new Date().toISOString() }).eq("po_id", poId);
+        }
+        try {
+          invalidatePagesByTable("purchase_orders");
+          invalidatePagesByTable("purchase_lines");
+          invalidatePagesByTable("warehouse_movements");
+        } catch (eInv) {}
+        if (typeof poList !== "undefined" && Array.isArray(poList) && poList.length && typeof loadPurchaseOrders === "function") {
+          try { loadPurchaseOrders(); } catch (ePo) {}
+        }
+      } catch (eSync) { console.warn("syncPoStatusAfterWhOrQc:", eSync); }
+    }
+
     function gudangRowStatus(r) {
       var arrived = Number(r.qty_arrived) || 0;
       var passed = Number(r.qty_qc_passed) || 0;
       var failed = Number(r.qty_qc_failed) || 0;
       var received = Number(r.qty_received) || 0;
       var qty = Number(r.qty) || 0;
+      var formQty = Number(r.qc_form_qty) || 0;
+      var doneQc = passed + failed;
       var formAt = r.qc_form_at;
-      var qcSt = String(r.qc_status || "pending");
       var stLabel = "", stColor = "#64748b", stPill = "progress";
       if (arrived <= 0) {
         stLabel = "Menunggu datang"; stColor = "#a16207"; stPill = "progress";
-      } else if (!formAt) {
+      } else if (!formAt || formQty <= 0) {
         stLabel = "Menunggu form QC"; stColor = "#b45309"; stPill = "progress";
-      } else if (qcSt === "pending" || (qcSt === "partial" && received < passed)) {
-        if (qcSt === "partial" && passed > received) { stLabel = "Validasi stok"; stColor = "#0f766e"; stPill = "quotation"; }
-        else if (qcSt === "partial") { stLabel = failed > 0 ? ("QC sebagian · Tolak " + formatNum(failed)) : "QC sebagian"; stColor = "#c2410c"; stPill = "progress"; }
-        else { stLabel = "Menunggu ACC QC"; stColor = "#2563eb"; stPill = "quotation"; }
-      } else if (received < passed) {
-        stLabel = "Validasi stok"; stColor = "#0f766e"; stPill = "quotation";
-      } else if (qcSt === "failed" || (failed > 0 && passed <= 0)) {
+      } else if (formQty > doneQc + 1e-6) {
+        stLabel = "Menunggu ACC QC (" + formatNum(formQty - doneQc) + ")"; stColor = "#2563eb"; stPill = "quotation";
+      } else if (arrived > formQty + 1e-6) {
+        stLabel = "Perlu Form QC sisa (" + formatNum(arrived - formQty) + ")"; stColor = "#b45309"; stPill = "progress";
+      } else if (received + 1e-6 < passed) {
+        stLabel = "Validasi stok (" + formatNum(passed - received) + ")"; stColor = "#0f766e"; stPill = "quotation";
+      } else if (failed > 0 && passed <= 0) {
         stLabel = "Ditolak QC (" + formatNum(failed) + ")"; stColor = "#b91c1c"; stPill = "cancel";
       } else if (failed > 0 && passed > 0) {
         stLabel = "Sebagian Ditolak (" + formatNum(failed) + ")"; stColor = "#b91c1c"; stPill = "cancel";
-      } else if (arrived < qty) {
+      } else if (arrived + 1e-6 < qty) {
         stLabel = r.awaiting_eta ? "Datang sebagian · ETA sisa" : "Datang sebagian"; stColor = "#c2410c"; stPill = "progress";
-      } else if (arrived > qty) {
+      } else if (arrived > qty + 1e-6) {
         stLabel = "Datang lebih (+" + formatNum(arrived - qty) + ")"; stColor = "#0369a1"; stPill = "quotation";
       } else {
         stLabel = "Selesai"; stColor = "#059669"; stPill = "locked";
       }
-      return { stLabel: stLabel, stColor: stColor, stPill: stPill, arrived: arrived, passed: passed, failed: failed, received: received, qty: qty };
+      return { stLabel: stLabel, stColor: stColor, stPill: stPill, arrived: arrived, passed: passed, failed: failed, received: received, qty: qty, formQty: formQty, doneQc: doneQc };
     }
 
     function gudangItemRowHtml(r) {
@@ -32249,6 +32432,7 @@ function fillOperatorList(selectedEmail) {
         : "";
       return '<tr class="gudang-item-row">' +
         "<td><strong>" + esc(r.po_id) + "</strong>" +
+          (r.po_status === "draft" ? " <span style='font-size:0.62rem;padding:0.08rem 0.35rem;border-radius:5px;background:#f1f5f9;color:#64748b;font-weight:700'>Draft</span>" : "") +
           (r.no_po_odoo
             ? "<div style='font-size:0.7rem;color:#047857;font-weight:600;margin-top:0.1rem'>Odoo: " + esc(r.no_po_odoo) + "</div>"
             : "") +
@@ -32306,18 +32490,26 @@ function fillOperatorList(selectedEmail) {
       if (!body) return;
       var q = (($("gudangSearch") && $("gudangSearch").value) || "").toLowerCase().trim();
       var f = ($("gudangFilter") && $("gudangFilter").value) || "open";
+      var grpMode = ($("gudangGroupBy") && $("gudangGroupBy").value) || "po";
       var list = gudangRows.filter(function(r) {
         var arrived = Number(r.qty_arrived) || 0;
         var received = Number(r.qty_received) || 0;
         var qty = Number(r.qty) || 0;
         var passed = Number(r.qty_qc_passed) || 0;
         var failed = Number(r.qty_qc_failed) || 0;
+        var formQty = Number(r.qc_form_qty) || 0;
+        var doneQc = passed + failed;
+        var hasPendingWave = (arrived > formQty + 1e-6) || (formQty > doneQc + 1e-6) || (passed > received + 1e-6);
         if (f === "open") {
-          if (arrived >= qty && received >= passed && passed > 0 && (failed <= 0 || r.replace_eta)) return false;
-          if (arrived >= qty && passed <= 0 && r.qc_status === "failed" && r.replace_eta) return false;
+          if (!hasPendingWave && arrived >= qty && received >= passed && passed > 0 && (failed <= 0 || r.replace_eta)) return false;
+          if (!hasPendingWave && arrived >= qty && passed <= 0 && r.qc_status === "failed" && r.replace_eta) return false;
+        } else if (f === "ready_stock") {
+          if (!(passed > received + 1e-6)) return false;
+        } else if (f === "rejected") {
+          if (!(failed > 0 || r.qc_status === "failed")) return false;
+        } else if (f === "eta") {
+          if (!r.eta_date && !r.awaiting_eta) return false;
         }
-        if (f === "rejected" && !(failed > 0 || r.qc_status === "failed")) return false;
-        if (f === "eta" && !r.eta_date && !r.awaiting_eta) return false;
         if (!q) return true;
         var actorBlob = [
           r.arrived_by, r.arrived_name,
@@ -32332,6 +32524,64 @@ function fillOperatorList(selectedEmail) {
         body.innerHTML = '<tr><td colspan="11" class="empty">Tidak ada data</td></tr>';
         return;
       }
+
+      var html = "";
+      if (grpMode === "po") {
+        var poGroups = {};
+        var poOrder = [];
+        list.forEach(function(r) {
+          var k = r.po_id || "NO-PO";
+          if (!poGroups[k]) { poGroups[k] = []; poOrder.push(k); }
+          poGroups[k].push(r);
+        });
+        poOrder.sort(function(a, b) {
+          var la = poGroups[a], lb = poGroups[b];
+          var rdyA = la.some(function(x) { return (Number(x.qty_qc_passed) || 0) > (Number(x.qty_received) || 0) + 1e-6; }) ? 0 : 1;
+          var rdyB = lb.some(function(x) { return (Number(x.qty_qc_passed) || 0) > (Number(x.qty_received) || 0) + 1e-6; }) ? 0 : 1;
+          if (rdyA !== rdyB) return rdyA - rdyB;
+          return String((lb[0] && lb[0].po_date) || "").localeCompare(String((la[0] && la[0].po_date) || ""));
+        });
+        poOrder.forEach(function(poId, idx) {
+          if (q) gudangPoExpanded[poId] = true;
+          else if (gudangPoExpanded[poId] === undefined) gudangPoExpanded[poId] = idx < 4;
+          var items = poGroups[poId] || [];
+          var head = items[0] || {};
+          var open = !!gudangPoExpanded[poId];
+          var readyStockCnt = items.filter(function(x) { return (Number(x.qty_qc_passed) || 0) > (Number(x.qty_received) || 0) + 1e-6; }).length;
+          var doneCnt = items.filter(function(x) {
+            return (Number(x.qty_arrived) || 0) >= (Number(x.qty) || 0) && (Number(x.qty_received) || 0) >= (Number(x.qty_qc_passed) || 0) && (Number(x.qty_qc_passed) || 0) > 0;
+          }).length;
+          var poEsc = String(poId).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          html += '<tr class="gudang-eta-row' + (open ? " open" : "") + '" data-po-key="' + esc(poId) + '">' +
+            '<td colspan="11">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap">' +
+                '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap">' +
+                  '<span class="eta-chevron">▶</span>' +
+                  '<strong style="color:#0f172a">' + esc(poId) + '</strong>' +
+                  (head.no_po_odoo ? '<span class="odoo-pill locked" style="font-size:0.7rem">Odoo: ' + esc(head.no_po_odoo) + '</span>' : '') +
+                  (head.vendor_name ? '<span style="color:#334155;font-weight:600">' + esc(head.vendor_name) + '</span>' : '') +
+                  (head.no_so ? '<span style="color:#64748b;font-size:0.74rem">· SO ' + esc(head.no_so) + '</span>' : '') +
+                  '<span class="gudang-eta-meta">' + doneCnt + '/' + items.length + ' selesai stok</span>' +
+                  (readyStockCnt > 0 ? '<span class="odoo-pill quotation" style="font-size:0.68rem">' + readyStockCnt + ' siap validasi stok</span>' : '') +
+                '</div>' +
+                '<button type="button" class="btn-odoo" style="padding:0.24rem 0.7rem;font-size:0.74rem" onclick="event.stopPropagation();openGudangPoModal(\'' + poEsc + '\')">Proses 1 PO (Receipt)</button>' +
+              '</div>' +
+            '</td></tr>';
+          if (open) {
+            items.forEach(function(r) { html += gudangItemRowHtml(r); });
+          }
+        });
+        body.innerHTML = html;
+        body.querySelectorAll(".gudang-eta-row").forEach(function(tr) {
+          tr.addEventListener("click", function() {
+            var k = tr.getAttribute("data-po-key");
+            gudangPoExpanded[k] = !gudangPoExpanded[k];
+            renderGudangInbox();
+          });
+        });
+        return;
+      }
+
       // group by ETA (replace_eta > eta_date)
       var groups = {};
       var order = [];
@@ -32354,7 +32604,6 @@ function fillOperatorList(selectedEmail) {
         else if (eta === today && gudangEtaExpanded[eta] === undefined) gudangEtaExpanded[eta] = true;
       });
 
-      var html = "";
       order.forEach(function(eta) {
         var items = groups[eta] || [];
         var open = !!gudangEtaExpanded[eta];
@@ -32397,32 +32646,37 @@ function fillOperatorList(selectedEmail) {
       var formQty = Number(r.qc_form_qty) || 0;
       var doneQc = passed + failed;
       var sisaBlmForm = Math.max(0, arrived - formQty);
+      var sisaQcAntri = Math.max(0, formQty - doneQc);
       var role = (typeof currentRole === "function" ? currentRole() : "") || "";
+      var poEsc = String(r.po_id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       var btns = [];
       if (arrived < qty) {
         btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" onclick=\"gudangArrive(" + Number(r.line_id) + ")\">Barang sampai</button>");
       } else {
         btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" onclick=\"gudangArrive(" + Number(r.line_id) + ")\">Datang lebih</button>");
       }
-      if (arrived > 0 && !formAt) {
+      if (arrived > 0 && (!formAt || formQty <= 0)) {
         btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Buat form QC</button>");
       } else if (arrived > 0 && formAt && sisaBlmForm > 0.0001) {
-        if ((r.qc_status || "pending") === "pending" && formQty > doneQc) {
-          btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC (" + formatNum(formQty - doneQc) + ")</span>");
+        if (sisaQcAntri > 0.0001) {
+          btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC (" + formatNum(sisaQcAntri) + ")</span>");
         }
         btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">+ Form QC Sisa (" + formatNum(sisaBlmForm) + ")</button>");
-      } else if (arrived > 0 && formAt && (r.qc_status || "pending") === "pending") {
-        btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC</span>");
+      } else if (arrived > 0 && formAt && sisaQcAntri > 0.0001) {
+        btns.push("<span style=\"font-size:0.7rem;color:#2563eb;display:block;margin-top:0.2rem\">Menunggu ACC QC (" + formatNum(sisaQcAntri) + ")</span>");
         btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.2rem;font-size:0.68rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Ubah form QC</button>");
       } else if (formAt && (r.qc_status || "") === "partial") {
         btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem\" onclick=\"openGudangQcForm(" + Number(r.line_id) + ")\">Update form QC</button>");
       }
       var sisaStok = Math.max(0, passed - received);
-      if (sisaStok > 0) {
-        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem\" onclick=\"gudangReceive(" + Number(r.line_id) + ")\">Validasi stok</button>");
+      if (sisaStok > 1e-6) {
+        btns.push("<button type=\"button\" class=\"btn btn-primary btn-sm\" style=\"margin-top:0.25rem;background:#047857;border-color:#047857\" onclick=\"gudangReceive(" + Number(r.line_id) + ")\">Validasi stok (" + formatNum(sisaStok) + ")</button>");
       }
       if (failed > 0 && !r.replace_eta && (role === "purchasing" || role === "ppic" || role === "admin")) {
         btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;color:#b91c1c;border-color:#fca5a5\" onclick=\"purchaseSetReplaceEta(" + Number(r.line_id) + ")\">Set ETA Ganti</button>");
+      }
+      if (r.po_id) {
+        btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;font-size:0.68rem;padding:0.14rem 0.42rem;color:#0f766e;border-color:#99f6e4\" onclick=\"openGudangPoModal('" + poEsc + "')\">Proses 1 PO</button>");
       }
       if (arrived > 0 || formAt || r.qc_at || doneQc > 0 || received > 0) {
         btns.push("<button type=\"button\" class=\"btn btn-ghost btn-sm\" style=\"margin-top:0.25rem;font-size:0.68rem;padding:0.14rem 0.42rem;color:#b45309;border-color:#fcd34d\" onclick=\"openPoLineCorrectModal(" + Number(r.line_id) + ",'gudang')\">Koreksi / Rollback</button>");
@@ -32751,7 +33005,7 @@ function fillOperatorList(selectedEmail) {
         qc_form_photo: photo || null,
         qc_form_at: nowIso,
         qc_form_by: (currentUser && currentUser.email) || "",
-        qc_status: (row.qc_status === "partial") ? "partial" : "pending"
+        qc_status: (doneQc > 0 && finalFormQty > doneQc + 1e-6) ? "partial" : ((doneQc > 0) ? (row.qc_status || "partial") : "pending")
       };
       var { error } = await sb.from("purchase_lines").update(payload).eq("id", lineId);
       if (error) {
@@ -32894,7 +33148,7 @@ function fillOperatorList(selectedEmail) {
       }
       if ((qcSt === "passed" || qcSt === "partial") && qcPassed <= 0) qcPassed = Number(rowG.qty_arrived) || Number(rowG.qty) || 0;
       var sisaQc = Math.max(0, qcPassed - alreadyReceived);
-      if (sisaQc <= 0) return toast("Qty lulus QC sudah divalidasi stok penuh", true);
+      if (sisaQc <= 1e-6) return toast("Qty lulus QC sudah divalidasi stok penuh", true);
       var raw = await appPrompt({
         title: "Validasi stok gudang",
         message: "Lulus QC: " + formatNum(qcPassed) + " · Sudah stok: " + formatNum(alreadyReceived) +
@@ -32906,8 +33160,8 @@ function fillOperatorList(selectedEmail) {
       if (raw == null) return;
       var n = parseInputNum(raw);
       if (!(n > 0)) return toast("Qty tidak valid", true);
-      if (n > sisaQc) return toast("Maks. sisa lulus QC: " + formatNum(sisaQc), true);
-      var total = alreadyReceived + n;
+      if (n > sisaQc + 1e-6) return toast("Maks. sisa lulus QC: " + formatNum(sisaQc), true);
+      var total = Math.round((alreadyReceived + n) * 1000000) / 1000000;
       var nowIso = new Date().toISOString();
       var recvPayload = { qty_received: total, received_at: nowIso, received_by: (currentUser && currentUser.email) || "" };
       var { error } = await sb.from("purchase_lines").update(recvPayload).eq("id", lineId);
@@ -32925,19 +33179,25 @@ function fillOperatorList(selectedEmail) {
           return toast(error.message, true);
         }
       }
-      try {
-        await sb.from("warehouse_movements").insert({
-          movement_type: "in_vendor",
-          product_id: productId,
-          qty: n,
-          unit: unit,
-          po_id: poId,
-          no_so: noSo,
-          qc_status: "passed",
-          ref_note: "Validasi stok setelah QC, line " + lineId,
-          created_by: (currentUser && currentUser.email) || ""
-        });
-      } catch (eM) {}
+      var movPayload = {
+        movement_type: "in_vendor",
+        product_id: productId,
+        qty: n,
+        unit: unit,
+        po_id: poId,
+        no_so: noSo,
+        qc_status: "passed",
+        ref_note: "Validasi stok setelah QC, line " + lineId,
+        created_by: (currentUser && currentUser.email) || ""
+      };
+      var movRes = (typeof _whInsertMovementSafe === "function")
+        ? await _whInsertMovementSafe(movPayload)
+        : await sb.from("warehouse_movements").insert(movPayload);
+      if (movRes && movRes.error) {
+        // rollback qty_received agar PO dan saldo stok tetap sinkron
+        try { await sb.from("purchase_lines").update({ qty_received: alreadyReceived }).eq("id", lineId); } catch (eRb) {}
+        return toast("Gagal menambah Saldo Stok Gudang: " + (movRes.error.message || "Error DB"), true);
+      }
       try {
         await writeAudit({
           module: "gudang",
@@ -32946,18 +33206,218 @@ function fillOperatorList(selectedEmail) {
           summary: "Validasi stok " + poId + " · " + productId + " +" + formatNum(n) + " " + unit + " (total " + formatNum(total) + ")"
         });
       } catch (eAudR) {}
-      toast("Stok +" + formatNum(n) + " → total " + formatNum(total));
+      await syncPoStatusAfterWhOrQc(poId);
+      toast("Stok " + productId + " +" + formatNum(n) + " → saldo On Hand bertambah!");
       loadGudangInbox();
       try { loadGudangDash(); } catch (e) {}
       try { loadGudangStock(); } catch (e3) {}
       try { if (typeof poNotifyProductionReadyAfterLine === "function") poNotifyProductionReadyAfterLine(lineId); } catch (ePr) {}
     }
 
+    function openGudangPoModal(poId) {
+      var items = (gudangRows || []).filter(function(r) { return String(r.po_id) === String(poId); });
+      if (!items.length) return toast("Data PO tidak ditemukan di daftar Receipts", true);
+      var head = items[0];
+      if ($("gdpPoId")) $("gdpPoId").value = poId;
+      if ($("gdpReceiptNote")) $("gdpReceiptNote").value = "";
+      if ($("gdpAutoQcForm")) $("gdpAutoQcForm").checked = true;
+      if ($("gdpTitle")) $("gdpTitle").textContent = "Odoo Receipt · " + poId + (head.no_po_odoo ? (" (" + head.no_po_odoo + ")") : "");
+      if ($("gdpSub")) $("gdpSub").textContent = "Vendor: " + (head.vendor_name || "—") + (head.no_so ? (" · SO: " + head.no_so) : "") + " · " + items.length + " item";
+
+      var readyToStockCnt = 0;
+      var readyToStockSum = 0;
+      items.forEach(function(r) {
+        var sisa = Math.max(0, (Number(r.qty_qc_passed) || 0) - (Number(r.qty_received) || 0));
+        if (sisa > 1e-6) { readyToStockCnt++; readyToStockSum += sisa; }
+      });
+      var vb = $("gdpValidStockBanner");
+      if (vb) {
+        if (readyToStockCnt > 0) {
+          vb.style.display = "flex";
+          if ($("gdpValidStockText")) $("gdpValidStockText").textContent = readyToStockCnt + " item sudah Lulus QC (total " + formatNum(readyToStockSum) + ") siap divalidasi masuk Saldo Stok Gudang";
+        } else {
+          vb.style.display = "none";
+        }
+      }
+      var body = $("gdpLinesBody");
+      if (body) {
+        body.innerHTML = items.map(function(r) {
+          var pname = (typeof productNameOnly === "function" ? productNameOnly(r.product_id) : "") || "";
+          var sisaPo = Math.max(0, (Number(r.qty) || 0) - (Number(r.qty_arrived) || 0));
+          return '<tr data-line-id="' + Number(r.line_id) + '">' +
+            '<td><strong>' + esc(r.product_id) + '</strong><div style="font-size:0.72rem;color:#64748b">' + esc(pname) + '</div></td>' +
+            '<td class="odoo-num-col">' + formatNum(r.qty) + ' <span style="font-size:0.7rem;color:#64748b">' + esc(r.unit || "") + '</span></td>' +
+            '<td class="odoo-num-col">' + formatNum(r.qty_arrived) + '</td>' +
+            '<td class="odoo-num-col">' + formatNum(r.qc_form_qty || 0) + '</td>' +
+            '<td class="odoo-num-col" style="color:#047857;font-weight:700">' + formatNum(r.qty_qc_passed) + '</td>' +
+            '<td class="odoo-num-col" style="font-weight:700">' + formatNum(r.qty_received) + '</td>' +
+            '<td style="text-align:right"><input type="number" step="any" min="0" class="gdp-arr-inp" data-sisa="' + sisaPo + '" value="' + (sisaPo > 0 ? sisaPo : 0) + '" style="width:110px;text-align:right;border:1px solid #cbd5e1;border-radius:6px;padding:0.3rem 0.45rem;font-size:0.82rem" /></td>' +
+          '</tr>';
+        }).join("");
+      }
+      var m = $("gudangPoModal");
+      if (m) { m.style.display = "flex"; m.classList.add("show"); document.body.classList.add("modal-open"); }
+    }
+    function closeGudangPoModal() {
+      var m = $("gudangPoModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      if (!document.querySelector(".modal-bg.show")) document.body.classList.remove("modal-open");
+    }
+    function gdpFillRemainingAll(mode) {
+      document.querySelectorAll("#gdpLinesBody .gdp-arr-inp").forEach(function(inp) {
+        inp.value = mode === "zero" ? "0" : (inp.getAttribute("data-sisa") || "0");
+      });
+    }
+    async function saveGudangPoArrive() {
+      if (!sb) return;
+      var poId = ($("gdpPoId") && $("gdpPoId").value) || "";
+      if (!poId) return;
+      var autoQc = !($("gdpAutoQcForm")) || !!$("gdpAutoQcForm").checked;
+      var noteTxt = (($("gdpReceiptNote") && $("gdpReceiptNote").value) || "").trim();
+      var rowsEl = Array.from(document.querySelectorAll("#gdpLinesBody tr[data-line-id]"));
+      var jobs = [];
+      rowsEl.forEach(function(tr) {
+        var lid = Number(tr.getAttribute("data-line-id"));
+        var inp = tr.querySelector(".gdp-arr-inp");
+        var addQty = Number(inp && inp.value) || 0;
+        var rowG = (gudangRows || []).find(function(x) { return Number(x.line_id) === lid; });
+        if (rowG && addQty > 0) jobs.push({ row: rowG, addQty: addQty });
+      });
+      if (!jobs.length) return toast("Isi minimal 1 item qty datang > 0", true);
+      var btn = $("gdpSaveArriveBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Menyimpan…"; }
+      try {
+        var nowIso = new Date().toISOString();
+        var userEm = (currentUser && currentUser.email) || "";
+        var okCnt = 0;
+        for (var i = 0; i < jobs.length; i++) {
+          var rowG = jobs[i].row;
+          var n = jobs[i].addQty;
+          var totalArr = Math.round(((Number(rowG.qty_arrived) || 0) + n) * 1000000) / 1000000;
+          var doneQc = (Number(rowG.qty_qc_passed) || 0) + (Number(rowG.qty_qc_failed) || 0);
+          var patch = {
+            qty_arrived: totalArr,
+            awaiting_eta: totalArr < (Number(rowG.qty) || 0),
+            arrived_at: nowIso,
+            arrived_by: userEm
+          };
+          if (autoQc) {
+            var newFormQty = Math.round(((Number(rowG.qc_form_qty) || 0) + n) * 1000000) / 1000000;
+            if (newFormQty > totalArr) newFormQty = totalArr;
+            var prevN = String(rowG.qc_form_notes || "").trim();
+            var curN = noteTxt ? ("SJ: " + noteTxt) : "";
+            patch.qc_form_qty = newFormQty;
+            patch.qc_form_notes = prevN ? (curN ? (prevN + " | " + curN) : prevN) : curN;
+            patch.qc_form_at = nowIso;
+            patch.qc_form_by = userEm;
+            patch.qc_status = (doneQc > 0 && newFormQty > doneQc + 1e-6) ? "partial" : ((doneQc > 0) ? (rowG.qc_status || "partial") : "pending");
+          }
+          var rUp = await sb.from("purchase_lines").update(patch).eq("id", rowG.line_id);
+          if (rUp.error) {
+            var em = String(rUp.error.message || "");
+            ["arrived_at","arrived_by","qc_form_at","qc_form_by","qc_form_notes"].forEach(function(col) {
+              if (em.indexOf(col) >= 0) delete patch[col];
+            });
+            rUp = await sb.from("purchase_lines").update(patch).eq("id", rowG.line_id);
+          }
+          if (!rUp.error) {
+            okCnt++;
+            try {
+              await writeAudit({
+                module: "gudang",
+                action: autoQc ? "qc_form" : "arrive",
+                ref_id: String(rowG.line_id),
+                summary: "Terima PO " + poId + " · " + rowG.product_id + " +" + formatNum(n) + (autoQc ? " (+Form QC)" : "") + (noteTxt ? (" · " + noteTxt) : "")
+              });
+            } catch (eA) {}
+          }
+        }
+        await syncPoStatusAfterWhOrQc(poId);
+        toast("Berhasil catat kedatangan " + okCnt + " item PO " + poId + (autoQc ? " → langsung masuk Antrian QC!" : ""));
+        closeGudangPoModal();
+        loadGudangInbox();
+        try { loadQcInbox(); } catch (eQ) {}
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Simpan Kedatangan"; }
+      }
+    }
+    async function saveGudangPoValidateStock() {
+      if (!sb) return;
+      var poId = ($("gdpPoId") && $("gdpPoId").value) || "";
+      if (!poId) return;
+      var items = (gudangRows || []).filter(function(r) {
+        return String(r.po_id) === String(poId) && ((Number(r.qty_qc_passed) || 0) > (Number(r.qty_received) || 0) + 1e-6);
+      });
+      if (!items.length) return toast("Tidak ada item lulus QC yang menunggu validasi stok", true);
+      var btn = $("gdpValidStockBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Memvalidasi…"; }
+      try {
+        var nowIso = new Date().toISOString();
+        var userEm = (currentUser && currentUser.email) || "";
+        var okCnt = 0;
+        var lastLineId = null;
+        for (var i = 0; i < items.length; i++) {
+          var r = items[i];
+          var passed = Number(r.qty_qc_passed) || 0;
+          var already = Number(r.qty_received) || 0;
+          var n = Math.round((passed - already) * 1000000) / 1000000;
+          if (!(n > 0)) continue;
+          var recvPayload = { qty_received: passed, received_at: nowIso, received_by: userEm };
+          var uRes = await sb.from("purchase_lines").update(recvPayload).eq("id", r.line_id);
+          if (uRes.error) {
+            delete recvPayload.received_at; delete recvPayload.received_by;
+            uRes = await sb.from("purchase_lines").update(recvPayload).eq("id", r.line_id);
+          }
+          if (uRes.error) continue;
+          var movPayload = {
+            movement_type: "in_vendor",
+            product_id: r.product_id || "",
+            qty: n,
+            unit: r.unit || "pcs",
+            po_id: r.po_id || "",
+            no_so: r.no_so || "",
+            qc_status: "passed",
+            ref_note: "Validasi stok batch setelah QC, line " + r.line_id,
+            created_by: userEm
+          };
+          var movRes = (typeof _whInsertMovementSafe === "function")
+            ? await _whInsertMovementSafe(movPayload)
+            : await sb.from("warehouse_movements").insert(movPayload);
+          if (movRes && movRes.error) {
+            try { await sb.from("purchase_lines").update({ qty_received: already }).eq("id", r.line_id); } catch (eRb) {}
+            toast("Gagal validasi stok " + r.product_id + ": " + movRes.error.message, true);
+            continue;
+          }
+          okCnt++;
+          lastLineId = r.line_id;
+          try {
+            await writeAudit({
+              module: "gudang",
+              action: "receive_stock",
+              ref_id: String(r.line_id),
+              summary: "Validasi stok batch " + poId + " · " + r.product_id + " +" + formatNum(n) + " " + (r.unit || "")
+            });
+          } catch (eAud) {}
+        }
+        await syncPoStatusAfterWhOrQc(poId);
+        toast("✓ " + okCnt + " item PO " + poId + " masuk Saldo Stok Gudang!");
+        closeGudangPoModal();
+        loadGudangInbox();
+        try { loadGudangStock(); } catch (eS) {}
+        try { loadGudangDash(); } catch (eD) {}
+        if (lastLineId && typeof poNotifyProductionReadyAfterLine === "function") {
+          try { poNotifyProductionReadyAfterLine(lastLineId); } catch (ePr) {}
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "✓ Validasi Semua Lulus QC ke Stok"; }
+      }
+    }
+
     var qcRows = [];
     async function loadQcInbox() {
       if (!sb) return;
       var body = $("qcBody");
-      if (body) body.innerHTML = '<tr><td colspan="8" class="empty">Memuat…</td></tr>';
+      if (body) body.innerHTML = '<tr><td colspan="11" class="empty">Memuat…</td></tr>';
       var qcFullCols = "po_id,no_so,no_po_odoo,status,purchase_lines(id,product_id,qty,qty_arrived,qty_received,qty_qc_passed,qty_qc_failed,unit,vendor_name,qc_status,qc_notes,eta_date,replace_eta,awaiting_eta,qc_form_qty,qc_form_notes,qc_form_at,qc_form_by,qc_at,arrived_at)";
       var qcMinCols = "po_id,no_so,no_po_odoo,status,purchase_lines(id,product_id,qty,qty_arrived,qty_received,qty_qc_passed,qty_qc_failed,unit,vendor_name,qc_status,qc_notes,eta_date,replace_eta,qc_form_qty,qc_form_notes,qc_form_at,qc_at,arrived_at)";
       var resQc = await sb.from("purchase_orders")
@@ -33037,10 +33497,11 @@ function fillOperatorList(selectedEmail) {
         var st0 = r.qc_status || "pending";
         var fq0 = Number(r.qc_form_qty) || Number(r.qty_arrived) || Number(r.qty) || 0;
         var dn0 = (Number(r.qty_qc_passed) || 0) + (Number(r.qty_qc_failed) || 0);
+        var pass0 = Number(r.qty_qc_passed) || 0;
         var fail0 = Number(r.qty_qc_failed) || 0;
         var rem0 = Math.max(0, fq0 - dn0);
-        if (rem0 > 1e-9 && st0 !== "passed" && st0 !== "failed") qcW++;
-        else if (st0 === "passed" || (st0 === "partial" && (Number(r.qty_qc_passed) || 0) > 0 && !(rem0 > 1e-9))) qcP++;
+        if (rem0 > 1e-9) qcW++;
+        else if (pass0 > 0 && (st0 === "passed" || st0 === "partial")) qcP++;
         if (st0 === "failed" || fail0 > 0) qcF++;
       });
       if ($("qcOvWait")) $("qcOvWait").textContent = formatNum(qcW);
@@ -33052,18 +33513,15 @@ function fillOperatorList(selectedEmail) {
       var list = qcRows.filter(function(r) {
         var st = r.qc_status || "pending";
         var formQty = Number(r.qc_form_qty) || Number(r.qty_arrived) || Number(r.qty) || 0;
-        var doneQty = (Number(r.qty_qc_passed) || 0) + (Number(r.qty_qc_failed) || 0);
+        var passQtyF = Number(r.qty_qc_passed) || 0;
         var failQtyF = Number(r.qty_qc_failed) || 0;
+        var doneQty = passQtyF + failQtyF;
         var remain = Math.max(0, formQty - doneQty);
-        // Antrian: masih ada sisa form yang belum di-ACC
+        // Antrian: masih ada sisa form (termasuk gelombang susulan) yang belum di-ACC QC
         if (f === "pending") {
           if (!(remain > 1e-9)) return false;
-          if (st === "passed" || st === "failed") return false;
         } else if (f === "passed") {
-          // lulus penuh ATAU partial yang sudah selesai ACC dan ada qty lulus
-          if (st === "passed") { /* ok */ }
-          else if (st === "partial" && (Number(r.qty_qc_passed) || 0) > 0 && !(remain > 1e-9)) { /* ok */ }
-          else return false;
+          if (!(passQtyF > 0 && !(remain > 1e-9))) return false;
         } else if (f === "failed") {
           if (st === "failed" || failQtyF > 0) { /* tampilkan full reject maupun partial reject */ }
           else return false;
@@ -33152,9 +33610,17 @@ function fillOperatorList(selectedEmail) {
         var formQty2 = Number(r.qc_form_qty) || Number(r.qty_arrived) || Number(r.qty) || 0;
         var doneQty2 = (Number(r.qty_qc_passed) || 0) + (Number(r.qty_qc_failed) || 0);
         var remainQc = Math.max(0, formQty2 - doneQty2);
-        var canEdit = remainQc > 1e-9 && (st === "pending" || st === "partial");
+        var canEdit = remainQc > 1e-9;
+        var poEscQ = String(r.po_id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        var samePoPendingCnt = (qcRows || []).filter(function(x) {
+          if (String(x.po_id) !== String(r.po_id)) return false;
+          var fqX = Number(x.qc_form_qty) || Number(x.qty_arrived) || Number(x.qty) || 0;
+          var dnX = (Number(x.qty_qc_passed) || 0) + (Number(x.qty_qc_failed) || 0);
+          return (fqX - dnX) > 1e-9;
+        }).length;
         var actions = canEdit
-          ? '<button type="button" class="btn btn-primary btn-sm" onclick="qcDecide(' + Number(r.line_id) + ',\'passed\')">ACC QC</button>'
+          ? '<button type="button" class="btn btn-primary btn-sm" onclick="qcDecide(' + Number(r.line_id) + ',\'passed\')">ACC QC</button>' +
+            (samePoPendingCnt > 1 ? ' <button type="button" class="btn btn-ghost btn-sm" style="color:#047857;border-color:#a7f3d0" onclick="openQcPoModal(\'' + poEscQ + '\')">ACC 1 PO (' + samePoPendingCnt + ')</button>' : '')
           : '<span style="font-size:0.75rem;color:' + (failN > 0 ? '#b91c1c;font-weight:700' : 'var(--text-muted)') + '">' + (remainQc > 1e-9 ? "—" : (st === "failed" ? "Ditolak" : "Selesai")) + '</span>';
         if ((Number(r.qty_qc_passed) || 0) > 0 || (Number(r.qty_qc_failed) || 0) > 0 || st !== "pending") {
           actions += ' <button type="button" class="btn btn-ghost btn-sm" style="color:#b45309;border-color:#fcd34d" onclick="openPoLineCorrectModal(' + Number(r.line_id) + ',\'qc\')">Koreksi</button>';
@@ -33168,9 +33634,11 @@ function fillOperatorList(selectedEmail) {
         if (r.qc_notes) noteHtml += "<div style='font-size:0.72rem;color:#0f766e;line-height:1.3;margin-top:0.1rem' title='" + esc(r.qc_notes) + "'>QC: " + esc(r.qc_notes) + "</div>";
         if (!noteHtml) noteHtml = "<span style='color:var(--text-muted)'>—</span>";
         var timeTip = timeBits.join(" · ");
-        var qcPillCls = st === "passed" ? "locked" : ((st === "failed" || (failN > 0 && passN <= 0)) ? "cancel" : (st === "partial" ? (failN > 0 ? "progress" : (remainL > 1e-9 ? "progress" : "quotation")) : "progress"));
+        var qcPillCls = st === "passed" && !(remainL > 1e-9) ? "locked" : ((st === "failed" || (failN > 0 && passN <= 0)) ? "cancel" : (remainL > 1e-9 ? "progress" : "quotation"));
         return "<tr>" +
-          "<td><span class='odoo-num'>" + esc(r.po_id) + "</span></td>" +
+          "<td><span class='odoo-num'>" + esc(r.po_id) + "</span>" +
+            (r.no_po_odoo ? "<div style='font-size:0.7rem;color:#047857;font-weight:600;margin-top:0.1rem'>Odoo: " + esc(r.no_po_odoo) + "</div>" : "") +
+          "</td>" +
           "<td>" + esc(r.no_so || "—") + "</td>" +
           "<td><strong>" + esc(r.product_id) + "</strong><div style='font-size:0.7rem;color:var(--text-muted)'>" + esc(pname) + "</div></td>" +
           "<td style='font-size:0.8rem'>" + esc(r.vendor_name || "—") + "</td>" +
@@ -33375,6 +33843,7 @@ function fillOperatorList(selectedEmail) {
       } catch (eA) {}
 
       closeQcDecideModal();
+      await syncPoStatusAfterWhOrQc(row.po_id);
       var msg = "QC: lulus " + formatNum(qtyPass) + " · tolak " + formatNum(qtyFail) + " → Gudang validasi stok";
       if (qtyFail > 0) msg += " — Purchase set ETA jika ada sisa/tolak";
       toast(msg);
@@ -33382,6 +33851,158 @@ function fillOperatorList(selectedEmail) {
       try { loadGudangInbox(); } catch (e2) {}
       if (qtyPassBatch > 0) {
         try { if (typeof poNotifyProductionReadyAfterLine === "function") poNotifyProductionReadyAfterLine(lineId); } catch (ePr) {}
+      }
+    }
+
+    function openQcPoModal(poId) {
+      var pendingItems = (qcRows || []).filter(function(r) {
+        if (String(r.po_id) !== String(poId)) return false;
+        var fq = Number(r.qc_form_qty) || Number(r.qty_arrived) || Number(r.qty) || 0;
+        var dn = (Number(r.qty_qc_passed) || 0) + (Number(r.qty_qc_failed) || 0);
+        return (fq - dn) > 1e-6;
+      });
+      if (!pendingItems.length) return toast("Tidak ada sisa antrian QC pada PO ini", true);
+      var head = pendingItems[0];
+      if ($("qcpPoId")) $("qcpPoId").value = poId;
+      if ($("qcpBatchNotes")) $("qcpBatchNotes").value = "";
+      if ($("qcpTitle")) $("qcpTitle").textContent = "ACC QC per PO · " + poId + (head.no_po_odoo ? (" (" + head.no_po_odoo + ")") : "");
+      if ($("qcpSub")) $("qcpSub").textContent = "Vendor: " + (head.vendor_name || "—") + (head.no_so ? (" · SO: " + head.no_so) : "") + " · " + pendingItems.length + " item menunggu ACC";
+      var body = $("qcpLinesBody");
+      if (body) {
+        body.innerHTML = pendingItems.map(function(r) {
+          var pname = (typeof productNameOnly === "function" ? productNameOnly(r.product_id) : "") || "";
+          var fq = Number(r.qc_form_qty) || Number(r.qty_arrived) || Number(r.qty) || 0;
+          var dn = (Number(r.qty_qc_passed) || 0) + (Number(r.qty_qc_failed) || 0);
+          var rem = Math.max(0, Math.round((fq - dn) * 1000000) / 1000000);
+          return '<tr data-line-id="' + Number(r.line_id) + '" data-rem="' + rem + '">' +
+            '<td><strong>' + esc(r.product_id) + '</strong><div style="font-size:0.72rem;color:#64748b">' + esc(pname) + '</div></td>' +
+            '<td class="odoo-num-col">' + formatNum(fq) + ' ' + esc(r.unit || "") + '</td>' +
+            '<td class="odoo-num-col">' + formatNum(dn) + '</td>' +
+            '<td class="odoo-num-col" style="font-weight:700;color:#2563eb">' + formatNum(rem) + '</td>' +
+            '<td style="text-align:right"><input type="number" step="any" min="0" max="' + rem + '" class="qcp-pass" value="' + rem + '" oninput="qcpSyncRow(this,\'pass\')" style="width:96px;text-align:right;border:1px solid #cbd5e1;border-radius:6px;padding:0.28rem 0.4rem;font-size:0.8rem" /></td>' +
+            '<td style="text-align:right"><input type="number" step="any" min="0" max="' + rem + '" class="qcp-fail" value="0" oninput="qcpSyncRow(this,\'fail\')" style="width:96px;text-align:right;border:1px solid #cbd5e1;border-radius:6px;padding:0.28rem 0.4rem;font-size:0.8rem" /></td>' +
+            '<td><input type="text" class="qcp-note" placeholder="Catatan…" style="width:100%;min-width:120px;border:1px solid #cbd5e1;border-radius:6px;padding:0.28rem 0.4rem;font-size:0.78rem" /></td>' +
+          '</tr>';
+        }).join("");
+      }
+      var m = $("qcPoModal");
+      if (m) { m.style.display = "flex"; m.classList.add("show"); document.body.classList.add("modal-open"); }
+    }
+    function closeQcPoModal() {
+      var m = $("qcPoModal");
+      if (m) { m.classList.remove("show"); m.style.display = "none"; }
+      if (!document.querySelector(".modal-bg.show")) document.body.classList.remove("modal-open");
+    }
+    function qcpSyncRow(inp, which) {
+      var tr = inp && inp.closest("tr");
+      if (!tr) return;
+      var rem = Number(tr.getAttribute("data-rem")) || 0;
+      var passEl = tr.querySelector(".qcp-pass");
+      var failEl = tr.querySelector(".qcp-fail");
+      var v = Math.max(0, Math.min(rem, Number(inp.value) || 0));
+      if (which === "pass" && failEl) failEl.value = String(Math.round(Math.max(0, rem - v) * 1000000) / 1000000);
+      else if (which === "fail" && passEl) passEl.value = String(Math.round(Math.max(0, rem - v) * 1000000) / 1000000);
+    }
+    function qcpPresetAll(mode) {
+      document.querySelectorAll("#qcpLinesBody tr[data-rem]").forEach(function(tr) {
+        var rem = Number(tr.getAttribute("data-rem")) || 0;
+        var pEl = tr.querySelector(".qcp-pass");
+        var fEl = tr.querySelector(".qcp-fail");
+        if (mode === "fail") {
+          if (pEl) pEl.value = "0";
+          if (fEl) fEl.value = String(rem);
+        } else {
+          if (pEl) pEl.value = String(rem);
+          if (fEl) fEl.value = "0";
+        }
+      });
+    }
+    async function saveQcPoBatch() {
+      if (!sb) return;
+      var poId = ($("qcpPoId") && $("qcpPoId").value) || "";
+      var commonNote = (($("qcpBatchNotes") && $("qcpBatchNotes").value) || "").trim();
+      var rowsEl = Array.from(document.querySelectorAll("#qcpLinesBody tr[data-line-id]"));
+      var btn = $("qcpSaveBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Menyimpan…"; }
+      try {
+        var okCnt = 0;
+        var lastPassedLineId = null;
+        var nowIso = new Date().toISOString();
+        var userEm = (currentUser && currentUser.email) || "";
+        for (var i = 0; i < rowsEl.length; i++) {
+          var tr = rowsEl[i];
+          var lid = Number(tr.getAttribute("data-line-id"));
+          var row = (qcRows || []).find(function(x) { return Number(x.line_id) === lid; });
+          if (!row) continue;
+          var qtyFormOrArr = Number(row.qc_form_qty) > 0 ? Number(row.qc_form_qty) : (Number(row.qty_arrived) || 0);
+          var alreadyPass = Number(row.qty_qc_passed) || 0;
+          var alreadyFail = Number(row.qty_qc_failed) || 0;
+          var pendingQc = Math.max(0, qtyFormOrArr - alreadyPass - alreadyFail);
+          var pBatch = Math.max(0, Number(tr.querySelector(".qcp-pass") && tr.querySelector(".qcp-pass").value) || 0);
+          var fBatch = Math.max(0, Number(tr.querySelector(".qcp-fail") && tr.querySelector(".qcp-fail").value) || 0);
+          if (pBatch + fBatch <= 0) continue;
+          if (pBatch + fBatch > pendingQc + 1e-6) {
+            toast(row.product_id + ": Lulus + Tolak melebihi sisa (" + formatNum(pendingQc) + ")", true);
+            continue;
+          }
+          var rowNote = ((tr.querySelector(".qcp-note") && tr.querySelector(".qcp-note").value) || "").trim() || commonNote;
+          var qtyPass = Math.round((alreadyPass + pBatch) * 1000000) / 1000000;
+          var qtyFail = Math.round((alreadyFail + fBatch) * 1000000) / 1000000;
+          var baseArr = Math.max(Number(row.qty_arrived) || 0, qtyFormOrArr);
+          var qcSt = "pending";
+          if (qtyPass + qtyFail >= baseArr - 1e-9) {
+            qcSt = qtyFail <= 0 ? "passed" : (qtyPass <= 0 ? "failed" : "partial");
+          } else if (qtyPass > 0 || qtyFail > 0) {
+            qcSt = "partial";
+          }
+          var patch = {
+            qty_qc_passed: qtyPass,
+            qty_qc_failed: qtyFail,
+            qc_status: qcSt,
+            qc_notes: rowNote || row.qc_notes || "",
+            qc_at: nowIso,
+            qc_by: userEm
+          };
+          var uRes = await sb.from("purchase_lines").update(patch).eq("id", lid);
+          if (uRes.error && /qc_at|qc_by/i.test(String(uRes.error.message || ""))) {
+            delete patch.qc_at; delete patch.qc_by;
+            uRes = await sb.from("purchase_lines").update(patch).eq("id", lid);
+          }
+          if (uRes.error) continue;
+          okCnt++;
+          if (pBatch > 0) lastPassedLineId = lid;
+          try {
+            await sb.from("qc_logs").insert({
+              source_type: "purchase_line",
+              source_id: String(lid),
+              product_id: row.product_id || "",
+              po_id: row.po_id || "",
+              no_so: row.no_so || "",
+              result: qcSt === "failed" ? "failed" : "passed",
+              notes: "Lulus " + qtyPass + " / Tolak " + qtyFail + " | " + (rowNote || ""),
+              qty_checked: qtyFormOrArr,
+              created_by: userEm
+            });
+          } catch (eL) {}
+          try {
+            await writeAudit({
+              module: "other",
+              action: "qc_acc",
+              ref_id: String(lid),
+              summary: "QC ACC Batch " + (row.product_id || "") + " · lulus " + pBatch + " · tolak " + fBatch + (rowNote ? " · " + rowNote : "")
+            });
+          } catch (eA) {}
+        }
+        await syncPoStatusAfterWhOrQc(poId);
+        closeQcPoModal();
+        toast("✓ ACC QC selesai untuk " + okCnt + " item PO " + poId + " → Gudang siap Validasi Stok!");
+        try { loadQcInbox(); } catch (e1) {}
+        try { loadGudangInbox(); } catch (e2) {}
+        if (lastPassedLineId && typeof poNotifyProductionReadyAfterLine === "function") {
+          try { poNotifyProductionReadyAfterLine(lastPassedLineId); } catch (ePr) {}
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Simpan ACC Semua"; }
       }
     }
 
@@ -33589,6 +34210,10 @@ function fillOperatorList(selectedEmail) {
 
       var srcCtx = ($("plcSourceCtx") && $("plcSourceCtx").value) || "";
       closePoLineCorrectModal();
+      await syncPoStatusAfterWhOrQc(line.po_id);
+      if (typeof opsRows !== "undefined" && Array.isArray(opsRows) && opsRows.length && typeof loadOperasional === "function") {
+        try { loadOperasional(); } catch (eOp) {}
+      }
       toast("Koreksi berhasil" + (prevReceived > 0 ? " · jurnal balik stok -" + formatNum(prevReceived) + " dicatat" : ""));
       try { await loadGudangInbox(); } catch (e1) {}
       try { await loadQcInbox(); } catch (e2) {}
@@ -58203,7 +58828,72 @@ function closeOtModal() {
       }
     }
 
-    function opsComputeGroupMatInfo(g, poListAll, backupMap) {
+    function opsBuildFreeStockPool(whMovRows, poListAll, backupMap, ordersList) {
+      var pool = {};
+      (whMovRows || []).forEach(function(m) {
+        var pid = String((m && m.product_id) || "").trim();
+        if (!pid) return;
+        var q = Number(m.qty) || 0;
+        var t = String(m.movement_type || "");
+        var isOut = t.indexOf("out") === 0 || t === "out_delivery" || t === "out_prod";
+        pool[pid] = (pool[pid] || 0) + (isOut ? -q : q);
+      });
+      var closedOrdMap = {};
+      var closedSoMap = {};
+      (ordersList || []).forEach(function(o) {
+        var st = String(o.status || "").toLowerCase();
+        var isDone = st === "completed" || st === "done" || st === "cancelled" || st === "canceled" || st === "closed";
+        if (o.order_id) closedOrdMap[String(o.order_id)] = isDone;
+        if (o.no_so) closedSoMap[String(o.no_so).trim().toUpperCase()] = isDone;
+      });
+      // Kurangi saldo pool dengan qty_received PO yang sudah khusus ditautkan ke SO aktif agar tidak double-count
+      (poListAll || []).forEach(function(po) {
+        if (!po || po.status === "cancelled") return;
+        (po.purchase_lines || []).forEach(function(l) {
+          var mid = String((l && l.product_id) || "").trim();
+          var rec = Number(l && l.qty_received) || 0;
+          if (!mid || rec <= 0) return;
+          var allocs = (typeof poGetLineAllocs === "function") ? poGetLineAllocs(l, po, backupMap) : [];
+          if (!allocs.length) return;
+          var lineQty = Number(l.qty) || rec;
+          var reserved = 0;
+          allocs.forEach(function(al) {
+            var oid = String(al.order_id || "");
+            var nso = String(al.no_so || "").trim().toUpperCase();
+            var isClosed = (oid && closedOrdMap[oid]) || (nso && closedSoMap[nso]);
+            if (isClosed) return;
+            var take = Number(al.qty) || lineQty;
+            reserved += Math.min(rec, rec * (lineQty > 0 ? Math.min(1, take / lineQty) : 1));
+          });
+          if (reserved > 0) pool[mid] = (pool[mid] || 0) - Math.min(rec, reserved);
+        });
+      });
+      Object.keys(pool).forEach(function(k) {
+        if (!(pool[k] > 1e-6)) pool[k] = 0;
+      });
+      return pool;
+    }
+
+    async function opsFetchWhFreePool(poListAll, backupMap, ordersList) {
+      if (!sb) return {};
+      var whRows = [];
+      try {
+        if (typeof fetchAllRows === "function") {
+          whRows = await fetchAllRows("warehouse_movements", null, "product_id,qty,movement_type");
+        } else {
+          var r = await sb.from("warehouse_movements").select("product_id,qty,movement_type").limit(10000);
+          whRows = (r && r.data) || [];
+        }
+      } catch (e) {
+        try {
+          var rFb = await sb.from("warehouse_movements").select("product_id,qty,movement_type").limit(10000);
+          whRows = (rFb && rFb.data) || [];
+        } catch (e2) {}
+      }
+      return opsBuildFreeStockPool(whRows, poListAll, backupMap, ordersList);
+    }
+
+    function opsComputeGroupMatInfo(g, poListAll, backupMap, whFreePool) {
       if (!g || !g.product_id) return null;
       var bList = (typeof bomRows !== "undefined" && Array.isArray(bomRows) && bomRows.length) ? bomRows : (window.__bomRows || []);
       var bomForFg = bList.filter(function(b) { return String(b.fg_product_id) === String(g.product_id); });
@@ -58214,6 +58904,7 @@ function closeOtModal() {
       var noSo = g.no_so || "";
       var totalCount = bomForFg.length;
       var readyCount = 0;
+      var qcReadyCount = 0;
       var orderedCount = 0;
       var shortCount = 0;
       var openEtas = [];
@@ -58224,6 +58915,7 @@ function closeOtModal() {
         var need = (Number(b.qty_per_fg) || 0) * fgQty;
         var orderedQty = 0;
         var passedQty = 0;
+        var receivedQty = 0;
         var poRefs = [];
         var lineEtas = [];
         (poListAll || []).forEach(function(po) {
@@ -58237,7 +58929,9 @@ function closeOtModal() {
             if (isNaN(qp) || qp < 0) {
               qp = (l.qc_status === "passed") ? (Number(l.qty_received) || Number(l.qty_arrived) || 0) : 0;
             }
+            var qr = Number(l.qty_received) || 0;
             passedQty += qp * link.ratio;
+            receivedQty += qr * link.ratio;
             var refNo = po.no_po_odoo || po.po_id;
             if (refNo && poRefs.indexOf(refNo) < 0) poRefs.push(refNo);
             var eta = String(l.replace_eta || l.eta_date || "").slice(0, 10);
@@ -58247,38 +58941,64 @@ function closeOtModal() {
             }
           });
         });
-        var isReady = need <= 0 || passedQty + 1e-6 >= need;
-        var isOrdered = orderedQty + 1e-6 >= need;
-        if (isReady) readyCount++;
-        else if (isOrdered) orderedCount++;
-        else shortCount++;
+
+        var freeTake = 0;
+        var remForStock = Math.max(0, need - receivedQty);
+        if (whFreePool && remForStock > 1e-6) {
+          var availFree = Math.max(0, Number(whFreePool[mid]) || 0);
+          freeTake = Math.min(remForStock, availFree);
+          if (freeTake > 0) whFreePool[mid] = Math.max(0, availFree - freeTake);
+        }
+
+        var stockReadyQty = receivedQty + freeTake;
+        var passedOnlyWait = Math.max(0, passedQty - receivedQty);
+        var qcTotalQty = stockReadyQty + passedOnlyWait;
+
+        var isStockReady = need <= 0 || stockReadyQty + 1e-6 >= need;
+        var isQcReady = need <= 0 || qcTotalQty + 1e-6 >= need;
+        var isOrdered = (orderedQty + freeTake) + 1e-6 >= need;
+
+        if (isStockReady) readyCount++;
+        if (isQcReady) qcReadyCount++;
+        if (!isQcReady) {
+          if (isOrdered) orderedCount++;
+          else shortCount++;
+        }
+
         var mp = (products || []).find(function(x) { return String(x.product_id) === mid; });
         details.push({
           material_product_id: mid,
           name: (mp && mp.name) || mid,
           unit: b.unit || (mp && mp.unit) || "pcs",
           need: need,
-          ordered: orderedQty,
-          passed: passedQty,
+          ordered: orderedQty + freeTake,
+          passed: qcTotalQty,
+          inStock: stockReadyQty,
+          fromFreeStock: freeTake,
           poRefs: poRefs,
           etas: lineEtas,
-          ready: isReady
+          ready: isStockReady,
+          qcReady: isQcReady
         });
       });
 
       openEtas.sort();
       var etaShort = openEtas.length ? ("ETA " + openEtas[0].slice(5).replace("-", "/")) : "";
-      var state = (readyCount >= totalCount) ? "ready" : ((readyCount + orderedCount >= totalCount) ? "po_wait" : "shortage");
+      var state = (readyCount >= totalCount)
+        ? "ready"
+        : ((qcReadyCount >= totalCount)
+          ? "qc_wait_wh"
+          : ((qcReadyCount + orderedCount >= totalCount) ? "po_wait" : "shortage"));
       var tip = details.map(function(d) {
-        return d.material_product_id + ": butuh " + formatNum(d.need) + ", PO " + formatNum(d.ordered) + ", Lulus QC " + formatNum(d.passed);
+        return d.material_product_id + ": butuh " + formatNum(d.need) + ", Stok " + formatNum(d.inStock) + ", QC " + formatNum(d.passed) + ", PO " + formatNum(d.ordered);
       }).join(" | ");
-      return { state: state, readyCount: readyCount, totalCount: totalCount, shortCount: shortCount, etaShort: etaShort, tip: tip, details: details };
+      return { state: state, readyCount: readyCount, qcReadyCount: qcReadyCount, totalCount: totalCount, shortCount: shortCount, etaShort: etaShort, tip: tip, details: details };
     }
 
     async function opsLoadMaterialPanel(ctx) {
       var body = $("opsMenuMatBody");
       if (!body || !ctx) return;
-      body.innerHTML = "Memeriksa Master BOM & PO Odoo tertaut…";
+      body.innerHTML = "Memeriksa Master BOM, Stok Gudang &amp; PO Odoo tertaut…";
       await poEnsureMasterReady();
       var pos = [];
       try {
@@ -58286,24 +59006,30 @@ function closeOtModal() {
         if (!rPo.error && rPo.data) pos = rPo.data;
       } catch (e) {}
       var bkMap = await poLoadBackupAllocsMap();
-      var mi = opsComputeGroupMatInfo(ctx, pos, bkMap);
+      var rOrdAll = await sb.from("orders").select("order_id,no_so,status").neq("status", "cancelled").limit(500);
+      var whPool = await opsFetchWhFreePool(pos, bkMap, (rOrdAll && rOrdAll.data) || []);
+      var mi = opsComputeGroupMatInfo(ctx, pos, bkMap, whPool);
       if (!mi) {
         body.innerHTML = '<div style="color:#64748b">Produk FG ini belum memiliki Master BOM. Anda masih bisa menautkan PO Odoo manual dengan klik <strong>Tautkan PO Odoo</strong>.</div>';
         return;
       }
       var banner = mi.state === "ready"
-        ? '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#ecfdf5;color:#065f46;font-weight:700;margin-bottom:0.45rem">Semua bahan BOM 100% Lulus QC — Siap Produksi!</div>'
-        : (mi.state === "po_wait"
-          ? '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-weight:600;margin-bottom:0.45rem">PO sudah terbit (' + esc(mi.etaShort || "menunggu datang / QC") + ')</div>'
-          : '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#fff7ed;color:#c2410c;font-weight:600;margin-bottom:0.45rem">' + mi.shortCount + ' bahan belum cukup PO — klik Tautkan PO Odoo jika barang sudah dibeli di Odoo</div>');
+        ? '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#ecfdf5;color:#065f46;font-weight:700;margin-bottom:0.45rem">Semua bahan BOM Lulus QC &amp; Masuk Stok Gudang — Siap Produksi!</div>'
+        : (mi.state === "qc_wait_wh"
+          ? '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#f0fdfa;color:#0f766e;font-weight:700;margin-bottom:0.45rem">Semua bahan sudah Lulus QC — Menunggu Gudang Validasi Masuk Stok</div>'
+          : (mi.state === "po_wait"
+            ? '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-weight:600;margin-bottom:0.45rem">PO sudah terbit (' + esc(mi.etaShort || "menunggu datang / QC") + ')</div>'
+            : '<div style="padding:0.4rem 0.6rem;border-radius:8px;background:#fff7ed;color:#c2410c;font-weight:600;margin-bottom:0.45rem">' + mi.shortCount + ' bahan belum cukup stok/PO — klik Tautkan PO Odoo jika barang sudah dibeli di Odoo</div>'));
       body.innerHTML = banner + '<div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:0.28rem">' +
         mi.details.map(function(d) {
           var stTxt = d.ready
-            ? '<span style="color:#047857;font-weight:700">Lulus QC</span>'
-            : (d.ordered + 1e-6 >= d.need ? '<span style="color:#1d4ed8">PO ' + esc(d.poRefs.join(", ")) + (d.etas.length ? " (" + esc(d.etas[0]) + ")" : "") + '</span>' : '<span style="color:#b91c1c">Kurang ' + formatNum(Math.max(0, d.need - d.ordered)) + '</span>');
+            ? '<span style="color:#047857;font-weight:700">Siap (Stok)' + (d.fromFreeStock > 0 ? ' · Stok Bebas' : '') + '</span>'
+            : (d.qcReady
+              ? '<span style="color:#0f766e;font-weight:700">Lulus QC (Blm Validasi)</span>'
+              : (d.ordered + 1e-6 >= d.need ? '<span style="color:#1d4ed8">PO ' + esc(d.poRefs.join(", ")) + (d.etas.length ? " (" + esc(d.etas[0]) + ")" : "") + '</span>' : '<span style="color:#b91c1c">Kurang ' + formatNum(Math.max(0, d.need - d.ordered)) + '</span>'));
           return '<div style="display:flex;justify-content:space-between;gap:0.5rem;padding:0.25rem 0;border-bottom:1px solid #e2e8f0">' +
             '<div style="min-width:0"><strong>' + esc(d.material_product_id) + '</strong> <span style="color:#475569">' + esc(d.name) + '</span></div>' +
-            '<div style="white-space:nowrap;font-variant-numeric:tabular-nums">' + formatNum(d.passed) + ' / ' + formatNum(d.need) + ' ' + esc(d.unit) + ' · ' + stTxt + '</div>' +
+            '<div style="white-space:nowrap;font-variant-numeric:tabular-nums">' + formatNum(d.inStock) + ' / ' + formatNum(d.need) + ' ' + esc(d.unit) + ' · ' + stTxt + '</div>' +
           '</div>';
         }).join("") + '</div>';
     }
@@ -58416,7 +59142,7 @@ function closeOtModal() {
 
     async function loadProductionReadyQueue(tbodyId) {
       var body = $(tbodyId || "poReadyProdBody");
-      if (body) body.innerHTML = '<tr><td colspan="7" class="empty">Menghitung kesiapan bahan dari PO Odoo &amp; QC Gudang…</td></tr>';
+      if (body) body.innerHTML = '<tr><td colspan="7" class="empty">Menghitung kesiapan bahan dari PO Odoo, QC &amp; Stok Gudang…</td></tr>';
       if (!sb) return;
       await poEnsureMasterReady();
       var rOrd = await sb.from("orders").select("order_id,no_so,customer_name,order_date,status,order_lines(product_id,qty,status)").neq("status", "cancelled").order("order_date", { ascending: true }).limit(300);
@@ -58427,6 +59153,7 @@ function closeOtModal() {
       var rPo = await sb.from("purchase_orders").select("po_id,no_po_odoo,order_id,no_so,po_date,status,supplier_name,purchase_lines(id,product_id,qty,unit,qty_arrived,qty_received,qty_qc_passed,qty_qc_failed,qc_status,for_product_id,eta_date,replace_eta,notes)").neq("status", "cancelled").limit(500);
       var pos = (rPo && rPo.data) || [];
       var bkMap = await poLoadBackupAllocsMap();
+      var whPool = await opsFetchWhFreePool(pos, bkMap, ords);
 
       var items = [];
       ords.forEach(function(o) {
@@ -58437,15 +59164,16 @@ function closeOtModal() {
           var olSt = String(ol.status || "").toLowerCase();
           if (olSt === "done" || olSt === "closed" || olSt === "cancelled") return;
           var gFake = { product_id: fgPid, order_id: o.order_id, no_so: o.no_so || o.order_id, po_qty_orig: fgQty, po_qty: fgQty };
-          var mi = opsComputeGroupMatInfo(gFake, pos, bkMap);
+          var mi = opsComputeGroupMatInfo(gFake, pos, bkMap, whPool);
           if (!mi) return; // skip item tanpa BOM
           items.push({ order: o, fgPid: fgPid, fgQty: fgQty, mi: mi });
         });
       });
 
-      var rank = { ready: 0, po_wait: 1, shortage: 2 };
+      var rank = { ready: 0, qc_wait_wh: 1, po_wait: 2, shortage: 3 };
       items.sort(function(a, b) {
-        var ra = rank[a.mi.state], rb = rank[b.mi.state];
+        var ra = rank[a.mi.state] != null ? rank[a.mi.state] : 9;
+        var rb = rank[b.mi.state] != null ? rank[b.mi.state] : 9;
         if (ra !== rb) return ra - rb;
         return String(a.order.order_date || "").localeCompare(String(b.order.order_date || ""));
       });
@@ -58473,15 +59201,17 @@ function closeOtModal() {
         });
         etas.sort();
         var stPill = it.mi.state === "ready"
-          ? '<span class="odoo-pill locked">Siap Produksi (100% QC)</span>'
-          : (it.mi.state === "po_wait"
-            ? '<span class="odoo-pill quotation">PO Berjalan / QC</span>'
-            : '<span class="odoo-pill progress">Bahan Kurang</span>');
+          ? '<span class="odoo-pill locked">Bahan Siap (Masuk Stok)</span>'
+          : (it.mi.state === "qc_wait_wh"
+            ? '<span class="odoo-pill quotation">Lulus QC · Validasi Stok</span>'
+            : (it.mi.state === "po_wait"
+              ? '<span class="odoo-pill quotation">PO Berjalan / QC</span>'
+              : '<span class="odoo-pill progress">Bahan Kurang</span>'));
         return '<tr>' +
           '<td><strong>' + esc(it.order.no_so || it.order.order_id) + '</strong><div style="font-size:0.71rem;color:#64748b">' + esc(it.order.customer_name || "—") + '</div></td>' +
           '<td><span class="mono">' + esc(it.fgPid) + '</span> ' + esc((fp && fp.name) || "") + '</td>' +
           '<td style="text-align:right;font-variant-numeric:tabular-nums"><strong>' + formatNum(it.fgQty) + '</strong></td>' +
-          '<td><strong>' + it.mi.readyCount + '/' + it.mi.totalCount + '</strong> bahan lulus QC</td>' +
+          '<td><strong>' + it.mi.readyCount + '/' + it.mi.totalCount + '</strong> siap stok' + (it.mi.qcReadyCount > it.mi.readyCount ? ' <span style="color:#0f766e">(' + it.mi.qcReadyCount + ' QC)</span>' : '') + '</td>' +
           '<td style="font-size:0.76rem">' + (refs.length ? esc(refs.slice(0, 3).join(", ")) : "—") + (etas.length ? '<div style="color:#64748b">ETA: ' + esc(etas[0]) + '</div>' : "") + '</td>' +
           '<td>' + stPill + '</td>' +
           '<td style="text-align:right"><button type="button" class="btn btn-primary btn-sm" data-qfg="' + esc(it.fgPid) + '" data-qnoso="' + esc(it.order.no_so || "") + '" data-qoid="' + esc(it.order.order_id || "") + '" data-qqty="' + it.fgQty + '">+ Buat Plan</button></td>' +
@@ -58502,25 +59232,34 @@ function closeOtModal() {
     async function poNotifyProductionReadyAfterLine(lineId) {
       if (!sb || !lineId) return;
       try {
-        var rLine = await sb.from("purchase_lines").select("id,po_id,product_id,qty,qty_qc_passed,for_product_id,notes").eq("id", lineId).maybeSingle();
+        try {
+          invalidatePagesByTable("purchase_orders");
+          invalidatePagesByTable("purchase_lines");
+          invalidatePagesByTable("warehouse_movements");
+        } catch (eInv) {}
+        if (typeof opsRows !== "undefined" && Array.isArray(opsRows) && opsRows.length && typeof loadOperasional === "function") {
+          try { loadOperasional(); } catch (eOp) {}
+        }
+        var rLine = await sb.from("purchase_lines").select("id,po_id,product_id,qty,qty_qc_passed,qty_received,for_product_id,notes").eq("id", lineId).maybeSingle();
         if (rLine.error || !rLine.data) return;
         var l = rLine.data;
         var rPo = await sb.from("purchase_orders").select("po_id,no_po_odoo,order_id,no_so").eq("po_id", l.po_id).maybeSingle();
         var po = (rPo && rPo.data) || {};
         var bkMap = await poLoadBackupAllocsMap();
         var allocs = poGetLineAllocs(l, po, bkMap);
+        await loadProductionReadyQueue(modTabState.purchasing === "ready" ? "poReadyProdBody" : (modTabState["pr-ppic"] === "ready" ? "prPpicReadyBody" : null));
         if (!allocs.length) return;
         var target = allocs[0];
         if (!target.order_id && !target.no_so) return;
-        await loadProductionReadyQueue(modTabState.purchasing === "ready" ? "poReadyProdBody" : (modTabState["pr-ppic"] === "ready" ? "prPpicReadyBody" : null));
         if (target.order_id && target.fg_product_id) {
           var rOrd = await sb.from("orders").select("order_id,no_so,order_lines(product_id,qty)").eq("order_id", target.order_id).maybeSingle();
           var rPos = await sb.from("purchase_orders").select("po_id,no_po_odoo,order_id,no_so,status,purchase_lines(id,product_id,qty,qty_qc_passed,qty_received,qty_arrived,qc_status,for_product_id,eta_date,replace_eta,notes)").neq("status", "cancelled").limit(400);
           var ol = rOrd && rOrd.data && (rOrd.data.order_lines || []).find(function(x) { return String(x.product_id) === String(target.fg_product_id); });
           if (ol && rPos && rPos.data) {
-            var mi = opsComputeGroupMatInfo({ product_id: target.fg_product_id, order_id: target.order_id, no_so: target.no_so, po_qty_orig: ol.qty }, rPos.data, bkMap);
+            var whPool = await opsFetchWhFreePool(rPos.data, bkMap, rOrd.data ? [rOrd.data] : []);
+            var mi = opsComputeGroupMatInfo({ product_id: target.fg_product_id, order_id: target.order_id, no_so: target.no_so, po_qty_orig: ol.qty }, rPos.data, bkMap, whPool);
             if (mi && mi.state === "ready") {
-              toast("Semua bahan SO " + (target.no_so || target.order_id) + " [" + target.fg_product_id + "] 100% Lulus QC — Siap Produksi!");
+              toast("Semua bahan SO " + (target.no_so || target.order_id) + " [" + target.fg_product_id + "] sudah Lulus QC & Masuk Stok — Bahan Siap!");
             }
           }
         }
