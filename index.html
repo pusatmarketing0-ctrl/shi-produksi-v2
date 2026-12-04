@@ -10596,6 +10596,31 @@
     .inv-exp-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .inv-opname-inp { width: 92px; text-align: right; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.32rem 0.45rem; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
     .inv-opname-inp.is-changed { border-color: #017e84; background: #f0fdfa; font-weight: 700; }
+
+    /* ===== ODOO SALES MODULE & ROLE INVOICE WORKFLOW ===== */
+    .sale-role-banner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.7rem 0.95rem; border-radius: 12px; margin-bottom: 0.85rem; font-size: 0.8rem; border: 1px solid #bfdbfe; background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); color: #1e3a8a; }
+    .sale-role-banner.is-warn { border-color: #fde68a; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); color: #78350f; }
+    .sale-role-banner.is-trading { border-color: #99f6e4; background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%); color: #134e4a; }
+    .sale-prog-wrap { display: flex; flex-direction: column; gap: 0.2rem; min-width: 94px; }
+    .sale-prog-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .sale-prog-fill { height: 100%; background: #0d9f6e; border-radius: 999px; transition: width 0.2s ease; }
+    .sale-prog-fill.is-part { background: #f59e0b; }
+    .sale-prog-fill.is-zero { background: #cbd5e1; }
+    .sale-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+    .sale-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 0.9rem 1rem; }
+    .sale-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+    .sale-tpl-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem 0.9rem; background: #fff; display: flex; flex-direction: column; gap: 0.45rem; }
+    .sale-tpl-card:hover { border-color: #0d9f6e; }
+    .sale-num { font-variant-numeric: tabular-nums; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media print {
+      body.sale-printing > *:not(#salePrintModal) { display: none !important; }
+      body.sale-printing #salePrintModal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      body.sale-printing #salePrintModal .modal { box-shadow: none !important; max-width: 100% !important; width: 100% !important; max-height: none !important; border: none !important; }
+      body.sale-printing #salePrintModal .sheet-head,
+      body.sale-printing #salePrintModal .sheet-foot,
+      body.sale-printing #salePrintModal .sheet-handle { display: none !important; }
+      body.sale-printing #salePrintModal .acc-print-sheet { border: none !important; padding: 0 !important; }
+    }
     </style>
 </head>
 <body>
@@ -10838,7 +10863,7 @@
         <div class="nav-label" data-nav-group="sales">Penjualan &amp; Pengiriman</div>
         <button class="nav-item" data-page="order-trading" data-roles="admin,marketing,trading,ppic" data-tip="Order Trading"><span class="nav-ico"><svg viewBox="0 0 24 24"><path stroke="#0d9f6e" stroke-width="2" fill="none" d="M4 8h16M4 12h16M4 16h8"/><circle class="anim-spin" cx="18" cy="16" r="3" fill="#a7f3d0" stroke="#0d9f6e" stroke-width="1.5"/></svg></span><span class="nav-txt">Order Trading</span></button>
         <button class="nav-item" data-page="hpp-calc" data-roles="admin,marketing,purchasing,ppic" data-tip="Kalkulator &amp; Arsip HPP" onclick="goPage('hpp-calc')"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#059669"/><rect x="7" y="6" width="10" height="3.5" rx="0.8" fill="#d1fae5"/><circle cx="8.5" cy="13" r="1.1" fill="#fff"/><circle cx="12" cy="13" r="1.1" fill="#fff"/><circle cx="15.5" cy="13" r="1.1" fill="#fff"/><circle cx="8.5" cy="17" r="1.1" fill="#fff"/><circle cx="12" cy="17" r="1.1" fill="#fff"/><circle cx="15.5" cy="17" r="1.1" fill="#fde68a"/></svg></span><span class="nav-txt">Kalkulator HPP</span></button>
-        <button class="nav-item" data-page="orders" data-roles="admin,ppic,marketing,korlap" data-tip="Sales Order (Odoo)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#0ea5e9" d="M6 7h14l-1.6 9H7.6z"/><path stroke="#0ea5e9" stroke-width="1.6" fill="none" d="M6 7 5 4H2"/><circle cx="9" cy="19.5" r="1.4" fill="#0369a1"/><circle cx="17" cy="19.5" r="1.4" fill="#0369a1"/></svg></span><span class="nav-txt">Sales Order (Odoo)</span></button>
+        <button class="nav-item" data-page="orders" data-roles="admin,ppic,marketing,trading,korlap" data-tip="Sales Order (Odoo)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#0ea5e9" d="M6 7h14l-1.6 9H7.6z"/><path stroke="#0ea5e9" stroke-width="1.6" fill="none" d="M6 7 5 4H2"/><circle cx="9" cy="19.5" r="1.4" fill="#0369a1"/><circle cx="17" cy="19.5" r="1.4" fill="#0369a1"/></svg></span><span class="nav-txt">Sales Order (Odoo)</span></button>
         <button class="nav-item" data-page="marketing" data-roles="admin,ppic,marketing,korlap" data-tip="Instruksi Kirim (FG)"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-pulse"><path fill="#f43f5e" d="M4 12.5v-2l12-4v10z"/><path fill="#fb7185" d="M7 13v3.5a2 2 0 0 0 2 2h1V13z"/></svg></span><span class="nav-txt">Instruksi Kirim (FG)</span></button>
         <button class="nav-item" data-page="delivery" data-roles="admin,ppic,gudang,marketing,trading" data-tip="Delivery Order (DO)" onclick="goPage('delivery')"><span class="nav-ico"><svg viewBox="0 0 24 24"><path fill="#e11d48" d="M2 9h12v7H2z"/><path fill="#fb7185" d="M14 12h4l3 2.5V16h-7z"/><circle cx="6.5" cy="18.2" r="1.5" fill="#9f1239"/><circle cx="17.5" cy="18.2" r="1.5" fill="#9f1239"/><rect class="anim-load" x="5" y="11" width="5" height="3.5" rx="0.6" fill="#fde68a"/></svg></span><span class="nav-txt">Delivery Order (DO)</span></button>
 
@@ -11721,6 +11746,7 @@
               <button type="button" class="mod-tab" data-otq="queue_revisi" onclick="setOtQueueTab('queue_revisi')">Perlu Revisi<span class="odoo-tab-badge is-alert" id="otTabCntRevisi">0</span></button>
               <button type="button" class="mod-tab" data-otq="all_active" onclick="setOtQueueTab('all_active')">Sedang Proses<span class="odoo-tab-badge" id="otTabCntActive">0</span></button>
               <button type="button" class="mod-tab" data-otq="queue_prod" onclick="setOtQueueTab('queue_prod')">Terbit Produksi<span class="odoo-tab-badge" id="otTabCntProd">0</span></button>
+              <button type="button" class="mod-tab" id="otTabInvoices" data-otq="queue_invoices" onclick="setOtQueueTab('queue_invoices')">Konfirmasi Invoice<span class="odoo-tab-badge is-alert" id="otTabCntInvDraft" style="display:none">0</span></button>
               <button type="button" class="mod-tab active" data-otq="all" onclick="setOtQueueTab('all')">Semua Order<span class="odoo-tab-badge" id="otTabCntAll">0</span></button>
             </div>
           </div>
@@ -11791,105 +11817,223 @@
         </section>
 
         <section id="page-orders" class="page" hidden>
-          <div class="odoo-inv-top" style="padding-bottom:0.85rem">
-            <div class="odoo-inv-head" style="padding-bottom:0">
+          <div class="odoo-inv-top">
+            <div class="odoo-inv-head">
               <div>
                 <div class="odoo-inv-bc">
-                  <span>Sales</span><span>/</span><span>Orders</span><span>/</span><strong>Sales Orders</strong>
+                  <span>Sales</span><span>/</span><span>Odoo Sales</span><span>/</span><strong id="soBreadcrumbSub">Sales Orders</strong>
                 </div>
-                <h1 class="odoo-inv-title">Sales Order</h1>
-                <p class="odoo-inv-sub">Kelola SO customer, detail line produk, serta progres produksi.</p>
+                <h1 class="odoo-inv-title">Sales &amp; Penawaran (Odoo)</h1>
+                <p class="odoo-inv-sub" id="soPageDesc">Quotations, Pricelist, Sales Orders, progres DO &amp; Draft Invoice (konfirmasi invoice oleh Order Trading).</p>
               </div>
               <div class="odoo-inv-actions">
-                <button class="btn btn-ghost btn-sm" type="button" onclick="loadOrdersPage()">Refresh</button>
-                <button class="btn-odoo" type="button" onclick="openOrderModal()">+ Input SO</button>
+                <button class="btn btn-ghost btn-sm" type="button" onclick="loadOrdersPage();if(typeof saleRefreshAll==='function')saleRefreshAll(true);">Refresh</button>
+                <button class="btn-odoo-teal" type="button" id="btnSaleNewQuote" onclick="openSaleQuoteModal()">+ Buat Penawaran</button>
+                <button class="btn-odoo" type="button" id="btnSoInput" onclick="openOrderModal()">+ Input SO</button>
+              </div>
+            </div>
+            <div class="mod-tabs odoo-inv-tabs" id="soMainTabs" role="tablist">
+              <button type="button" class="mod-tab active" data-stab="orders" onclick="setSaleMainTab('orders')">Sales Orders <span class="odoo-tab-badge" id="soTabCntOrders">0</span></button>
+              <button type="button" class="mod-tab" data-stab="quotations" onclick="setSaleMainTab('quotations')">Penawaran (Quotations) <span class="odoo-tab-badge" id="soTabCntQuotes">0</span></button>
+              <button type="button" class="mod-tab" data-stab="templates" onclick="setSaleMainTab('templates')">Template &amp; Pricelist</button>
+              <button type="button" class="mod-tab" data-stab="analytics" onclick="setSaleMainTab('analytics')">Analitik Sales</button>
+            </div>
+          </div>
+
+          <div id="soRoleNoticeBox"></div>
+
+          <div id="sale-pane-orders" class="sale-pane">
+            <div class="odoo-inv-overview">
+              <div class="odoo-op-card op-emerald is-click" onclick="setSoFacet('')">
+                <div class="odoo-op-head">
+                  <div><h3 class="odoo-op-title">Total Sales Order</h3><div class="odoo-op-sub">Seluruh dokumen SO</div></div>
+                  <span class="odoo-pill invoice-full">All</span>
+                </div>
+                <div class="odoo-op-body">
+                  <div class="odoo-op-val" id="soKpiTotal">—</div>
+                  <div class="odoo-op-stats" id="soKpiTotalOmset">Klik tampilkan semua</div>
+                </div>
+              </div>
+              <div class="odoo-op-card op-blue is-click" onclick="setSoFacet('in_production')">
+                <div class="odoo-op-head">
+                  <div><h3 class="odoo-op-title" style="color:#0369a1">SO Aktif / Produksi</h3><div class="odoo-op-sub">Confirmed &amp; in progress</div></div>
+                  <span class="odoo-pill quotation">Running</span>
+                </div>
+                <div class="odoo-op-body">
+                  <div class="odoo-op-val" id="soKpiActive">—</div>
+                  <div class="odoo-op-stats">Filter SO produksi</div>
+                </div>
+              </div>
+              <div class="odoo-op-card op-teal is-click" onclick="setSoFacet('completed')">
+                <div class="odoo-op-head">
+                  <div><h3 class="odoo-op-title" style="color:#0f766e">SO Selesai / Kirim</h3><div class="odoo-op-sub">Completed &amp; closed</div></div>
+                  <span class="odoo-pill locked">Done</span>
+                </div>
+                <div class="odoo-op-body">
+                  <div class="odoo-op-val" id="soKpiDone">—</div>
+                  <div class="odoo-op-stats" id="soKpiInvSummary">Filter SO selesai</div>
+                </div>
+              </div>
+              <div class="odoo-op-card op-amber is-click" onclick="setSoFacet('draft')">
+                <div class="odoo-op-head">
+                  <div><h3 class="odoo-op-title" style="color:#b45309">Draft SO &amp; Inv</h3><div class="odoo-op-sub">Draft SO / Menunggu Trading</div></div>
+                  <span class="odoo-pill progress">Draft</span>
+                </div>
+                <div class="odoo-op-body">
+                  <div class="odoo-op-val" id="soKpiDraft">—</div>
+                  <div class="odoo-op-stats" id="soKpiDraftInvSub">0 Draft Invoice aktif</div>
+                </div>
+              </div>
+            </div>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="soFacetGroup">
+                  <button type="button" class="odoo-facet active" data-sost="" onclick="setSoFacet('')">Semua</button>
+                  <button type="button" class="odoo-facet" data-sost="confirmed" onclick="setSoFacet('confirmed')">Confirmed</button>
+                  <button type="button" class="odoo-facet" data-sost="in_production" onclick="setSoFacet('in_production')">In Production</button>
+                  <button type="button" class="odoo-facet" data-sost="completed" onclick="setSoFacet('completed')">Completed</button>
+                  <button type="button" class="odoo-facet" data-sost="draft" onclick="setSoFacet('draft')">Draft</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <select id="soFilterStatus" class="odoo-select-inp" onchange="setSoFacet(this.value, true)">
+                    <option value="">Semua status</option>
+                    <option value="draft">Draft</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="in_production">In production</option>
+                    <option value="partial">Partial</option>
+                    <option value="completed">Completed</option>
+                    <option value="closed">Closed</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                  <input type="search" id="soSearch" class="odoo-search-inp" placeholder="Cari no SO / customer..." oninput="renderOrders()" />
+                </div>
+              </div>
+              <div id="orderCards" class="mobile-cards mobile-only" style="padding:0.75rem"></div>
+              <div class="table-wrap desk-only-table">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>Number</th>
+                      <th>Order Date</th>
+                      <th>Customer</th>
+                      <th>Salesperson</th>
+                      <th style="text-align:right">Qty &amp; Omset</th>
+                      <th>Delivery</th>
+                      <th>Invoice</th>
+                      <th>Status</th>
+                      <th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orderBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="orderPager" class="pg-bar"></div>
+          </div>
+
+          <div id="sale-pane-quotations" class="sale-pane" hidden>
+            <div class="odoo-sheet">
+              <div class="odoo-ctrl-bar">
+                <div class="odoo-facet-group" id="saleQuoteFacetGroup">
+                  <button type="button" class="odoo-facet active" data-qst="" onclick="setSaleQuoteFacet('')">Semua</button>
+                  <button type="button" class="odoo-facet" data-qst="draft" onclick="setSaleQuoteFacet('draft')">Quotation (Draft)</button>
+                  <button type="button" class="odoo-facet" data-qst="sent" onclick="setSaleQuoteFacet('sent')">Terkirim</button>
+                  <button type="button" class="odoo-facet" data-qst="ot" onclick="setSaleQuoteFacet('ot')">Ke Order Trading</button>
+                  <button type="button" class="odoo-facet" data-qst="sale" onclick="setSaleQuoteFacet('sale')">Confirmed SO</button>
+                  <button type="button" class="odoo-facet" data-qst="cancel" onclick="setSaleQuoteFacet('cancel')">Batal</button>
+                </div>
+                <div class="odoo-ctrl-right">
+                  <button type="button" class="btn-odoo" onclick="openSaleQuoteModal()">+ Buat Penawaran Baru</button>
+                  <input type="search" id="saleQuoteSearch" class="odoo-search-inp" placeholder="Cari no penawaran / customer..." oninput="renderSaleQuotations()" />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="odoo-list">
+                  <thead>
+                    <tr>
+                      <th>No Penawaran</th>
+                      <th>Tanggal &amp; Berlaku</th>
+                      <th>Customer</th>
+                      <th>Termin</th>
+                      <th style="text-align:right">Total (DPP+PPN)</th>
+                      <th style="text-align:right">Est. Margin</th>
+                      <th>Status</th>
+                      <th style="text-align:right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="saleQuoteBody"><tr><td colspan="8" class="empty">Belum ada dokumen penawaran. Klik "+ Buat Penawaran Baru".</td></tr></tbody>
+                </table>
               </div>
             </div>
           </div>
-          <div class="odoo-inv-overview">
-            <div class="odoo-op-card op-emerald is-click" onclick="setSoFacet('')">
-              <div class="odoo-op-head">
-                <div><h3 class="odoo-op-title">Total Sales Order</h3><div class="odoo-op-sub">Seluruh dokumen SO</div></div>
-                <span class="odoo-pill invoice-full">All</span>
+
+          <div id="sale-pane-templates" class="sale-pane" hidden>
+            <div class="sale-grid-2">
+              <div class="sale-card">
+                <div class="sale-card-head">
+                  <div>
+                    <h3 style="margin:0;font-size:0.96rem">Quotation Templates (Paket Produk)</h3>
+                    <p style="margin:0.15rem 0 0;font-size:0.76rem;color:var(--text-muted)">Paket produk standar untuk pembuatan Penawaran dalam 1 klik</p>
+                  </div>
+                  <button type="button" class="btn-odoo" onclick="openSaleTemplateModal()">+ Template Baru</button>
+                </div>
+                <div id="saleTemplateList" style="display:flex;flex-direction:column;gap:0.55rem"></div>
               </div>
-              <div class="odoo-op-body">
-                <div class="odoo-op-val" id="soKpiTotal">—</div>
-                <div class="odoo-op-stats">Klik tampilkan semua</div>
-              </div>
-            </div>
-            <div class="odoo-op-card op-blue is-click" onclick="setSoFacet('in_production')">
-              <div class="odoo-op-head">
-                <div><h3 class="odoo-op-title" style="color:#0369a1">SO Aktif / Produksi</h3><div class="odoo-op-sub">Confirmed &amp; in progress</div></div>
-                <span class="odoo-pill quotation">Running</span>
-              </div>
-              <div class="odoo-op-body">
-                <div class="odoo-op-val" id="soKpiActive">—</div>
-                <div class="odoo-op-stats">Filter SO produksi</div>
-              </div>
-            </div>
-            <div class="odoo-op-card op-teal is-click" onclick="setSoFacet('completed')">
-              <div class="odoo-op-head">
-                <div><h3 class="odoo-op-title" style="color:#0f766e">SO Selesai</h3><div class="odoo-op-sub">Completed &amp; closed</div></div>
-                <span class="odoo-pill locked">Done</span>
-              </div>
-              <div class="odoo-op-body">
-                <div class="odoo-op-val" id="soKpiDone">—</div>
-                <div class="odoo-op-stats">Filter SO selesai</div>
-              </div>
-            </div>
-            <div class="odoo-op-card op-amber is-click" onclick="setSoFacet('draft')">
-              <div class="odoo-op-head">
-                <div><h3 class="odoo-op-title" style="color:#b45309">Quotation / Draft</h3><div class="odoo-op-sub">Belum konfirmasi</div></div>
-                <span class="odoo-pill progress">Draft</span>
-              </div>
-              <div class="odoo-op-body">
-                <div class="odoo-op-val" id="soKpiDraft">—</div>
-                <div class="odoo-op-stats">Filter draft SO</div>
+              <div class="sale-card">
+                <div class="sale-card-head">
+                  <div>
+                    <h3 style="margin:0;font-size:0.96rem">Pricelist &amp; Diskon Customer</h3>
+                    <p style="margin:0.15rem 0 0;font-size:0.76rem;color:var(--text-muted)">Aturan harga khusus per customer / tier (Reguler, Agen, Distributor)</p>
+                  </div>
+                  <button type="button" class="btn-odoo-teal" onclick="openSalePricelistModal()">+ Aturan Harga</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="odoo-list" style="margin:0">
+                    <thead>
+                      <tr>
+                        <th>Customer / Tier</th>
+                        <th>Produk</th>
+                        <th style="text-align:right">Diskon / Harga</th>
+                        <th style="text-align:right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="salePricelistBody"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
-          <div class="odoo-sheet">
-            <div class="odoo-ctrl-bar">
-              <div class="odoo-facet-group" id="soFacetGroup">
-                <button type="button" class="odoo-facet active" data-sost="" onclick="setSoFacet('')">Semua</button>
-                <button type="button" class="odoo-facet" data-sost="confirmed" onclick="setSoFacet('confirmed')">Confirmed</button>
-                <button type="button" class="odoo-facet" data-sost="in_production" onclick="setSoFacet('in_production')">In Production</button>
-                <button type="button" class="odoo-facet" data-sost="completed" onclick="setSoFacet('completed')">Completed</button>
-                <button type="button" class="odoo-facet" data-sost="draft" onclick="setSoFacet('draft')">Draft</button>
-              </div>
-              <div class="odoo-ctrl-right">
-                <select id="soFilterStatus" class="odoo-select-inp" onchange="setSoFacet(this.value, true)">
-                  <option value="">Semua status</option>
-                  <option value="draft">Draft</option>
-                  <option value="confirmed">Confirmed</option>
-                  <option value="in_production">In production</option>
-                  <option value="partial">Partial</option>
-                  <option value="completed">Completed</option>
-                  <option value="closed">Closed</option>
-                  <option value="cancelled">Cancelled</option>
-                </select>
-                <input type="search" id="soSearch" class="odoo-search-inp" placeholder="Cari no SO / customer..." oninput="renderOrders()" />
+
+          <div id="sale-pane-analytics" class="sale-pane" hidden>
+            <div class="odoo-sheet" style="padding:0.9rem 1rem;margin-bottom:0.85rem">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.65rem;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+                  <strong style="font-size:0.82rem;color:#065f46">Periode Analitik</strong>
+                  <input type="date" id="saleAnFrom" class="odoo-select-inp" onchange="renderSaleAnalytics()" />
+                  <span style="font-size:0.78rem;color:#64748b">s/d</span>
+                  <input type="date" id="saleAnTo" class="odoo-select-inp" onchange="renderSaleAnalytics()" />
+                  <button type="button" class="odoo-facet" onclick="saleAnSetMonth()">Bulan Ini</button>
+                  <button type="button" class="odoo-facet" onclick="saleAnSetAll()">Semua Waktu</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="exportSaleAnalyticsFile()">Ekspor Excel / CSV</button>
               </div>
             </div>
-            <div id="orderCards" class="mobile-cards mobile-only" style="padding:0.75rem"></div>
-            <div class="table-wrap desk-only-table">
-              <table class="odoo-list">
-                <thead>
-                  <tr>
-                    <th>Number</th>
-                    <th>Creation Date</th>
-                    <th>Customer</th>
-                    <th>Salesperson</th>
-                    <th style="text-align:right">Total Qty</th>
-                    <th>Status</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="orderBody"></tbody>
-              </table>
+            <div class="inv-kpi-strip" id="saleAnKpiStrip"></div>
+            <div class="sale-grid-2">
+              <div class="sale-card">
+                <div class="sale-card-head"><h3 style="margin:0;font-size:0.94rem">Top Customer (Omset &amp; Margin)</h3></div>
+                <div id="saleAnCustomers"></div>
+              </div>
+              <div class="sale-card">
+                <div class="sale-card-head"><h3 style="margin:0;font-size:0.94rem">Top Produk Finish Good</h3></div>
+                <div id="saleAnProducts"></div>
+              </div>
+            </div>
+            <div class="sale-card">
+              <div class="sale-card-head"><h3 style="margin:0;font-size:0.94rem">Performa Tim Sales &amp; Konversi Invoice</h3></div>
+              <div class="table-wrap"><table class="odoo-list" style="margin:0"><thead><tr><th>Salesperson</th><th style="text-align:right">Jumlah SO/OT</th><th style="text-align:right">Qty Terjual</th><th style="text-align:right">Total Omset</th><th style="text-align:right">Sudah Invoiced (Posted)</th></tr></thead><tbody id="saleAnSalesperson"></tbody></table></div>
             </div>
           </div>
-          <div id="orderPager" class="pg-bar"></div>
         </section>
 
         <section id="page-marketing" class="page" hidden>
@@ -18306,16 +18450,30 @@
     function applySoPageRoleUI() {
       var role = currentRole();
       var btn = $("btnSoInput");
+      var qBtn = $("btnSaleNewQuote");
       var desc = $("soPageDesc");
-      // Marketing & trading: tidak input SO manual
+      var notice = $("soRoleNoticeBox");
       if (role === "marketing" || role === "trading") {
         if (btn) btn.style.display = "none";
-        if (desc) desc.textContent = "Marketing meneruskan dari Order Trading (setelah DP). Isi No SO Odoo lalu terbit ke produksi — tidak input SO baru di sini.";
       } else if (role === "admin" || role === "ppic") {
         if (btn) btn.style.display = "";
-        if (desc) desc.textContent = "SO produksi. Preferensi: dari Order Trading. Admin/PPIC masih bisa input manual jika perlu.";
       } else {
         if (btn) btn.style.display = "none";
+      }
+      if (qBtn) qBtn.style.display = (role === "marketing" || role === "trading" || role === "admin" || role === "ppic") ? "" : "none";
+      if (desc) {
+        if (role === "marketing") desc.textContent = "Odoo Sales: Buat Penawaran, teruskan OT -> SO, dan buat Draft Invoice (konfirmasi invoice oleh Order Trading).";
+        else if (role === "trading") desc.textContent = "Odoo Sales: Tinjau Penawaran, Order Trading & Konfirmasi (Post) Draft Invoice dari Marketing.";
+        else desc.textContent = "Odoo Sales: Quotations, Pricelist, Sales Orders, progres DO & Draft Invoice (konfirmasi invoice oleh Order Trading).";
+      }
+      if (notice) {
+        if (role === "marketing") {
+          notice.innerHTML = '<div class="sale-role-banner is-warn"><div><strong>Alur Role Marketing:</strong> Anda dapat membuat Penawaran (Quotation), meneruskan SO, dan membuat <strong>Draft Invoice</strong>. <strong>Konfirmasi &amp; Posting Invoice</strong> dilakukan oleh tim <strong>Order Trading</strong>.</div><button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuoteModal()">+ Buat Penawaran</button></div>';
+        } else if (role === "trading") {
+          notice.innerHTML = '<div class="sale-role-banner is-trading"><div><strong>Wewenang Order Trading:</strong> Anda bertanggung jawab memvalidasi harga/HPP dan melakukan <strong>Konfirmasi &amp; Post Invoice</strong> atas Draft Invoice yang dibuat Marketing.</div><button type="button" class="btn-odoo" onclick="goPage(\'order-trading\');setTimeout(function(){if(typeof setOtQueueTab===\'function\')setOtQueueTab(\'queue_invoices\');},120)">Buka Antrian Konfirmasi Invoice</button></div>';
+        } else {
+          notice.innerHTML = "";
+        }
       }
     }
 
@@ -18429,37 +18587,110 @@
         return s === "completed" || s === "closed" || s === "done";
       }).length;
       const draft = allOrdersFull.filter(function(o) { return soEffectiveStatus(o) === "draft"; }).length;
-      if ($("soKpiTotal")) $("soKpiTotal").textContent = formatNum(total);
-      if ($("soKpiActive")) $("soKpiActive").textContent = formatNum(active);
-      if ($("soKpiDone")) $("soKpiDone").textContent = formatNum(done);
-      if ($("soKpiDraft")) $("soKpiDraft").textContent = formatNum(draft);
+      const moves = (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) ? accState.moves : [];
+      const dels = (typeof deliveryList !== "undefined" && Array.isArray(deliveryList)) ? deliveryList : [];
+      const ots = (typeof otCache !== "undefined" && Array.isArray(otCache)) ? otCache : [];
+      const otLMap = (typeof otLinesCache !== "undefined" && otLinesCache) ? otLinesCache : {};
+      var totalOmsetAll = 0;
+      var postedInvCount = 0;
+      var draftInvCount = moves.filter(function(m) {
+        return m && (m.move_type === "out_invoice" || m.move_type === "out_refund") && m.state === "draft";
+      }).length;
 
       function lineQty(o) {
         return (o.order_lines || []).reduce((s, l) => s + (Number(l.qty) || 0), 0);
       }
+      function soCalcRowInfo(o) {
+        if (typeof saleComputeSoProgress === "function") {
+          return saleComputeSoProgress(o, dels, moves, ots, otLMap);
+        }
+        var qty0 = lineQty(o);
+        return { orderedQty: qty0, deliveredQty: 0, deliveryPct: 0, omset: 0, costTotal: 0, marginRp: 0, marginPct: 0, invoiceState: "none", invoiceMove: null };
+      }
+      allOrdersFull.forEach(function(o) {
+        var inf = soCalcRowInfo(o);
+        totalOmsetAll += inf.omset || 0;
+        if (inf.invoiceState === "posted" || inf.invoiceState === "paid" || inf.invoiceState === "partial") postedInvCount++;
+      });
+
+      if ($("soKpiTotal")) $("soKpiTotal").textContent = formatNum(total);
+      if ($("soKpiTotalOmset")) $("soKpiTotalOmset").textContent = totalOmsetAll > 0 ? ("Omset Rp " + formatNum(Math.round(totalOmsetAll))) : "Klik tampilkan semua";
+      if ($("soKpiActive")) $("soKpiActive").textContent = formatNum(active);
+      if ($("soKpiDone")) $("soKpiDone").textContent = formatNum(done);
+      if ($("soKpiInvSummary")) $("soKpiInvSummary").textContent = postedInvCount + " SO sudah Invoice Posted";
+      if ($("soKpiDraft")) $("soKpiDraft").textContent = formatNum(draft);
+      if ($("soKpiDraftInvSub")) $("soKpiDraftInvSub").textContent = draftInvCount + " Draft Invoice menunggu konfirmasi";
+      if ($("soTabCntOrders")) $("soTabCntOrders").textContent = String(total);
+
+      var canConfirm = typeof accCanConfirmInvoice === "function" ? accCanConfirmInvoice("out_invoice") : false;
+      var role = typeof currentRole === "function" ? currentRole() : "";
+      var canDraftInv = role === "marketing" || role === "trading" || role === "admin";
+
+      function soInvBadgeHtml(inf) {
+        if (!inf || inf.invoiceState === "none") {
+          return '<span class="odoo-pill" style="background:#f1f5f9;color:#64748b;border:1px solid #cbd5e1">Belum Tagih</span>';
+        }
+        if (inf.invoiceState === "draft") {
+          return '<span class="odoo-pill progress" title="Draft Invoice dibuat — menunggu konfirmasi Order Trading">Draft Inv · Tunggu Trading</span>' +
+            (inf.invoiceMove && inf.invoiceMove.name ? '<div style="font-size:0.66rem;color:#64748b;margin-top:0.15rem" class="mono">' + esc(inf.invoiceMove.name) + '</div>' : '');
+        }
+        if (inf.invoiceState === "paid") {
+          return '<span class="odoo-pill done">Lunas</span>' +
+            (inf.invoiceMove && inf.invoiceMove.name ? '<div style="font-size:0.66rem;color:#047857;margin-top:0.15rem" class="mono">' + esc(inf.invoiceMove.name) + '</div>' : '');
+        }
+        return '<span class="odoo-pill locked">' + (inf.invoiceState === "partial" ? "Inv Sebagian" : "Inv Posted") + '</span>' +
+          (inf.invoiceMove && inf.invoiceMove.name ? '<div style="font-size:0.66rem;color:#0f766e;margin-top:0.15rem" class="mono">' + esc(inf.invoiceMove.name) + '</div>' : '');
+      }
 
       if (body) {
         if (!list.length) {
-          body.innerHTML = '<tr><td colspan="7" class="empty">Belum ada Sales Order</td></tr>';
+          body.innerHTML = '<tr><td colspan="9" class="empty">Belum ada Sales Order</td></tr>';
           pageOf("orders", [], "orderPager");
         } else {
           var pageList = pageOf("orders", list, "orderPager");
           body.innerHTML = pageList.map(o => {
             const n = (o.order_lines || []).length;
             const sp = o.salesperson || o.sales_person || o.created_by || o.owner || "";
+            const inf = soCalcRowInfo(o);
+            const fillCls = inf.deliveryPct >= 100 ? "" : (inf.deliveryPct > 0 ? " is-part" : " is-zero");
+            var invActionBtn = "";
+            if (inf.invoiceState === "none" && canDraftInv) {
+              invActionBtn = '<button type="button" class="btn btn-odoo-teal btn-sm" data-so-draft-inv="' + encodeURIComponent(o.order_id) + '" title="Buat Draft Invoice dari SO ini">+ Draft Inv</button>';
+            } else if (inf.invoiceState === "draft" && inf.invoiceMove) {
+              if (canConfirm) {
+                invActionBtn = '<button type="button" class="btn btn-primary btn-sm" data-so-confirm-inv="' + esc(inf.invoiceMove.id) + '" title="Konfirmasi & Post Invoice (Order Trading)">Konfirmasi Inv</button>';
+              } else {
+                invActionBtn = '<button type="button" class="btn btn-ghost btn-sm" data-so-open-inv="' + esc(inf.invoiceMove.id) + '" title="Lihat/Edit Draft Invoice">Draft Inv</button>';
+              }
+            } else if (inf.invoiceMove) {
+              invActionBtn = '<button type="button" class="btn btn-ghost btn-sm" data-so-print-inv="' + esc(inf.invoiceMove.id) + '" title="Cetak / Lihat Invoice">Invoice</button>';
+            }
             return '<tr data-oid="' + encodeURIComponent(o.order_id) + '">' +
-              '<td><span class="odoo-num so-num-link" data-sotl-link="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Klik No. SO untuk Timeline End-to-End 1 Layar">' + esc(o.no_so || o.order_id) + '</span></td>' +
+              '<td><span class="odoo-num so-num-link" data-sotl-link="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Klik No. SO untuk Timeline End-to-End 1 Layar">' + esc(o.no_so || o.order_id) + '</span>' +
+                (o.ot_id ? '<div style="font-size:0.66rem;color:#64748b" class="mono">OT: ' + esc(o.ot_id) + '</div>' : '') + '</td>' +
               '<td>' + odooFmtDate(o.order_date || o.created_at) + '</td>' +
-              '<td>' + esc(o.customer_name || "—") + '</td>' +
+              '<td><strong>' + esc(o.customer_name || "—") + '</strong></td>' +
               '<td>' + odooPersonHtml(sp) + '</td>' +
               '<td style="text-align:right"><strong>' + formatNum(lineQty(o)) + '</strong>' +
-                (n ? '<div style="font-size:0.68rem;color:#94a3b8">' + formatNum(n) + ' line</div>' : '') + '</td>' +
+                (n ? ' <span style="font-size:0.68rem;color:#94a3b8">(' + formatNum(n) + ' ln)</span>' : '') +
+                (inf.omset > 0 ? '<div style="font-size:0.72rem;font-weight:700;color:#065f46" class="sale-num">Rp ' + formatNum(Math.round(inf.omset)) + '</div>' : '') +
+                (inf.costTotal > 0 && inf.omset > 0 ? '<div style="font-size:0.66rem;color:' + (inf.marginRp >= 0 ? "#047857" : "#b91c1c") + '">Margin ' + inf.marginPct + '%</div>' : '') +
+              '</td>' +
+              '<td><div class="sale-prog-wrap">' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.7rem;font-weight:600;color:#334155"><span>' + formatNum(inf.deliveredQty) + '/' + formatNum(inf.orderedQty) + '</span><span>' + inf.deliveryPct + '%</span></div>' +
+                '<div class="sale-prog-track"><div class="sale-prog-fill' + fillCls + '" style="width:' + Math.min(100, inf.deliveryPct) + '%"></div></div>' +
+              '</div></td>' +
+              '<td>' + soInvBadgeHtml(inf) + '</td>' +
               '<td>' + odooSoStatusPill(soEffectiveStatus(o)) + (o._pending_korlap_done ? '<div style="font-size:0.64rem;color:#b45309;margin-top:0.15rem">Tunggu FG Korlap</div>' : '') + '</td>' +
-              '<td><div style="display:flex;gap:0.35rem;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Lihat alur lengkap SO dalam 1 layar">Alur</button><button type="button" class="btn btn-ghost btn-sm" data-edit="' + encodeURIComponent(o.order_id) + '">Edit</button></div></td></tr>';
+              '<td style="text-align:right"><div style="display:flex;gap:0.3rem;flex-wrap:wrap;justify-content:flex-end">' +
+                invActionBtn +
+                '<button type="button" class="btn btn-ghost btn-sm" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '" title="Lihat alur lengkap SO dalam 1 layar">Alur</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" data-edit="' + encodeURIComponent(o.order_id) + '">Edit</button>' +
+              '</div></td></tr>';
           }).join("");
           body.querySelectorAll("[data-oid]").forEach(tr => {
             tr.onclick = function(e) {
-              if (e.target.closest("[data-edit]") || e.target.closest("[data-sotl]") || e.target.closest("[data-sotl-link]")) return;
+              if (e.target.closest("button") || e.target.closest("[data-sotl-link]")) return;
               openOrderModal(decodeURIComponent(tr.getAttribute("data-oid")));
             };
           });
@@ -18476,6 +18707,34 @@
               openOrderModal(decodeURIComponent(btn.getAttribute("data-edit")));
             };
           });
+          body.querySelectorAll("[data-so-draft-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              if (typeof saleCreateDraftInvoice === "function") {
+                saleCreateDraftInvoice("so", decodeURIComponent(btn.getAttribute("data-so-draft-inv")));
+              }
+            };
+          });
+          body.querySelectorAll("[data-so-confirm-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              if (typeof accConfirmDraftInvoiceFromUi === "function") {
+                accConfirmDraftInvoiceFromUi(btn.getAttribute("data-so-confirm-inv"));
+              }
+            };
+          });
+          body.querySelectorAll("[data-so-open-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              openAccMoveModal("out_invoice", btn.getAttribute("data-so-open-inv"));
+            };
+          });
+          body.querySelectorAll("[data-so-print-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              openAccPrintModal(btn.getAttribute("data-so-print-inv"));
+            };
+          });
         }
       }
       if (cards) {
@@ -18483,13 +18742,25 @@
           cards.innerHTML = '<div class="m-card"><div class="m-sub" style="margin:0;text-align:center">Belum ada Sales Order</div></div>';
         } else {
           cards.innerHTML = list.map(o => {
+            const inf = soCalcRowInfo(o);
+            var mInvBtn = "";
+            if (inf.invoiceState === "none" && canDraftInv) {
+              mInvBtn = '<button type="button" class="btn btn-odoo-teal btn-sm" data-so-draft-inv="' + encodeURIComponent(o.order_id) + '">+ Draft Inv</button>';
+            } else if (inf.invoiceState === "draft" && inf.invoiceMove && canConfirm) {
+              mInvBtn = '<button type="button" class="btn btn-primary btn-sm" data-so-confirm-inv="' + esc(inf.invoiceMove.id) + '">Konfirmasi Inv</button>';
+            } else if (inf.invoiceMove) {
+              mInvBtn = '<button type="button" class="btn btn-ghost btn-sm" data-so-open-inv="' + esc(inf.invoiceMove.id) + '">Invoice</button>';
+            }
             return '<div class="m-card" data-oid="' + encodeURIComponent(o.order_id) + '">' +
               '<div class="m-title so-num-link" data-sotl-link="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '">' + esc(o.no_so) + '</div>' +
               '<div class="m-sub">' + esc(o.customer_name || "—") + ' · ' + esc(o.order_date || "") + '</div>' +
               '<div class="m-row">' + (typeof statusPill === "function" ? statusPill(soEffectiveStatus(o)) : odooSoStatusPill(soEffectiveStatus(o))) +
-              '<span>' + formatNum((o.order_lines||[]).length) + ' produk</span>' +
-              '<span>Qty <strong>' + formatNum(lineQty(o)) + '</strong></span></div>' +
-              '<div class="m-actions" style="display:flex;gap:0.4rem"><button type="button" class="btn btn-ghost" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '">Alur SO</button><button type="button" class="btn btn-primary" data-edit="' + encodeURIComponent(o.order_id) + '">Edit / detail</button></div></div>';
+              '<span>DO <strong>' + inf.deliveryPct + '%</strong></span>' +
+              '<span>Qty <strong>' + formatNum(lineQty(o)) + '</strong></span>' +
+              (inf.omset > 0 ? '<span>Rp <strong>' + formatNum(Math.round(inf.omset)) + '</strong></span>' : '') +
+              '</div>' +
+              '<div style="margin:0.3rem 0">' + soInvBadgeHtml(inf) + '</div>' +
+              '<div class="m-actions" style="display:flex;gap:0.4rem;flex-wrap:wrap">' + mInvBtn + '<button type="button" class="btn btn-ghost" data-sotl="' + encodeURIComponent(o.order_id) + '" data-noso="' + esc(o.no_so || "") + '">Alur SO</button><button type="button" class="btn btn-primary" data-edit="' + encodeURIComponent(o.order_id) + '">Edit / detail</button></div></div>';
           }).join("");
           cards.querySelectorAll("[data-sotl], [data-sotl-link]").forEach(btn => {
             btn.onclick = function(e) {
@@ -18498,9 +18769,27 @@
               openSoTimelineModal(decodeURIComponent(oid), btn.getAttribute("data-noso") || "");
             };
           });
+          cards.querySelectorAll("[data-so-draft-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              if (typeof saleCreateDraftInvoice === "function") saleCreateDraftInvoice("so", decodeURIComponent(btn.getAttribute("data-so-draft-inv")));
+            };
+          });
+          cards.querySelectorAll("[data-so-confirm-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              if (typeof accConfirmDraftInvoiceFromUi === "function") accConfirmDraftInvoiceFromUi(btn.getAttribute("data-so-confirm-inv"));
+            };
+          });
+          cards.querySelectorAll("[data-so-open-inv]").forEach(btn => {
+            btn.onclick = function(e) {
+              e.stopPropagation();
+              openAccMoveModal("out_invoice", btn.getAttribute("data-so-open-inv"));
+            };
+          });
           cards.querySelectorAll("[data-oid], [data-edit]").forEach(el => {
             el.onclick = function(e) {
-              if (e.target.closest("[data-sotl]")) return;
+              if (e.target.closest("button") || e.target.closest("[data-sotl]")) return;
               e.stopPropagation();
               const id = el.getAttribute("data-edit") || el.getAttribute("data-oid");
               openOrderModal(decodeURIComponent(id));
@@ -20655,6 +20944,7 @@ function fillOperatorList(selectedEmail) {
         more: [
           { group: "Penjualan & Invoice", items: [
             { page: "order-trading", label: "Order Trading", ico: "ico-ot" },
+            { page: "orders", label: "Sales & Quotes", ico: "ico-so" },
             { page: "delivery", label: "Delivery Order (DO)", ico: "ico-truck" },
             { page: "accounting", label: "Akuntansi (Odoo)", ico: "ico-calc" },
             { page: "customers", label: "Customer", ico: "ico-user" }
@@ -46838,8 +47128,14 @@ var id = await newPickId();
       if (page === "plan-import" && currentRole() === "operator") { page = "home"; }
       if (page === "reports" && _shouldFetch("reports", 15000)) { try { loadReportsPage(); } catch (e) {} }
       if (page === "export-data") { try { initExportPage(); } catch (eEx) {} }
-      if (page === "orders" && _shouldFetch("orders", 20000)) { try { loadOrdersPage(); } catch (e) {} }
-      if (page === "order-trading" && _shouldFetch("order-trading", 20000)) { try { loadOrderTrading(); } catch (e) {} }
+      if (page === "orders") {
+        if (_shouldFetch("orders", 20000)) { try { loadOrdersPage(); } catch (e) {} }
+        try { if (typeof saleInitPage === "function") saleInitPage(); } catch (eS) {}
+      }
+      if (page === "order-trading") {
+        if (_shouldFetch("order-trading", 20000)) { try { loadOrderTrading(); } catch (e) {} }
+        try { if (typeof accPersistLoad === "function" && window.accState && !window.accState._loaded) accPersistLoad().then(function() { if (typeof renderOrderTrading === "function") renderOrderTrading(); }); } catch (eA) {}
+      }
       if (page === "absences") {
         if (_shouldFetch("absences", 15000)) {
           try { if (typeof loadAttendancePage === "function") loadAttendancePage(); else loadAbsences(); } catch (e) {}
@@ -47180,18 +47476,19 @@ var id = await newPickId();
       }
       otInitRoleViewOnce();
       otPopulateOwnerFilter();
+      try { if (typeof accPersistLoad === "function" && typeof accState !== "undefined" && !accState._loaded) await accPersistLoad(); } catch (eAc) {}
       renderOrderTrading();
       try { renderOtKpi(); } catch (eK) {}
       // role UI for new button + header
       const role = currentRole();
       if ($("btnOtNew")) $("btnOtNew").style.display = (role === "marketing" || role === "admin") ? "" : "none";
       if ($("otBcTitle")) {
-        $("otBcTitle").textContent = role === "trading" ? "Meja Proses Trading" : "Marketing ↔ Trading";
+        $("otBcTitle").textContent = role === "trading" ? "Meja Proses Trading & Konfirmasi Invoice" : "Marketing ↔ Trading";
       }
       if ($("otPageSub")) {
         $("otPageSub").textContent = role === "trading"
-          ? "Antrian order dari tim Marketing — lengkapi SO Trading / HPP lalu kirim balik atau minta revisi."
-          : "Alur Marketing → CV Trading → Revisi / SO Siap → DP → Marketing Terbit ke Produksi.";
+          ? "Antrian order Marketing & Konfirmasi (Post) Draft Invoice dari Marketing."
+          : "Alur Marketing → CV Trading → Revisi / SO Siap → DP → Marketing Terbit Produksi → Draft Invoice (Konfirmasi oleh Trading).";
       }
     }
 
@@ -47268,9 +47565,27 @@ var id = await newPickId();
       if ($("otTabCntActive")) $("otTabCntActive").textContent = String(cntAct);
       if ($("otTabCntAll")) $("otTabCntAll").textContent = String(baseRows.length);
 
+      var invDraftCnt = 0;
+      if (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) {
+        invDraftCnt = accState.moves.filter(function(m) {
+          return m && (m.move_type === "out_invoice" || m.move_type === "out_refund") && m.state === "draft";
+        }).length;
+      }
+      if ($("otTabCntInvDraft")) {
+        $("otTabCntInvDraft").textContent = String(invDraftCnt);
+        $("otTabCntInvDraft").style.display = invDraftCnt > 0 ? "inline-flex" : "none";
+      }
+
+      var qTab = otQueueTabKey || "all";
+      if (!stFilter && qTab === "queue_invoices") {
+        if (typeof otRenderInvoiceConfirmPane === "function") {
+          otRenderInvoiceConfirmPane(box, q);
+          return;
+        }
+      }
+
       let rows = baseRows.slice();
       // Filter berdasarkan Queue Tab aktif (jika belum difilter status spesifik di facet)
-      var qTab = otQueueTabKey || "all";
       if (!stFilter) {
         if (qTab === "queue_trading") {
           rows = rows.filter(function(r) { return otEffectiveStatus(r) === "menunggu_so_trading"; });
@@ -47355,6 +47670,12 @@ var id = await newPickId();
         var totalTxt = total > 0
           ? "Rp " + formatNum(total)
           : (qty > 0 ? formatNum(qty) + " qty" : "—");
+        var otInv = typeof saleFindInvoiceForSource === "function" ? saleFindInvoiceForSource("ot", r.ot_id, r.no_so || r.so_trading_no) : null;
+        var otInvPill = "";
+        if (otInv) {
+          if (otInv.state === "draft") otInvPill = '<div style="margin-top:0.2rem"><span class="odoo-pill progress" style="font-size:0.65rem">Draft Inv: ' + esc(otInv.name) + '</span></div>';
+          else if (otInv.state === "posted") otInvPill = '<div style="margin-top:0.2rem"><span class="odoo-pill locked" style="font-size:0.65rem">Inv Posted: ' + esc(otInv.name) + '</span></div>';
+        }
         html += '<tr data-otid="' + esc(r.ot_id) + '">' +
           '<td><span class="odoo-num">' + esc(r.ot_id) + '</span>' +
             (person ? '<div style="margin-top:0.2rem">' + odooPersonHtml(person) + '</div>' : '') +
@@ -47368,7 +47689,7 @@ var id = await newPickId();
           '<td style="text-align:right;font-weight:600">' + totalTxt +
             (lines.length ? '<div style="font-size:0.68rem;color:#94a3b8;font-weight:500">' + lines.length + ' item</div>' : '') +
           '</td>' +
-          '<td>' + otOdooStatus(r) + '</td>' +
+          '<td>' + otOdooStatus(r) + otInvPill + '</td>' +
           '<td><button type="button" class="btn btn-ghost btn-sm ot-open-btn" data-otid="' + esc(r.ot_id) + '">Buka</button></td>' +
         '</tr>';
       });
@@ -47824,7 +48145,8 @@ function otProductDisplay(productId) {
       if (sumOmset > 0) parts.push("Total Omset: <strong style='color:#065f46'>Rp " + formatNum(Math.round(sumOmset)) + "</strong>");
       if (sumHpp > 0 && sumOmset > 0) {
         var margin = sumOmset - sumHpp;
-        parts.push("Est. Margin: <strong style='color:" + (margin >= 0 ? "#047857" : "#b91c1c") + "'>Rp " + formatNum(Math.round(margin)) + "</strong>");
+        var marginPct = Math.round((margin / sumOmset) * 1000) / 10;
+        parts.push("Est. Margin: <strong style='color:" + (margin >= 0 ? "#047857" : "#b91c1c") + "'>Rp " + formatNum(Math.round(margin)) + " (" + marginPct + "%)</strong>");
       }
       host.innerHTML = parts.join(" &nbsp;·&nbsp; ");
     }
@@ -48794,6 +49116,20 @@ function closeOtModal() {
         if (st === "menunggu_so_trading") {
           add("Kembalikan ke Marketing", "otReturnToMarketing", "btn-ghost");
         }
+      }
+      var otInv = (typeof saleFindInvoiceForSource === "function") ? saleFindInvoiceForSource("ot", otId, row.no_so || row.so_trading_no) : null;
+      var allowInvStage = ["so_siap", "so_dibagikan", "dp_diterima", "terbit_produksi", "in_production", "done"].indexOf(st) >= 0;
+      if (allowInvStage && !otInv && (role === "marketing" || role === "trading" || role === "admin")) {
+        btns.push('<button type="button" class="btn btn-odoo-teal btn-sm" onclick="event.stopPropagation();if(typeof saleCreateDraftInvoice===\'function\')saleCreateDraftInvoice(\'ot\',\'' + esc(otId) + '\')">+ Buat Draft Invoice</button>');
+      } else if (otInv && otInv.state === "draft") {
+        if (typeof accCanConfirmInvoice === "function" && accCanConfirmInvoice(otInv.move_type)) {
+          btns.push('<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation();if(typeof accConfirmDraftInvoiceFromUi===\'function\')accConfirmDraftInvoiceFromUi(\'' + esc(otInv.id) + '\')">Konfirmasi Invoice (' + esc(otInv.name) + ')</button>');
+        } else {
+          btns.push('<span class="odoo-pill progress">Draft Inv: ' + esc(otInv.name) + ' · Tunggu Trading</span>');
+        }
+        btns.push('<button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openAccMoveModal(\'out_invoice\',\'' + esc(otInv.id) + '\')">Buka Draft Inv</button>');
+      } else if (otInv && otInv.state === "posted") {
+        btns.push('<span class="odoo-pill locked" style="cursor:pointer" onclick="event.stopPropagation();openAccPrintModal(\'' + esc(otInv.id) + '\')">Invoice Posted: ' + esc(otInv.name) + '</span>');
       }
       if (!btns.length) {
         box.innerHTML = '<span style="font-size:0.78rem;color:var(--text-muted)">Status: ' + esc(otStatusLabel(st)) + "</span>";
@@ -60875,6 +61211,10 @@ function closeOtModal() {
       if (m.id === "invTransferModal" && typeof closeInvTransferModal === "function") { closeInvTransferModal(); return true; }
       if (m.id === "invRuleModal" && typeof closeInvRuleModal === "function") { closeInvRuleModal(); return true; }
       if (m.id === "invScrapModal" && typeof closeInvScrapModal === "function") { closeInvScrapModal(); return true; }
+      if (m.id === "saleQuoteModal" && typeof closeSaleQuoteModal === "function") { closeSaleQuoteModal(); return true; }
+      if (m.id === "saleTemplateModal" && typeof closeSaleTemplateModal === "function") { closeSaleTemplateModal(); return true; }
+      if (m.id === "salePricelistModal" && typeof closeSalePricelistModal === "function") { closeSalePricelistModal(); return true; }
+      if (m.id === "salePrintModal" && typeof closeSalePrintModal === "function") { closeSalePrintModal(); return true; }
       var closeBtn = m.querySelector('button[onclick*="close" i], .modal-close, .odoo-x');
       if (closeBtn && typeof closeBtn.click === "function") {
         closeBtn.click();
@@ -63730,11 +64070,18 @@ function closeOtModal() {
         return;
       }
       body.innerHTML = list.map(function(m) {
+        var canConfirm = typeof accCanConfirmInvoice === "function" ? accCanConfirmInvoice(m.move_type) : true;
         var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal(\'' + esc(m.move_type) + '\',\'' + esc(m.id) + '\')">Buka</button>';
         if (m.state === "draft") {
-          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="accPostMoveById(\'' + esc(m.id) + '\')">Post</button>';
+          if (canConfirm) {
+            acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="accPostMoveById(\'' + esc(m.id) + '\')">Konfirmasi &amp; Post</button>';
+          } else {
+            acts += ' <span class="odoo-pill progress" title="Hanya Order Trading / Admin yang dapat mengonfirmasi invoice">Menunggu Order Trading</span>';
+          }
         } else if (m.state === "posted" && m.amount_residual > 0) {
-          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="openAccPayModal(\'' + esc(m.id) + '\')">Terima Bayar</button>';
+          if (canConfirm) {
+            acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="openAccPayModal(\'' + esc(m.id) + '\')">Terima Bayar</button>';
+          }
         }
         acts += ' <button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak</button>';
         return '<tr>' +
@@ -64158,6 +64505,22 @@ function closeOtModal() {
       $("accMoveSourceType").value = (existing && existing.source_type) || (preset && preset.source_type) || "";
       $("accMoveSourceRef").value = (existing && existing.source_ref) || (preset && preset.source_ref) || "";
 
+      var roleBox = $("accMoveRoleNotice");
+      if (roleBox) {
+        var isInvType = mt === "out_invoice" || mt === "out_refund";
+        var canConf = typeof accCanConfirmInvoice === "function" ? accCanConfirmInvoice(mt) : true;
+        if (isInvType && !canConf) {
+          roleBox.style.display = "block";
+          roleBox.innerHTML = '<div class="sale-role-banner is-warn" style="margin:0"><div><strong>Batas Wewenang Marketing:</strong> Role Marketing hanya dapat membuat &amp; menyimpan sampai <strong>Draft Invoice</strong>. Setelah disimpan, tim <strong>Order Trading</strong> yang melakukan <strong>Konfirmasi &amp; Post Invoice</strong>.</div></div>';
+        } else if (isInvType && existing && existing.state === "draft" && canConf) {
+          roleBox.style.display = "block";
+          roleBox.innerHTML = '<div class="sale-role-banner is-trading" style="margin:0"><div><strong>Konfirmasi Invoice (Order Trading):</strong> Periksa Customer, baris produk, DPP/PPN, dan potongan DP, lalu klik <strong>Konfirmasi &amp; Post</strong> untuk menerbitkan piutang &amp; jurnal akuntansi.</div></div>';
+        } else {
+          roleBox.style.display = "none";
+          roleBox.innerHTML = "";
+        }
+      }
+
       var tagMap = {
         out_invoice: "Customer Invoice",
         out_refund: "Credit Note Customer",
@@ -64388,15 +64751,33 @@ function closeOtModal() {
       }
     }
 
+    function accCanConfirmInvoice(moveType, roleOverride) {
+      var mt = String(moveType || "out_invoice").toLowerCase();
+      var r = String(roleOverride != null ? roleOverride : (typeof currentRole === "function" ? currentRole() : "")).toLowerCase();
+      if (mt === "out_invoice" || mt === "out_refund") {
+        if (r === "marketing") return false;
+        return r === "trading" || r === "admin" || r === "finance" || r === "accounting";
+      }
+      if (r === "marketing" || r === "operator" || r === "karyawan") return false;
+      return true;
+    }
+    function accIsMarketingDraftOnly(moveType) {
+      var mt = String(moveType || "out_invoice").toLowerCase();
+      var r = String(typeof currentRole === "function" ? currentRole() : "").toLowerCase();
+      return r === "marketing" && (mt === "out_invoice" || mt === "out_refund");
+    }
+
     function accRenderMoveModalFooter(existing) {
       var left = $("accMoveFootLeft");
       var right = $("accMoveFootRight");
       if (!left || !right) return;
       var st = existing ? existing.state : "draft";
+      var mt = (existing && existing.move_type) || ($("accMoveTypeVal") && $("accMoveTypeVal").value) || "out_invoice";
+      var canConfirm = accCanConfirmInvoice(mt);
       var leftHtml = "";
       if (existing) {
         leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(existing.id) + '\')">Cetak</button>';
-        if (st === "posted") {
+        if (st === "posted" && canConfirm) {
           leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="accReverseMoveById(\'' + esc(existing.id) + '\')">Jurnal Balik (Reverse)</button>';
           leftHtml += '<button type="button" class="btn btn-ghost btn-sm" onclick="accResetDraftById(\'' + esc(existing.id) + '\')">Reset ke Draft</button>';
         } else if (st === "draft") {
@@ -64407,9 +64788,13 @@ function closeOtModal() {
 
       var rightHtml = '<button type="button" class="btn btn-ghost" onclick="closeAccMoveModal()">Tutup</button>';
       if (st === "draft") {
-        rightHtml += '<button type="button" class="btn btn-ghost" onclick="accSaveMove(false)">Simpan Draft</button>';
-        rightHtml += '<button type="button" class="btn btn-primary" data-kb-submit="1" onclick="accSaveMove(true)">Konfirmasi &amp; Post</button>';
-      } else if (st === "posted" && existing && existing.move_type !== "entry" && existing.amount_residual > 0) {
+        if (canConfirm) {
+          rightHtml += '<button type="button" class="btn btn-ghost" onclick="accSaveMove(false)">Simpan Draft</button>';
+          rightHtml += '<button type="button" class="btn btn-primary" data-kb-submit="1" onclick="accSaveMove(true)">Konfirmasi &amp; Post</button>';
+        } else {
+          rightHtml += '<button type="button" class="btn btn-primary" data-kb-submit="1" onclick="accSaveMove(false)">Simpan Draft Invoice (Ajukan ke Trading)</button>';
+        }
+      } else if (st === "posted" && existing && existing.move_type !== "entry" && existing.amount_residual > 0 && canConfirm) {
         rightHtml += '<button type="button" class="btn btn-primary" onclick="closeAccMoveModal();openAccPayModal(\'' + esc(existing.id) + '\')">Register Payment (' + accRp(existing.amount_residual) + ')</button>';
       }
       right.innerHTML = rightHtml;
@@ -64418,19 +64803,24 @@ function closeOtModal() {
     async function accSaveMove(postNow) {
       var obj = accReadModalAsMoveObj();
       var mt = obj.move_type;
+      if (postNow && !accCanConfirmInvoice(mt)) {
+        toast("Role Marketing hanya dapat menyimpan hingga Draft Invoice. Konfirmasi & Posting dilakukan oleh Order Trading.", true);
+        return false;
+      }
       if (mt !== "entry" && !obj.partner_name) {
         toast("Isi nama Customer / Vendor terlebih dahulu", true);
-        return;
+        return false;
       }
       var built = accBuildMovePostLines(obj);
       if (postNow && !built.ok) {
         toast(built.error || "Jurnal belum valid untuk diposting", true);
-        return;
+        return false;
       }
       var jrn = accGetJournal(obj.journal_id);
       var existing = $("accMoveEditId").value
         ? (accState.moves || []).find(function(x) { return x.id === $("accMoveEditId").value; })
         : null;
+      var curUserEmail = (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "";
 
       if (!existing) {
         obj.id = "AM_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
@@ -64440,13 +64830,15 @@ function closeOtModal() {
           obj.name = $("accMoveNumber").value.trim();
         }
         obj.state = postNow ? "posted" : "draft";
+        obj.created_by = curUserEmail;
+        if (postNow) { obj.confirmed_by = curUserEmail; obj.confirmed_at = new Date().toISOString(); }
         obj.created_at = new Date().toISOString();
         accSyncMoveAmountsAndResidual(obj);
         accState.moves.push(obj);
       } else {
         if (existing.state !== "draft") {
           toast("Dokumen yang sudah Posted/Batal harus di-Reset ke Draft terlebih dahulu", true);
-          return;
+          return false;
         }
         existing.name = ($("accMoveNumber").value || "").trim() || existing.name;
         existing.journal_id = obj.journal_id;
@@ -64462,6 +64854,7 @@ function closeOtModal() {
         existing.items = obj.items;
         existing.lines = obj.lines;
         existing.state = postNow ? "posted" : "draft";
+        if (postNow) { existing.confirmed_by = curUserEmail; existing.confirmed_at = new Date().toISOString(); }
         accSyncMoveAmountsAndResidual(existing);
         obj = existing;
       }
@@ -64469,56 +64862,86 @@ function closeOtModal() {
       await accPersistSave(postNow ? "post_move" : "save_draft", obj.name, (postNow ? "Posting " : "Draft ") + obj.name + " (" + accRp(obj.amount_total) + ")");
       closeAccMoveModal();
       renderAccountingAll();
-      toast(postNow ? ("Berhasil Posting " + obj.name) : ("Draft " + obj.name + " tersimpan"));
+      try { if (typeof renderOrders === "function") renderOrders(); } catch (eSo) {}
+      try { if (typeof renderOrderTrading === "function") renderOrderTrading(); } catch (eOt) {}
+      toast(postNow ? ("Berhasil Posting " + obj.name) : ("Draft " + obj.name + " tersimpan — siap dikonfirmasi Order Trading"));
+      return true;
     }
 
     async function accPostMoveById(id) {
       var m = (accState.moves || []).find(function(x) { return x.id === id; });
-      if (!m) return;
+      if (!m) return false;
+      if (!accCanConfirmInvoice(m.move_type)) {
+        toast("Role Marketing hanya sampai Draft Invoice. Konfirmasi & Posting dilakukan oleh Order Trading.", true);
+        return false;
+      }
       var built = accBuildMovePostLines(m);
       if (!built.ok) {
         toast(built.error || "Jurnal belum seimbang", true);
-        return;
+        return false;
       }
       m.state = "posted";
+      m.confirmed_by = (typeof currentUser !== "undefined" && currentUser && (currentUser.email || currentUser.name || currentUser.username)) || "";
+      m.confirmed_at = new Date().toISOString();
       accSyncMoveAmountsAndResidual(m);
       await accPersistSave("post_move", m.name, "Posting " + m.name);
       renderAccountingAll();
-      toast("Berhasil Posting " + m.name);
+      try { if (typeof renderOrders === "function") renderOrders(); } catch (eSo) {}
+      try { if (typeof renderOrderTrading === "function") renderOrderTrading(); } catch (eOt) {}
+      toast("Invoice dikonfirmasi & diposting: " + m.name);
+      return true;
     }
 
     async function accResetDraftById(id) {
       var m = (accState.moves || []).find(function(x) { return x.id === id; });
-      if (!m) return;
+      if (!m) return false;
+      if (!accCanConfirmInvoice(m.move_type)) {
+        toast("Role Marketing tidak dapat mengubah invoice yang sudah diposting.", true);
+        return false;
+      }
       var hasPaid = (accState.payments || []).some(function(p) { return p.state === "posted" && p.move_id === id; });
       if (hasPaid) {
         toast("Dokumen sudah memiliki pembayaran tercatat. Batalkan pembayarannya terlebih dahulu.", true);
-        return;
+        return false;
       }
       m.state = "draft";
       accSyncMoveAmountsAndResidual(m);
       await accPersistSave("reset_draft", m.name, "Reset Draft " + m.name);
       closeAccMoveModal();
       renderAccountingAll();
+      try { if (typeof renderOrders === "function") renderOrders(); } catch (eSo) {}
+      try { if (typeof renderOrderTrading === "function") renderOrderTrading(); } catch (eOt) {}
       toast(m.name + " dikembalikan ke Draft");
+      return true;
     }
 
     async function accCancelMoveById(id) {
       var m = (accState.moves || []).find(function(x) { return x.id === id; });
-      if (!m) return;
+      if (!m) return false;
+      if (m.state === "posted" && !accCanConfirmInvoice(m.move_type)) {
+        toast("Role Marketing tidak dapat membatalkan invoice yang sudah diposting.", true);
+        return false;
+      }
       m.state = "cancel";
       accSyncMoveAmountsAndResidual(m);
       await accPersistSave("cancel_move", m.name, "Batalkan " + m.name);
       closeAccMoveModal();
       renderAccountingAll();
+      try { if (typeof renderOrders === "function") renderOrders(); } catch (eSo) {}
+      try { if (typeof renderOrderTrading === "function") renderOrderTrading(); } catch (eOt) {}
       toast(m.name + " dibatalkan");
+      return true;
     }
 
     async function accReverseMoveById(id) {
       var orig = (accState.moves || []).find(function(x) { return x.id === id; });
-      if (!orig) return;
+      if (!orig) return false;
+      if (!accCanConfirmInvoice(orig.move_type)) {
+        toast("Role Marketing tidak dapat melakukan Jurnal Balik. Silakan hubungi Order Trading.", true);
+        return false;
+      }
       var built = accBuildMovePostLines(orig);
-      if (!built.ok) { toast("Tidak ada baris jurnal untuk dibalik", true); return; }
+      if (!built.ok) { toast("Tidak ada baris jurnal untuk dibalik", true); return false; }
       var revLines = built.lines.map(function(l) {
         return {
           account_code: l.account_code,
@@ -64986,6 +65409,1403 @@ function closeOtModal() {
         }, function() {
           toast("Gagal menyalin otomatis, blok teks SQL secara manual", true);
         });
+      }
+    }
+
+    /* =====================================================================
+       ODOO SALES MODULE (addons/sale) & MARKETING-TRADING INVOICE WORKFLOW
+       ===================================================================== */
+    var SALE_STORAGE_KEY = "shi_sales_meta_v1";
+    var saleState = {
+      quotations: [],
+      templates: [],
+      pricelists: [],
+      seq: { QT: 0 },
+      updated_at: "",
+      _loaded: false,
+      _activeTab: "orders",
+      _quoteFilter: "",
+      _quoteDraftLines: [],
+      _tplDraftLines: []
+    };
+
+    function saleNum(v) {
+      if (typeof accParseNum === "function") return accParseNum(v);
+      var n = Number(v);
+      return isFinite(n) ? n : 0;
+    }
+
+    function saleRp(n) {
+      return "Rp " + formatNum(Math.round(Number(n) || 0));
+    }
+
+    function saleToday() {
+      return (typeof todayStr === "function") ? todayStr() : new Date().toISOString().slice(0, 10);
+    }
+
+    function saleAddDays(dateStr, days) {
+      var d = new Date((dateStr || saleToday()) + "T00:00:00");
+      if (isNaN(d.getTime())) d = new Date();
+      d.setDate(d.getDate() + (Number(days) || 0));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function saleEnsureDefaults(raw) {
+      raw = raw && typeof raw === "object" ? raw : {};
+      return {
+        quotations: Array.isArray(raw.quotations) ? raw.quotations : [],
+        templates: Array.isArray(raw.templates) ? raw.templates : [],
+        pricelists: Array.isArray(raw.pricelists) ? raw.pricelists : [],
+        seq: raw.seq && typeof raw.seq === "object" ? raw.seq : { QT: 0 },
+        updated_at: raw.updated_at || new Date().toISOString()
+      };
+    }
+
+    function saleSaveLocal() {
+      try {
+        localStorage.setItem(SALE_STORAGE_KEY, JSON.stringify({
+          quotations: saleState.quotations,
+          templates: saleState.templates,
+          pricelists: saleState.pricelists,
+          seq: saleState.seq,
+          updated_at: new Date().toISOString()
+        }));
+      } catch (e) {}
+    }
+
+    async function saleMetaSave(auditAction, auditRef, auditSummary) {
+      saleState.updated_at = new Date().toISOString();
+      saleSaveLocal();
+      if (!sb) return;
+      try {
+        var snapshot = {
+          quotations: saleState.quotations,
+          templates: saleState.templates,
+          pricelists: saleState.pricelists,
+          seq: saleState.seq,
+          updated_at: saleState.updated_at
+        };
+        var email = (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "";
+        var name = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.name) || email;
+        await sb.from("audit_logs").insert({
+          user_email: email,
+          user_name: name || email,
+          user_role: (typeof currentRole === "function" ? currentRole() : "") || "",
+          module: "shi_sales",
+          action: "meta_v1",
+          ref_id: String(auditRef || "SALE_META").slice(0, 120),
+          summary: String(auditSummary || (auditAction || "Update Odoo Sales")).slice(0, 480),
+          after_data: snapshot
+        });
+      } catch (e) {
+        console.warn("saleMetaSave", e);
+      }
+    }
+
+    async function saleMetaLoad(forceRemote) {
+      var localObj = null;
+      try {
+        var raw = localStorage.getItem(SALE_STORAGE_KEY);
+        if (raw) localObj = JSON.parse(raw);
+      } catch (e) {}
+      var remoteObj = null;
+      if (sb) {
+        try {
+          var q = await sb.from("audit_logs")
+            .select("created_at,after_data")
+            .eq("module", "shi_sales")
+            .eq("action", "meta_v1")
+            .order("created_at", { ascending: false })
+            .limit(1);
+          if (q && !q.error && q.data && q.data.length && q.data[0].after_data) {
+            remoteObj = q.data[0].after_data;
+            if (typeof remoteObj === "string") {
+              try { remoteObj = JSON.parse(remoteObj); } catch (eP) { remoteObj = null; }
+            }
+          }
+        } catch (eSb) {}
+      }
+      var chosen = localObj;
+      if (remoteObj) {
+        var rTime = Date.parse(remoteObj.updated_at || "") || 0;
+        var lTime = Date.parse((localObj && localObj.updated_at) || "") || 0;
+        if (forceRemote || !localObj || rTime >= lTime) chosen = remoteObj;
+      }
+      var merged = saleEnsureDefaults(chosen || {});
+      saleState.quotations = merged.quotations;
+      saleState.templates = merged.templates;
+      saleState.pricelists = merged.pricelists;
+      saleState.seq = merged.seq;
+      saleState.updated_at = merged.updated_at;
+      saleState._loaded = true;
+      saleSaveLocal();
+    }
+
+    function saleNextQuoteNo(dateStr) {
+      var yr = String(dateStr || saleToday()).slice(0, 4) || String(new Date().getFullYear());
+      var next = (Number(saleState.seq && saleState.seq.QT) || 0) + 1;
+      if (!saleState.seq) saleState.seq = {};
+      saleState.seq.QT = next;
+      return "QT/" + yr + "/" + String(next).padStart(4, "0");
+    }
+
+    /* ----- PURE PRICING, PROGRESS & ANALYTICS ENGINE ----- */
+    function saleCalcLinePricing(line) {
+      line = line || {};
+      var qty = Math.max(0, saleNum(line.qty));
+      var price = Math.max(0, saleNum(line.price_unit != null ? line.price_unit : line.harga));
+      var discPct = Math.min(100, Math.max(0, saleNum(line.discount_pct)));
+      var taxPct = Math.max(0, saleNum(line.tax_pct));
+      var costUnit = Math.max(0, saleNum(line.cost_unit != null ? line.cost_unit : line.hpp_unit));
+
+      var gross = Math.round(qty * price);
+      var discountAmt = Math.round(gross * (discPct / 100));
+      var untaxed = Math.max(0, gross - discountAmt);
+      var taxAmt = Math.round(untaxed * (taxPct / 100));
+      var total = untaxed + taxAmt;
+      var costTotal = Math.round(qty * costUnit);
+      var marginRp = untaxed - costTotal;
+      var marginPct = untaxed > 0 ? Math.round((marginRp / untaxed) * 1000) / 10 : 0;
+
+      return {
+        qty: qty,
+        price_unit: price,
+        discount_pct: discPct,
+        tax_pct: taxPct,
+        cost_unit: costUnit,
+        gross: gross,
+        discount_amt: discountAmt,
+        untaxed: untaxed,
+        tax_amt: taxAmt,
+        total: total,
+        cost_total: costTotal,
+        margin_rp: marginRp,
+        margin_pct: marginPct
+      };
+    }
+
+    function saleComputeTotals(lines, globalTaxPct, dpAmount) {
+      var list = Array.isArray(lines) ? lines : [];
+      var subGross = 0, discTotal = 0, untaxed = 0, costTotal = 0;
+      list.forEach(function(ln) {
+        var c = saleCalcLinePricing(ln);
+        subGross += c.gross;
+        discTotal += c.discount_amt;
+        untaxed += c.untaxed;
+        costTotal += c.cost_total;
+      });
+      var taxRate = Math.max(0, saleNum(globalTaxPct));
+      var tax = Math.round(untaxed * (taxRate / 100));
+      var grossWithTax = untaxed + tax;
+      var dp = Math.min(Math.max(0, Math.round(saleNum(dpAmount))), grossWithTax);
+      var total = Math.max(0, grossWithTax - dp);
+      var marginRp = untaxed - costTotal;
+      var marginPct = untaxed > 0 ? Math.round((marginRp / untaxed) * 1000) / 10 : 0;
+      return {
+        subtotal_gross: subGross,
+        total_discount: discTotal,
+        untaxed: untaxed,
+        tax: tax,
+        gross_with_tax: grossWithTax,
+        dp: dp,
+        total: total,
+        cost_total: costTotal,
+        margin_rp: marginRp,
+        margin_pct: marginPct
+      };
+    }
+
+    function saleFindInvoiceForSource(sourceType, docId, docRef) {
+      var moves = (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) ? accState.moves : [];
+      var idUp = String(docId || "").trim().toUpperCase();
+      var refUp = String(docRef || "").trim().toUpperCase();
+      return moves.find(function(m) {
+        if (!m || m.state === "cancel") return false;
+        if (m.move_type !== "out_invoice" && m.move_type !== "out_refund") return false;
+        var mr = String(m.source_ref || "").trim().toUpperCase();
+        var rf = String(m.ref || "").trim().toUpperCase();
+        var mi = String(m.source_id || "").trim().toUpperCase();
+        if (idUp && (mi === idUp || mr === idUp)) return true;
+        if (refUp && (mr === refUp || rf === refUp)) return true;
+        if (sourceType && m.source_type === sourceType && idUp && (mr === idUp || mi === idUp)) return true;
+        return false;
+      }) || null;
+    }
+
+    function saleComputeSoProgress(order, deliveries, moves, otList, otLinesMap) {
+      order = order || {};
+      deliveries = Array.isArray(deliveries) ? deliveries : [];
+      moves = Array.isArray(moves) ? moves : [];
+      otList = Array.isArray(otList) ? otList : [];
+      otLinesMap = otLinesMap || {};
+
+      var lines = Array.isArray(order.order_lines) ? order.order_lines : [];
+      var orderedQty = 0;
+      var omset = 0;
+      var costTotal = 0;
+
+      var noSoUp = String(order.no_so || "").trim().toUpperCase();
+      var ordIdUp = String(order.order_id || "").trim().toUpperCase();
+      var otMatch = otList.find(function(x) {
+        if (!x) return false;
+        if (order.ot_id && String(x.ot_id) === String(order.ot_id)) return true;
+        if (ordIdUp && String(x.order_id || "").toUpperCase() === ordIdUp) return true;
+        if (noSoUp && (String(x.no_so || "").toUpperCase() === noSoUp || String(x.so_trading_no || "").toUpperCase() === noSoUp)) return true;
+        return false;
+      }) || null;
+      var otLines = (otMatch && otLinesMap[otMatch.ot_id]) || [];
+      var otByPid = {};
+      otLines.forEach(function(ol) {
+        if (ol && ol.product_id) otByPid[String(ol.product_id)] = ol;
+      });
+
+      lines.forEach(function(l) {
+        var q = Number(l.qty) || 0;
+        orderedQty += q;
+        var otL = otByPid[String(l.product_id)] || {};
+        var h = (typeof lineHargaValue === "function" ? lineHargaValue(l) : 0) ||
+          Number(otL.harga != null ? otL.harga : (otL.unit_price != null ? otL.unit_price : otL.price)) || 0;
+        var hpp = Number(l.hpp || otL.hpp) || 0;
+        omset += Math.round(q * h);
+        costTotal += Math.round(q * hpp);
+      });
+
+      var deliveredQty = 0;
+      deliveries.forEach(function(d) {
+        if (!d) return;
+        var dst = String(d.status || "").toLowerCase();
+        if (dst === "cancelled" || dst === "cancel" || dst === "batal") return;
+        var dNoSo = String(d.no_so || "").trim().toUpperCase();
+        var dOrdId = String(d.order_id || "").trim().toUpperCase();
+        var match = (noSoUp && dNoSo === noSoUp) || (ordIdUp && (dOrdId === ordIdUp || dNoSo === ordIdUp));
+        if (!match) return;
+        var dlines = Array.isArray(d.delivery_lines) ? d.delivery_lines : [];
+        if (dlines.length) {
+          dlines.forEach(function(dl) { deliveredQty += Number(dl.qty || dl.qty_delivered || 0) || 0; });
+        } else if (Number(d.total_qty) > 0) {
+          deliveredQty += Number(d.total_qty) || 0;
+        }
+      });
+
+      var deliveryPct = orderedQty > 0 ? Math.min(100, Math.round((deliveredQty / orderedQty) * 100)) : 0;
+      var marginRp = omset - costTotal;
+      var marginPct = omset > 0 ? Math.round((marginRp / omset) * 1000) / 10 : 0;
+
+      var invMove = moves.find(function(m) {
+        if (!m || m.state === "cancel") return false;
+        if (m.move_type !== "out_invoice" && m.move_type !== "out_refund") return false;
+        var mr = String(m.source_ref || "").trim().toUpperCase();
+        var rf = String(m.ref || "").trim().toUpperCase();
+        var mi = String(m.source_id || "").trim().toUpperCase();
+        if (ordIdUp && (mi === ordIdUp || mr === ordIdUp)) return true;
+        if (noSoUp && (mr === noSoUp || rf === noSoUp)) return true;
+        if (otMatch && otMatch.ot_id && (mi === String(otMatch.ot_id).toUpperCase() || mr === String(otMatch.ot_id).toUpperCase())) return true;
+        return false;
+      }) || null;
+
+      var invState = "none";
+      if (invMove) {
+        if (invMove.state === "draft") invState = "draft";
+        else if (invMove.state === "posted") {
+          if (typeof accSyncMoveAmountsAndResidual === "function") accSyncMoveAmountsAndResidual(invMove);
+          invState = invMove.payment_state === "paid" ? "paid" : (invMove.payment_state === "partial" ? "partial" : "posted");
+        }
+      }
+
+      return {
+        orderedQty: orderedQty,
+        deliveredQty: deliveredQty,
+        deliveryPct: deliveryPct,
+        omset: omset,
+        costTotal: costTotal,
+        marginRp: marginRp,
+        marginPct: marginPct,
+        otMatch: otMatch,
+        invoiceMove: invMove,
+        invoiceState: invState
+      };
+    }
+
+    function saleResolvePricelistPrice(customerName, productId, basePrice) {
+      var rules = Array.isArray(saleState.pricelists) ? saleState.pricelists : [];
+      var custLow = String(customerName || "").trim().toLowerCase();
+      var pidLow = String(productId || "").trim().toLowerCase();
+      var hit = rules.find(function(r) {
+        if (!r) return false;
+        var rc = String(r.customer_name || "").trim().toLowerCase();
+        var rp = String(r.product_id || "").trim().toLowerCase();
+        var matchCust = (!rc || rc === "semua" || rc === custLow);
+        var matchProd = (!rp || rp === "semua" || rp === pidLow);
+        return matchCust && matchProd && (rc || rp);
+      });
+      if (!hit) {
+        hit = rules.find(function(r) {
+          return r && !r.customer_name && !r.product_id;
+        }) || null;
+      }
+      var priceOut = Number(basePrice) || 0;
+      var discOut = 0;
+      if (hit) {
+        if (Number(hit.fixed_price) > 0) priceOut = Number(hit.fixed_price);
+        if (Number(hit.discount_pct) > 0) discOut = Number(hit.discount_pct);
+      }
+      return { price_unit: priceOut, discount_pct: discOut, rule: hit || null };
+    }
+
+    function saleConvertQuoteToSoPayload(quote, newNoSo, createdBy) {
+      quote = quote || {};
+      var now = new Date().toISOString();
+      var ordId = "ORD-" + Date.now().toString(36).toUpperCase();
+      var lines = (Array.isArray(quote.lines) ? quote.lines : []).map(function(l) {
+        var c = saleCalcLinePricing(l);
+        var effectiveUnitPrice = c.qty > 0 ? Math.round(c.untaxed / c.qty) : c.price_unit;
+        return {
+          order_id: ordId,
+          product_id: l.product_id || "",
+          qty: c.qty,
+          unit: l.unit || "pcs",
+          harga: effectiveUnitPrice,
+          hpp: c.cost_unit || 0,
+          notes: l.label || ""
+        };
+      }).filter(function(l) { return l.product_id && l.qty > 0; });
+      return {
+        order: {
+          order_id: ordId,
+          no_so: newNoSo || quote.no_so || quote.quote_no || ordId,
+          customer_name: quote.customer_name || "",
+          order_date: quote.date || saleToday(),
+          status: "confirmed",
+          salesperson: quote.salesperson || createdBy || "",
+          notes: (quote.notes ? quote.notes + " · " : "") + "Dari Quotation " + (quote.quote_no || ""),
+          created_by: createdBy || "",
+          created_at: now,
+          updated_at: now
+        },
+        order_lines: lines
+      };
+    }
+
+    function saleComputeAnalytics(orders, quotes, otList, otLinesMap, moves, dateFrom, dateTo) {
+      orders = Array.isArray(orders) ? orders : [];
+      quotes = Array.isArray(quotes) ? quotes : [];
+      otList = Array.isArray(otList) ? otList : [];
+      otLinesMap = otLinesMap || {};
+      moves = Array.isArray(moves) ? moves : [];
+
+      function inRange(dtStr) {
+        var d = String(dtStr || "").slice(0, 10);
+        if (!d) return !dateFrom && !dateTo;
+        if (dateFrom && d < dateFrom) return false;
+        if (dateTo && d > dateTo) return false;
+        return true;
+      }
+
+      var filteredOrders = orders.filter(function(o) {
+        if (!o || String(o.status || "").toLowerCase() === "cancelled") return false;
+        return inRange(o.order_date || o.created_at);
+      });
+      var filteredQuotes = quotes.filter(function(q) {
+        if (!q || q.state === "cancel") return false;
+        return inRange(q.date || q.created_at);
+      });
+
+      var totalOmset = 0, totalMargin = 0, totalQty = 0, totalCost = 0;
+      var byCust = {};
+      var byProd = {};
+      var bySales = {};
+
+      filteredOrders.forEach(function(o) {
+        var prog = saleComputeSoProgress(o, [], moves, otList, otLinesMap);
+        var cust = o.customer_name || "Tanpa Customer";
+        var sp = o.salesperson || o.sales_person || o.created_by || o.owner || "Tim Sales";
+        totalOmset += prog.omset;
+        totalCost += prog.costTotal;
+        totalMargin += prog.marginRp;
+        totalQty += prog.orderedQty;
+
+        if (!byCust[cust]) byCust[cust] = { customer: cust, count: 0, qty: 0, omset: 0, margin: 0 };
+        byCust[cust].count += 1;
+        byCust[cust].qty += prog.orderedQty;
+        byCust[cust].omset += prog.omset;
+        byCust[cust].margin += prog.marginRp;
+
+        if (!bySales[sp]) bySales[sp] = { salesperson: sp, count: 0, qty: 0, omset: 0, invoicedPosted: 0 };
+        bySales[sp].count += 1;
+        bySales[sp].qty += prog.orderedQty;
+        bySales[sp].omset += prog.omset;
+        if (prog.invoiceMove && prog.invoiceMove.state === "posted") {
+          bySales[sp].invoicedPosted += Number(prog.invoiceMove.amount_total) || prog.omset;
+        }
+
+        var otL = (prog.otMatch && otLinesMap[prog.otMatch.ot_id]) || [];
+        var otByPid = {};
+        otL.forEach(function(l) { if (l && l.product_id) otByPid[String(l.product_id)] = l; });
+        (o.order_lines || []).forEach(function(ln) {
+          var pid = String(ln.product_id || "OTHER");
+          var q0 = Number(ln.qty) || 0;
+          var o0 = otByPid[pid] || {};
+          var h = (typeof lineHargaValue === "function" ? lineHargaValue(ln) : 0) ||
+            Number(o0.harga != null ? o0.harga : (o0.unit_price != null ? o0.unit_price : o0.price)) || 0;
+          var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === pid; });
+          if (!byProd[pid]) byProd[pid] = { product_id: pid, name: (pObj && pObj.name) || pid, qty: 0, omset: 0 };
+          byProd[pid].qty += q0;
+          byProd[pid].omset += Math.round(q0 * h);
+        });
+      });
+
+      var convertedQuotes = filteredQuotes.filter(function(q) { return q.state === "sale" || q.state === "ot"; }).length;
+      var convRate = filteredQuotes.length ? Math.round((convertedQuotes / filteredQuotes.length) * 100) : 0;
+      var topCustomers = Object.keys(byCust).map(function(k) { return byCust[k]; }).sort(function(a, b) { return b.omset - a.omset || b.qty - a.qty; });
+      var topProducts = Object.keys(byProd).map(function(k) { return byProd[k]; }).sort(function(a, b) { return b.omset - a.omset || b.qty - a.qty; });
+      var salesPerf = Object.keys(bySales).map(function(k) { return bySales[k]; }).sort(function(a, b) { return b.omset - a.omset || b.count - a.count; });
+
+      return {
+        orderCount: filteredOrders.length,
+        quoteCount: filteredQuotes.length,
+        convertedQuotes: convertedQuotes,
+        conversionRate: convRate,
+        totalQty: totalQty,
+        totalOmset: totalOmset,
+        totalCost: totalCost,
+        totalMargin: totalMargin,
+        marginPct: totalOmset > 0 ? Math.round((totalMargin / totalOmset) * 1000) / 10 : 0,
+        topCustomers: topCustomers,
+        topProducts: topProducts,
+        salesPerf: salesPerf
+      };
+    }
+
+    /* ----- DRAFT INVOICE & TRADING CONFIRM BRIDGE ----- */
+    async function saleCreateDraftInvoice(sourceKind, docId) {
+      var role = typeof currentRole === "function" ? currentRole() : "";
+      if (!(role === "marketing" || role === "trading" || role === "admin")) {
+        toast("Hanya Marketing / Trading / Admin yang dapat membuat Draft Invoice.", true);
+        return;
+      }
+      if (typeof accPersistLoad === "function" && typeof accState !== "undefined" && !accState._loaded) {
+        await accPersistLoad();
+      }
+      var existing = null;
+      var preset = null;
+
+      if (sourceKind === "ot") {
+        var ot = (otCache || []).find(function(x) { return String(x.ot_id) === String(docId); });
+        if (!ot) { toast("Order Trading tidak ditemukan", true); return; }
+        var refCode = ot.no_so || ot.so_trading_no || ot.ot_id;
+        existing = saleFindInvoiceForSource("ot", ot.ot_id, refCode);
+        if (existing) {
+          openAccMoveModal(existing.move_type || "out_invoice", existing.id);
+          return;
+        }
+        var otLns = (otLinesCache && otLinesCache[ot.ot_id]) || [];
+        var otItems = otLns.map(function(l) {
+          var q = Number(l.qty) || 0;
+          var h = typeof lineHargaValue === "function" ? lineHargaValue(l) : (Number(l.harga) || 0);
+          var hpp = Number(l.hpp) || 0;
+          var pObj = (products || []).find(function(p) { return String(p.product_id) === String(l.product_id); });
+          return {
+            product_id: l.product_id || "",
+            label: (l.product_id ? "[" + l.product_id + "] " : "") + ((pObj && pObj.name) || l.product_name || l.product_id || "Produk"),
+            account_code: "4-2000",
+            qty: q,
+            price_unit: h,
+            hpp_unit: hpp
+          };
+        });
+        preset = {
+          partner_name: ot.customer_name || "",
+          date: saleToday(),
+          due_date: saleAddDays(saleToday(), 14),
+          ref: refCode,
+          source_type: "ot",
+          source_ref: ot.ot_id,
+          source_id: ot.ot_id,
+          journal_id: "INV",
+          dp_amount: Number(ot.dp_amount) || 0,
+          auto_cogs: otItems.some(function(x) { return Number(x.hpp_unit) > 0; }),
+          items: otItems.length ? otItems : [{ label: "Order Trading " + ot.ot_id, account_code: "4-2000", qty: 1, price_unit: 0, hpp_unit: 0 }]
+        };
+      } else if (sourceKind === "so") {
+        var so = (allOrdersFull || []).find(function(x) { return String(x.order_id) === String(docId); });
+        if (!so) { toast("Sales Order tidak ditemukan", true); return; }
+        var soRef = so.no_so || so.order_id;
+        var prog = saleComputeSoProgress(so, typeof deliveryList !== "undefined" ? deliveryList : [], (typeof accState !== "undefined" && accState.moves) || [], otCache, otLinesCache);
+        if (prog.invoiceMove) {
+          openAccMoveModal(prog.invoiceMove.move_type || "out_invoice", prog.invoiceMove.id);
+          return;
+        }
+        var otByPid = {};
+        if (prog.otMatch && otLinesCache && otLinesCache[prog.otMatch.ot_id]) {
+          otLinesCache[prog.otMatch.ot_id].forEach(function(ol) { if (ol && ol.product_id) otByPid[String(ol.product_id)] = ol; });
+        }
+        var soItems = (so.order_lines || []).map(function(l) {
+          var q = Number(l.qty) || 0;
+          var ol = otByPid[String(l.product_id)] || {};
+          var h = (typeof lineHargaValue === "function" ? lineHargaValue(l) : 0) ||
+            Number(ol.harga != null ? ol.harga : (ol.unit_price != null ? ol.unit_price : ol.price)) || 0;
+          var hpp = Number(l.hpp || ol.hpp) || 0;
+          var pObj = (products || []).find(function(p) { return String(p.product_id) === String(l.product_id); });
+          return {
+            product_id: l.product_id || "",
+            label: (l.product_id ? "[" + l.product_id + "] " : "") + ((pObj && pObj.name) || l.notes || l.product_id || "Produk SO"),
+            account_code: "4-1000",
+            qty: q,
+            price_unit: h,
+            hpp_unit: hpp
+          };
+        });
+        preset = {
+          partner_name: so.customer_name || "",
+          date: saleToday(),
+          due_date: saleAddDays(saleToday(), 14),
+          ref: soRef,
+          source_type: "so",
+          source_ref: soRef,
+          source_id: so.order_id,
+          journal_id: "INV",
+          dp_amount: (prog.otMatch && Number(prog.otMatch.dp_amount)) || 0,
+          auto_cogs: soItems.some(function(x) { return Number(x.hpp_unit) > 0; }),
+          items: soItems.length ? soItems : [{ label: "Sales Order " + soRef, account_code: "4-1000", qty: 1, price_unit: 0, hpp_unit: 0 }]
+        };
+      }
+      if (preset && typeof openAccMoveModal === "function") {
+        openAccMoveModal("out_invoice", null, preset);
+      }
+    }
+
+    async function accConfirmDraftInvoiceFromUi(moveId) {
+      if (typeof accCanConfirmInvoice === "function" && !accCanConfirmInvoice("out_invoice")) {
+        toast("Role Marketing hanya sampai Draft Invoice. Konfirmasi Invoice dilakukan oleh Order Trading.", true);
+        return;
+      }
+      if (typeof accState === "undefined" || !accState._loaded) {
+        if (typeof accPersistLoad === "function") await accPersistLoad();
+      }
+      var m = (accState.moves || []).find(function(x) { return x.id === moveId; });
+      if (!m) { toast("Draft Invoice tidak ditemukan", true); return; }
+      if (m.state !== "draft") {
+        openAccPrintModal(m.id);
+        return;
+      }
+      if (typeof accSyncMoveAmountsAndResidual === "function") accSyncMoveAmountsAndResidual(m);
+      var ok = await appConfirm({
+        title: "Konfirmasi & Post Invoice (Order Trading)",
+        message: "Invoice: " + (m.name || "-") + "\nCustomer: " + (m.partner_name || "-") + "\nRef: " + (m.ref || m.source_ref || "-") + "\nTotal Tagihan: " + saleRp(m.amount_total) + "\n\nInvoice akan resmi diposting menjadi Piutang Usaha.",
+        okText: "Konfirmasi & Post",
+        cancelText: "Tinjau Dulu",
+        icon: "✓"
+      });
+      if (!ok) {
+        openAccMoveModal(m.move_type || "out_invoice", m.id);
+        return;
+      }
+      await accPostMoveById(m.id);
+    }
+
+    function otRenderInvoiceConfirmPane(box, searchQ) {
+      if (!box) return;
+      var role = typeof currentRole === "function" ? currentRole() : "";
+      var canConfirm = typeof accCanConfirmInvoice === "function" ? accCanConfirmInvoice("out_invoice") : false;
+      var moves = (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) ? accState.moves : [];
+      var q = String(searchQ || "").toLowerCase().trim();
+      var drafts = moves.filter(function(m) {
+        if (!m || (m.move_type !== "out_invoice" && m.move_type !== "out_refund") || m.state !== "draft") return false;
+        if (!q) return true;
+        return [m.name, m.partner_name, m.ref, m.source_ref, m.created_by].join(" ").toLowerCase().indexOf(q) >= 0;
+      }).slice().sort(function(a, b) {
+        return String(b.created_at || b.date || "").localeCompare(String(a.created_at || a.date || ""));
+      });
+      var posted = moves.filter(function(m) {
+        if (!m || (m.move_type !== "out_invoice" && m.move_type !== "out_refund") || m.state !== "posted") return false;
+        if (!q) return true;
+        return [m.name, m.partner_name, m.ref, m.source_ref, m.confirmed_by].join(" ").toLowerCase().indexOf(q) >= 0;
+      }).slice().sort(function(a, b) {
+        return String(b.confirmed_at || b.date || "").localeCompare(String(a.confirmed_at || a.date || ""));
+      }).slice(0, 20);
+
+      var bannerHtml = canConfirm
+        ? '<div class="sale-role-banner is-trading" style="margin:0.75rem"><div><strong>Konfirmasi Invoice Bagian Order Trading:</strong> Daftar <strong>Draft Invoice</strong> dari tim Marketing siap diperiksa DPP, PPN, DP &amp; HPP lalu klik <strong>Konfirmasi &amp; Post Invoice</strong>.</div><button type="button" class="btn btn-ghost btn-sm" onclick="goPage(\'accounting\');setTimeout(function(){setAccTab(\'invoices\');},120)">Buka Akuntansi</button></div>'
+        : '<div class="sale-role-banner is-warn" style="margin:0.75rem"><div><strong>Draft Invoice dari Marketing:</strong> Anda dapat membuat atau merevisi Draft Invoice di sini. Tombol <strong>Konfirmasi &amp; Post</strong> hanya aktif untuk tim <strong>Order Trading</strong>.</div><button type="button" class="btn btn-ghost btn-sm" onclick="openAccSourceModal(\'sales\')">+ Tarik Draft dari SO / OT</button></div>';
+
+      var draftTableHtml = !drafts.length
+        ? '<div style="padding:1.5rem;text-align:center;color:#64748b">Tidak ada Draft Invoice yang menunggu konfirmasi Order Trading.</div>'
+        : '<table class="odoo-list"><thead><tr>' +
+            '<th>No Draft Invoice</th><th>Tgl / JT</th><th>Customer</th><th>Sumber (SO / OT)</th><th>Dibuat (Marketing)</th><th style="text-align:right">Total Tagihan</th><th>Status</th><th style="text-align:right">Aksi Konfirmasi</th>' +
+          '</tr></thead><tbody>' +
+          drafts.map(function(m) {
+            if (typeof accSyncMoveAmountsAndResidual === "function") accSyncMoveAmountsAndResidual(m);
+            var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccMoveModal(\'' + esc(m.move_type || "out_invoice") + '\',\'' + esc(m.id) + '\')">Tinjau</button> ' +
+              '<button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak Draft</button>';
+            if (canConfirm) {
+              acts = '<button type="button" class="btn-odoo" style="padding:0.32rem 0.65rem;font-size:0.76rem" onclick="accConfirmDraftInvoiceFromUi(\'' + esc(m.id) + '\')">Konfirmasi &amp; Post Invoice</button> ' + acts;
+            }
+            return '<tr>' +
+              '<td><strong class="mono">' + esc(m.name || "-") + '</strong></td>' +
+              '<td><div>' + esc(m.date || "-") + '</div><div style="font-size:0.7rem;color:#64748b">JT: ' + esc(m.due_date || "-") + '</div></td>' +
+              '<td><strong>' + esc(m.partner_name || "—") + '</strong></td>' +
+              '<td>' + (m.source_type ? '<span class="odoo-pill quotation" style="font-size:0.65rem">' + esc(String(m.source_type).toUpperCase()) + '</span> ' : '') + '<span class="mono" style="font-size:0.78rem">' + esc(m.ref || m.source_ref || "—") + '</span></td>' +
+              '<td>' + (m.created_by ? odooPersonHtml(m.created_by) : '<span style="color:#94a3b8">Marketing</span>') + '</td>' +
+              '<td style="text-align:right;font-weight:700" class="sale-num">' + saleRp(m.amount_total) + '</td>' +
+              '<td><span class="odoo-pill progress">Draft · Tunggu Trading</span></td>' +
+              '<td style="text-align:right;white-space:nowrap">' + acts + '</td>' +
+            '</tr>';
+          }).join("") +
+          '</tbody></table>';
+
+      var postedHtml = posted.length
+        ? '<div style="padding:0.75rem 1rem 0.4rem;font-size:0.82rem;font-weight:700;color:#065f46;border-top:1px solid #e2e8f0;margin-top:0.5rem">Riwayat Invoice Sudah Dikonfirmasi Order Trading (20 Terbaru)</div>' +
+          '<table class="odoo-list"><thead><tr><th>No Invoice</th><th>Tanggal</th><th>Customer</th><th>Ref</th><th>Dikonfirmasi Oleh</th><th style="text-align:right">Total</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead><tbody>' +
+          posted.map(function(m) {
+            if (typeof accSyncMoveAmountsAndResidual === "function") accSyncMoveAmountsAndResidual(m);
+            return '<tr>' +
+              '<td class="mono"><strong>' + esc(m.name) + '</strong></td>' +
+              '<td>' + esc(m.date || "-") + '</td>' +
+              '<td>' + esc(m.partner_name || "—") + '</td>' +
+              '<td class="mono" style="font-size:0.76rem">' + esc(m.ref || m.source_ref || "—") + '</td>' +
+              '<td>' + (m.confirmed_by ? odooPersonHtml(m.confirmed_by) : '<span style="color:#94a3b8">Order Trading</span>') + '</td>' +
+              '<td style="text-align:right;font-weight:700" class="sale-num">' + saleRp(m.amount_total) + '</td>' +
+              '<td>' + (typeof accStatusBadgesHtml === "function" ? accStatusBadgesHtml(m) : '<span class="odoo-pill locked">Posted</span>') + '</td>' +
+              '<td style="text-align:right;white-space:nowrap"><button type="button" class="btn btn-ghost btn-sm" onclick="openAccPrintModal(\'' + esc(m.id) + '\')">Cetak</button></td>' +
+            '</tr>';
+          }).join("") +
+          '</tbody></table>'
+        : "";
+
+      box.innerHTML = bannerHtml + draftTableHtml + postedHtml;
+    }
+
+    /* ----- ODOO SALES CONTROLLER (QUOTATIONS, TEMPLATES, PRICELIST, ANALYTICS) ----- */
+    async function saleInitPage() {
+      await saleRefreshAll(false);
+    }
+
+    async function saleRefreshAll(forceRemote) {
+      var jobs = [];
+      if (!saleState._loaded || forceRemote) jobs.push(saleMetaLoad(!!forceRemote));
+      if (typeof accPersistLoad === "function" && (forceRemote || (typeof accState !== "undefined" && !accState._loaded))) {
+        jobs.push(accPersistLoad(!!forceRemote));
+      }
+      if (typeof deliveryList !== "undefined" && (!deliveryList.length || forceRemote) && typeof loadDeliveries === "function") {
+        jobs.push(loadDeliveries());
+      }
+      if (typeof otCache !== "undefined" && (!otCache.length || forceRemote) && typeof loadOrderTrading === "function") {
+        jobs.push(loadOrderTrading());
+      }
+      if (jobs.length) {
+        try { await Promise.all(jobs); } catch (e) {}
+      }
+      saleUpdateTabCounts();
+      if (typeof applySoPageRoleUI === "function") applySoPageRoleUI();
+      if (typeof renderOrders === "function") renderOrders();
+      if (saleState._activeTab === "quotations") renderSaleQuotations();
+      else if (saleState._activeTab === "templates") renderSaleTemplatesAndPricelists();
+      else if (saleState._activeTab === "analytics") renderSaleAnalytics();
+    }
+
+    function saleUpdateTabCounts() {
+      if ($("soTabCntOrders")) $("soTabCntOrders").textContent = String((typeof allOrdersFull !== "undefined" ? allOrdersFull : []).length);
+      if ($("soTabCntQuotes")) $("soTabCntQuotes").textContent = String((saleState.quotations || []).filter(function(q) { return q.state !== "cancel"; }).length);
+    }
+
+    function setSaleMainTab(tab) {
+      saleState._activeTab = tab || "orders";
+      var labels = {
+        orders: "Sales Orders",
+        quotations: "Penawaran (Quotations)",
+        templates: "Template & Pricelist",
+        analytics: "Analitik Sales"
+      };
+      if ($("soBreadcrumbSub")) $("soBreadcrumbSub").textContent = labels[saleState._activeTab] || "Sales";
+      document.querySelectorAll("#soMainTabs .mod-tab").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-stab") === saleState._activeTab);
+      });
+      ["orders", "quotations", "templates", "analytics"].forEach(function(k) {
+        var el = $("sale-pane-" + k);
+        if (el) el.hidden = (k !== saleState._activeTab);
+      });
+      if (saleState._activeTab === "orders" && typeof renderOrders === "function") renderOrders();
+      else if (saleState._activeTab === "quotations") renderSaleQuotations();
+      else if (saleState._activeTab === "templates") renderSaleTemplatesAndPricelists();
+      else if (saleState._activeTab === "analytics") renderSaleAnalytics();
+    }
+
+    function setSaleQuoteFacet(st) {
+      saleState._quoteFilter = st || "";
+      if ($("saleQuoteFacetGroup")) {
+        $("saleQuoteFacetGroup").querySelectorAll(".odoo-facet").forEach(function(b) {
+          b.classList.toggle("active", (b.getAttribute("data-qst") || "") === saleState._quoteFilter);
+        });
+      }
+      renderSaleQuotations();
+    }
+
+    function saleQuoteStatusPill(st) {
+      if (st === "sent") return '<span class="odoo-pill quotation">Terkirim</span>';
+      if (st === "ot") return '<span class="odoo-pill so-siap">Order Trading</span>';
+      if (st === "sale") return '<span class="odoo-pill locked">Confirmed SO</span>';
+      if (st === "cancel") return '<span class="odoo-pill cancel">Batal</span>';
+      return '<span class="odoo-pill progress">Draft Quote</span>';
+    }
+
+    function renderSaleQuotations() {
+      saleUpdateTabCounts();
+      var body = $("saleQuoteBody");
+      if (!body) return;
+      var q = String(($("saleQuoteSearch") && $("saleQuoteSearch").value) || "").toLowerCase().trim();
+      var flt = saleState._quoteFilter || "";
+      var list = (saleState.quotations || []).filter(function(item) {
+        if (!item) return false;
+        if (flt && item.state !== flt) return false;
+        if (q) {
+          var blob = [item.quote_no, item.customer_name, item.salesperson, item.notes].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice().sort(function(a, b) {
+        return String(b.date || b.created_at || "").localeCompare(String(a.date || a.created_at || ""));
+      });
+
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada Penawaran di filter ini. Klik "+ Buat Penawaran Baru".</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function(qt) {
+        var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0);
+        var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuoteModal(\'' + esc(qt.id) + '\')">Buka</button> ' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuotePrintModal(\'' + esc(qt.id) + '\')">Cetak</button>';
+        if (qt.state === "draft" || qt.state === "sent") {
+          acts += ' <button type="button" class="btn btn-odoo-teal btn-sm" onclick="saleSendQuoteToOt(\'' + esc(qt.id) + '\')" title="Kirim Penawaran ini ke Order Trading">-> OT</button>';
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="saleConfirmQuoteAsSo(\'' + esc(qt.id) + '\')" title="Konfirmasi langsung jadi Sales Order">Confirm SO</button>';
+        }
+        return '<tr>' +
+          '<td><strong class="mono">' + esc(qt.quote_no || qt.id) + '</strong>' + (qt.so_no ? '<div style="font-size:0.68rem;color:#047857" class="mono">SO: ' + esc(qt.so_no) + '</div>' : '') + (qt.ot_id ? '<div style="font-size:0.68rem;color:#0f766e" class="mono">OT: ' + esc(qt.ot_id) + '</div>' : '') + '</td>' +
+          '<td><div>' + esc(qt.date || "-") + '</div><div style="font-size:0.7rem;color:#64748b">Exp: ' + esc(qt.validity_date || "-") + '</div></td>' +
+          '<td><strong>' + esc(qt.customer_name || "—") + '</strong>' + (qt.pricelist_label ? '<div style="font-size:0.68rem;color:#64748b">' + esc(qt.pricelist_label) + '</div>' : '') + '</td>' +
+          '<td>' + esc(qt.payment_term || "Cash / DP 50%") + '</td>' +
+          '<td style="text-align:right" class="sale-num"><strong>' + saleRp(tot.total) + '</strong></td>' +
+          '<td style="text-align:right" class="sale-num">' + (tot.cost_total > 0 ? '<span style="color:' + (tot.margin_rp >= 0 ? "#047857" : "#b91c1c") + ';font-weight:700">' + saleRp(tot.margin_rp) + ' (' + tot.margin_pct + '%)</span>' : '<span style="color:#94a3b8">—</span>') + '</td>' +
+          '<td>' + saleQuoteStatusPill(qt.state) + '</td>' +
+          '<td style="text-align:right;white-space:nowrap">' + acts + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function openSaleQuoteModal(editId, tplId) {
+      var m = $("saleQuoteModal");
+      if (!m) return;
+      try { if (typeof fillCustomerList === "function") fillCustomerList(); } catch (e) {}
+      var existing = editId ? (saleState.quotations || []).find(function(x) { return x.id === editId; }) : null;
+      var tpl = (!existing && tplId) ? (saleState.templates || []).find(function(t) { return t.id === tplId; }) : null;
+      var readOnly = existing && (existing.state === "sale" || existing.state === "cancel");
+
+      $("sqEditId").value = existing ? existing.id : "";
+      $("sqModalTitle").textContent = existing ? ("Penawaran " + (existing.quote_no || "")) : "Buat Penawaran Baru (Quotation)";
+      $("sqStatePill").innerHTML = saleQuoteStatusPill(existing ? existing.state : "draft");
+      $("sqCustomer").value = existing ? (existing.customer_name || "") : "";
+      $("sqCustomer").disabled = !!readOnly;
+      $("sqDate").value = existing ? (existing.date || saleToday()) : saleToday();
+      $("sqDate").disabled = !!readOnly;
+      $("sqValidity").value = existing ? (existing.validity_date || saleAddDays(saleToday(), 14)) : saleAddDays(saleToday(), 14);
+      $("sqValidity").disabled = !!readOnly;
+      $("sqPaymentTerm").value = (existing && existing.payment_term) || (tpl && tpl.payment_term) || "DP 50% · Pelunasan Sebelum Kirim";
+      $("sqPaymentTerm").disabled = !!readOnly;
+      $("sqTaxPct").value = String(existing && existing.tax_pct != null ? existing.tax_pct : 0);
+      $("sqTaxPct").disabled = !!readOnly;
+      $("sqDpAmt").value = formatNum(Math.round((existing && existing.dp_amount) || 0));
+      $("sqDpAmt").disabled = !!readOnly;
+      $("sqNotes").value = (existing && existing.notes) || (tpl && tpl.description) || "";
+      $("sqNotes").disabled = !!readOnly;
+
+      var tSel = $("sqTemplatePick");
+      if (tSel) {
+        tSel.innerHTML = '<option value="">— Terapkan Template Paket —</option>' + (saleState.templates || []).map(function(t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.name) + ' (' + (t.lines || []).length + ' item)</option>';
+        }).join("");
+        tSel.value = tpl ? tpl.id : "";
+        tSel.disabled = !!readOnly;
+      }
+
+      if (existing && Array.isArray(existing.lines) && existing.lines.length) {
+        saleState._quoteDraftLines = existing.lines.map(function(l) { return Object.assign({}, l); });
+      } else if (tpl && Array.isArray(tpl.lines) && tpl.lines.length) {
+        saleState._quoteDraftLines = tpl.lines.map(function(l) { return Object.assign({}, l); });
+      } else {
+        saleState._quoteDraftLines = [{ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 }];
+      }
+
+      saleRenderQuoteLines(readOnly);
+      $("sqBtnSaveDraft").style.display = readOnly ? "none" : "";
+      $("sqBtnSend").style.display = readOnly ? "none" : "";
+      $("sqBtnPrint").style.display = existing ? "" : "none";
+      $("sqBtnAddLine").style.display = readOnly ? "none" : "";
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeSaleQuoteModal() {
+      var m = $("saleQuoteModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function salePickQuoteTemplate(tplId) {
+      if (!tplId) return;
+      var tpl = (saleState.templates || []).find(function(t) { return t.id === tplId; });
+      if (!tpl) return;
+      var cust = ($("sqCustomer") && $("sqCustomer").value) || "";
+      saleState._quoteDraftLines = (tpl.lines || []).map(function(l) {
+        var r = saleResolvePricelistPrice(cust, l.product_id, l.price_unit);
+        return Object.assign({}, l, { price_unit: r.price_unit, discount_pct: r.discount_pct || l.discount_pct || 0 });
+      });
+      if (tpl.payment_term && $("sqPaymentTerm")) $("sqPaymentTerm").value = tpl.payment_term;
+      if (tpl.description && $("sqNotes") && !$("sqNotes").value) $("sqNotes").value = tpl.description;
+      saleRenderQuoteLines(false);
+    }
+
+    function saleAddQuoteLine() {
+      saleState._quoteDraftLines.push({ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 });
+      saleRenderQuoteLines(false);
+    }
+
+    function saleRemoveQuoteLine(idx) {
+      if (saleState._quoteDraftLines.length <= 1) return;
+      saleState._quoteDraftLines.splice(idx, 1);
+      saleRenderQuoteLines(false);
+    }
+
+    function saleProductOptionsDatalistHtml() {
+      var el = $("sqProdDatalist");
+      if (!el) return;
+      el.innerHTML = (typeof products !== "undefined" ? products : []).map(function(p) {
+        return '<option value="' + esc(p.product_id + (p.name ? " — " + p.name : "")) + '"></option>';
+      }).join("");
+    }
+
+    function saleRenderQuoteLines(readOnly) {
+      saleProductOptionsDatalistHtml();
+      var body = $("sqLinesBody");
+      if (!body) return;
+      var dis = readOnly ? " disabled" : "";
+      body.innerHTML = saleState._quoteDraftLines.map(function(l, idx) {
+        var calc = saleCalcLinePricing(l);
+        var dispVal = l.product_id ? (l.product_id + (l.label && l.label !== l.product_id ? " — " + l.label : "")) : (l.label || "");
+        return '<tr data-sq-idx="' + idx + '">' +
+          '<td><input class="sq-ln-prod" list="sqProdDatalist" value="' + esc(dispVal) + '" placeholder="Kode / nama FG..." onchange="saleOnQuoteLineInput(' + idx + ',true)" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sq-ln-qty sale-num" style="text-align:right" value="' + formatNum(l.qty || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sq-ln-unit" style="width:68px" value="' + esc(l.unit || "pcs") + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sq-ln-price sale-num" style="text-align:right" value="' + formatNum(l.price_unit || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sq-ln-disc sale-num" style="width:68px;text-align:right" value="' + esc(String(l.discount_pct || 0)) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sq-ln-cost sale-num" style="text-align:right" value="' + formatNum(l.cost_unit || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td class="sale-num" style="text-align:right;font-weight:700">' + saleRp(calc.untaxed) + (calc.cost_total > 0 ? '<div style="font-size:0.66rem;color:' + (calc.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">Margin ' + calc.margin_pct + '%</div>' : '') + '</td>' +
+          '<td>' + (readOnly ? '' : '<button type="button" class="btn btn-ghost btn-sm" onclick="saleRemoveQuoteLine(' + idx + ')">&times;</button>') + '</td>' +
+        '</tr>';
+      }).join("");
+      saleRecalcQuoteModal();
+    }
+
+    function saleOnQuoteLineInput(idx, isProdPick) {
+      var row = document.querySelector('#sqLinesBody tr[data-sq-idx="' + idx + '"]');
+      var d = saleState._quoteDraftLines[idx];
+      if (!row || !d) return;
+      var rawProd = ((row.querySelector(".sq-ln-prod") || {}).value || "").trim();
+      var pid = typeof otNormalizeProductId === "function" ? otNormalizeProductId(rawProd) : (typeof resolveProductId === "function" ? resolveProductId(rawProd) : rawProd);
+      d.product_id = pid || "";
+      var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === String(d.product_id); });
+      d.label = (pObj && pObj.name) || rawProd;
+      d.qty = saleNum((row.querySelector(".sq-ln-qty") || {}).value);
+      d.unit = ((row.querySelector(".sq-ln-unit") || {}).value || (pObj && pObj.unit) || "pcs").trim();
+      d.price_unit = saleNum((row.querySelector(".sq-ln-price") || {}).value);
+      d.discount_pct = saleNum((row.querySelector(".sq-ln-disc") || {}).value);
+      d.cost_unit = saleNum((row.querySelector(".sq-ln-cost") || {}).value);
+
+      if (isProdPick && d.product_id) {
+        if (pObj && pObj.unit && row.querySelector(".sq-ln-unit")) {
+          d.unit = pObj.unit;
+          row.querySelector(".sq-ln-unit").value = pObj.unit;
+        }
+        var cust = ($("sqCustomer") && $("sqCustomer").value) || "";
+        var pl = saleResolvePricelistPrice(cust, d.product_id, d.price_unit);
+        if (pl.price_unit > 0) {
+          d.price_unit = pl.price_unit;
+          if (row.querySelector(".sq-ln-price")) row.querySelector(".sq-ln-price").value = formatNum(pl.price_unit);
+        }
+        if (pl.discount_pct > 0) {
+          d.discount_pct = pl.discount_pct;
+          if (row.querySelector(".sq-ln-disc")) row.querySelector(".sq-ln-disc").value = String(pl.discount_pct);
+        }
+      }
+      saleRecalcQuoteModal();
+    }
+
+    function saleRecalcQuoteModal() {
+      var taxPct = Number(($("sqTaxPct") && $("sqTaxPct").value) || 0) || 0;
+      var dpAmt = saleNum(($("sqDpAmt") && $("sqDpAmt").value) || 0);
+      var tot = saleComputeTotals(saleState._quoteDraftLines || [], taxPct, dpAmt);
+      var bar = $("sqTotalsBar");
+      if (bar) {
+        bar.innerHTML = '<span>DPP (setelah diskon ' + saleRp(tot.total_discount) + '): <strong>' + saleRp(tot.untaxed) + '</strong> · PPN (' + taxPct + '%): <strong>' + saleRp(tot.tax) + '</strong>' +
+          (tot.cost_total > 0 ? ' · Est. Margin: <strong style="color:' + (tot.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">' + saleRp(tot.margin_rp) + ' (' + tot.margin_pct + '%)</strong>' : '') + '</span>' +
+          '<span style="font-size:0.95rem">Total Penawaran: <strong>' + saleRp(tot.total) + '</strong></span>';
+      }
+    }
+
+    async function saveSaleQuote(targetState) {
+      var cust = ($("sqCustomer") && $("sqCustomer").value || "").trim();
+      if (!cust) { toast("Nama Customer wajib diisi", true); return null; }
+      var validLines = (saleState._quoteDraftLines || []).filter(function(l) { return l.product_id && Number(l.qty) > 0; });
+      if (!validLines.length) { toast("Isi minimal 1 baris produk dengan Qty > 0", true); return null; }
+      var editId = $("sqEditId") ? $("sqEditId").value : "";
+      var existing = editId ? (saleState.quotations || []).find(function(x) { return x.id === editId; }) : null;
+      var dt = ($("sqDate") && $("sqDate").value) || saleToday();
+      var obj = {
+        id: existing ? existing.id : ("QT_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
+        quote_no: existing ? existing.quote_no : saleNextQuoteNo(dt),
+        customer_name: cust,
+        date: dt,
+        validity_date: ($("sqValidity") && $("sqValidity").value) || saleAddDays(dt, 14),
+        payment_term: ($("sqPaymentTerm") && $("sqPaymentTerm").value) || "DP 50%",
+        tax_pct: Number(($("sqTaxPct") && $("sqTaxPct").value) || 0) || 0,
+        dp_amount: Math.round(saleNum(($("sqDpAmt") && $("sqDpAmt").value) || 0)),
+        notes: ($("sqNotes") && $("sqNotes").value || "").trim(),
+        salesperson: (existing && existing.salesperson) || (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "",
+        state: targetState || (existing && existing.state) || "draft",
+        lines: validLines.map(function(l) { return Object.assign({}, l); }),
+        so_no: (existing && existing.so_no) || "",
+        ot_id: (existing && existing.ot_id) || "",
+        created_at: (existing && existing.created_at) || new Date().toISOString()
+      };
+      if (existing) {
+        Object.assign(existing, obj);
+      } else {
+        saleState.quotations.unshift(obj);
+      }
+      await saleMetaSave("save_quote", obj.quote_no, "Simpan Quotation " + obj.quote_no + " (" + obj.customer_name + ")");
+      closeSaleQuoteModal();
+      renderSaleQuotations();
+      toast("Penawaran " + obj.quote_no + " disimpan");
+      return obj;
+    }
+
+    async function saleConfirmQuoteAsSo(qId) {
+      var qt = (saleState.quotations || []).find(function(x) { return x.id === qId; });
+      if (!qt) return;
+      if (!sb) { toast("Database tidak terhubung", true); return; }
+      var noSo = await appPrompt({
+        title: "Konfirmasi Quotation menjadi Sales Order",
+        message: "Customer: " + qt.customer_name + "\nMasukkan Nomor SO resmi (mis. SO/2026/...):",
+        okText: "Konfirmasi Jadi SO",
+        cancelText: "Batal",
+        defaultValue: qt.so_no || ("SO/" + String(new Date().getFullYear()) + "/" + String(qt.quote_no || "").split("/").pop())
+      });
+      if (!noSo || !String(noSo).trim()) return;
+      noSo = String(noSo).trim();
+      var payload = saleConvertQuoteToSoPayload(qt, noSo, (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "");
+      try { if (typeof ensureCustomerSaved === "function") await ensureCustomerSaved(qt.customer_name); } catch (eC) {}
+      var insOrd = await sb.from("orders").insert(payload.order);
+      if (insOrd.error) { toast("Gagal buat SO: " + insOrd.error.message, true); return; }
+      for (var i = 0; i < payload.order_lines.length; i++) {
+        var ln = payload.order_lines[i];
+        var attempts = [
+          { order_id: ln.order_id, product_id: ln.product_id, qty: ln.qty, unit: ln.unit, harga: ln.harga, notes: ln.notes },
+          { order_id: ln.order_id, product_id: ln.product_id, qty: ln.qty, unit: ln.unit, unit_price: ln.harga, notes: ln.notes },
+          { order_id: ln.order_id, product_id: ln.product_id, qty: ln.qty, unit: ln.unit, notes: ln.notes }
+        ];
+        for (var a = 0; a < attempts.length; a++) {
+          var rL = await sb.from("order_lines").insert(attempts[a]);
+          if (!rL.error) break;
+        }
+      }
+      qt.state = "sale";
+      qt.so_no = noSo;
+      qt.order_id = payload.order.order_id;
+      await saleMetaSave("confirm_quote_so", qt.quote_no, "Konfirmasi " + qt.quote_no + " -> SO " + noSo);
+      toast("Quotation " + qt.quote_no + " dikonfirmasi menjadi SO " + noSo);
+      if (typeof loadOrdersPage === "function") await loadOrdersPage();
+      renderSaleQuotations();
+      setSaleMainTab("orders");
+    }
+
+    async function saleSendQuoteToOt(qId) {
+      var qt = (saleState.quotations || []).find(function(x) { return x.id === qId; });
+      if (!qt) return;
+      if (!sb) { toast("Database tidak terhubung", true); return; }
+      var ok = await appConfirm({
+        title: "Teruskan Penawaran ke Order Trading?",
+        message: "Penawaran " + qt.quote_no + " (" + qt.customer_name + ") akan dibuatkan dokumen Order Trading agar diproses tim Trading.",
+        okText: "Kirim ke Order Trading",
+        cancelText: "Batal"
+      });
+      if (!ok) return;
+      try { if (typeof ensureCustomerSaved === "function") await ensureCustomerSaved(qt.customer_name); } catch (eC) {}
+      var otId = typeof newOtId === "function" ? await newOtId() : ("OT-" + Date.now());
+      var email = (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "";
+      var now = new Date().toISOString();
+      var resOt = await sb.from("order_trading").insert({
+        ot_id: otId,
+        customer_name: qt.customer_name,
+        status: "menunggu_so_trading",
+        note: "Dari Quotation " + qt.quote_no + (qt.notes ? " · " + qt.notes : ""),
+        dp_note: qt.payment_term || "",
+        created_by: email,
+        submitted_at: now,
+        created_at: now,
+        updated_at: now
+      });
+      if (resOt.error) { toast("Gagal buat OT: " + resOt.error.message, true); return; }
+      for (var i = 0; i < (qt.lines || []).length; i++) {
+        var l = qt.lines[i];
+        var c = saleCalcLinePricing(l);
+        var effPrice = c.qty > 0 ? Math.round(c.untaxed / c.qty) : c.price_unit;
+        await sb.from("order_trading_lines").insert({
+          ot_id: otId,
+          product_id: l.product_id,
+          qty: c.qty,
+          harga: effPrice,
+          hpp: c.cost_unit || 0
+        });
+      }
+      qt.state = "ot";
+      qt.ot_id = otId;
+      await saleMetaSave("quote_to_ot", qt.quote_no, "Kirim " + qt.quote_no + " -> OT " + otId);
+      toast("Order Trading " + otId + " berhasil dibuat dari Penawaran");
+      if (typeof loadOrderTrading === "function") await loadOrderTrading();
+      renderSaleQuotations();
+    }
+
+    function openSaleQuotePrintModal(qId) {
+      var qt = (saleState.quotations || []).find(function(x) { return x.id === qId; });
+      if (!qt) return;
+      var pm = $("salePrintModal");
+      if (!pm) return;
+      var comp = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.company) || "PT. Sentra Herbal Internasional";
+      var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0);
+      $("salePrintTitle").textContent = "PENAWARAN HARGA (QUOTATION) · " + (qt.quote_no || qt.id);
+      $("salePrintContent").innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:0.75rem;margin-bottom:0.9rem">' +
+          '<div><div style="font-size:1.1rem;font-weight:800;color:#065f46">' + esc(comp) + '</div><div style="font-size:0.76rem;color:#64748b">Odoo Sales Quotation · Dokumen Penawaran Resmi</div></div>' +
+          '<div style="text-align:right"><div style="font-size:1rem;font-weight:800">QUOTATION</div><div class="mono" style="font-size:0.88rem;font-weight:700">' + esc(qt.quote_no || qt.id) + '</div></div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.9rem;font-size:0.8rem">' +
+          '<div>Kepada Yth: <strong>' + esc(qt.customer_name || "—") + '</strong><br>Termin Pembayaran: <strong>' + esc(qt.payment_term || "-") + '</strong></div>' +
+          '<div style="text-align:right">Tanggal: <strong>' + esc(qt.date || "-") + '</strong><br>Berlaku Sampai: <strong>' + esc(qt.validity_date || "-") + '</strong></div>' +
+        '</div>' +
+        '<table class="odoo-list" style="width:100%;border:1px solid #cbd5e1"><thead><tr><th>Produk</th><th style="text-align:right">Qty</th><th>Unit</th><th style="text-align:right">Harga</th><th style="text-align:right">Diskon</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>' +
+          (qt.lines || []).map(function(l) {
+            var c = saleCalcLinePricing(l);
+            return '<tr><td>' + esc((l.product_id ? "[" + l.product_id + "] " : "") + (l.label || "")) + '</td><td class="sale-num" style="text-align:right">' + formatNum(c.qty) + '</td><td>' + esc(l.unit || "pcs") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.price_unit) + '</td><td class="sale-num" style="text-align:right">' + (c.discount_pct ? c.discount_pct + "%" : "—") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.untaxed) + '</td></tr>';
+          }).join("") +
+        '</tbody></table>' +
+        '<div style="margin-top:0.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">' +
+          '<div style="font-size:0.78rem;color:#475569;max-width:55%">Catatan:<br>' + esc(qt.notes || "—") + '</div>' +
+          '<div style="text-align:right;font-size:0.84rem">' +
+            'Subtotal (DPP): <strong>' + saleRp(tot.untaxed) + '</strong><br>' +
+            'PPN (' + (qt.tax_pct || 0) + '%): <strong>' + saleRp(tot.tax) + '</strong><br>' +
+            (tot.dp > 0 ? 'DP Diminta: <strong>' + saleRp(tot.dp) + '</strong><br>' : '') +
+            '<div style="font-size:1rem;margin-top:0.25rem;color:#065f46">TOTAL PENAWARAN: <strong>' + saleRp(tot.gross_with_tax) + '</strong></div>' +
+          '</div>' +
+        '</div>';
+      pm.style.display = "flex";
+      pm.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeSalePrintModal() {
+      var pm = $("salePrintModal");
+      if (!pm) return;
+      pm.classList.remove("show");
+      pm.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function triggerSaleBrowserPrint() {
+      document.body.classList.add("sale-printing");
+      try { window.print(); } catch (e) {}
+      setTimeout(function() { document.body.classList.remove("sale-printing"); }, 400);
+    }
+
+    /* ----- QUOTATION TEMPLATES & PRICELIST ----- */
+    function renderSaleTemplatesAndPricelists() {
+      var tplBox = $("saleTemplateList");
+      if (tplBox) {
+        var tpls = saleState.templates || [];
+        if (!tpls.length) {
+          tplBox.innerHTML = '<div class="empty" style="padding:1rem">Belum ada Quotation Template. Klik "+ Template Baru" untuk membuat paket produk standar.</div>';
+        } else {
+          tplBox.innerHTML = tpls.map(function(t) {
+            var tot = saleComputeTotals(t.lines || [], 0, 0);
+            return '<div class="sale-tpl-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem">' +
+                '<div><strong>' + esc(t.name) + '</strong><div style="font-size:0.74rem;color:#64748b">' + esc(t.description || "Tanpa catatan") + ' · ' + esc(t.payment_term || "") + '</div></div>' +
+                '<span class="odoo-pill invoice-full">' + (t.lines || []).length + ' item · ' + saleRp(tot.untaxed) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;gap:0.35rem;flex-wrap:wrap">' +
+                '<button type="button" class="btn btn-primary btn-sm" onclick="openSaleQuoteModal(null,\'' + esc(t.id) + '\')">Pakai -> Buat Penawaran</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleTemplateModal(\'' + esc(t.id) + '\')">Edit</button>' +
+                '<button type="button" class="btn btn-ghost btn-sm" style="color:#dc2626" onclick="deleteSaleTemplate(\'' + esc(t.id) + '\')">Hapus</button>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      var plBody = $("salePricelistBody");
+      if (plBody) {
+        var pls = saleState.pricelists || [];
+        if (!pls.length) {
+          plBody.innerHTML = '<tr><td colspan="4" class="empty">Belum ada aturan Pricelist khusus. Klik "+ Aturan Harga".</td></tr>';
+        } else {
+          plBody.innerHTML = pls.map(function(p) {
+            return '<tr>' +
+              '<td><strong>' + esc(p.customer_name || "Semua Customer") + '</strong>' + (p.tier ? '<div style="font-size:0.68rem;color:#64748b">' + esc(p.tier) + '</div>' : '') + '</td>' +
+              '<td>' + esc(p.product_id || "Semua Produk") + '</td>' +
+              '<td style="text-align:right" class="sale-num">' +
+                (Number(p.fixed_price) > 0 ? ('<div>Harga: <strong>' + saleRp(p.fixed_price) + '</strong></div>') : '') +
+                (Number(p.discount_pct) > 0 ? ('<div>Diskon: <strong>' + esc(String(p.discount_pct)) + '%</strong></div>') : '') +
+              '</td>' +
+              '<td style="text-align:right;white-space:nowrap"><button type="button" class="btn btn-ghost btn-sm" onclick="openSalePricelistModal(\'' + esc(p.id) + '\')">Edit</button> <button type="button" class="btn btn-ghost btn-sm" style="color:#dc2626" onclick="deleteSalePricelist(\'' + esc(p.id) + '\')">Hapus</button></td>' +
+            '</tr>';
+          }).join("");
+        }
+      }
+    }
+
+    function openSaleTemplateModal(editId) {
+      var m = $("saleTemplateModal");
+      if (!m) return;
+      var ex = editId ? (saleState.templates || []).find(function(x) { return x.id === editId; }) : null;
+      $("stplEditId").value = ex ? ex.id : "";
+      $("stplName").value = ex ? (ex.name || "") : "";
+      $("stplDesc").value = ex ? (ex.description || "") : "";
+      $("stplTerm").value = ex ? (ex.payment_term || "DP 50% · Pelunasan Sebelum Kirim") : "DP 50% · Pelunasan Sebelum Kirim";
+      saleState._tplDraftLines = ex && Array.isArray(ex.lines) && ex.lines.length
+        ? ex.lines.map(function(l) { return Object.assign({}, l); })
+        : [{ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 }];
+      saleRenderTplLines();
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeSaleTemplateModal() {
+      var m = $("saleTemplateModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    function saleAddTplLine() {
+      saleState._tplDraftLines.push({ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 });
+      saleRenderTplLines();
+    }
+
+    function saleRemoveTplLine(idx) {
+      if (saleState._tplDraftLines.length <= 1) return;
+      saleState._tplDraftLines.splice(idx, 1);
+      saleRenderTplLines();
+    }
+
+    function saleRenderTplLines() {
+      saleProductOptionsDatalistHtml();
+      var body = $("stplLinesBody");
+      if (!body) return;
+      body.innerHTML = saleState._tplDraftLines.map(function(l, idx) {
+        var dispVal = l.product_id ? (l.product_id + (l.label && l.label !== l.product_id ? " — " + l.label : "")) : (l.label || "");
+        return '<tr data-tpl-idx="' + idx + '">' +
+          '<td><input class="stpl-ln-prod" list="sqProdDatalist" value="' + esc(dispVal) + '" placeholder="Produk..." oninput="saleOnTplLineInput(' + idx + ')" /></td>' +
+          '<td><input class="stpl-ln-qty sale-num" style="text-align:right;width:82px" value="' + formatNum(l.qty || 0) + '" oninput="saleOnTplLineInput(' + idx + ')" /></td>' +
+          '<td><input class="stpl-ln-price sale-num" style="text-align:right;width:110px" value="' + formatNum(l.price_unit || 0) + '" oninput="saleOnTplLineInput(' + idx + ')" /></td>' +
+          '<td><button type="button" class="btn btn-ghost btn-sm" onclick="saleRemoveTplLine(' + idx + ')">&times;</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function saleOnTplLineInput(idx) {
+      var row = document.querySelector('#stplLinesBody tr[data-tpl-idx="' + idx + '"]');
+      var d = saleState._tplDraftLines[idx];
+      if (!row || !d) return;
+      var raw = ((row.querySelector(".stpl-ln-prod") || {}).value || "").trim();
+      var pid = typeof otNormalizeProductId === "function" ? otNormalizeProductId(raw) : (typeof resolveProductId === "function" ? resolveProductId(raw) : raw);
+      var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === String(pid); });
+      d.product_id = pid || "";
+      d.label = (pObj && pObj.name) || raw;
+      d.unit = (pObj && pObj.unit) || d.unit || "pcs";
+      d.qty = saleNum((row.querySelector(".stpl-ln-qty") || {}).value);
+      d.price_unit = saleNum((row.querySelector(".stpl-ln-price") || {}).value);
+    }
+
+    async function saveSaleTemplate() {
+      var name = ($("stplName") && $("stplName").value || "").trim();
+      if (!name) { toast("Nama template wajib diisi", true); return; }
+      var validLines = (saleState._tplDraftLines || []).filter(function(l) { return l.product_id && Number(l.qty) > 0; });
+      if (!validLines.length) { toast("Minimal 1 produk pada template", true); return; }
+      var editId = $("stplEditId") ? $("stplEditId").value : "";
+      var ex = editId ? (saleState.templates || []).find(function(x) { return x.id === editId; }) : null;
+      var obj = {
+        id: ex ? ex.id : ("STPL_" + Date.now()),
+        name: name,
+        description: ($("stplDesc") && $("stplDesc").value || "").trim(),
+        payment_term: ($("stplTerm") && $("stplTerm").value || "").trim(),
+        lines: validLines
+      };
+      if (ex) Object.assign(ex, obj);
+      else saleState.templates.unshift(obj);
+      await saleMetaSave("save_template", obj.id, "Template Penawaran " + obj.name);
+      closeSaleTemplateModal();
+      renderSaleTemplatesAndPricelists();
+      toast("Template disimpan");
+    }
+
+    async function deleteSaleTemplate(id) {
+      saleState.templates = (saleState.templates || []).filter(function(t) { return t.id !== id; });
+      await saleMetaSave("delete_template", id, "Hapus Template " + id);
+      renderSaleTemplatesAndPricelists();
+      toast("Template dihapus");
+    }
+
+    function openSalePricelistModal(editId) {
+      var m = $("salePricelistModal");
+      if (!m) return;
+      try { if (typeof fillCustomerList === "function") fillCustomerList(); } catch (e) {}
+      saleProductOptionsDatalistHtml();
+      var ex = editId ? (saleState.pricelists || []).find(function(x) { return x.id === editId; }) : null;
+      $("splEditId").value = ex ? ex.id : "";
+      $("splTier").value = ex ? (ex.tier || "Agen / Reseller") : "Agen / Reseller";
+      $("splCustomer").value = ex ? (ex.customer_name || "") : "";
+      $("splProduct").value = ex ? (ex.product_id || "") : "";
+      $("splDiscount").value = ex ? String(ex.discount_pct || 0) : "0";
+      $("splFixedPrice").value = ex ? formatNum(ex.fixed_price || 0) : "0";
+      m.style.display = "flex";
+      m.classList.add("show");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeSalePricelistModal() {
+      var m = $("salePricelistModal");
+      if (!m) return;
+      m.classList.remove("show");
+      m.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+
+    async function saveSalePricelist() {
+      var editId = $("splEditId") ? $("splEditId").value : "";
+      var ex = editId ? (saleState.pricelists || []).find(function(x) { return x.id === editId; }) : null;
+      var rawProd = ($("splProduct") && $("splProduct").value || "").trim();
+      var pid = rawProd ? (typeof otNormalizeProductId === "function" ? otNormalizeProductId(rawProd) : rawProd) : "";
+      var obj = {
+        id: ex ? ex.id : ("SPL_" + Date.now()),
+        tier: ($("splTier") && $("splTier").value || "").trim(),
+        customer_name: ($("splCustomer") && $("splCustomer").value || "").trim(),
+        product_id: pid,
+        discount_pct: Math.min(100, Math.max(0, saleNum(($("splDiscount") && $("splDiscount").value) || 0))),
+        fixed_price: Math.max(0, Math.round(saleNum(($("splFixedPrice") && $("splFixedPrice").value) || 0)))
+      };
+      if (!obj.discount_pct && !obj.fixed_price) { toast("Isi Diskon (%) atau Harga Khusus (Rp)", true); return; }
+      if (ex) Object.assign(ex, obj);
+      else saleState.pricelists.unshift(obj);
+      await saleMetaSave("save_pricelist", obj.id, "Pricelist " + (obj.customer_name || obj.tier));
+      closeSalePricelistModal();
+      renderSaleTemplatesAndPricelists();
+      toast("Aturan Pricelist disimpan");
+    }
+
+    async function deleteSalePricelist(id) {
+      saleState.pricelists = (saleState.pricelists || []).filter(function(p) { return p.id !== id; });
+      await saleMetaSave("delete_pricelist", id, "Hapus Pricelist " + id);
+      renderSaleTemplatesAndPricelists();
+      toast("Aturan harga dihapus");
+    }
+
+    /* ----- SALES ANALYTICS ----- */
+    function saleAnSetMonth() {
+      var d = new Date();
+      var z = function(n) { return String(n).padStart(2, "0"); };
+      if ($("saleAnFrom")) $("saleAnFrom").value = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-01";
+      if ($("saleAnTo")) $("saleAnTo").value = saleToday();
+      renderSaleAnalytics();
+    }
+    function saleAnSetAll() {
+      if ($("saleAnFrom")) $("saleAnFrom").value = "";
+      if ($("saleAnTo")) $("saleAnTo").value = "";
+      renderSaleAnalytics();
+    }
+
+    function renderSaleAnalytics() {
+      var from = ($("saleAnFrom") && $("saleAnFrom").value) || "";
+      var to = ($("saleAnTo") && $("saleAnTo").value) || "";
+      var orders = typeof allOrdersFull !== "undefined" ? allOrdersFull : [];
+      var ots = typeof otCache !== "undefined" ? otCache : [];
+      var otLMap = typeof otLinesCache !== "undefined" ? otLinesCache : {};
+      var moves = (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) ? accState.moves : [];
+      var data = saleComputeAnalytics(orders, saleState.quotations || [], ots, otLMap, moves, from, to);
+
+      if ($("saleAnKpiStrip")) {
+        $("saleAnKpiStrip").innerHTML =
+          '<div class="inv-kpi-box is-teal"><div class="ik-lbl">Total Omset SO</div><div class="ik-val">' + saleRp(data.totalOmset) + '</div></div>' +
+          '<div class="inv-kpi-box"><div class="ik-lbl">Est. Gross Margin</div><div class="ik-val" style="color:' + (data.totalMargin >= 0 ? "#047857" : "#b91c1c") + '">' + saleRp(data.totalMargin) + ' (' + data.marginPct + '%)</div></div>' +
+          '<div class="inv-kpi-box"><div class="ik-lbl">Volume SO / Qty</div><div class="ik-val">' + formatNum(data.orderCount) + ' SO · ' + formatNum(data.totalQty) + '</div></div>' +
+          '<div class="inv-kpi-box is-amber"><div class="ik-lbl">Konversi Quotation</div><div class="ik-val">' + data.conversionRate + '% (' + data.convertedQuotes + '/' + data.quoteCount + ')</div></div>';
+      }
+      if ($("saleAnCustomers")) {
+        $("saleAnCustomers").innerHTML = data.topCustomers.length
+          ? data.topCustomers.slice(0, 8).map(function(c) {
+              return '<div class="acc-stmt-row"><span><strong>' + esc(c.customer) + '</strong> <span style="font-size:0.72rem;color:#64748b">(' + c.count + ' SO · ' + formatNum(c.qty) + ' pcs)</span></span><span class="sale-num" style="font-weight:700">' + saleRp(c.omset) + '</span></div>';
+            }).join("")
+          : '<div class="empty" style="padding:1rem">Belum ada data customer di periode ini.</div>';
+      }
+      if ($("saleAnProducts")) {
+        $("saleAnProducts").innerHTML = data.topProducts.length
+          ? data.topProducts.slice(0, 8).map(function(p) {
+              return '<div class="acc-stmt-row"><span><strong class="mono">' + esc(p.product_id) + '</strong> ' + esc(p.name) + ' <span style="font-size:0.72rem;color:#64748b">(' + formatNum(p.qty) + ')</span></span><span class="sale-num" style="font-weight:700">' + saleRp(p.omset) + '</span></div>';
+            }).join("")
+          : '<div class="empty" style="padding:1rem">Belum ada data produk terjual di periode ini.</div>';
+      }
+      if ($("saleAnSalesperson")) {
+        $("saleAnSalesperson").innerHTML = data.salesPerf.length
+          ? data.salesPerf.map(function(s) {
+              return '<tr><td>' + (typeof odooPersonHtml === "function" ? odooPersonHtml(s.salesperson) : esc(s.salesperson)) + '</td>' +
+                '<td class="sale-num" style="text-align:right">' + formatNum(s.count) + '</td>' +
+                '<td class="sale-num" style="text-align:right">' + formatNum(s.qty) + '</td>' +
+                '<td class="sale-num" style="text-align:right"><strong>' + saleRp(s.omset) + '</strong></td>' +
+                '<td class="sale-num" style="text-align:right;color:#047857">' + saleRp(s.invoicedPosted) + '</td></tr>';
+            }).join("")
+          : '<tr><td colspan="5" class="empty">Belum ada transaksi sales di periode ini.</td></tr>';
+      }
+    }
+
+    function exportSaleAnalyticsFile() {
+      var from = ($("saleAnFrom") && $("saleAnFrom").value) || "";
+      var to = ($("saleAnTo") && $("saleAnTo").value) || "";
+      var orders = typeof allOrdersFull !== "undefined" ? allOrdersFull : [];
+      var ots = typeof otCache !== "undefined" ? otCache : [];
+      var otLMap = typeof otLinesCache !== "undefined" ? otLinesCache : {};
+      var moves = (typeof accState !== "undefined" && accState && Array.isArray(accState.moves)) ? accState.moves : [];
+      var data = saleComputeAnalytics(orders, saleState.quotations || [], ots, otLMap, moves, from, to);
+      var rows = data.topCustomers.map(function(c) {
+        return { Customer: c.customer, Jumlah_SO: c.count, Total_Qty: c.qty, Total_Omset: Math.round(c.omset), Est_Margin: Math.round(c.margin) };
+      });
+      if (!rows.length) { toast("Tidak ada data untuk diekspor", true); return; }
+      if (typeof XLSX !== "undefined" && XLSX.utils) {
+        var wb = XLSX.utils.book_new();
+        var ws = XLSX.utils.json_to_sheet(rows);
+        XLSX.utils.book_append_sheet(wb, ws, "Sales_Analytics");
+        XLSX.writeFile(wb, "Odoo_Sales_Analytics_" + saleToday() + ".xlsx");
+        toast("Analitik Sales berhasil diekspor ke Excel");
+      } else {
+        var csv = ["Customer,Jumlah_SO,Total_Qty,Total_Omset,Est_Margin"].concat(rows.map(function(r) {
+          return ['"' + String(r.Customer).replace(/"/g, '""') + '"', r.Jumlah_SO, r.Total_Qty, r.Total_Omset, r.Est_Margin].join(",");
+        })).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Odoo_Sales_Analytics_" + saleToday() + ".csv";
+        a.click();
+        toast("Analitik Sales berhasil diekspor ke CSV");
       }
     }
     </script>
@@ -65880,6 +67700,7 @@ function closeOtModal() {
         <input type="hidden" id="accMoveTypeVal" value="out_invoice" />
         <input type="hidden" id="accMoveSourceType" value="" />
         <input type="hidden" id="accMoveSourceRef" value="" />
+        <div id="accMoveRoleNotice" style="display:none;margin-bottom:0.75rem"></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.65rem;margin-bottom:0.85rem">
           <div class="field" style="margin:0">
             <label>Nomor Dokumen</label>
@@ -66192,6 +68013,143 @@ function closeOtModal() {
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="closeInvScrapModal()">Batal</button>
         <button type="button" class="btn btn-danger" onclick="saveInvScrapModal()">Proses Scrap Stok</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===== ODOO SALES MODALS ===== -->
+  <datalist id="sqProdDatalist"></datalist>
+  <div id="saleQuoteModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100288" onclick="if(event.target===this)closeSaleQuoteModal()">
+    <div class="modal modal-sheet" style="max-width:940px;width:96vw;max-height:94vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <span class="odoo-pill quotation">Odoo Sales Quotation</span>
+            <span id="sqStatePill"></span>
+          </div>
+          <h2 id="sqModalTitle" style="margin:0.25rem 0 0">Buat Penawaran Baru</h2>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeSaleQuoteModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="sqEditId" />
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.65rem;margin-bottom:0.75rem">
+          <div class="field" style="margin:0"><label>Customer *</label><input id="sqCustomer" list="customerList" placeholder="Pilih / ketik customer..." /></div>
+          <div class="field" style="margin:0"><label>Tanggal Penawaran</label><input type="date" id="sqDate" /></div>
+          <div class="field" style="margin:0"><label>Berlaku Sampai</label><input type="date" id="sqValidity" /></div>
+          <div class="field" style="margin:0"><label>Termin Pembayaran</label>
+            <select id="sqPaymentTerm">
+              <option value="Cash Before Delivery (CBD)">Cash Before Delivery (CBD)</option>
+              <option value="DP 50% · Pelunasan Sebelum Kirim">DP 50% · Pelunasan Sebelum Kirim</option>
+              <option value="Net 14 Hari">Net 14 Hari</option>
+              <option value="Net 30 Hari">Net 30 Hari</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;padding:0.55rem 0.75rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:0.75rem">
+          <select id="sqTemplatePick" onchange="salePickQuoteTemplate(this.value)" style="border:1px solid #cbd5e1;border-radius:6px;padding:0.25rem 0.45rem;font-size:0.78rem"></select>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem">PPN (%):
+            <select id="sqTaxPct" onchange="saleRecalcQuoteModal()" style="border:1px solid #cbd5e1;border-radius:6px;padding:0.22rem 0.45rem;font-size:0.78rem">
+              <option value="0">0% (Tanpa PPN)</option>
+              <option value="11">11% (PPN)</option>
+              <option value="12">12% (PPN)</option>
+            </select>
+          </label>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.35rem">Est. DP (Rp):
+            <input id="sqDpAmt" value="0" oninput="saleRecalcQuoteModal()" style="width:120px;border:1px solid #cbd5e1;border-radius:6px;padding:0.22rem 0.45rem;font-size:0.78rem;text-align:right" />
+          </label>
+          <input id="sqNotes" placeholder="Catatan penawaran / SLA / kemasan..." style="flex:1;min-width:180px;border:1px solid #cbd5e1;border-radius:6px;padding:0.25rem 0.5rem;font-size:0.78rem" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem">
+          <strong style="font-size:0.84rem">Baris Produk Penawaran</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="sqBtnAddLine" onclick="saleAddQuoteLine()">+ Tambah Produk</button>
+        </div>
+        <div class="table-wrap" style="border:1px solid #e2e8f0;border-radius:10px">
+          <table class="odoo-list" style="margin:0">
+            <thead>
+              <tr><th>Produk FG</th><th style="width:90px;text-align:right">Qty</th><th style="width:70px">Unit</th><th style="width:120px;text-align:right">Harga Jual</th><th style="width:74px;text-align:right">Diskon %</th><th style="width:110px;text-align:right">Est. HPP</th><th style="width:130px;text-align:right">Subtotal</th><th style="width:40px"></th></tr>
+            </thead>
+            <tbody id="sqLinesBody"></tbody>
+          </table>
+        </div>
+        <div id="sqTotalsBar" class="acc-move-balance-bar is-ok"></div>
+      </div>
+      <div class="sheet-foot" style="justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+        <div><button type="button" class="btn btn-ghost btn-sm" id="sqBtnPrint" onclick="var eid=$('sqEditId').value;closeSaleQuoteModal();openSaleQuotePrintModal(eid)">Cetak Penawaran</button></div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" onclick="closeSaleQuoteModal()">Tutup</button>
+          <button type="button" class="btn btn-ghost" id="sqBtnSaveDraft" onclick="saveSaleQuote('draft')">Simpan Draft</button>
+          <button type="button" class="btn btn-primary" id="sqBtnSend" onclick="saveSaleQuote('sent')">Simpan &amp; Tandai Terkirim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="saleTemplateModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100289" onclick="if(event.target===this)closeSaleTemplateModal()">
+    <div class="modal modal-sheet" style="max-width:640px;width:95vw;max-height:92vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><h2>Quotation Template (Paket Produk)</h2></div>
+        <button type="button" class="ot-close-x" onclick="closeSaleTemplateModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="stplEditId" />
+        <div class="odoo-form-row"><label>Nama Template</label><input id="stplName" placeholder="Mis. Paket Maklon Kapsul 1000 Botol" /></div>
+        <div class="odoo-form-row"><label>Termin Default</label><input id="stplTerm" placeholder="DP 50% · Pelunasan Sebelum Kirim" /></div>
+        <div class="odoo-form-row"><label>Deskripsi / Catatan Standar</label><input id="stplDesc" placeholder="Keterangan paket (opsional)" /></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:0.65rem 0 0.4rem">
+          <strong style="font-size:0.82rem">Item Produk Template</strong>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="saleAddTplLine()">+ Tambah Item</button>
+        </div>
+        <table class="odoo-list" style="margin:0">
+          <thead><tr><th>Produk</th><th style="text-align:right">Qty</th><th style="text-align:right">Harga Default</th><th></th></tr></thead>
+          <tbody id="stplLinesBody"></tbody>
+        </table>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeSaleTemplateModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveSaleTemplate()">Simpan Template</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="salePricelistModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100289" onclick="if(event.target===this)closeSalePricelistModal()">
+    <div class="modal modal-sheet" style="max-width:500px;width:94vw">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><h2>Aturan Pricelist &amp; Diskon</h2></div>
+        <button type="button" class="ot-close-x" onclick="closeSalePricelistModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="hidden" id="splEditId" />
+        <div class="odoo-form-row"><label>Nama Tier / Grup</label><input id="splTier" placeholder="Agen / Distributor / VIP" /></div>
+        <div class="odoo-form-row"><label>Customer Khusus (kosongkan = Semua)</label><input id="splCustomer" list="customerList" placeholder="Semua customer atau pilih spesifik" /></div>
+        <div class="odoo-form-row"><label>Produk Khusus (kosongkan = Semua)</label><input id="splProduct" list="sqProdDatalist" placeholder="Semua produk atau pilih kode FG" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem">
+          <div class="odoo-form-row"><label>Diskon (%)</label><input id="splDiscount" class="num-input" inputmode="decimal" placeholder="0" /></div>
+          <div class="odoo-form-row"><label>Harga Khusus (Rp, opsional)</label><input id="splFixedPrice" class="num-input" inputmode="decimal" placeholder="0" /></div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeSalePricelistModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveSalePricelist()">Simpan Aturan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="salePrintModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100290" onclick="if(event.target===this)closeSalePrintModal()">
+    <div class="modal modal-sheet" style="max-width:780px;width:95vw;max-height:94vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div><h2 id="salePrintTitle">Pratinjau Penawaran Harga</h2></div>
+        <button type="button" class="ot-close-x" onclick="closeSalePrintModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div id="salePrintContent" class="acc-print-sheet"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeSalePrintModal()">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="triggerSaleBrowserPrint()">Cetak / Save PDF</button>
       </div>
     </div>
   </div>
