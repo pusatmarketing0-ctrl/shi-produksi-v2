@@ -10612,6 +10612,125 @@
     .sale-tpl-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem 0.9rem; background: #fff; display: flex; flex-direction: column; gap: 0.45rem; }
     .sale-tpl-card:hover { border-color: #0d9f6e; }
     .sale-num { font-variant-numeric: tabular-nums; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* ===== ODOO 18 SALES WORKSPACE & FORM UI ===== */
+    .o18-shell { margin-bottom: 0.9rem; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+    .o18-topmenu { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding: 0.5rem 1rem; border-bottom: 1px solid #e5e7eb; background: #ffffff; }
+    .o18-brand-row { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+    .o18-brand { display: inline-flex; align-items: center; gap: 0.48rem; font-weight: 700; font-size: 1rem; color: #111827; cursor: pointer; }
+    .o18-nav { display: flex; align-items: center; gap: 0.15rem; flex-wrap: wrap; }
+    .o18-nav-btn { position: relative; border: none; background: transparent; color: #374151; font-size: 0.84rem; font-weight: 500; padding: 0.36rem 0.68rem; border-radius: 6px; cursor: pointer; font-family: inherit; transition: background 0.15s, color 0.15s; }
+    .o18-nav-btn:hover, .o18-nav-btn.active { background: #f3f4f6; color: #111827; font-weight: 600; }
+    .o18-nav-drop { position: relative; display: inline-block; }
+    .o18-drop-menu { display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 215px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 10px 25px rgba(15,23,42,0.12); padding: 0.35rem; z-index: 60; }
+    .o18-nav-drop.open .o18-drop-menu { display: block; }
+    .o18-drop-item { display: flex; align-items: center; justify-content: space-between; width: 100%; border: none; background: transparent; text-align: left; padding: 0.46rem 0.7rem; font-size: 0.81rem; color: #1f2937; border-radius: 5px; cursor: pointer; font-family: inherit; }
+    .o18-drop-item:hover { background: #f3f4f6; color: #714B67; font-weight: 600; }
+
+    .o18-ctrlbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding: 0.55rem 1rem; background: #fff; }
+    .o18-ctrl-left { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .o18-btn-baru { border: 1px solid #714B67; background: #fff; color: #714B67; font-weight: 600; font-size: 0.83rem; padding: 0.34rem 0.78rem; border-radius: 4px; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .o18-btn-baru:hover { background: #fdf4fa; }
+    .o18-btn-plum { border: 1px solid #714B67; background: #714B67; color: #fff; font-weight: 600; font-size: 0.82rem; padding: 0.38rem 0.85rem; border-radius: 4px; cursor: pointer; font-family: inherit; }
+    .o18-btn-plum:hover { background: #5e3d55; }
+    .o18-btn-light { border: 1px solid #e5e7eb; background: #f3f4f6; color: #1f2937; font-weight: 600; font-size: 0.82rem; padding: 0.38rem 0.82rem; border-radius: 4px; cursor: pointer; font-family: inherit; }
+    .o18-btn-light:hover { background: #e5e7eb; }
+    .o18-btn-teal { border: 1px solid #017e84; background: #017e84; color: #fff; font-weight: 600; font-size: 0.82rem; padding: 0.38rem 0.85rem; border-radius: 4px; cursor: pointer; font-family: inherit; }
+    .o18-btn-teal:hover { background: #01666b; }
+    .o18-bc-stack { display: flex; flex-direction: column; line-height: 1.2; }
+    .o18-bc-parent { font-size: 0.72rem; font-weight: 600; color: #017e84; cursor: pointer; background: none; border: none; padding: 0; text-align: left; font-family: inherit; }
+    .o18-bc-parent:hover { text-decoration: underline; }
+    .o18-bc-cur { font-size: 0.86rem; font-weight: 700; color: #111827; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .o18-icon-btn { border: none; background: transparent; color: #4b5563; width: 28px; height: 28px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.92rem; }
+    .o18-icon-btn:hover { background: #f3f4f6; color: #111827; }
+
+    .o18-action-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding: 0.45rem 0 0.75rem; }
+    .o18-action-btns { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .o18-statusbar { display: inline-flex; align-items: stretch; border: 1px solid #d1d5db; border-radius: 4px; background: #f9fafb; overflow: hidden; }
+    .o18-stage { position: relative; padding: 0.34rem 0.9rem 0.34rem 1.05rem; font-size: 0.78rem; font-weight: 600; color: #6b7280; background: #fff; border: none; border-right: 1px solid #e5e7eb; cursor: default; font-family: inherit; }
+    .o18-stage:last-child { border-right: none; }
+    .o18-stage.done { color: #111827; background: #f9fafb; }
+    .o18-stage.active { color: #017e84; background: #f0fdfa; box-shadow: inset 0 0 0 1px #017e84; font-weight: 700; }
+
+    .o18-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; align-items: start; }
+    @media (max-width: 1120px) {
+      .o18-workspace { grid-template-columns: 1fr; }
+    }
+    .o18-sheet { background: #ffffff; border: 1px solid #d8dde6; border-radius: 4px; padding: 1.4rem 1.65rem 1.6rem; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
+    .o18-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.05rem; }
+    .o18-sheet-title { font-size: 2rem; font-weight: 600; color: #111827; margin: 0; line-height: 1.15; letter-spacing: -0.015em; }
+    .o18-meta-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0.65rem 2.2rem; margin-bottom: 1.35rem; }
+    @media (max-width: 780px) {
+      .o18-meta-grid { grid-template-columns: 1fr; gap: 0.55rem; }
+      .o18-sheet { padding: 1rem; }
+    }
+    .o18-meta-col { display: flex; flex-direction: column; gap: 0.52rem; }
+    .o18-field-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 0.65rem; align-items: center; }
+    @media (max-width: 540px) {
+      .o18-field-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+    .o18-field-lbl { font-size: 0.84rem; font-weight: 600; color: #1f2937; display: inline-flex; align-items: center; gap: 0.28rem; }
+    .o18-qmark { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; font-size: 0.65rem; font-weight: 700; color: #017e84; background: #ecfeff; cursor: help; }
+    .o18-inp { width: 100%; border: none; border-bottom: 1px solid #e5e7eb; border-radius: 0; padding: 0.3rem 0.2rem; font-size: 0.86rem; color: #111827; background: transparent; font-family: inherit; outline: none; transition: border-color 0.15s; }
+    .o18-inp:hover { border-bottom-color: #9ca3af; }
+    .o18-inp:focus { border-bottom-color: #017e84; box-shadow: 0 1px 0 0 #017e84; }
+    .o18-inp::placeholder { color: #9ca3af; }
+    select.o18-inp { cursor: pointer; }
+
+    .o18-notebook-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.65rem; flex-wrap: wrap; border-bottom: 1px solid #d1d5db; margin-bottom: 0; }
+    .o18-nb-tabs { display: flex; align-items: flex-end; gap: 0.15rem; margin-bottom: -1px; }
+    .o18-nb-tab { border: 1px solid transparent; background: transparent; color: #374151; font-size: 0.83rem; font-weight: 600; padding: 0.48rem 0.95rem; border-radius: 4px 4px 0 0; cursor: pointer; font-family: inherit; }
+    .o18-nb-tab:hover { color: #111827; }
+    .o18-nb-tab.active { background: #fff; color: #111827; border-color: #d1d5db #d1d5db #fff; box-shadow: inset 0 2px 0 0 #714B67; }
+
+    .o18-tax-toggle { display: inline-flex; border: 1px solid #d1d5db; border-radius: 4px; overflow: hidden; margin-bottom: 0.38rem; background: #fff; }
+    .o18-tax-btn { border: none; background: #fff; color: #4b5563; font-size: 0.77rem; font-weight: 600; padding: 0.3rem 0.72rem; cursor: pointer; font-family: inherit; border-right: 1px solid #e5e7eb; }
+    .o18-tax-btn:last-child { border-right: none; }
+    .o18-tax-btn.active { background: #e6f4f4; color: #01666b; box-shadow: inset 0 0 0 1px #017e84; }
+
+    .o18-lines-wrap { overflow-x: auto; }
+    .o18-lines-tbl { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .o18-lines-tbl thead th { text-align: left; font-weight: 700; color: #1f2937; padding: 0.58rem 0.45rem; border-bottom: 1px solid #d1d5db; white-space: nowrap; font-size: 0.81rem; background: #fff; }
+    .o18-lines-tbl tbody tr { border-bottom: 1px solid #f1f5f9; }
+    .o18-lines-tbl tbody tr:nth-child(even) { background: #fafbfc; }
+    .o18-lines-tbl tbody td { padding: 0.38rem 0.42rem; vertical-align: middle; }
+    .o18-lines-tbl input, .o18-lines-tbl select { width: 100%; border: 1px solid transparent; background: transparent; padding: 0.25rem 0.3rem; border-radius: 3px; font-size: 0.83rem; font-family: inherit; color: #111827; outline: none; }
+    .o18-lines-tbl input:focus, .o18-lines-tbl select:focus { border-color: #017e84; background: #fff; }
+    .o18-row-section td { background: #f3f4f6 !important; font-weight: 700; }
+    .o18-row-section input { font-weight: 700; color: #111827; font-size: 0.86rem; }
+    .o18-row-note input { font-style: italic; color: #4b5563; }
+    .o18-spacer-row td { height: 34px; background: #fff; }
+    .o18-spacer-row.alt td { background: #f9fafb; }
+    .o18-line-actions { display: flex; align-items: center; gap: 1.05rem; flex-wrap: wrap; padding: 0.52rem 0.45rem; border-bottom: 1px solid #e5e7eb; }
+    .o18-link-act { border: none; background: transparent; color: #017e84; font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 0.1rem 0; font-family: inherit; }
+    .o18-link-act:hover { text-decoration: underline; color: #015c60; }
+
+    .o18-sheet-footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.1rem; }
+    .o18-terms-box { flex: 1; min-width: 240px; }
+    .o18-terms-ta { width: 100%; min-height: 60px; border: none; border-bottom: 1px solid transparent; padding: 0.3rem 0.1rem; font-size: 0.83rem; color: #374151; resize: vertical; font-family: inherit; outline: none; background: transparent; }
+    .o18-terms-ta:focus { border-bottom-color: #017e84; }
+    .o18-totals-box { min-width: 250px; margin-left: auto; }
+    .o18-tot-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding: 0.22rem 0; font-size: 0.84rem; color: #374151; }
+    .o18-tot-row.grand { margin-top: 0.32rem; padding-top: 0.45rem; border-top: 1px solid #cbd5e1; color: #111827; font-size: 0.94rem; }
+    .o18-tot-row.grand strong { font-size: 1.28rem; font-weight: 700; color: #111827; }
+
+    /* Right Chatter */
+    .o18-chatter { background: transparent; padding: 0.15rem 0.25rem; }
+    .o18-chatter-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .o18-chatter-btns { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    .o18-chatter-utils { display: flex; align-items: center; gap: 0.25rem; color: #6b7280; font-size: 0.82rem; }
+    .o18-chatter-composer { background: #fff; border: 1px solid #d1d5db; border-radius: 6px; padding: 0.6rem; margin-bottom: 0.75rem; }
+    .o18-chatter-composer textarea { width: 100%; border: 1px solid #e5e7eb; border-radius: 4px; padding: 0.45rem; font-size: 0.82rem; min-height: 64px; font-family: inherit; resize: vertical; outline: none; }
+    .o18-chatter-composer textarea:focus { border-color: #714B67; }
+    .o18-chatter-day { display: flex; align-items: center; gap: 0.65rem; font-size: 0.74rem; color: #6b7280; font-weight: 600; margin: 0.6rem 0 0.65rem; }
+    .o18-chatter-day::before, .o18-chatter-day::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }
+    .o18-chatter-item { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.7rem; }
+    .o18-avatar { width: 32px; height: 32px; border-radius: 4px; background: #8c6d1f; color: #fff; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; text-transform: uppercase; }
+    .o18-chatter-meta { font-size: 0.79rem; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .o18-chatter-time { font-size: 0.71rem; font-weight: 400; color: #6b7280; }
+    .o18-chatter-body { font-size: 0.81rem; color: #374151; margin-top: 0.12rem; line-height: 1.4; }
+    .o18-chatter-item.is-note .o18-chatter-body { background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 0.38rem 0.55rem; margin-top: 0.22rem; }
+    .o18-chatter-item.is-activity .o18-chatter-body { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 4px; padding: 0.38rem 0.55rem; margin-top: 0.22rem; }
     @media print {
       body.sale-printing > *:not(#salePrintModal) { display: none !important; }
       body.sale-printing #salePrintModal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
@@ -11817,30 +11936,245 @@
         </section>
 
         <section id="page-orders" class="page" hidden>
-          <div class="odoo-inv-top">
-            <div class="odoo-inv-head">
-              <div>
-                <div class="odoo-inv-bc">
-                  <span>Sales</span><span>/</span><span>Odoo Sales</span><span>/</span><strong id="soBreadcrumbSub">Sales Orders</strong>
+          <div class="o18-shell">
+            <div class="o18-topmenu">
+              <div class="o18-brand-row">
+                <div class="o18-brand" onclick="setSaleMainTab('quotations')">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="13" width="4" height="8" rx="1" fill="#F59E0B"/>
+                    <rect x="8" y="8" width="4" height="13" rx="1" fill="#E46E78"/>
+                    <rect x="14" y="4" width="4" height="17" rx="1" fill="#00A09D"/>
+                    <rect x="20" y="10" width="2.5" height="11" rx="1" fill="#714B67"/>
+                  </svg>
+                  <span>Sales</span>
                 </div>
-                <h1 class="odoo-inv-title">Sales &amp; Penawaran (Odoo)</h1>
-                <p class="odoo-inv-sub" id="soPageDesc">Quotations, Pricelist, Sales Orders, progres DO &amp; Draft Invoice (konfirmasi invoice oleh Order Trading).</p>
+                <nav class="o18-nav" aria-label="Menu Odoo Sales">
+                  <div class="o18-nav-drop" id="o18DropOrder">
+                    <button type="button" class="o18-nav-btn active" onclick="o18ToggleMenu('o18DropOrder', event)">Order</button>
+                    <div class="o18-drop-menu">
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();setSaleMainTab('quotations')">Penawaran (Quotations)</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();setSaleMainTab('orders')">Order Penjualan (Sales Orders)</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();openSaleQuoteForm()">+ Penawaran Baru</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();goPage('order-trading')">Ke Order Trading (Confirm Inv)</button>
+                    </div>
+                  </div>
+                  <div class="o18-nav-drop" id="o18DropProd">
+                    <button type="button" class="o18-nav-btn" onclick="o18ToggleMenu('o18DropProd', event)">Produk</button>
+                    <div class="o18-drop-menu">
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();openSaleCatalogModal(true)">Katalog Produk Finish Good</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();setSaleMainTab('templates')">Template Penawaran</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();setSaleMainTab('templates')">Pricelist Customer</button>
+                    </div>
+                  </div>
+                  <button type="button" class="o18-nav-btn" onclick="o18CloseMenus();setSaleMainTab('analytics')">Laporan</button>
+                  <div class="o18-nav-drop" id="o18DropConf">
+                    <button type="button" class="o18-nav-btn" onclick="o18ToggleMenu('o18DropConf', event)">Konfigurasi</button>
+                    <div class="o18-drop-menu">
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();openSaleTemplateModal()">+ Buat Template Paket</button>
+                      <button type="button" class="o18-drop-item" onclick="o18CloseMenus();openSalePricelistModal()">+ Aturan Pricelist Baru</button>
+                    </div>
+                  </div>
+                </nav>
               </div>
-              <div class="odoo-inv-actions">
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap">
                 <button class="btn btn-ghost btn-sm" type="button" onclick="loadOrdersPage();if(typeof saleRefreshAll==='function')saleRefreshAll(true);">Refresh</button>
-                <button class="btn-odoo-teal" type="button" id="btnSaleNewQuote" onclick="openSaleQuoteModal()">+ Buat Penawaran</button>
+                <button class="o18-btn-baru" type="button" id="btnSaleNewQuote" onclick="openSaleQuoteForm()">Baru</button>
                 <button class="btn-odoo" type="button" id="btnSoInput" onclick="openOrderModal()">+ Input SO</button>
               </div>
             </div>
-            <div class="mod-tabs odoo-inv-tabs" id="soMainTabs" role="tablist">
-              <button type="button" class="mod-tab active" data-stab="orders" onclick="setSaleMainTab('orders')">Sales Orders <span class="odoo-tab-badge" id="soTabCntOrders">0</span></button>
-              <button type="button" class="mod-tab" data-stab="quotations" onclick="setSaleMainTab('quotations')">Penawaran (Quotations) <span class="odoo-tab-badge" id="soTabCntQuotes">0</span></button>
+            <div class="mod-tabs odoo-inv-tabs" id="soMainTabs" role="tablist" style="padding:0 1rem">
+              <button type="button" class="mod-tab" data-stab="quotations" onclick="setSaleMainTab('quotations')">Penawaran <span class="odoo-tab-badge" id="soTabCntQuotes">0</span></button>
+              <button type="button" class="mod-tab active" data-stab="orders" onclick="setSaleMainTab('orders')">Order Penjualan <span class="odoo-tab-badge" id="soTabCntOrders">0</span></button>
+              <button type="button" class="mod-tab" data-stab="form" id="soTabBtnForm" onclick="setSaleMainTab('form')" hidden>Form Penawaran</button>
               <button type="button" class="mod-tab" data-stab="templates" onclick="setSaleMainTab('templates')">Template &amp; Pricelist</button>
               <button type="button" class="mod-tab" data-stab="analytics" onclick="setSaleMainTab('analytics')">Analitik Sales</button>
             </div>
           </div>
 
           <div id="soRoleNoticeBox"></div>
+          <span id="soBreadcrumbSub" hidden>Sales Orders</span>
+
+          <!-- ===== ODOO 18 FORM PENAWARAN / SALES ORDER VIEW ===== -->
+          <div id="sale-pane-form" class="sale-pane" hidden>
+            <input type="hidden" id="sqFormEditId" />
+            <div class="o18-ctrlbar" style="border:1px solid #e5e7eb;border-radius:6px 6px 0 0">
+              <div class="o18-ctrl-left">
+                <button type="button" class="o18-btn-baru" onclick="openSaleQuoteForm()">Baru</button>
+                <div class="o18-bc-stack">
+                  <button type="button" class="o18-bc-parent" onclick="setSaleMainTab('quotations')">Penawaran</button>
+                  <div class="o18-bc-cur">
+                    <span id="sqFormCrumbNo">Baru</span>
+                    <div class="o18-nav-drop" id="o18DropFormAct">
+                      <button type="button" class="o18-icon-btn" title="Tindakan Dokumen" onclick="o18ToggleMenu('o18DropFormAct', event)">&#8942;</button>
+                      <div class="o18-drop-menu">
+                        <button type="button" class="o18-drop-item" onclick="o18CloseMenus();saleFormSave('draft')">Simpan Manual (Cloud)</button>
+                        <button type="button" class="o18-drop-item" onclick="o18CloseMenus();saleFormDuplicate()">Duplikat Penawaran</button>
+                        <button type="button" class="o18-drop-item" onclick="o18CloseMenus();saleFormForwardOt()">Kirim ke Order Trading</button>
+                        <button type="button" class="o18-drop-item" onclick="o18CloseMenus();saleFormCancelDoc()" style="color:#dc2626">Batalkan Penawaran</button>
+                      </div>
+                    </div>
+                    <button type="button" class="o18-icon-btn" title="Simpan ke Cloud" onclick="saleFormSave('current')">&#9729;</button>
+                    <button type="button" class="o18-icon-btn" title="Tutup &amp; Kembali ke Daftar" onclick="setSaleMainTab('quotations')">&times;</button>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.75rem;color:#64748b" id="sqFormSaveHint">Siap dibuat · Role aktif menentukan hak konfirmasi invoice</div>
+            </div>
+
+            <div class="o18-action-bar">
+              <div class="o18-action-btns">
+                <button type="button" class="o18-btn-plum" id="sqFormBtnSend" onclick="saleFormSendAction()">Kirim</button>
+                <button type="button" class="o18-btn-light" id="sqFormBtnDownload" onclick="saleFormDownloadAction()">Unduh</button>
+                <button type="button" class="o18-btn-light" id="sqFormBtnConfirm" onclick="saleFormConfirmAction()">Konfirmasi</button>
+                <button type="button" class="o18-btn-light" id="sqFormBtnPreview" onclick="saleFormPreviewAction()">Pratinjau</button>
+                <span id="sqFormRoleInvWrap"></span>
+              </div>
+              <div class="o18-statusbar" id="sqFormStatusbar">
+                <button type="button" class="o18-stage active" data-stage="draft">Penawaran</button>
+                <button type="button" class="o18-stage" data-stage="sent">Penawaran Terkirim</button>
+                <button type="button" class="o18-stage" data-stage="sale">Order Penjualan</button>
+              </div>
+            </div>
+
+            <div class="o18-workspace">
+              <!-- LEFT: ODOO 18 SHEET -->
+              <div class="o18-sheet">
+                <div class="o18-sheet-head">
+                  <h2 class="o18-sheet-title" id="sqFormBigTitle">Baru</h2>
+                  <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap" id="sqFormMetaBadges"></div>
+                </div>
+
+                <div class="o18-meta-grid">
+                  <div class="o18-meta-col">
+                    <div class="o18-field-row">
+                      <label class="o18-field-lbl" for="sqFormCustomer">Pelanggan</label>
+                      <input id="sqFormCustomer" class="o18-inp" list="customerList" placeholder="Ketik untuk mencari pelanggan..." onchange="saleFormOnCustomerChange()" oninput="saleFormOnCustomerChange()" />
+                    </div>
+                    <div class="o18-field-row">
+                      <label class="o18-field-lbl" for="sqFormTemplatePick">Template</label>
+                      <select id="sqFormTemplatePick" class="o18-inp" onchange="saleFormApplyTemplate(this.value)"></select>
+                    </div>
+                  </div>
+                  <div class="o18-meta-col">
+                    <div class="o18-field-row">
+                      <label class="o18-field-lbl" for="sqFormValidity">Kedaluwarsa <span class="o18-qmark" title="Tanggal batas masa berlaku penawaran harga">?</span></label>
+                      <div style="display:flex;align-items:center;gap:0.5rem">
+                        <input type="date" id="sqFormValidity" class="o18-inp" onchange="saleFormUpdateDatePretty()" />
+                        <span id="sqFormValidityPretty" style="font-size:0.78rem;color:#6b7280;white-space:nowrap"></span>
+                      </div>
+                    </div>
+                    <div class="o18-field-row">
+                      <label class="o18-field-lbl" for="sqFormPaymentTerm">Termin Pembayaran</label>
+                      <select id="sqFormPaymentTerm" class="o18-inp">
+                        <option value="Langsung">Langsung</option>
+                        <option value="Cash Before Delivery (CBD)">Cash Before Delivery (CBD)</option>
+                        <option value="DP 50% · Pelunasan Sebelum Kirim">DP 50% · Pelunasan Sebelum Kirim</option>
+                        <option value="Net 14 Hari">Net 14 Hari</option>
+                        <option value="Net 30 Hari">Net 30 Hari</option>
+                      </select>
+                    </div>
+                    <div class="o18-field-row">
+                      <label class="o18-field-lbl" for="sqFormDeliveryDate">Tanggal Pengiriman <span class="o18-qmark" title="Estimasi tanggal pengiriman barang ke customer">?</span></label>
+                      <input type="date" id="sqFormDeliveryDate" class="o18-inp" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="o18-notebook-bar">
+                  <div class="o18-nb-tabs">
+                    <button type="button" class="o18-nb-tab active" data-sqnb="lines" onclick="saleFormSetNbTab('lines')">Detail Order</button>
+                    <button type="button" class="o18-nb-tab" data-sqnb="other" onclick="saleFormSetNbTab('other')">Info Lainnya</button>
+                  </div>
+                  <div class="o18-tax-toggle" role="group" aria-label="Mode Pajak Harga">
+                    <button type="button" class="o18-tax-btn active" id="sqTaxModeExcluded" onclick="saleFormSetTaxMode(false)">Tidak Termasuk Pajak</button>
+                    <button type="button" class="o18-tax-btn" id="sqTaxModeIncluded" onclick="saleFormSetTaxMode(true)">Termasuk Pajak</button>
+                  </div>
+                </div>
+
+                <div id="sqNbPaneLines">
+                  <div class="o18-lines-wrap">
+                    <table class="o18-lines-tbl">
+                      <thead id="sqFormLinesHead"></thead>
+                      <tbody id="sqFormLinesBody"></tbody>
+                    </table>
+                  </div>
+                  <div class="o18-line-actions" id="sqFormLineActions">
+                    <button type="button" class="o18-link-act" onclick="saleFormAddLine('line')">Tambahkan Baris</button>
+                    <button type="button" class="o18-link-act" onclick="saleFormAddLine('section')">Tambahkan Bagian</button>
+                    <button type="button" class="o18-link-act" onclick="saleFormAddLine('note')">Tambahkan Catatan</button>
+                    <button type="button" class="o18-link-act" onclick="openSaleCatalogModal(false)">Katalog</button>
+                  </div>
+                  <div class="o18-sheet-footer">
+                    <div class="o18-terms-box">
+                      <textarea id="sqFormNotes" class="o18-terms-ta" placeholder="Syarat dan ketentuan..."></textarea>
+                    </div>
+                    <div class="o18-totals-box" id="sqFormTotalsBox"></div>
+                  </div>
+                </div>
+
+                <div id="sqNbPaneOther" hidden style="padding:1rem 0.25rem">
+                  <div class="o18-meta-grid" style="margin-bottom:0.5rem">
+                    <div class="o18-meta-col">
+                      <div class="o18-field-row">
+                        <label class="o18-field-lbl" for="sqFormDate">Tanggal Dokumen</label>
+                        <input type="date" id="sqFormDate" class="o18-inp" />
+                      </div>
+                      <div class="o18-field-row">
+                        <label class="o18-field-lbl" for="sqFormSalesperson">Salesperson</label>
+                        <input id="sqFormSalesperson" class="o18-inp" placeholder="Nama / email marketing..." />
+                      </div>
+                      <div class="o18-field-row">
+                        <label class="o18-field-lbl" for="sqFormDpAmt">Est. DP (Rp)</label>
+                        <input id="sqFormDpAmt" class="o18-inp num-input" value="0" oninput="saleFormRecalc()" />
+                      </div>
+                    </div>
+                    <div class="o18-meta-col">
+                      <div class="o18-field-row">
+                        <label class="o18-field-lbl">No SO / OT Terkait</label>
+                        <div id="sqFormLinkedDoc" style="font-size:0.84rem;color:#374151;padding:0.25rem 0">—</div>
+                      </div>
+                      <div class="o18-field-row">
+                        <label class="o18-field-lbl">Status Invoice</label>
+                        <div id="sqFormInvInfo" style="font-size:0.84rem;color:#374151;padding:0.25rem 0">Belum ada invoice (Marketing: hanya Draft, Konfirmasi: Order Trading)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: ODOO 18 CHATTER -->
+              <aside class="o18-chatter">
+                <div class="o18-chatter-head">
+                  <div class="o18-chatter-btns">
+                    <button type="button" class="o18-btn-plum" id="sqChatBtnMsg" onclick="saleToggleChatterComposer('message')">Kirim pesan</button>
+                    <button type="button" class="o18-btn-light" id="sqChatBtnNote" onclick="saleToggleChatterComposer('note')">Log catatan</button>
+                    <button type="button" class="o18-btn-light" id="sqChatBtnAct" onclick="saleToggleChatterComposer('activity')">Aktivitas</button>
+                  </div>
+                  <div class="o18-chatter-utils">
+                    <button type="button" class="o18-icon-btn" title="Cari di Chatter" onclick="saleToggleChatterSearch()">&#128269;</button>
+                    <button type="button" class="o18-icon-btn" title="Lampiran" onclick="saleTriggerChatterAttach()">&#128206;</button>
+                    <span title="Followers" style="display:inline-flex;align-items:center;gap:0.15rem;padding:0 0.25rem">&#128100; <strong id="sqChatterFolCnt" style="font-size:0.75rem">0</strong></span>
+                  </div>
+                </div>
+                <div id="sqChatterSearchWrap" hidden style="margin-bottom:0.6rem">
+                  <input type="search" id="sqChatterSearch" class="odoo-search-inp" style="width:100%" placeholder="Cari pesan atau catatan..." oninput="saleRenderChatter()" />
+                </div>
+                <div id="sqChatterComposer" class="o18-chatter-composer" hidden>
+                  <div id="sqChatterCompModeLbl" style="font-size:0.74rem;font-weight:700;color:#714B67;margin-bottom:0.3rem">Kirim pesan ke pelanggan / tim</div>
+                  <div id="sqChatterActDueWrap" hidden style="margin-bottom:0.35rem;display:flex;gap:0.4rem;align-items:center">
+                    <label style="font-size:0.74rem;color:#4b5563">Jatuh tempo:</label>
+                    <input type="date" id="sqChatterActDue" style="border:1px solid #d1d5db;border-radius:4px;padding:0.18rem 0.4rem;font-size:0.76rem" />
+                  </div>
+                  <textarea id="sqChatterInput" placeholder="Tulis pesan, log catatan internal, atau jadwal follow-up..."></textarea>
+                  <div style="display:flex;justify-content:flex-end;gap:0.4rem;margin-top:0.4rem">
+                    <button type="button" class="o18-btn-light" style="padding:0.25rem 0.65rem;font-size:0.76rem" onclick="saleCloseChatterComposer()">Batal</button>
+                    <button type="button" class="o18-btn-plum" style="padding:0.25rem 0.75rem;font-size:0.76rem" onclick="salePostChatterEntry()">Kirim</button>
+                  </div>
+                </div>
+                <div id="sqChatterFeed"></div>
+              </aside>
+            </div>
+          </div>
 
           <div id="sale-pane-orders" class="sale-pane">
             <div class="odoo-inv-overview">
@@ -61215,6 +61549,7 @@ function closeOtModal() {
       if (m.id === "saleTemplateModal" && typeof closeSaleTemplateModal === "function") { closeSaleTemplateModal(); return true; }
       if (m.id === "salePricelistModal" && typeof closeSalePricelistModal === "function") { closeSalePricelistModal(); return true; }
       if (m.id === "salePrintModal" && typeof closeSalePrintModal === "function") { closeSalePrintModal(); return true; }
+      if (m.id === "saleCatalogModal" && typeof closeSaleCatalogModal === "function") { closeSaleCatalogModal(); return true; }
       var closeBtn = m.querySelector('button[onclick*="close" i], .modal-close, .odoo-x');
       if (closeBtn && typeof closeBtn.click === "function") {
         closeBtn.click();
@@ -65423,10 +65758,15 @@ function closeOtModal() {
       seq: { QT: 0 },
       updated_at: "",
       _loaded: false,
-      _activeTab: "orders",
+      _activeTab: "quotations",
       _quoteFilter: "",
       _quoteDraftLines: [],
-      _tplDraftLines: []
+      _tplDraftLines: [],
+      _formTaxIncluded: false,
+      _formShowExtraCols: false,
+      _formNbTab: "lines",
+      _formChatter: [],
+      _chatterMode: "message"
     };
 
     function saleNum(v) {
@@ -65550,28 +65890,53 @@ function closeOtModal() {
     }
 
     /* ----- PURE PRICING, PROGRESS & ANALYTICS ENGINE ----- */
-    function saleCalcLinePricing(line) {
+    function saleCalcLinePricing(line, opts) {
       line = line || {};
+      opts = opts || {};
+      var rType = line.row_type || "line";
+      if (rType === "section" || rType === "note") {
+        return {
+          row_type: rType, qty: 0, price_unit: 0, discount_pct: 0, tax_pct: 0, cost_unit: 0,
+          gross: 0, discount_amt: 0, untaxed: 0, tax_amt: 0, total: 0, cost_total: 0, margin_rp: 0, margin_pct: 0
+        };
+      }
       var qty = Math.max(0, saleNum(line.qty));
       var price = Math.max(0, saleNum(line.price_unit != null ? line.price_unit : line.harga));
       var discPct = Math.min(100, Math.max(0, saleNum(line.discount_pct)));
-      var taxPct = Math.max(0, saleNum(line.tax_pct));
+      var taxPct = Math.max(0, saleNum(line.tax_pct != null ? line.tax_pct : (opts.fallbackTaxPct || 0)));
+      var taxIncluded = !!(opts.taxIncluded != null ? opts.taxIncluded : line.tax_included);
       var costUnit = Math.max(0, saleNum(line.cost_unit != null ? line.cost_unit : line.hpp_unit));
 
       var gross = Math.round(qty * price);
       var discountAmt = Math.round(gross * (discPct / 100));
-      var untaxed = Math.max(0, gross - discountAmt);
-      var taxAmt = Math.round(untaxed * (taxPct / 100));
-      var total = untaxed + taxAmt;
+      var netEntered = Math.max(0, gross - discountAmt);
+      var untaxed = netEntered;
+      var taxAmt = 0;
+      var total = netEntered;
+
+      if (taxPct > 0) {
+        if (taxIncluded) {
+          untaxed = Math.round(netEntered / (1 + taxPct / 100));
+          taxAmt = Math.max(0, netEntered - untaxed);
+          total = netEntered;
+        } else {
+          untaxed = netEntered;
+          taxAmt = Math.round(untaxed * (taxPct / 100));
+          total = untaxed + taxAmt;
+        }
+      }
+
       var costTotal = Math.round(qty * costUnit);
       var marginRp = untaxed - costTotal;
       var marginPct = untaxed > 0 ? Math.round((marginRp / untaxed) * 1000) / 10 : 0;
 
       return {
+        row_type: "line",
         qty: qty,
         price_unit: price,
         discount_pct: discPct,
         tax_pct: taxPct,
+        tax_included: taxIncluded,
         cost_unit: costUnit,
         gross: gross,
         discount_amt: discountAmt,
@@ -65584,18 +65949,22 @@ function closeOtModal() {
       };
     }
 
-    function saleComputeTotals(lines, globalTaxPct, dpAmount) {
+    function saleComputeTotals(lines, globalTaxPct, dpAmount, taxIncluded) {
       var list = Array.isArray(lines) ? lines : [];
-      var subGross = 0, discTotal = 0, untaxed = 0, costTotal = 0;
+      var subGross = 0, discTotal = 0, untaxed = 0, lineTaxSum = 0, costTotal = 0;
+      var hasLineTax = false;
+      var gTax = Math.max(0, saleNum(globalTaxPct));
       list.forEach(function(ln) {
-        var c = saleCalcLinePricing(ln);
+        if (ln && (ln.row_type === "section" || ln.row_type === "note")) return;
+        if (ln && ln.tax_pct != null) hasLineTax = true;
+        var c = saleCalcLinePricing(ln, { fallbackTaxPct: gTax, taxIncluded: !!taxIncluded });
         subGross += c.gross;
         discTotal += c.discount_amt;
         untaxed += c.untaxed;
+        lineTaxSum += c.tax_amt;
         costTotal += c.cost_total;
       });
-      var taxRate = Math.max(0, saleNum(globalTaxPct));
-      var tax = Math.round(untaxed * (taxRate / 100));
+      var tax = hasLineTax ? lineTaxSum : Math.round(untaxed * (gTax / 100));
       var grossWithTax = untaxed + tax;
       var dp = Math.min(Math.max(0, Math.round(saleNum(dpAmount))), grossWithTax);
       var total = Math.max(0, grossWithTax - dp);
@@ -65756,8 +66125,10 @@ function closeOtModal() {
       quote = quote || {};
       var now = new Date().toISOString();
       var ordId = "ORD-" + Date.now().toString(36).toUpperCase();
-      var lines = (Array.isArray(quote.lines) ? quote.lines : []).map(function(l) {
-        var c = saleCalcLinePricing(l);
+      var lines = (Array.isArray(quote.lines) ? quote.lines : []).filter(function(l) {
+        return l && (!l.row_type || l.row_type === "line");
+      }).map(function(l) {
+        var c = saleCalcLinePricing(l, { fallbackTaxPct: quote.tax_pct || 0, taxIncluded: !!quote.tax_included });
         var effectiveUnitPrice = c.qty > 0 ? Math.round(c.untaxed / c.qty) : c.price_unit;
         return {
           order_id: ordId,
@@ -66078,6 +66449,7 @@ function closeOtModal() {
     /* ----- ODOO SALES CONTROLLER (QUOTATIONS, TEMPLATES, PRICELIST, ANALYTICS) ----- */
     async function saleInitPage() {
       await saleRefreshAll(false);
+      setSaleMainTab(saleState._activeTab || "quotations");
     }
 
     async function saleRefreshAll(forceRemote) {
@@ -66109,18 +66481,21 @@ function closeOtModal() {
     }
 
     function setSaleMainTab(tab) {
-      saleState._activeTab = tab || "orders";
+      saleState._activeTab = tab || "quotations";
       var labels = {
-        orders: "Sales Orders",
-        quotations: "Penawaran (Quotations)",
+        orders: "Order Penjualan",
+        quotations: "Penawaran",
+        form: "Form Penawaran",
         templates: "Template & Pricelist",
         analytics: "Analitik Sales"
       };
       if ($("soBreadcrumbSub")) $("soBreadcrumbSub").textContent = labels[saleState._activeTab] || "Sales";
+      var formTabBtn = $("soTabBtnForm");
+      if (formTabBtn) formTabBtn.hidden = (saleState._activeTab !== "form");
       document.querySelectorAll("#soMainTabs .mod-tab").forEach(function(b) {
         b.classList.toggle("active", b.getAttribute("data-stab") === saleState._activeTab);
       });
-      ["orders", "quotations", "templates", "analytics"].forEach(function(k) {
+      ["form", "orders", "quotations", "templates", "analytics"].forEach(function(k) {
         var el = $("sale-pane-" + k);
         if (el) el.hidden = (k !== saleState._activeTab);
       });
@@ -66128,6 +66503,27 @@ function closeOtModal() {
       else if (saleState._activeTab === "quotations") renderSaleQuotations();
       else if (saleState._activeTab === "templates") renderSaleTemplatesAndPricelists();
       else if (saleState._activeTab === "analytics") renderSaleAnalytics();
+    }
+
+    function o18ToggleMenu(dropId, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      var el = $(dropId);
+      if (!el) return;
+      var wasOpen = el.classList.contains("open");
+      o18CloseMenus();
+      if (!wasOpen) el.classList.add("open");
+    }
+
+    function o18CloseMenus() {
+      document.querySelectorAll(".o18-nav-drop.open").forEach(function(d) {
+        d.classList.remove("open");
+      });
+    }
+    if (typeof document !== "undefined" && !window._o18MenuDocListener) {
+      window._o18MenuDocListener = true;
+      document.addEventListener("click", function(e) {
+        if (!e.target || !e.target.closest || !e.target.closest(".o18-nav-drop")) o18CloseMenus();
+      });
     }
 
     function setSaleQuoteFacet(st) {
@@ -66141,11 +66537,20 @@ function closeOtModal() {
     }
 
     function saleQuoteStatusPill(st) {
-      if (st === "sent") return '<span class="odoo-pill quotation">Terkirim</span>';
+      if (st === "sent") return '<span class="odoo-pill quotation">Penawaran Terkirim</span>';
       if (st === "ot") return '<span class="odoo-pill so-siap">Order Trading</span>';
-      if (st === "sale") return '<span class="odoo-pill locked">Confirmed SO</span>';
+      if (st === "sale") return '<span class="odoo-pill locked">Order Penjualan</span>';
       if (st === "cancel") return '<span class="odoo-pill cancel">Batal</span>';
-      return '<span class="odoo-pill progress">Draft Quote</span>';
+      return '<span class="odoo-pill progress">Penawaran</span>';
+    }
+
+    function saleFmtShortDateId(iso) {
+      if (!iso) return "";
+      var months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      var parts = String(iso).slice(0, 10).split("-");
+      if (parts.length !== 3) return iso;
+      var mIdx = parseInt(parts[1], 10) - 1;
+      return parseInt(parts[2], 10) + " " + (months[mIdx] || parts[1]) + " " + parts[0];
     }
 
     function renderSaleQuotations() {
@@ -66167,22 +66572,22 @@ function closeOtModal() {
       });
 
       if (!list.length) {
-        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada Penawaran di filter ini. Klik "+ Buat Penawaran Baru".</td></tr>';
+        body.innerHTML = '<tr><td colspan="8" class="empty">Belum ada Penawaran di filter ini. Klik "Baru" atau "+ Buat Penawaran Baru".</td></tr>';
         return;
       }
       body.innerHTML = list.map(function(qt) {
-        var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0);
-        var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuoteModal(\'' + esc(qt.id) + '\')">Buka</button> ' +
+        var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0, !!qt.tax_included);
+        var acts = '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuoteForm(\'' + esc(qt.id) + '\')">Buka</button> ' +
           '<button type="button" class="btn btn-ghost btn-sm" onclick="openSaleQuotePrintModal(\'' + esc(qt.id) + '\')">Cetak</button>';
         if (qt.state === "draft" || qt.state === "sent") {
           acts += ' <button type="button" class="btn btn-odoo-teal btn-sm" onclick="saleSendQuoteToOt(\'' + esc(qt.id) + '\')" title="Kirim Penawaran ini ke Order Trading">-> OT</button>';
-          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="saleConfirmQuoteAsSo(\'' + esc(qt.id) + '\')" title="Konfirmasi langsung jadi Sales Order">Confirm SO</button>';
+          acts += ' <button type="button" class="btn btn-primary btn-sm" onclick="saleConfirmQuoteAsSo(\'' + esc(qt.id) + '\')" title="Konfirmasi langsung jadi Sales Order">Konfirmasi SO</button>';
         }
         return '<tr>' +
-          '<td><strong class="mono">' + esc(qt.quote_no || qt.id) + '</strong>' + (qt.so_no ? '<div style="font-size:0.68rem;color:#047857" class="mono">SO: ' + esc(qt.so_no) + '</div>' : '') + (qt.ot_id ? '<div style="font-size:0.68rem;color:#0f766e" class="mono">OT: ' + esc(qt.ot_id) + '</div>' : '') + '</td>' +
+          '<td><strong class="mono" style="cursor:pointer;color:#017e84" onclick="openSaleQuoteForm(\'' + esc(qt.id) + '\')">' + esc(qt.quote_no || qt.id) + '</strong>' + (qt.so_no ? '<div style="font-size:0.68rem;color:#047857" class="mono">SO: ' + esc(qt.so_no) + '</div>' : '') + (qt.ot_id ? '<div style="font-size:0.68rem;color:#0f766e" class="mono">OT: ' + esc(qt.ot_id) + '</div>' : '') + '</td>' +
           '<td><div>' + esc(qt.date || "-") + '</div><div style="font-size:0.7rem;color:#64748b">Exp: ' + esc(qt.validity_date || "-") + '</div></td>' +
           '<td><strong>' + esc(qt.customer_name || "—") + '</strong>' + (qt.pricelist_label ? '<div style="font-size:0.68rem;color:#64748b">' + esc(qt.pricelist_label) + '</div>' : '') + '</td>' +
-          '<td>' + esc(qt.payment_term || "Cash / DP 50%") + '</td>' +
+          '<td>' + esc(qt.payment_term || "Langsung") + '</td>' +
           '<td style="text-align:right" class="sale-num"><strong>' + saleRp(tot.total) + '</strong></td>' +
           '<td style="text-align:right" class="sale-num">' + (tot.cost_total > 0 ? '<span style="color:' + (tot.margin_rp >= 0 ? "#047857" : "#b91c1c") + ';font-weight:700">' + saleRp(tot.margin_rp) + ' (' + tot.margin_pct + '%)</span>' : '<span style="color:#94a3b8">—</span>') + '</td>' +
           '<td>' + saleQuoteStatusPill(qt.state) + '</td>' +
@@ -66192,202 +66597,659 @@ function closeOtModal() {
     }
 
     function openSaleQuoteModal(editId, tplId) {
+      openSaleQuoteForm(editId, tplId);
+    }
+
+    function closeSaleQuoteModal() {
       var m = $("saleQuoteModal");
-      if (!m) return;
+      if (m) {
+        m.classList.remove("show");
+        m.style.display = "none";
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function openSaleQuoteForm(editId, tplId) {
+      var ordersPage = $("page-orders");
+      if (ordersPage && ordersPage.hidden && typeof goPage === "function") {
+        goPage("orders");
+      }
       try { if (typeof fillCustomerList === "function") fillCustomerList(); } catch (e) {}
+      saleProductOptionsDatalistHtml();
+
       var existing = editId ? (saleState.quotations || []).find(function(x) { return x.id === editId; }) : null;
       var tpl = (!existing && tplId) ? (saleState.templates || []).find(function(t) { return t.id === tplId; }) : null;
-      var readOnly = existing && (existing.state === "sale" || existing.state === "cancel");
+      var readOnly = !!(existing && (existing.state === "sale" || existing.state === "cancel"));
+      var curUserName = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.name) ||
+        (typeof currentUser !== "undefined" && currentUser && (currentUser.name || currentUser.email)) || "Pengguna";
 
-      $("sqEditId").value = existing ? existing.id : "";
-      $("sqModalTitle").textContent = existing ? ("Penawaran " + (existing.quote_no || "")) : "Buat Penawaran Baru (Quotation)";
-      $("sqStatePill").innerHTML = saleQuoteStatusPill(existing ? existing.state : "draft");
-      $("sqCustomer").value = existing ? (existing.customer_name || "") : "";
-      $("sqCustomer").disabled = !!readOnly;
-      $("sqDate").value = existing ? (existing.date || saleToday()) : saleToday();
-      $("sqDate").disabled = !!readOnly;
-      $("sqValidity").value = existing ? (existing.validity_date || saleAddDays(saleToday(), 14)) : saleAddDays(saleToday(), 14);
-      $("sqValidity").disabled = !!readOnly;
-      $("sqPaymentTerm").value = (existing && existing.payment_term) || (tpl && tpl.payment_term) || "DP 50% · Pelunasan Sebelum Kirim";
-      $("sqPaymentTerm").disabled = !!readOnly;
-      $("sqTaxPct").value = String(existing && existing.tax_pct != null ? existing.tax_pct : 0);
-      $("sqTaxPct").disabled = !!readOnly;
-      $("sqDpAmt").value = formatNum(Math.round((existing && existing.dp_amount) || 0));
-      $("sqDpAmt").disabled = !!readOnly;
-      $("sqNotes").value = (existing && existing.notes) || (tpl && tpl.description) || "";
-      $("sqNotes").disabled = !!readOnly;
+      $("sqFormEditId").value = existing ? existing.id : "";
+      $("sqFormCrumbNo").textContent = existing ? (existing.quote_no || existing.id) : "Baru";
+      $("sqFormBigTitle").textContent = existing ? (existing.quote_no || existing.id) : "Baru";
+      $("sqFormCustomer").value = existing ? (existing.customer_name || "") : "";
+      $("sqFormCustomer").disabled = readOnly;
 
-      var tSel = $("sqTemplatePick");
+      var todayIso = saleToday();
+      var defaultExp = saleAddDays(todayIso, 30);
+      $("sqFormDate").value = existing ? (existing.date || todayIso) : todayIso;
+      $("sqFormDate").disabled = readOnly;
+      $("sqFormValidity").value = existing ? (existing.validity_date || defaultExp) : defaultExp;
+      $("sqFormValidity").disabled = readOnly;
+      $("sqFormDeliveryDate").value = existing ? (existing.delivery_date || "") : "";
+      $("sqFormDeliveryDate").disabled = readOnly;
+      $("sqFormPaymentTerm").value = (existing && existing.payment_term) || (tpl && tpl.payment_term) || "Langsung";
+      $("sqFormPaymentTerm").disabled = readOnly;
+      $("sqFormSalesperson").value = (existing && existing.salesperson) || curUserName;
+      $("sqFormSalesperson").disabled = readOnly;
+      $("sqFormDpAmt").value = formatNum(Math.round((existing && existing.dp_amount) || 0));
+      $("sqFormDpAmt").disabled = readOnly;
+      $("sqFormNotes").value = (existing && existing.notes) || (tpl && tpl.description) || "";
+      $("sqFormNotes").disabled = readOnly;
+
+      saleState._formTaxIncluded = !!(existing && existing.tax_included);
+      $("sqTaxModeExcluded").classList.toggle("active", !saleState._formTaxIncluded);
+      $("sqTaxModeIncluded").classList.toggle("active", saleState._formTaxIncluded);
+
+      var tSel = $("sqFormTemplatePick");
       if (tSel) {
-        tSel.innerHTML = '<option value="">— Terapkan Template Paket —</option>' + (saleState.templates || []).map(function(t) {
+        tSel.innerHTML = '<option value="">— Tanpa Template —</option>' + (saleState.templates || []).map(function(t) {
           return '<option value="' + esc(t.id) + '">' + esc(t.name) + ' (' + (t.lines || []).length + ' item)</option>';
         }).join("");
         tSel.value = tpl ? tpl.id : "";
-        tSel.disabled = !!readOnly;
+        tSel.disabled = readOnly;
       }
 
       if (existing && Array.isArray(existing.lines) && existing.lines.length) {
         saleState._quoteDraftLines = existing.lines.map(function(l) { return Object.assign({}, l); });
       } else if (tpl && Array.isArray(tpl.lines) && tpl.lines.length) {
-        saleState._quoteDraftLines = tpl.lines.map(function(l) { return Object.assign({}, l); });
+        saleState._quoteDraftLines = tpl.lines.map(function(l) {
+          return Object.assign({ row_type: "line", tax_pct: 11 }, l);
+        });
       } else {
-        saleState._quoteDraftLines = [{ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 }];
+        saleState._quoteDraftLines = [];
       }
 
-      saleRenderQuoteLines(readOnly);
-      $("sqBtnSaveDraft").style.display = readOnly ? "none" : "";
-      $("sqBtnSend").style.display = readOnly ? "none" : "";
-      $("sqBtnPrint").style.display = existing ? "" : "none";
-      $("sqBtnAddLine").style.display = readOnly ? "none" : "";
+      if (existing && Array.isArray(existing.chatter) && existing.chatter.length) {
+        saleState._formChatter = existing.chatter.slice();
+      } else {
+        saleState._formChatter = [{
+          id: "ch_init",
+          kind: "system",
+          author: curUserName,
+          time: "Hari Ini",
+          body: existing ? ("Membuka penawaran " + (existing.quote_no || existing.id)) : "Membuat record baru..."
+        }];
+      }
+
+      saleFormUpdateDatePretty();
+      saleFormUpdateStatusbar(existing ? existing.state : "draft", existing);
+      saleFormSetNbTab("lines");
+      saleFormRenderLines(readOnly);
+      saleRenderChatter();
+      saleFormOnCustomerChange(true);
+      setSaleMainTab("form");
+    }
+
+    function saleFormUpdateDatePretty() {
+      var val = $("sqFormValidity") ? $("sqFormValidity").value : "";
+      if ($("sqFormValidityPretty")) {
+        $("sqFormValidityPretty").textContent = val ? saleFmtShortDateId(val) : "";
+      }
+    }
+
+    function saleFormUpdateStatusbar(st, qtObj) {
+      var stageMap = st || "draft";
+      var normStage = (stageMap === "ot" || stageMap === "sale") ? "sale" : (stageMap === "sent" ? "sent" : "draft");
+      var order = ["draft", "sent", "sale"];
+      var activeIdx = order.indexOf(normStage);
+      document.querySelectorAll("#sqFormStatusbar .o18-stage").forEach(function(b) {
+        var bSt = b.getAttribute("data-stage");
+        var bIdx = order.indexOf(bSt);
+        b.classList.toggle("active", bSt === normStage);
+        b.classList.toggle("done", bIdx >= 0 && bIdx < activeIdx);
+      });
+
+      var isLocked = (st === "sale" || st === "cancel");
+      if ($("sqFormBtnSend")) $("sqFormBtnSend").style.display = isLocked ? "none" : "";
+      if ($("sqFormBtnConfirm")) $("sqFormBtnConfirm").style.display = isLocked ? "none" : "";
+      if ($("sqFormLineActions")) $("sqFormLineActions").style.display = isLocked ? "none" : "";
+
+      var linkHtml = "—";
+      var invHtml = "Belum ada invoice (Marketing: Draft Invoice, Order Trading: Konfirmasi Invoice)";
+      var invWrap = $("sqFormRoleInvWrap");
+      if (invWrap) invWrap.innerHTML = "";
+
+      if (qtObj) {
+        var parts = [];
+        if (qtObj.so_no) parts.push("SO: " + esc(qtObj.so_no));
+        if (qtObj.ot_id) parts.push("OT: " + esc(qtObj.ot_id));
+        if (parts.length) linkHtml = "<strong>" + parts.join(" · ") + "</strong>";
+
+        var inv = null;
+        if (qtObj.so_no) inv = saleFindInvoiceForSource("so", qtObj.order_id, qtObj.so_no);
+        if (!inv && qtObj.ot_id) inv = saleFindInvoiceForSource("ot", qtObj.ot_id, qtObj.ot_id);
+
+        var canConfirm = typeof accCanConfirmInvoice === "function" ? accCanConfirmInvoice("out_invoice") : true;
+        var role = typeof currentRole === "function" ? currentRole() : "";
+
+        if (inv) {
+          var isDraftInv = inv.state === "draft";
+          invHtml = '<strong>' + esc(inv.name || inv.id) + '</strong> · ' + (isDraftInv ? '<span class="odoo-pill progress">Draft · Tunggu Order Trading</span>' : '<span class="odoo-pill invoice-full">Posted</span>');
+          if (invWrap) {
+            if (isDraftInv && canConfirm) {
+              invWrap.innerHTML = '<button type="button" class="o18-btn-teal" onclick="accConfirmDraftInvoiceFromUi(\'' + esc(inv.id) + '\')">&#10003; Konfirmasi Invoice</button>';
+            } else {
+              invWrap.innerHTML = '<button type="button" class="o18-btn-light" onclick="openAccMoveModal(\'' + esc(inv.move_type || "out_invoice") + '\',\'' + esc(inv.id) + '\')">' + (isDraftInv ? 'Draft Inv (Tunggu Trading)' : 'Lihat Invoice') + '</button>';
+            }
+          }
+        } else if ((qtObj.so_no || qtObj.ot_id) && (role === "marketing" || role === "trading" || role === "admin") && invWrap) {
+          var srcK = qtObj.so_no ? "so" : "ot";
+          var srcId = qtObj.so_no ? qtObj.order_id : qtObj.ot_id;
+          invWrap.innerHTML = '<button type="button" class="o18-btn-teal" onclick="saleCreateDraftInvoice(\'' + srcK + '\',\'' + esc(srcId || "") + '\')">+ Draft Invoice</button>';
+        }
+      }
+      if ($("sqFormLinkedDoc")) $("sqFormLinkedDoc").innerHTML = linkHtml;
+      if ($("sqFormInvInfo")) $("sqFormInvInfo").innerHTML = invHtml;
+    }
+
+    function saleFormOnCustomerChange(skipRecalc) {
+      var cust = ($("sqFormCustomer") && $("sqFormCustomer").value || "").trim();
+      var badges = $("sqFormMetaBadges");
+      if (!badges) return;
+      var matchedRules = (saleState.pricelists || []).filter(function(r) {
+        if (!r) return false;
+        var rc = String(r.customer_name || "").trim().toLowerCase();
+        return cust && rc === cust.toLowerCase();
+      });
+      if (matchedRules.length) {
+        badges.innerHTML = '<span class="odoo-pill invoice-full">Pricelist: ' + esc(matchedRules[0].tier || "Khusus") + '</span>';
+      } else {
+        badges.innerHTML = "";
+      }
+      if (!skipRecalc) {
+        (saleState._quoteDraftLines || []).forEach(function(ln) {
+          if (ln && (!ln.row_type || ln.row_type === "line") && ln.product_id) {
+            var pl = saleResolvePricelistPrice(cust, ln.product_id, ln.price_unit);
+            if (pl.rule && Number(pl.rule.fixed_price) > 0) ln.price_unit = pl.price_unit;
+            if (pl.rule && Number(pl.rule.discount_pct) > 0) ln.discount_pct = pl.discount_pct;
+          }
+        });
+        saleFormRenderLines(false);
+      }
+    }
+
+    function saleFormApplyTemplate(tplId) {
+      if (!tplId) return;
+      var tpl = (saleState.templates || []).find(function(t) { return t.id === tplId; });
+      if (!tpl) return;
+      var cust = ($("sqFormCustomer") && $("sqFormCustomer").value) || "";
+      saleState._quoteDraftLines = (tpl.lines || []).map(function(l) {
+        var r = saleResolvePricelistPrice(cust, l.product_id, l.price_unit);
+        return Object.assign({ row_type: "line", tax_pct: 11 }, l, { price_unit: r.price_unit, discount_pct: r.discount_pct || l.discount_pct || 0 });
+      });
+      if (tpl.payment_term && $("sqFormPaymentTerm")) $("sqFormPaymentTerm").value = tpl.payment_term;
+      if (tpl.description && $("sqFormNotes") && !$("sqFormNotes").value) $("sqFormNotes").value = tpl.description;
+      saleFormRenderLines(false);
+    }
+
+    function saleFormSetNbTab(tab) {
+      saleState._formNbTab = tab || "lines";
+      document.querySelectorAll(".o18-nb-tab[data-sqnb]").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-sqnb") === saleState._formNbTab);
+      });
+      if ($("sqNbPaneLines")) $("sqNbPaneLines").hidden = (saleState._formNbTab !== "lines");
+      if ($("sqNbPaneOther")) $("sqNbPaneOther").hidden = (saleState._formNbTab !== "other");
+    }
+
+    function saleFormSetTaxMode(included) {
+      saleState._formTaxIncluded = !!included;
+      if ($("sqTaxModeExcluded")) $("sqTaxModeExcluded").classList.toggle("active", !saleState._formTaxIncluded);
+      if ($("sqTaxModeIncluded")) $("sqTaxModeIncluded").classList.toggle("active", saleState._formTaxIncluded);
+      saleFormRenderLines(false);
+    }
+
+    function saleFormToggleExtraCols() {
+      saleState._formShowExtraCols = !saleState._formShowExtraCols;
+      saleFormRenderLines(false);
+    }
+
+    function saleFormAddLine(rowType) {
+      var kind = rowType || "line";
+      if (kind === "section") {
+        saleState._quoteDraftLines.push({ row_type: "section", label: "Bagian Baru" });
+      } else if (kind === "note") {
+        saleState._quoteDraftLines.push({ row_type: "note", label: "Catatan..." });
+      } else {
+        saleState._quoteDraftLines.push({ row_type: "line", product_id: "", label: "", qty: 1, unit: "pcs", price_unit: 0, discount_pct: 0, tax_pct: 11, cost_unit: 0 });
+      }
+      saleFormRenderLines(false);
+    }
+
+    function saleFormRemoveLine(idx) {
+      saleState._quoteDraftLines.splice(idx, 1);
+      saleFormRenderLines(false);
+    }
+
+    function saleFormRenderLines(readOnly) {
+      saleProductOptionsDatalistHtml();
+      var head = $("sqFormLinesHead");
+      var body = $("sqFormLinesBody");
+      if (!head || !body) return;
+      var showExtra = !!saleState._formShowExtraCols;
+      var dis = readOnly ? " disabled" : "";
+
+      head.innerHTML = '<tr>' +
+        '<th>Deskripsi</th>' +
+        '<th style="width:92px;text-align:right">Kuantitas</th>' +
+        '<th style="width:128px;text-align:right">Harga Satuan</th>' +
+        (showExtra ? '<th style="width:76px;text-align:right">Diskon %</th><th style="width:110px;text-align:right">Est. HPP</th>' : '') +
+        '<th style="width:115px">Pajak</th>' +
+        '<th style="width:132px;text-align:right">Jumlah</th>' +
+        '<th style="width:36px;text-align:center"><button type="button" class="o18-icon-btn" title="Tampilkan / Sembunyikan Kolom Diskon &amp; HPP" onclick="saleFormToggleExtraCols()">&#9707;</button></th>' +
+      '</tr>';
+
+      var colCount = showExtra ? 8 : 6;
+      var rowsHtml = (saleState._quoteDraftLines || []).map(function(l, idx) {
+        var rType = l.row_type || "line";
+        if (rType === "section") {
+          return '<tr class="o18-row-section" data-sqf-idx="' + idx + '">' +
+            '<td colspan="' + (colCount - 1) + '"><input class="sqf-ln-label" value="' + esc(l.label || "") + '" placeholder="Judul bagian..." oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+            '<td style="text-align:center">' + (readOnly ? '' : '<button type="button" class="o18-icon-btn" onclick="saleFormRemoveLine(' + idx + ')">&times;</button>') + '</td>' +
+          '</tr>';
+        }
+        if (rType === "note") {
+          return '<tr class="o18-row-note" data-sqf-idx="' + idx + '">' +
+            '<td colspan="' + (colCount - 1) + '"><input class="sqf-ln-label" value="' + esc(l.label || "") + '" placeholder="Catatan baris penawaran..." oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+            '<td style="text-align:center">' + (readOnly ? '' : '<button type="button" class="o18-icon-btn" onclick="saleFormRemoveLine(' + idx + ')">&times;</button>') + '</td>' +
+          '</tr>';
+        }
+        var calc = saleCalcLinePricing(l, { taxIncluded: !!saleState._formTaxIncluded });
+        var dispVal = l.product_id ? (l.product_id + (l.label && l.label !== l.product_id ? " — " + l.label : "")) : (l.label || "");
+        var taxVal = l.tax_pct != null ? Number(l.tax_pct) : 0;
+        return '<tr data-sqf-idx="' + idx + '">' +
+          '<td><input class="sqf-ln-prod" list="sqProdDatalist" value="' + esc(dispVal) + '" placeholder="Ketik / pilih produk..." onchange="saleFormOnLineInput(' + idx + ',true)" oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sqf-ln-qty sale-num" style="text-align:right" value="' + formatNum(l.qty || 0) + '" oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          '<td><input class="sqf-ln-price sale-num" style="text-align:right" value="' + formatNum(l.price_unit || 0) + '" oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+          (showExtra ? '<td><input class="sqf-ln-disc sale-num" style="text-align:right" value="' + esc(String(l.discount_pct || 0)) + '" oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' +
+            '<td><input class="sqf-ln-cost sale-num" style="text-align:right" value="' + formatNum(l.cost_unit || 0) + '" oninput="saleFormOnLineInput(' + idx + ',false)"' + dis + ' /></td>' : '') +
+          '<td><select class="sqf-ln-tax" onchange="saleFormOnLineInput(' + idx + ',false)"' + dis + '>' +
+            '<option value="0"' + (taxVal === 0 ? ' selected' : '') + '>0% Non-PPN</option>' +
+            '<option value="11"' + (taxVal === 11 ? ' selected' : '') + '>PPN 11%</option>' +
+            '<option value="12"' + (taxVal === 12 ? ' selected' : '') + '>PPN 12%</option>' +
+          '</select></td>' +
+          '<td class="sale-num" style="text-align:right;font-weight:600">' + saleRp(calc.untaxed) + (showExtra && calc.cost_total > 0 ? '<div style="font-size:0.65rem;color:' + (calc.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">Margin ' + calc.margin_pct + '%</div>' : '') + '</td>' +
+          '<td style="text-align:center">' + (readOnly ? '' : '<button type="button" class="o18-icon-btn" onclick="saleFormRemoveLine(' + idx + ')">&times;</button>') + '</td>' +
+        '</tr>';
+      }).join("");
+
+      var spacers = "";
+      var lineCnt = (saleState._quoteDraftLines || []).length;
+      if (lineCnt < 3) {
+        for (var s = lineCnt; s < 3; s++) {
+          spacers += '<tr class="o18-spacer-row' + (s % 2 === 1 ? ' alt' : '') + '"><td colspan="' + colCount + '"></td></tr>';
+        }
+      }
+      body.innerHTML = rowsHtml + spacers;
+      saleFormRecalc();
+    }
+
+    function saleFormOnLineInput(idx, isProdPick) {
+      var row = document.querySelector('#sqFormLinesBody tr[data-sqf-idx="' + idx + '"]');
+      var d = saleState._quoteDraftLines[idx];
+      if (!row || !d) return;
+      if (d.row_type === "section" || d.row_type === "note") {
+        d.label = ((row.querySelector(".sqf-ln-label") || {}).value || "");
+        return;
+      }
+      var rawProd = ((row.querySelector(".sqf-ln-prod") || {}).value || "").trim();
+      var pid = typeof otNormalizeProductId === "function" ? otNormalizeProductId(rawProd) : (typeof resolveProductId === "function" ? resolveProductId(rawProd) : rawProd);
+      d.product_id = pid || "";
+      var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === String(d.product_id); });
+      d.label = (pObj && pObj.name) || rawProd;
+      d.qty = saleNum((row.querySelector(".sqf-ln-qty") || {}).value);
+      d.unit = (pObj && pObj.unit) || d.unit || "pcs";
+      d.price_unit = saleNum((row.querySelector(".sqf-ln-price") || {}).value);
+      if (row.querySelector(".sqf-ln-disc")) d.discount_pct = saleNum(row.querySelector(".sqf-ln-disc").value);
+      if (row.querySelector(".sqf-ln-cost")) d.cost_unit = saleNum(row.querySelector(".sqf-ln-cost").value);
+      if (row.querySelector(".sqf-ln-tax")) d.tax_pct = Number(row.querySelector(".sqf-ln-tax").value) || 0;
+
+      if (isProdPick && d.product_id) {
+        var basePrice = d.price_unit || (pObj && Number(pObj.harga || pObj.price || pObj.harga_jual)) || 0;
+        var cust = ($("sqFormCustomer") && $("sqFormCustomer").value) || "";
+        var pl = saleResolvePricelistPrice(cust, d.product_id, basePrice);
+        if (pl.price_unit > 0) {
+          d.price_unit = pl.price_unit;
+          if (row.querySelector(".sqf-ln-price")) row.querySelector(".sqf-ln-price").value = formatNum(pl.price_unit);
+        }
+        if (pl.discount_pct > 0) {
+          d.discount_pct = pl.discount_pct;
+          if (row.querySelector(".sqf-ln-disc")) row.querySelector(".sqf-ln-disc").value = String(pl.discount_pct);
+        }
+        if (!d.cost_unit && pObj && Number(pObj.hpp) > 0) {
+          d.cost_unit = Number(pObj.hpp);
+          if (row.querySelector(".sqf-ln-cost")) row.querySelector(".sqf-ln-cost").value = formatNum(d.cost_unit);
+        }
+      }
+
+      var calc = saleCalcLinePricing(d, { taxIncluded: !!saleState._formTaxIncluded });
+      var tds = row.querySelectorAll("td");
+      var amtCell = tds[tds.length - 2];
+      if (amtCell) {
+        amtCell.innerHTML = saleRp(calc.untaxed) + (saleState._formShowExtraCols && calc.cost_total > 0 ? '<div style="font-size:0.65rem;color:' + (calc.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">Margin ' + calc.margin_pct + '%</div>' : '');
+      }
+      saleFormRecalc();
+    }
+
+    function saleFormRecalc() {
+      var dpAmt = saleNum(($("sqFormDpAmt") && $("sqFormDpAmt").value) || 0);
+      var tot = saleComputeTotals(saleState._quoteDraftLines || [], 0, dpAmt, !!saleState._formTaxIncluded);
+      var box = $("sqFormTotalsBox");
+      if (!box) return;
+      box.innerHTML =
+        '<div class="o18-tot-row"><span>Jumlah Sebelum Pajak:</span><strong class="sale-num">' + saleRp(tot.untaxed) + '</strong></div>' +
+        (tot.tax > 0 ? '<div class="o18-tot-row"><span>Pajak (PPN):</span><strong class="sale-num">' + saleRp(tot.tax) + '</strong></div>' : '') +
+        (tot.dp > 0 ? '<div class="o18-tot-row"><span>Potongan DP:</span><strong class="sale-num">- ' + saleRp(tot.dp) + '</strong></div>' : '') +
+        (tot.cost_total > 0 ? '<div class="o18-tot-row" style="font-size:0.78rem;color:#047857"><span>Est. Margin (' + tot.margin_pct + '%):</span><strong class="sale-num">' + saleRp(tot.margin_rp) + '</strong></div>' : '') +
+        '<div class="o18-tot-row grand"><span>Total:</span><strong class="sale-num">' + saleRp(tot.total) + '</strong></div>';
+    }
+
+    async function saleFormSave(targetState, chatterNote) {
+      var cust = ($("sqFormCustomer") && $("sqFormCustomer").value || "").trim();
+      if (!cust) { toast("Pilih atau ketik nama Pelanggan terlebih dahulu", true); return null; }
+      var productLines = (saleState._quoteDraftLines || []).filter(function(l) {
+        return (!l.row_type || l.row_type === "line") && l.product_id && Number(l.qty) > 0;
+      });
+      if (!productLines.length) { toast("Tambahkan minimal 1 baris produk dengan Qty > 0", true); return null; }
+
+      var editId = $("sqFormEditId") ? $("sqFormEditId").value : "";
+      var existing = editId ? (saleState.quotations || []).find(function(x) { return x.id === editId; }) : null;
+      var dt = ($("sqFormDate") && $("sqFormDate").value) || saleToday();
+      var nextState = (targetState === "current") ? ((existing && existing.state) || "draft") : (targetState || (existing && existing.state) || "draft");
+      var curAuthor = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.name) ||
+        (typeof currentUser !== "undefined" && currentUser && (currentUser.name || currentUser.email)) || "Pengguna";
+
+      var chatterArr = Array.isArray(saleState._formChatter) ? saleState._formChatter.slice() : [];
+      if (chatterNote) {
+        chatterArr.unshift({
+          id: "ch_" + Date.now(),
+          kind: "system",
+          author: curAuthor,
+          time: "Hari Ini · " + new Date().toTimeString().slice(0, 5),
+          body: chatterNote
+        });
+      }
+
+      var keptLines = (saleState._quoteDraftLines || []).filter(function(l) {
+        if (l.row_type === "section" || l.row_type === "note") return String(l.label || "").trim() !== "";
+        return l.product_id && Number(l.qty) > 0;
+      }).map(function(l) { return Object.assign({}, l); });
+
+      var obj = {
+        id: existing ? existing.id : ("QT_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
+        quote_no: existing ? existing.quote_no : saleNextQuoteNo(dt),
+        customer_name: cust,
+        date: dt,
+        validity_date: ($("sqFormValidity") && $("sqFormValidity").value) || saleAddDays(dt, 30),
+        delivery_date: ($("sqFormDeliveryDate") && $("sqFormDeliveryDate").value) || "",
+        payment_term: ($("sqFormPaymentTerm") && $("sqFormPaymentTerm").value) || "Langsung",
+        tax_included: !!saleState._formTaxIncluded,
+        tax_pct: 0,
+        dp_amount: Math.round(saleNum(($("sqFormDpAmt") && $("sqFormDpAmt").value) || 0)),
+        notes: ($("sqFormNotes") && $("sqFormNotes").value || "").trim(),
+        salesperson: ($("sqFormSalesperson") && $("sqFormSalesperson").value || curAuthor).trim(),
+        state: nextState,
+        lines: keptLines,
+        chatter: chatterArr,
+        so_no: (existing && existing.so_no) || "",
+        order_id: (existing && existing.order_id) || "",
+        ot_id: (existing && existing.ot_id) || "",
+        created_at: (existing && existing.created_at) || new Date().toISOString()
+      };
+      if (existing) Object.assign(existing, obj);
+      else saleState.quotations.unshift(obj);
+
+      saleState._formChatter = chatterArr;
+      $("sqFormEditId").value = obj.id;
+      $("sqFormCrumbNo").textContent = obj.quote_no;
+      $("sqFormBigTitle").textContent = obj.quote_no;
+      saleFormUpdateStatusbar(obj.state, obj);
+      saleRenderChatter();
+
+      await saleMetaSave("save_quote", obj.quote_no, "Simpan Quotation " + obj.quote_no + " (" + obj.customer_name + ")");
+      renderSaleQuotations();
+      toast("Penawaran " + obj.quote_no + " disimpan");
+      return obj;
+    }
+
+    async function saleFormSendAction() {
+      var saved = await saleFormSave("sent", "Penawaran dikirim ke pelanggan (Status: Penawaran Terkirim).");
+      if (!saved) return;
+      openSaleQuotePrintModal(saved.id);
+    }
+
+    async function saleFormDownloadAction() {
+      var eid = $("sqFormEditId") ? $("sqFormEditId").value : "";
+      if (!eid) {
+        var saved = await saleFormSave("current");
+        if (!saved) return;
+        eid = saved.id;
+      }
+      openSaleQuotePrintModal(eid);
+      setTimeout(function() { triggerSaleBrowserPrint(); }, 220);
+    }
+
+    async function saleFormPreviewAction() {
+      var eid = $("sqFormEditId") ? $("sqFormEditId").value : "";
+      if (!eid) {
+        var saved = await saleFormSave("current");
+        if (!saved) return;
+        eid = saved.id;
+      }
+      openSaleQuotePrintModal(eid);
+    }
+
+    async function saleFormConfirmAction() {
+      var saved = await saleFormSave("current");
+      if (!saved) return;
+      await saleConfirmQuoteAsSo(saved.id);
+    }
+
+    async function saleFormForwardOt() {
+      var saved = await saleFormSave("current");
+      if (!saved) return;
+      await saleSendQuoteToOt(saved.id);
+    }
+
+    function saleFormDuplicate() {
+      $("sqFormEditId").value = "";
+      $("sqFormCrumbNo").textContent = "Baru (Salinan)";
+      $("sqFormBigTitle").textContent = "Baru";
+      saleState._formChatter = [{ id: "ch_dup", kind: "system", author: "Sistem", time: "Hari Ini", body: "Menduplikasi penawaran menjadi draft baru..." }];
+      saleFormUpdateStatusbar("draft", null);
+      saleRenderChatter();
+      toast("Draft disalin sebagai dokumen baru");
+    }
+
+    async function saleFormCancelDoc() {
+      var eid = $("sqFormEditId") ? $("sqFormEditId").value : "";
+      if (!eid) { setSaleMainTab("quotations"); return; }
+      var qt = (saleState.quotations || []).find(function(x) { return x.id === eid; });
+      if (!qt) return;
+      qt.state = "cancel";
+      await saleMetaSave("cancel_quote", qt.quote_no, "Batalkan Penawaran " + qt.quote_no);
+      saleFormUpdateStatusbar("cancel", qt);
+      renderSaleQuotations();
+      toast("Penawaran " + qt.quote_no + " dibatalkan");
+    }
+
+    /* ----- CHATTER ACTIONS ----- */
+    function saleToggleChatterComposer(mode) {
+      saleState._chatterMode = mode || "message";
+      var box = $("sqChatterComposer");
+      if (!box) return;
+      box.hidden = false;
+      var lbl = $("sqChatterCompModeLbl");
+      var dueWrap = $("sqChatterActDueWrap");
+      if (mode === "note") {
+        if (lbl) lbl.textContent = "Log catatan internal (tidak dikirim ke pelanggan)";
+        if (dueWrap) dueWrap.hidden = true;
+      } else if (mode === "activity") {
+        if (lbl) lbl.textContent = "Jadwalkan aktivitas follow-up";
+        if (dueWrap) dueWrap.hidden = false;
+        if ($("sqChatterActDue") && !$("sqChatterActDue").value) $("sqChatterActDue").value = saleAddDays(saleToday(), 3);
+      } else {
+        if (lbl) lbl.textContent = "Kirim pesan ke pelanggan / tim sales";
+        if (dueWrap) dueWrap.hidden = true;
+      }
+      if ($("sqChatterInput")) $("sqChatterInput").focus();
+    }
+
+    function saleCloseChatterComposer() {
+      if ($("sqChatterComposer")) $("sqChatterComposer").hidden = true;
+    }
+
+    function saleToggleChatterSearch() {
+      var w = $("sqChatterSearchWrap");
+      if (!w) return;
+      w.hidden = !w.hidden;
+      if (!w.hidden && $("sqChatterSearch")) $("sqChatterSearch").focus();
+    }
+
+    function saleTriggerChatterAttach() {
+      saleToggleChatterComposer("note");
+      if ($("sqChatterInput")) $("sqChatterInput").placeholder = "Ketik link / keterangan dokumen lampiran...";
+    }
+
+    async function salePostChatterEntry() {
+      var txt = ($("sqChatterInput") && $("sqChatterInput").value || "").trim();
+      if (!txt) { toast("Tulis isi catatan / pesan terlebih dahulu", true); return; }
+      var author = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.name) ||
+        (typeof currentUser !== "undefined" && currentUser && (currentUser.name || currentUser.email)) || "Pengguna";
+      var mode = saleState._chatterMode || "message";
+      var due = (mode === "activity" && $("sqChatterActDue")) ? $("sqChatterActDue").value : "";
+      var bodyText = due ? ("[Jadwal " + saleFmtShortDateId(due) + "] " + txt) : txt;
+      if (!Array.isArray(saleState._formChatter)) saleState._formChatter = [];
+      saleState._formChatter.unshift({
+        id: "ch_" + Date.now(),
+        kind: mode,
+        author: author,
+        time: "Hari Ini · " + new Date().toTimeString().slice(0, 5),
+        body: bodyText
+      });
+      if ($("sqChatterInput")) $("sqChatterInput").value = "";
+      saleCloseChatterComposer();
+      saleRenderChatter();
+
+      var eid = $("sqFormEditId") ? $("sqFormEditId").value : "";
+      var qt = eid ? (saleState.quotations || []).find(function(x) { return x.id === eid; }) : null;
+      if (qt) {
+        qt.chatter = saleState._formChatter.slice();
+        await saleMetaSave("chatter_post", qt.quote_no, "Catatan chatter pada " + qt.quote_no);
+      }
+    }
+
+    function saleRenderChatter() {
+      var feed = $("sqChatterFeed");
+      if (!feed) return;
+      var q = String(($("sqChatterSearch") && $("sqChatterSearch").value) || "").toLowerCase().trim();
+      var list = (saleState._formChatter || []).filter(function(item) {
+        if (!q) return true;
+        return [item.author, item.body, item.time].join(" ").toLowerCase().indexOf(q) >= 0;
+      });
+      var itemsHtml = list.map(function(c) {
+        var initCh = String(c.author || "A").trim().charAt(0).toUpperCase() || "A";
+        var cls = c.kind === "note" ? " is-note" : (c.kind === "activity" ? " is-activity" : "");
+        return '<div class="o18-chatter-item' + cls + '">' +
+          '<div class="o18-avatar">' + esc(initCh) + '</div>' +
+          '<div style="flex:1;min-width:0">' +
+            '<div class="o18-chatter-meta"><span>' + esc(String(c.author || "PENGUNA").toUpperCase()) + '</span><span class="o18-chatter-time">' + esc(c.time || "") + '</span></div>' +
+            '<div class="o18-chatter-body">' + esc(c.body || "") + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+      feed.innerHTML = '<div class="o18-chatter-day">Hari Ini</div>' + (itemsHtml || '<div style="font-size:0.78rem;color:#9ca3af;text-align:center;padding:0.5rem">Belum ada aktivitas</div>');
+    }
+
+    /* ----- KATALOG PRODUK FINISH GOOD MODAL ----- */
+    function openSaleCatalogModal(browseOnly) {
+      saleState._catalogBrowseOnly = !!browseOnly;
+      var m = $("saleCatalogModal");
+      if (!m) return;
+      if ($("saleCatalogSearch")) $("saleCatalogSearch").value = "";
+      renderSaleCatalogList();
       m.style.display = "flex";
       m.classList.add("show");
       document.body.classList.add("modal-open");
     }
 
-    function closeSaleQuoteModal() {
-      var m = $("saleQuoteModal");
+    function closeSaleCatalogModal() {
+      var m = $("saleCatalogModal");
       if (!m) return;
       m.classList.remove("show");
       m.style.display = "none";
       document.body.classList.remove("modal-open");
     }
 
-    function salePickQuoteTemplate(tplId) {
-      if (!tplId) return;
-      var tpl = (saleState.templates || []).find(function(t) { return t.id === tplId; });
-      if (!tpl) return;
-      var cust = ($("sqCustomer") && $("sqCustomer").value) || "";
-      saleState._quoteDraftLines = (tpl.lines || []).map(function(l) {
-        var r = saleResolvePricelistPrice(cust, l.product_id, l.price_unit);
-        return Object.assign({}, l, { price_unit: r.price_unit, discount_pct: r.discount_pct || l.discount_pct || 0 });
+    function renderSaleCatalogList() {
+      var box = $("saleCatalogBody");
+      if (!box) return;
+      var q = String(($("saleCatalogSearch") && $("saleCatalogSearch").value) || "").toLowerCase().trim();
+      var cust = ($("sqFormCustomer") && $("sqFormCustomer").value) || "";
+      var list = (typeof products !== "undefined" ? products : []).filter(function(p) {
+        if (!p) return false;
+        if (q) {
+          var blob = [p.product_id, p.name, p.kategori, p.unit].join(" ").toLowerCase();
+          if (blob.indexOf(q) < 0) return false;
+        }
+        return true;
+      }).slice(0, 60);
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">Tidak ada produk yang cocok.</div>';
+        return;
+      }
+      box.innerHTML = list.map(function(p) {
+        var base = Number(p.harga || p.price || p.harga_jual || 0);
+        var pl = saleResolvePricelistPrice(cust, p.product_id, base);
+        return '<div class="sale-tpl-card" style="flex-direction:row;justify-content:space-between;align-items:center;gap:0.75rem">' +
+          '<div style="min-width:0;flex:1">' +
+            '<div><strong class="mono">' + esc(p.product_id) + '</strong> — <strong>' + esc(p.name || p.product_id) + '</strong></div>' +
+            '<div style="font-size:0.74rem;color:#64748b">Unit: ' + esc(p.unit || "pcs") + ' · Harga: <strong class="sale-num">' + saleRp(pl.price_unit) + '</strong>' + (pl.discount_pct ? ' (Disc ' + pl.discount_pct + '%)' : '') + '</div>' +
+          '</div>' +
+          '<button type="button" class="o18-btn-teal" style="white-space:nowrap" onclick="saleAddFromCatalog(\'' + esc(p.product_id) + '\')">+ Tambahkan</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function saleAddFromCatalog(productId) {
+      var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === String(productId); });
+      if (!pObj) return;
+      if (saleState._activeTab !== "form") {
+        openSaleQuoteForm();
+      }
+      var cust = ($("sqFormCustomer") && $("sqFormCustomer").value) || "";
+      var base = Number(pObj.harga || pObj.price || pObj.harga_jual || 0);
+      var pl = saleResolvePricelistPrice(cust, pObj.product_id, base);
+      var hit = (saleState._quoteDraftLines || []).find(function(l) {
+        return (!l.row_type || l.row_type === "line") && String(l.product_id) === String(pObj.product_id);
       });
-      if (tpl.payment_term && $("sqPaymentTerm")) $("sqPaymentTerm").value = tpl.payment_term;
-      if (tpl.description && $("sqNotes") && !$("sqNotes").value) $("sqNotes").value = tpl.description;
-      saleRenderQuoteLines(false);
-    }
-
-    function saleAddQuoteLine() {
-      saleState._quoteDraftLines.push({ product_id: "", label: "", qty: 100, unit: "pcs", price_unit: 0, discount_pct: 0, cost_unit: 0 });
-      saleRenderQuoteLines(false);
-    }
-
-    function saleRemoveQuoteLine(idx) {
-      if (saleState._quoteDraftLines.length <= 1) return;
-      saleState._quoteDraftLines.splice(idx, 1);
-      saleRenderQuoteLines(false);
-    }
-
-    function saleProductOptionsDatalistHtml() {
-      var el = $("sqProdDatalist");
-      if (!el) return;
-      el.innerHTML = (typeof products !== "undefined" ? products : []).map(function(p) {
-        return '<option value="' + esc(p.product_id + (p.name ? " — " + p.name : "")) + '"></option>';
-      }).join("");
-    }
-
-    function saleRenderQuoteLines(readOnly) {
-      saleProductOptionsDatalistHtml();
-      var body = $("sqLinesBody");
-      if (!body) return;
-      var dis = readOnly ? " disabled" : "";
-      body.innerHTML = saleState._quoteDraftLines.map(function(l, idx) {
-        var calc = saleCalcLinePricing(l);
-        var dispVal = l.product_id ? (l.product_id + (l.label && l.label !== l.product_id ? " — " + l.label : "")) : (l.label || "");
-        return '<tr data-sq-idx="' + idx + '">' +
-          '<td><input class="sq-ln-prod" list="sqProdDatalist" value="' + esc(dispVal) + '" placeholder="Kode / nama FG..." onchange="saleOnQuoteLineInput(' + idx + ',true)" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td><input class="sq-ln-qty sale-num" style="text-align:right" value="' + formatNum(l.qty || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td><input class="sq-ln-unit" style="width:68px" value="' + esc(l.unit || "pcs") + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td><input class="sq-ln-price sale-num" style="text-align:right" value="' + formatNum(l.price_unit || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td><input class="sq-ln-disc sale-num" style="width:68px;text-align:right" value="' + esc(String(l.discount_pct || 0)) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td><input class="sq-ln-cost sale-num" style="text-align:right" value="' + formatNum(l.cost_unit || 0) + '" oninput="saleOnQuoteLineInput(' + idx + ',false)"' + dis + ' /></td>' +
-          '<td class="sale-num" style="text-align:right;font-weight:700">' + saleRp(calc.untaxed) + (calc.cost_total > 0 ? '<div style="font-size:0.66rem;color:' + (calc.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">Margin ' + calc.margin_pct + '%</div>' : '') + '</td>' +
-          '<td>' + (readOnly ? '' : '<button type="button" class="btn btn-ghost btn-sm" onclick="saleRemoveQuoteLine(' + idx + ')">&times;</button>') + '</td>' +
-        '</tr>';
-      }).join("");
-      saleRecalcQuoteModal();
-    }
-
-    function saleOnQuoteLineInput(idx, isProdPick) {
-      var row = document.querySelector('#sqLinesBody tr[data-sq-idx="' + idx + '"]');
-      var d = saleState._quoteDraftLines[idx];
-      if (!row || !d) return;
-      var rawProd = ((row.querySelector(".sq-ln-prod") || {}).value || "").trim();
-      var pid = typeof otNormalizeProductId === "function" ? otNormalizeProductId(rawProd) : (typeof resolveProductId === "function" ? resolveProductId(rawProd) : rawProd);
-      d.product_id = pid || "";
-      var pObj = (typeof products !== "undefined" ? products : []).find(function(x) { return String(x.product_id) === String(d.product_id); });
-      d.label = (pObj && pObj.name) || rawProd;
-      d.qty = saleNum((row.querySelector(".sq-ln-qty") || {}).value);
-      d.unit = ((row.querySelector(".sq-ln-unit") || {}).value || (pObj && pObj.unit) || "pcs").trim();
-      d.price_unit = saleNum((row.querySelector(".sq-ln-price") || {}).value);
-      d.discount_pct = saleNum((row.querySelector(".sq-ln-disc") || {}).value);
-      d.cost_unit = saleNum((row.querySelector(".sq-ln-cost") || {}).value);
-
-      if (isProdPick && d.product_id) {
-        if (pObj && pObj.unit && row.querySelector(".sq-ln-unit")) {
-          d.unit = pObj.unit;
-          row.querySelector(".sq-ln-unit").value = pObj.unit;
-        }
-        var cust = ($("sqCustomer") && $("sqCustomer").value) || "";
-        var pl = saleResolvePricelistPrice(cust, d.product_id, d.price_unit);
-        if (pl.price_unit > 0) {
-          d.price_unit = pl.price_unit;
-          if (row.querySelector(".sq-ln-price")) row.querySelector(".sq-ln-price").value = formatNum(pl.price_unit);
-        }
-        if (pl.discount_pct > 0) {
-          d.discount_pct = pl.discount_pct;
-          if (row.querySelector(".sq-ln-disc")) row.querySelector(".sq-ln-disc").value = String(pl.discount_pct);
-        }
-      }
-      saleRecalcQuoteModal();
-    }
-
-    function saleRecalcQuoteModal() {
-      var taxPct = Number(($("sqTaxPct") && $("sqTaxPct").value) || 0) || 0;
-      var dpAmt = saleNum(($("sqDpAmt") && $("sqDpAmt").value) || 0);
-      var tot = saleComputeTotals(saleState._quoteDraftLines || [], taxPct, dpAmt);
-      var bar = $("sqTotalsBar");
-      if (bar) {
-        bar.innerHTML = '<span>DPP (setelah diskon ' + saleRp(tot.total_discount) + '): <strong>' + saleRp(tot.untaxed) + '</strong> · PPN (' + taxPct + '%): <strong>' + saleRp(tot.tax) + '</strong>' +
-          (tot.cost_total > 0 ? ' · Est. Margin: <strong style="color:' + (tot.margin_rp >= 0 ? "#047857" : "#b91c1c") + '">' + saleRp(tot.margin_rp) + ' (' + tot.margin_pct + '%)</strong>' : '') + '</span>' +
-          '<span style="font-size:0.95rem">Total Penawaran: <strong>' + saleRp(tot.total) + '</strong></span>';
-      }
-    }
-
-    async function saveSaleQuote(targetState) {
-      var cust = ($("sqCustomer") && $("sqCustomer").value || "").trim();
-      if (!cust) { toast("Nama Customer wajib diisi", true); return null; }
-      var validLines = (saleState._quoteDraftLines || []).filter(function(l) { return l.product_id && Number(l.qty) > 0; });
-      if (!validLines.length) { toast("Isi minimal 1 baris produk dengan Qty > 0", true); return null; }
-      var editId = $("sqEditId") ? $("sqEditId").value : "";
-      var existing = editId ? (saleState.quotations || []).find(function(x) { return x.id === editId; }) : null;
-      var dt = ($("sqDate") && $("sqDate").value) || saleToday();
-      var obj = {
-        id: existing ? existing.id : ("QT_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
-        quote_no: existing ? existing.quote_no : saleNextQuoteNo(dt),
-        customer_name: cust,
-        date: dt,
-        validity_date: ($("sqValidity") && $("sqValidity").value) || saleAddDays(dt, 14),
-        payment_term: ($("sqPaymentTerm") && $("sqPaymentTerm").value) || "DP 50%",
-        tax_pct: Number(($("sqTaxPct") && $("sqTaxPct").value) || 0) || 0,
-        dp_amount: Math.round(saleNum(($("sqDpAmt") && $("sqDpAmt").value) || 0)),
-        notes: ($("sqNotes") && $("sqNotes").value || "").trim(),
-        salesperson: (existing && existing.salesperson) || (typeof currentUser !== "undefined" && currentUser && currentUser.email) || "",
-        state: targetState || (existing && existing.state) || "draft",
-        lines: validLines.map(function(l) { return Object.assign({}, l); }),
-        so_no: (existing && existing.so_no) || "",
-        ot_id: (existing && existing.ot_id) || "",
-        created_at: (existing && existing.created_at) || new Date().toISOString()
-      };
-      if (existing) {
-        Object.assign(existing, obj);
+      if (hit) {
+        hit.qty = Number(hit.qty || 0) + 1;
       } else {
-        saleState.quotations.unshift(obj);
+        saleState._quoteDraftLines.push({
+          row_type: "line",
+          product_id: pObj.product_id,
+          label: pObj.name || pObj.product_id,
+          qty: 1,
+          unit: pObj.unit || "pcs",
+          price_unit: pl.price_unit,
+          discount_pct: pl.discount_pct || 0,
+          tax_pct: 11,
+          cost_unit: Number(pObj.hpp) || 0
+        });
       }
-      await saleMetaSave("save_quote", obj.quote_no, "Simpan Quotation " + obj.quote_no + " (" + obj.customer_name + ")");
-      closeSaleQuoteModal();
-      renderSaleQuotations();
-      toast("Penawaran " + obj.quote_no + " disimpan");
-      return obj;
+      saleFormRenderLines(false);
+      toast("Ditambahkan: " + (pObj.name || pObj.product_id));
     }
 
     async function saleConfirmQuoteAsSo(qId) {
@@ -66395,7 +67257,7 @@ function closeOtModal() {
       if (!qt) return;
       if (!sb) { toast("Database tidak terhubung", true); return; }
       var noSo = await appPrompt({
-        title: "Konfirmasi Quotation menjadi Sales Order",
+        title: "Konfirmasi Quotation menjadi Order Penjualan (SO)",
         message: "Customer: " + qt.customer_name + "\nMasukkan Nomor SO resmi (mis. SO/2026/...):",
         okText: "Konfirmasi Jadi SO",
         cancelText: "Batal",
@@ -66422,11 +67284,19 @@ function closeOtModal() {
       qt.state = "sale";
       qt.so_no = noSo;
       qt.order_id = payload.order.order_id;
+      if (!Array.isArray(qt.chatter)) qt.chatter = [];
+      qt.chatter.unshift({ id: "ch_" + Date.now(), kind: "system", author: "Sistem", time: "Hari Ini", body: "Dikonfirmasi menjadi Order Penjualan " + noSo });
       await saleMetaSave("confirm_quote_so", qt.quote_no, "Konfirmasi " + qt.quote_no + " -> SO " + noSo);
       toast("Quotation " + qt.quote_no + " dikonfirmasi menjadi SO " + noSo);
       if (typeof loadOrdersPage === "function") await loadOrdersPage();
       renderSaleQuotations();
-      setSaleMainTab("orders");
+      if (saleState._activeTab === "form") {
+        saleState._formChatter = qt.chatter.slice();
+        saleFormUpdateStatusbar("sale", qt);
+        saleRenderChatter();
+      } else {
+        setSaleMainTab("orders");
+      }
     }
 
     async function saleSendQuoteToOt(qId) {
@@ -66456,9 +67326,10 @@ function closeOtModal() {
         updated_at: now
       });
       if (resOt.error) { toast("Gagal buat OT: " + resOt.error.message, true); return; }
-      for (var i = 0; i < (qt.lines || []).length; i++) {
-        var l = qt.lines[i];
-        var c = saleCalcLinePricing(l);
+      var prodLines = (qt.lines || []).filter(function(l) { return (!l.row_type || l.row_type === "line") && l.product_id && Number(l.qty) > 0; });
+      for (var i = 0; i < prodLines.length; i++) {
+        var l = prodLines[i];
+        var c = saleCalcLinePricing(l, { fallbackTaxPct: qt.tax_pct || 0, taxIncluded: !!qt.tax_included });
         var effPrice = c.qty > 0 ? Math.round(c.untaxed / c.qty) : c.price_unit;
         await sb.from("order_trading_lines").insert({
           ot_id: otId,
@@ -66470,10 +67341,17 @@ function closeOtModal() {
       }
       qt.state = "ot";
       qt.ot_id = otId;
+      if (!Array.isArray(qt.chatter)) qt.chatter = [];
+      qt.chatter.unshift({ id: "ch_" + Date.now(), kind: "system", author: "Sistem", time: "Hari Ini", body: "Diteruskan ke Order Trading " + otId });
       await saleMetaSave("quote_to_ot", qt.quote_no, "Kirim " + qt.quote_no + " -> OT " + otId);
       toast("Order Trading " + otId + " berhasil dibuat dari Penawaran");
       if (typeof loadOrderTrading === "function") await loadOrderTrading();
       renderSaleQuotations();
+      if (saleState._activeTab === "form") {
+        saleState._formChatter = qt.chatter.slice();
+        saleFormUpdateStatusbar("ot", qt);
+        saleRenderChatter();
+      }
     }
 
     function openSaleQuotePrintModal(qId) {
@@ -66482,30 +67360,36 @@ function closeOtModal() {
       var pm = $("salePrintModal");
       if (!pm) return;
       var comp = (typeof currentProfile !== "undefined" && currentProfile && currentProfile.company) || "PT. Sentra Herbal Internasional";
-      var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0);
+      var tot = saleComputeTotals(qt.lines || [], qt.tax_pct || 0, qt.dp_amount || 0, !!qt.tax_included);
       $("salePrintTitle").textContent = "PENAWARAN HARGA (QUOTATION) · " + (qt.quote_no || qt.id);
       $("salePrintContent").innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:0.75rem;margin-bottom:0.9rem">' +
-          '<div><div style="font-size:1.1rem;font-weight:800;color:#065f46">' + esc(comp) + '</div><div style="font-size:0.76rem;color:#64748b">Odoo Sales Quotation · Dokumen Penawaran Resmi</div></div>' +
+          '<div><div style="font-size:1.1rem;font-weight:800;color:#714B67">' + esc(comp) + '</div><div style="font-size:0.76rem;color:#64748b">Odoo Sales Quotation · Dokumen Penawaran Resmi</div></div>' +
           '<div style="text-align:right"><div style="font-size:1rem;font-weight:800">QUOTATION</div><div class="mono" style="font-size:0.88rem;font-weight:700">' + esc(qt.quote_no || qt.id) + '</div></div>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.9rem;font-size:0.8rem">' +
           '<div>Kepada Yth: <strong>' + esc(qt.customer_name || "—") + '</strong><br>Termin Pembayaran: <strong>' + esc(qt.payment_term || "-") + '</strong></div>' +
-          '<div style="text-align:right">Tanggal: <strong>' + esc(qt.date || "-") + '</strong><br>Berlaku Sampai: <strong>' + esc(qt.validity_date || "-") + '</strong></div>' +
+          '<div style="text-align:right">Tanggal: <strong>' + esc(qt.date || "-") + '</strong><br>Kedaluwarsa: <strong>' + esc(qt.validity_date || "-") + '</strong></div>' +
         '</div>' +
-        '<table class="odoo-list" style="width:100%;border:1px solid #cbd5e1"><thead><tr><th>Produk</th><th style="text-align:right">Qty</th><th>Unit</th><th style="text-align:right">Harga</th><th style="text-align:right">Diskon</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>' +
+        '<table class="odoo-list" style="width:100%;border:1px solid #cbd5e1"><thead><tr><th>Deskripsi Produk</th><th style="text-align:right">Qty</th><th>Unit</th><th style="text-align:right">Harga Satuan</th><th style="text-align:right">Pajak</th><th style="text-align:right">Jumlah</th></tr></thead><tbody>' +
           (qt.lines || []).map(function(l) {
-            var c = saleCalcLinePricing(l);
-            return '<tr><td>' + esc((l.product_id ? "[" + l.product_id + "] " : "") + (l.label || "")) + '</td><td class="sale-num" style="text-align:right">' + formatNum(c.qty) + '</td><td>' + esc(l.unit || "pcs") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.price_unit) + '</td><td class="sale-num" style="text-align:right">' + (c.discount_pct ? c.discount_pct + "%" : "—") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.untaxed) + '</td></tr>';
+            if (l.row_type === "section") {
+              return '<tr style="background:#f3f4f6;font-weight:700"><td colspan="6">' + esc(l.label || "") + '</td></tr>';
+            }
+            if (l.row_type === "note") {
+              return '<tr style="font-style:italic;color:#4b5563"><td colspan="6">' + esc(l.label || "") + '</td></tr>';
+            }
+            var c = saleCalcLinePricing(l, { fallbackTaxPct: qt.tax_pct || 0, taxIncluded: !!qt.tax_included });
+            return '<tr><td>' + esc((l.product_id ? "[" + l.product_id + "] " : "") + (l.label || "")) + '</td><td class="sale-num" style="text-align:right">' + formatNum(c.qty) + '</td><td>' + esc(l.unit || "pcs") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.price_unit) + '</td><td class="sale-num" style="text-align:right">' + (c.tax_pct ? c.tax_pct + "%" : "0%") + '</td><td class="sale-num" style="text-align:right">' + saleRp(c.untaxed) + '</td></tr>';
           }).join("") +
         '</tbody></table>' +
         '<div style="margin-top:0.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">' +
-          '<div style="font-size:0.78rem;color:#475569;max-width:55%">Catatan:<br>' + esc(qt.notes || "—") + '</div>' +
+          '<div style="font-size:0.78rem;color:#475569;max-width:55%">Syarat &amp; Ketentuan:<br>' + esc(qt.notes || "—") + '</div>' +
           '<div style="text-align:right;font-size:0.84rem">' +
-            'Subtotal (DPP): <strong>' + saleRp(tot.untaxed) + '</strong><br>' +
-            'PPN (' + (qt.tax_pct || 0) + '%): <strong>' + saleRp(tot.tax) + '</strong><br>' +
+            'Jumlah Sebelum Pajak: <strong>' + saleRp(tot.untaxed) + '</strong><br>' +
+            'Pajak (PPN): <strong>' + saleRp(tot.tax) + '</strong><br>' +
             (tot.dp > 0 ? 'DP Diminta: <strong>' + saleRp(tot.dp) + '</strong><br>' : '') +
-            '<div style="font-size:1rem;margin-top:0.25rem;color:#065f46">TOTAL PENAWARAN: <strong>' + saleRp(tot.gross_with_tax) + '</strong></div>' +
+            '<div style="font-size:1rem;margin-top:0.25rem;color:#111827">Total: <strong>' + saleRp(tot.gross_with_tax) + '</strong></div>' +
           '</div>' +
         '</div>';
       pm.style.display = "flex";
@@ -68150,6 +69034,26 @@ function closeOtModal() {
       <div class="sheet-foot">
         <button type="button" class="btn btn-ghost" onclick="closeSalePrintModal()">Tutup</button>
         <button type="button" class="btn btn-primary" onclick="triggerSaleBrowserPrint()">Cetak / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="saleCatalogModal" class="modal-bg" style="display:none;align-items:center;justify-content:center;z-index:100291" onclick="if(event.target===this)closeSaleCatalogModal()">
+    <div class="modal modal-sheet" style="max-width:740px;width:95vw;max-height:92vh">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <span class="odoo-pill quotation">Odoo Sales Katalog</span>
+          <h2 style="margin:0.2rem 0 0">Katalog Produk Finish Good</h2>
+        </div>
+        <button type="button" class="ot-close-x" onclick="closeSaleCatalogModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="search" id="saleCatalogSearch" class="odoo-search-inp" style="width:100%;margin-bottom:0.75rem" placeholder="Cari kode produk atau nama produk FG..." oninput="renderSaleCatalogList()" />
+        <div id="saleCatalogBody" style="display:flex;flex-direction:column;gap:0.5rem;max-height:58vh;overflow-y:auto"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeSaleCatalogModal()">Tutup Katalog</button>
       </div>
     </div>
   </div>
