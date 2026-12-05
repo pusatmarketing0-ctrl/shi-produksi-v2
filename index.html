@@ -7086,6 +7086,57 @@
       transition: background 0.12s, border-color 0.12s;
     }
     .do-inv-link:hover { background: #d1fae5; border-color: #6ee7b7; }
+    .do-odoo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.12rem;
+    }
+    .do-odoo-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.14rem 0.44rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .do-inv-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      margin-top: 0.3rem;
+    }
+    .do-inv-list .do-inv-link { margin-top: 0; }
+    .do-multi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .do-multi-row {
+      display: grid;
+      grid-template-columns: 1fr 32px;
+      gap: 0.38rem;
+      align-items: center;
+    }
+    .do-inv-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      background: #f8fafc;
+      margin-bottom: 0.55rem;
+    }
+    .do-inv-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
     /* Nomor Bets (Multi-Batch) Chips & Cards */
     .bets-chips {
       display: flex;
@@ -31887,6 +31938,181 @@ function fillOperatorList(selectedEmail) {
         return Array.isArray(parsed) ? parsed.filter(function(x) { return x && x.product_id && Number(x.sisa) > 0; }) : [];
       } catch (e) { return []; }
     }
+    function doDedupeStrList(arr) {
+      var out = [];
+      var seen = {};
+      (Array.isArray(arr) ? arr : []).forEach(function(item) {
+        var s = String(item || "").replace(/[\[\]]/g, "").trim();
+        if (!s) return;
+        var k = s.toUpperCase();
+        if (seen[k]) return;
+        seen[k] = true;
+        out.push(s);
+      });
+      return out;
+    }
+    function doSplitOdooNos(raw) {
+      var s = String(raw || "").replace(/[\[\]]/g, " ").trim();
+      if (!s) return [];
+      return doDedupeStrList(s.split(/[,;&|\r\n]+/));
+    }
+    function doFormatOdooString(arr) {
+      return doDedupeStrList(arr).join(", ");
+    }
+    function doEncodeOdooListTag(arr) {
+      var clean = doDedupeStrList(arr);
+      if (!clean.length) return "";
+      try { return encodeURIComponent(JSON.stringify(clean)); } catch (e) { return ""; }
+    }
+    function doDecodeOdooListTag(raw) {
+      var s = String(raw || "").trim();
+      if (!s) return [];
+      try {
+        var decoded = (s.charAt(0) === "%" || s.indexOf("%5B") >= 0) ? decodeURIComponent(s) : s;
+        var parsed = JSON.parse(decoded);
+        return Array.isArray(parsed) ? doDedupeStrList(parsed) : [];
+      } catch (e) { return []; }
+    }
+    function doEncodeInvListTag(arr) {
+      if (!Array.isArray(arr) || !arr.length) return "";
+      var clean = [];
+      arr.forEach(function(it) {
+        if (!it) return;
+        var url = String(it.url || "").trim();
+        if (!url) return;
+        clean.push({
+          no: String(it.no || "").trim(),
+          url: url,
+          name: String(it.name || "Invoice.pdf").trim() || "Invoice.pdf",
+          note: String(it.note || "").trim(),
+          at: String(it.at || "").trim(),
+          by: String(it.by || "").trim()
+        });
+      });
+      if (!clean.length) return "";
+      try { return encodeURIComponent(JSON.stringify(clean)); } catch (e) { return ""; }
+    }
+    function doDecodeInvListTag(raw) {
+      var s = String(raw || "").trim();
+      if (!s) return [];
+      try {
+        var decoded = (s.charAt(0) === "%" || s.indexOf("%5B") >= 0) ? decodeURIComponent(s) : s;
+        var parsed = JSON.parse(decoded);
+        if (!Array.isArray(parsed)) return [];
+        var out = [];
+        parsed.forEach(function(it) {
+          if (!it) return;
+          var url = String(it.url || "").trim();
+          if (!url) return;
+          out.push({
+            no: String(it.no || "").trim(),
+            url: url,
+            name: String(it.name || "Invoice.pdf").trim() || "Invoice.pdf",
+            note: String(it.note || "").trim(),
+            at: String(it.at || "").trim(),
+            by: String(it.by || "").trim()
+          });
+        });
+        return out;
+      } catch (e) { return []; }
+    }
+    function doGetOdooList(d, meta) {
+      meta = meta || doParseTags(d && d.notes);
+      var fromTag = Array.isArray(meta.doOdooList) ? meta.doOdooList : [];
+      var col = String((d && d.no_do_odoo) || "").trim();
+      var fromCol = doSplitOdooNos(col || meta.doOdooNote || "");
+      if (fromTag.length) {
+        return fromCol.length ? doDedupeStrList(fromTag.concat(fromCol)) : doDedupeStrList(fromTag);
+      }
+      return fromCol;
+    }
+    function doGetInvoices(d, meta) {
+      meta = meta || doParseTags(d && d.notes);
+      var list = Array.isArray(meta.invList) ? meta.invList.slice() : [];
+      if (!list.length && meta.invUrl) {
+        list.push({
+          no: meta.invNo || "",
+          url: meta.invUrl,
+          name: meta.invName || "Invoice.pdf",
+          note: "",
+          at: meta.invAt || "",
+          by: meta.invBy || ""
+        });
+      }
+      return list.filter(function(it) { return it && String(it.url || "").trim(); });
+    }
+    function doBuildInvTagUpdates(invItems, actorEm, nowIso) {
+      var clean = (Array.isArray(invItems) ? invItems : []).filter(function(it) {
+        return it && String(it.url || "").trim();
+      }).map(function(it) {
+        return {
+          no: String(it.no || "").trim(),
+          url: String(it.url || "").trim(),
+          name: String(it.name || "Invoice.pdf").trim() || "Invoice.pdf",
+          note: String(it.note || "").trim(),
+          at: String(it.at || nowIso || "").trim(),
+          by: String(it.by || actorEm || "").trim()
+        };
+      });
+      if (!clean.length) {
+        return { INV_LIST: "", INV_URL: "", INV_NAME: "", INV_NO: "", INV_AT: "", INV_BY: "" };
+      }
+      var first = clean[0];
+      var nosJoined = clean.map(function(x) { return x.no; }).filter(Boolean).join(", ");
+      return {
+        INV_LIST: doEncodeInvListTag(clean),
+        INV_URL: first.url,
+        INV_NAME: clean.length > 1 ? (clean.length + " file PDF") : (first.name || "Invoice.pdf"),
+        INV_NO: nosJoined,
+        INV_AT: nowIso || first.at || "",
+        INV_BY: actorEm || first.by || ""
+      };
+    }
+    function doBuildOdooEditorHtml(containerId, values, disabled) {
+      var list = doDedupeStrList(values || []);
+      if (!list.length) list = [""];
+      return '<div id="' + esc(containerId) + '" class="do-multi-list">' +
+        list.map(function(val) { return doBuildOdooRowHtml(val, disabled); }).join("") +
+      '</div>' +
+      (disabled ? "" : '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.35rem;font-size:0.75rem" onclick="doAddOdooRow(' + esc(JSON.stringify(containerId)) + ',\'\')">+ Tambah No. DO Odoo</button>');
+    }
+    function doBuildOdooRowHtml(val, disabled) {
+      var disAttr = disabled ? ' disabled' : '';
+      return '<div class="do-multi-row">' +
+        '<input class="do-odoo-item" value="' + esc(val || "") + '" placeholder="Contoh: SHI/OUT/02335" autocomplete="off"' + disAttr + ' />' +
+        '<button type="button" class="btn btn-ghost btn-sm" style="color:#b91c1c;padding:0.2rem"' + disAttr + ' onclick="doRemoveOdooRow(this)" title="Hapus No. DO Odoo">×</button>' +
+      '</div>';
+    }
+    function doAddOdooRow(containerId, val) {
+      var box = $(containerId);
+      if (!box) return;
+      box.insertAdjacentHTML("beforeend", doBuildOdooRowHtml(val || "", false));
+      var inputs = box.querySelectorAll(".do-odoo-item");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    }
+    function doRemoveOdooRow(btn) {
+      var row = btn && btn.closest(".do-multi-row");
+      var box = row && row.parentElement;
+      if (!row || !box) return;
+      var rows = box.querySelectorAll(".do-multi-row");
+      if (rows.length <= 1) {
+        var inp = row.querySelector(".do-odoo-item");
+        if (inp) { inp.value = ""; inp.focus(); }
+        return;
+      }
+      row.remove();
+    }
+    function doCollectOdooRows(containerId) {
+      var box = $(containerId);
+      if (!box) return [];
+      var rawVals = [];
+      box.querySelectorAll(".do-odoo-item").forEach(function(inp) {
+        var v = String(inp.value || "").trim();
+        if (!v) return;
+        doSplitOdooNos(v).forEach(function(tok) { rawVals.push(tok); });
+      });
+      return doDedupeStrList(rawVals);
+    }
     function doParseTags(notes) {
       var s = String(notes || "");
       function pick(key) {
@@ -31900,8 +32126,31 @@ function fillOperatorList(selectedEmail) {
         .replace(/\s{2,}/g, " ")
         .trim();
       var doOdooNote = "";
-      var mO = s.match(/DO Odoo:\s*([^\s·\[]+)/i);
-      if (mO) doOdooNote = mO[1];
+      var mO = s.match(/DO Odoo:\s*([^·\[]+)/i);
+      if (mO) doOdooNote = String(mO[1] || "").trim();
+      var doOdooList = doDecodeOdooListTag(pick("DO_ODOO_LIST"));
+      var invUrlLegacy = pick("INV_URL");
+      var invNameLegacy = pick("INV_NAME");
+      var invNoLegacy = pick("INV_NO");
+      var invAtLegacy = pick("INV_AT");
+      var invByLegacy = pick("INV_BY");
+      var invList = doDecodeInvListTag(pick("INV_LIST"));
+      if (!invList.length && invUrlLegacy) {
+        invList = [{
+          no: invNoLegacy || "",
+          url: invUrlLegacy,
+          name: invNameLegacy || "Invoice.pdf",
+          note: "",
+          at: invAtLegacy || "",
+          by: invByLegacy || ""
+        }];
+      }
+      var firstInv = invList[0] || null;
+      var invUrlEff = invUrlLegacy || (firstInv ? firstInv.url : "");
+      var invNameEff = invNameLegacy || (firstInv ? firstInv.name : "");
+      var invNoEff = invNoLegacy || invList.map(function(x) { return x.no; }).filter(Boolean).join(", ");
+      var invAtEff = invAtLegacy || (firstInv ? firstInv.at : "");
+      var invByEff = invByLegacy || (firstInv ? firstInv.by : "");
       return {
         reject: pick("REJECT"),
         rejectDate: pick("REJECT_DATE"),
@@ -31909,11 +32158,13 @@ function fillOperatorList(selectedEmail) {
         pickedAt: pick("PICKED_AT"),
         pickedBy: pick("PICKED_BY"),
         odooAt: pick("ODOO_AT"),
-        invUrl: pick("INV_URL"),
-        invName: pick("INV_NAME"),
-        invNo: pick("INV_NO"),
-        invAt: pick("INV_AT"),
-        invBy: pick("INV_BY"),
+        invUrl: invUrlEff,
+        invName: invNameEff,
+        invNo: invNoEff,
+        invAt: invAtEff,
+        invBy: invByEff,
+        invList: invList,
+        doOdooList: doOdooList,
         shipAt: pick("SHIP_AT"),
         method: pick("METHOD"),
         courier: pick("COURIER"),
@@ -31960,6 +32211,19 @@ function fillOperatorList(selectedEmail) {
         (it.bets || []).forEach(function(b) { if (b.no) parts.push(b.no); });
       });
       if (meta.betsFixNote) parts.push(meta.betsFixNote);
+      return parts.join(" ");
+    }
+    function doDocSearchBlob(d, meta) {
+      meta = meta || doParseTags(d && d.notes);
+      var parts = [];
+      doGetOdooList(d, meta).forEach(function(o) { parts.push(o); });
+      doGetInvoices(d, meta).forEach(function(iv) {
+        if (iv.no) parts.push(iv.no);
+        if (iv.name) parts.push(iv.name);
+        if (iv.note) parts.push(iv.note);
+      });
+      var betsBlob = doBetsSearchBlob(meta);
+      if (betsBlob) parts.push(betsBlob);
       return parts.join(" ");
     }
     function doBetsFindItem(list, productId) {
@@ -32187,8 +32451,8 @@ function fillOperatorList(selectedEmail) {
       if (!d) return false;
       meta = meta || doParseTags(d.notes);
       var st = String(d.status || "draft").toLowerCase();
-      var odoo = String(d.no_do_odoo || meta.doOdooNote || "").trim();
-      if (st === "shipped" || st === "delivered" || !!odoo) return true;
+      var hasOdoo = doGetOdooList(d, meta).length > 0;
+      if (st === "shipped" || st === "delivered" || hasOdoo) return true;
       if (meta.pickedAt || st === "ready") return true;
       return false;
     }
@@ -32196,12 +32460,13 @@ function fillOperatorList(selectedEmail) {
       if (!d) return "perlu_gudang";
       var st = String(d.status || "draft").toLowerCase();
       var meta = doParseTags(d.notes);
-      var odoo = String(d.no_do_odoo || meta.doOdooNote || "").trim();
+      var hasOdoo = doGetOdooList(d, meta).length > 0;
+      var hasInv = doGetInvoices(d, meta).length > 0;
       if (st === "cancelled") return meta.reject ? "ditolak" : "batal";
       if (st === "delivered") return "selesai";
       if (st === "shipped") return "dikirim";
-      if (st === "draft" || !odoo) return "perlu_gudang";
-      if (!meta.invUrl) return "butuh_invoice";
+      if (st === "draft" || !hasOdoo) return "perlu_gudang";
+      if (!hasInv) return "butuh_invoice";
       return "siap_berangkat";
     }
     function doParseIso(str) {
@@ -32318,7 +32583,11 @@ function fillOperatorList(selectedEmail) {
       var tDone = doParseIso(meta.deliveredAt);
       var tUpd = doParseIso(d && d.updated_at) || tStart;
       var tRej = doParseIso(meta.rejectAt) || tUpd;
-      var odooNo = String((d && d.no_do_odoo) || meta.doOdooNote || "").trim();
+      var odooList = doGetOdooList(d, meta);
+      var odooNo = odooList.join(", ");
+      var invList = doGetInvoices(d, meta);
+      var hasInv = invList.length > 0;
+      var invNosText = invList.map(function(x) { return x.no; }).filter(Boolean).join(", ");
 
       if (stg === "perlu_gudang" && picked && !tPick) tPick = tUpd;
       if (stg === "butuh_invoice") {
@@ -32334,14 +32603,14 @@ function fillOperatorList(selectedEmail) {
         if (!tShip) tShip = tUpd;
         if (odooNo && !tOdoo) tOdoo = tStart || tShip;
         if (!tPick) tPick = tStart || tOdoo || tShip;
-        if (meta.invUrl && !tInv) tInv = tShip;
+        if (hasInv && !tInv) tInv = tShip;
       }
       if (stg === "selesai") {
         if (!tDone) tDone = tUpd;
         if (!tShip) tShip = tDone;
         if (odooNo && !tOdoo) tOdoo = tStart || tShip;
         if (!tPick) tPick = tStart || tOdoo || tShip;
-        if (meta.invUrl && !tInv) tInv = tShip;
+        if (hasInv && !tInv) tInv = tShip;
       }
 
       function activeToneCls() {
@@ -32388,9 +32657,9 @@ function fillOperatorList(selectedEmail) {
       else if (stg === "selesai") curIdx = 5;
 
       var actCls = activeToneCls();
-      var s3Short = meta.emergency && !meta.invUrl ? "Darurat" : "Siap";
-      var s3Title = meta.emergency && !meta.invUrl ? "Berangkat Darurat (Tanpa Inv)" : "Siap Berangkat";
-      var s3Cls = meta.emergency && !meta.invUrl ? "is-warn" : (curIdx > 3 ? "is-done" : (curIdx === 3 ? actCls : "is-todo"));
+      var s3Short = meta.emergency && !hasInv ? "Darurat" : "Siap";
+      var s3Title = meta.emergency && !hasInv ? "Berangkat Darurat (Tanpa Inv)" : "Siap Berangkat";
+      var s3Cls = meta.emergency && !hasInv ? "is-warn" : (curIdx > 3 ? "is-done" : (curIdx === 3 ? actCls : "is-todo"));
 
       var defs = [
         {
@@ -32415,18 +32684,18 @@ function fillOperatorList(selectedEmail) {
           startMs: tPick || tStart,
           endMs: tOdoo || null,
           target: "≤ 2 jam",
-          note: odooNo ? ("No. DO Odoo: " + odooNo) : "Setelah Picked, input No. DO Odoo untuk lanjut ke Trading"
+          note: odooNo ? ((odooList.length > 1 ? (odooList.length + " DO Odoo: ") : "No. DO Odoo: ") + odooNo) : "Setelah Picked, input No. DO Odoo untuk lanjut ke Trading"
         },
         {
           key: "butuh_invoice",
           short: "Invoice",
           title: "2. Invoice Trading",
-          cls: curIdx > 2 ? (meta.emergency && !meta.invUrl ? "is-warn" : "is-done") : (curIdx === 2 ? actCls : "is-todo"),
+          cls: curIdx > 2 ? (meta.emergency && !hasInv ? "is-warn" : "is-done") : (curIdx === 2 ? actCls : "is-todo"),
           ms: curIdx > 2 ? (tInv || (meta.emergency ? tShip : 0)) : (curIdx === 2 ? tOdoo : 0),
           startMs: tOdoo,
           endMs: tInv || null,
           target: "≤ 2 jam",
-          note: meta.invUrl ? ("PDF Invoice siap" + (meta.invNo ? (" · " + meta.invNo) : "")) : (meta.emergency ? ("Darurat tanpa inv: " + meta.emergency) : "Menunggu Admin Trading upload PDF Invoice")
+          note: hasInv ? ((invList.length > 1 ? (invList.length + " PDF Invoice siap") : "PDF Invoice siap") + (invNosText ? (" · " + invNosText) : "")) : (meta.emergency ? ("Darurat tanpa inv: " + meta.emergency) : "Menunggu Admin Trading upload PDF Invoice")
         },
         {
           key: "siap_berangkat",
@@ -32683,7 +32952,7 @@ function fillOperatorList(selectedEmail) {
         var prodStr = (d.delivery_lines || []).map(function(l) {
           return (l.product_id || "") + " " + (productNameOnly(l.product_id) || "");
         }).join(" ");
-        return (d.delivery_id + " " + (d.no_so || "") + " " + (d.customer_name || "") + " " + (d.no_do_odoo || "") + " " + (metaQ.cleanNotes || "") + " " + doBetsSearchBlob(metaQ) + " " + prodStr).toLowerCase().indexOf(q) >= 0;
+        return (d.delivery_id + " " + (d.no_so || "") + " " + (d.customer_name || "") + " " + (d.no_do_odoo || "") + " " + (metaQ.cleanNotes || "") + " " + doDocSearchBlob(d, metaQ) + " " + prodStr).toLowerCase().indexOf(q) >= 0;
       });
       var cardsEl = $("doCards");
       if (!list.length) {
@@ -32705,7 +32974,8 @@ function fillOperatorList(selectedEmail) {
         var stg = doGetStage(d);
         var picked = d.__picked != null ? d.__picked : doIsPicked(d, meta);
         var sla = d.__sla || doComputeSla(d, stg, meta);
-        var odoo = String(d.no_do_odoo || meta.doOdooNote || "").trim();
+        var odooList = doGetOdooList(d, meta);
+        var invList = doGetInvoices(d, meta);
         var shipMatch = String(d.notes || "").match(/SHIP-[A-Z0-9]+/i);
         var shipBadge = shipMatch ? '<div style="font-size:0.71rem;color:#047857;font-weight:600;margin-top:0.15rem">' + esc(shipMatch[0]) + "</div>" : "";
         var cleanNote = meta.cleanNotes ? meta.cleanNotes.replace(/^Dari instruksi SHIP-[A-Z0-9]+\s*·?\s*/i, "").trim() : "";
@@ -32738,20 +33008,27 @@ function fillOperatorList(selectedEmail) {
           prodHtml = '<span style="font-size:0.75rem;color:#94a3b8">Belum ada item</span>';
         }
 
-        // Kolom DO Odoo & PDF Invoice
-        var odooLine = odoo
-          ? '<div style="font-weight:700;font-size:0.79rem;color:#0f172a;font-variant-numeric:tabular-nums">Odoo: ' + esc(odoo) + "</div>"
+        // Kolom DO Odoo & PDF Invoice (mendukung >1 DO Odoo & >1 Invoice)
+        var odooLine = odooList.length
+          ? ('<div style="font-size:0.72rem;font-weight:700;color:#475569;margin-bottom:0.12rem">' + (odooList.length > 1 ? ('DO Odoo (' + odooList.length + ')') : 'DO Odoo') + '</div>' +
+             '<div class="do-odoo-chips">' + odooList.map(function(oNo) {
+               return '<span class="do-odoo-chip">' + esc(oNo) + '</span>';
+             }).join("") + '</div>')
           : (picked
             ? '<div style="font-size:0.75rem;color:#0f766e;font-weight:600">Sudah Picked · Siap DO Odoo</div>'
             : '<div style="font-size:0.75rem;color:#94a3b8">Menunggu Picked Gudang</div>');
         var invLine = "";
-        if (meta.invUrl) {
-          invLine = '<div style="margin-top:0.3rem"><a href="' + esc(meta.invUrl) + '" target="_blank" rel="noopener" class="do-inv-link">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' +
-            esc(meta.invNo ? ("Inv " + meta.invNo) : "Lihat / Cetak PDF") + "</a></div>";
+        if (invList.length) {
+          var invSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+          invLine = '<div class="do-inv-list">' + invList.map(function(iv, iIdx) {
+            var lbl = iv.no ? ("Inv " + iv.no) : (invList.length > 1 ? ("PDF Inv #" + (iIdx + 1)) : "Lihat / Cetak PDF");
+            var tip = [iv.name || "Invoice.pdf", iv.note || ""].filter(Boolean).join(" · ");
+            return '<a href="' + esc(iv.url) + '" target="_blank" rel="noopener" class="do-inv-link" title="' + esc(tip) + '">' +
+              invSvg + esc(lbl) + (iv.note ? (' <span style="opacity:0.78;font-weight:500">· ' + esc(iv.note) + '</span>') : '') + '</a>';
+          }).join("") + '</div>';
         } else if (meta.emergency) {
           invLine = '<div style="margin-top:0.25rem;font-size:0.7rem;font-weight:600;color:#b45309">Darurat · Inv. menyusul</div>';
-        } else if (odoo && stg === "butuh_invoice") {
+        } else if (odooList.length && stg === "butuh_invoice") {
           invLine = '<div style="margin-top:0.25rem;font-size:0.72rem;color:#be123c;font-weight:600">Tunggu PDF Trading</div>';
         }
 
@@ -32807,23 +33084,31 @@ function fillOperatorList(selectedEmail) {
             acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"bets_fix\")'>Koreksi Bets &amp; Qty</button>";
           }
           if (isTrading) {
-            acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Ganti Inv</button>";
+            acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv" + (invList.length ? (" (" + invList.length + ")") : "") + "</button>";
           }
         } else if (stg === "dikirim") {
           if (isGudang) {
             var finLabel = meta.method === "ekspedisi" ? "Input Resi &amp; Selesai" : "Sampai Customer";
             acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"finish\")'>" + finLabel + "</button>";
           }
-          if (!meta.invUrl && isTrading) {
-            acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+          if (isTrading) {
+            if (!invList.length) {
+              acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+            } else {
+              acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv (" + invList.length + ")</button>";
+            }
           }
         } else if (stg === "ditolak") {
           if (isMkt) {
             acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"resubmit\")'>Ajukan Kirim Ulang</button>";
           }
         } else if (stg === "selesai") {
-          if (!meta.invUrl && isTrading) {
-            acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+          if (isTrading) {
+            if (!invList.length) {
+              acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+            } else {
+              acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv (" + invList.length + ")</button>";
+            }
           }
         }
         if (role === "admin" && ((stg === "perlu_gudang" && picked) || stg === "butuh_invoice" || stg === "siap_berangkat" || stg === "dikirim" || stg === "selesai")) {
@@ -33029,6 +33314,8 @@ function fillOperatorList(selectedEmail) {
       var m = sel ? sel.value : "";
       var wrap = $("dsCorrectEditorWrap");
       if (wrap) wrap.style.display = (m === "adjust_qty_bets" || m === "adjust_qty_shipped") ? "block" : "none";
+      var odooWrap = $("dsCorrectOdooWrap");
+      if (odooWrap) odooWrap.style.display = (m === "edit_odoo") ? "block" : "none";
       var warnEl = $("dsCorrectStockWarn");
       if (warnEl) {
         if (m === "cancel_dispatch") {
@@ -33040,6 +33327,92 @@ function fillOperatorList(selectedEmail) {
         } else {
           warnEl.style.display = "none";
         }
+      }
+    }
+    function doBuildInvCardHtml(idx, inv) {
+      inv = inv || {};
+      var noVal = String(inv.no || "").trim();
+      var urlVal = String(inv.url || "").trim();
+      var nameVal = String(inv.name || "").trim();
+      var noteVal = String(inv.note || "").trim();
+      var atVal = String(inv.at || "").trim();
+      var byVal = String(inv.by || "").trim();
+      var statusBadge = urlVal
+        ? '<span style="font-size:0.68rem;font-weight:700;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:0.12rem 0.45rem;border-radius:999px">PDF Terlampir</span>'
+        : '<span style="font-size:0.68rem;font-weight:700;color:#be123c;background:#fff1f2;border:1px solid #fecdd3;padding:0.12rem 0.45rem;border-radius:999px">Belum ada PDF</span>';
+      var existingLink = urlVal
+        ? ('Sudah ada PDF: <a href="' + esc(urlVal) + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;text-decoration:underline">' + esc(nameVal || "Lihat PDF") + '</a>')
+        : '';
+      return '<div class="do-inv-card" data-inv-at="' + esc(atVal) + '" data-inv-by="' + esc(byVal) + '">' +
+        '<div class="do-inv-card-head">' +
+          '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap">' +
+            '<strong class="do-inv-card-title" style="font-size:0.82rem;color:#0f172a">Invoice #' + (idx + 1) + '</strong>' +
+            statusBadge +
+          '</div>' +
+          '<button type="button" class="btn btn-ghost btn-sm" style="color:#b91c1c;padding:0.15rem 0.5rem;font-size:0.74rem" onclick="doRemoveInvCard(this)">Hapus ×</button>' +
+        '</div>' +
+        '<div class="field" style="margin-bottom:0.45rem"><label>No. Invoice Odoo (opsional)</label>' +
+        '<input class="ds-inv-no" value="' + esc(noVal) + '" placeholder="Mis. INV/2026/00256" autocomplete="off" /></div>' +
+        '<div class="field" style="margin-bottom:0.45rem"><label>Upload File PDF Invoice (Google Drive) <span style="color:#b91c1c">*</span></label>' +
+        '<input type="file" class="ds-inv-file" accept="application/pdf,.pdf,image/*" onchange="doOnInvFilePick(this)" />' +
+        '<input type="hidden" class="ds-inv-name" value="' + esc(nameVal) + '" />' +
+        '<div class="ds-inv-status" style="font-size:0.73rem;color:#047857;margin-top:0.25rem">' + existingLink + '</div></div>' +
+        '<div class="field" style="margin-bottom:0.45rem"><label>Atau Link PDF Invoice Manual (opsional jika tanpa upload)</label>' +
+        '<input class="ds-inv-url" value="' + esc(urlVal) + '" placeholder="https://drive.google.com/..." /></div>' +
+        '<div class="field" style="margin-bottom:0"><label>Keterangan / Referensi DO Odoo (opsional)</label>' +
+        '<input class="ds-inv-note" value="' + esc(noteVal) + '" placeholder="Mis. untuk SHI/OUT/02335" /></div>' +
+      '</div>';
+    }
+    function doRenumberInvCards() {
+      var wrap = $("dsInvRowsWrap");
+      if (!wrap) return;
+      wrap.querySelectorAll(".do-inv-card").forEach(function(card, idx) {
+        var t = card.querySelector(".do-inv-card-title");
+        if (t) t.textContent = "Invoice #" + (idx + 1);
+      });
+    }
+    function doAddInvCard() {
+      var wrap = $("dsInvRowsWrap");
+      if (!wrap) return;
+      var count = wrap.querySelectorAll(".do-inv-card").length;
+      wrap.insertAdjacentHTML("beforeend", doBuildInvCardHtml(count, {}));
+      doRenumberInvCards();
+      var cards = wrap.querySelectorAll(".do-inv-card");
+      var last = cards.length ? cards[cards.length - 1] : null;
+      var inp = last && last.querySelector(".ds-inv-no");
+      if (inp) inp.focus();
+    }
+    function doRemoveInvCard(btn) {
+      var card = btn && btn.closest(".do-inv-card");
+      var wrap = $("dsInvRowsWrap");
+      if (!card || !wrap) return;
+      var cards = wrap.querySelectorAll(".do-inv-card");
+      if (cards.length <= 1) {
+        if (card.querySelector(".ds-inv-no")) card.querySelector(".ds-inv-no").value = "";
+        if (card.querySelector(".ds-inv-url")) card.querySelector(".ds-inv-url").value = "";
+        if (card.querySelector(".ds-inv-name")) card.querySelector(".ds-inv-name").value = "";
+        if (card.querySelector(".ds-inv-note")) card.querySelector(".ds-inv-note").value = "";
+        if (card.querySelector(".ds-inv-file")) card.querySelector(".ds-inv-file").value = "";
+        if (card.querySelector(".ds-inv-status")) card.querySelector(".ds-inv-status").textContent = "";
+        toast("Minimal 1 form Invoice tersisa — silakan isi No. Invoice & PDF baru", true);
+        return;
+      }
+      card.remove();
+      doRenumberInvCards();
+    }
+    function doOnInvFilePick(inputEl) {
+      var card = inputEl && inputEl.closest(".do-inv-card");
+      if (!card) return;
+      var stEl = card.querySelector(".ds-inv-status");
+      var urlEl = card.querySelector(".ds-inv-url");
+      var nameEl = card.querySelector(".ds-inv-name");
+      var f = inputEl.files && inputEl.files[0];
+      if (f) {
+        if (stEl) stEl.textContent = "File dipilih: " + f.name + " (siap diupload saat Simpan)";
+      } else {
+        var curUrl = (urlEl && urlEl.value || "").trim();
+        var curName = (nameEl && nameEl.value || "").trim();
+        if (stEl) stEl.innerHTML = curUrl ? ('Sudah ada PDF: <a href="' + esc(curUrl) + '" target="_blank" rel="noopener" style="color:#047857;font-weight:700;text-decoration:underline">' + esc(curName || "Lihat PDF") + '</a>') : "";
       }
     }
 
@@ -33110,7 +33483,10 @@ function fillOperatorList(selectedEmail) {
       btnEl.className = "btn btn-primary";
       btnEl.style.cssText = "";
 
-      var odooNow = String(d.no_do_odoo || meta.doOdooNote || "").trim();
+      var odooListNow = doGetOdooList(d, meta);
+      var odooNow = odooListNow.join(", ");
+      var invListNow = doGetInvoices(d, meta);
+      var hasInvNow = invListNow.length > 0;
 
       function _doBuildBetsEditorInner(d, meta, allowRemove) {
         var dLines = d.delivery_lines || [];
@@ -33213,14 +33589,17 @@ function fillOperatorList(selectedEmail) {
               '<input id="dsBetsFixReason" value="' + esc(meta.betsFixNote || "") + '" placeholder="Mis. stok fisik pakai bets lama / split 2 bets" /></div>' +
             '</div>' +
           '</div>' +
-          '<div class="field"><label>No. DO Odoo <span style="color:#b91c1c">*</span></label>' +
-          '<input id="dsOdooNo" value="' + esc(odooNow) + '" placeholder="Contoh: WH/OUT/2026/00123" autocomplete="off" />' +
-          '<p style="font-size:0.74rem;color:var(--text-muted);margin:0.3rem 0 0">Setelah disimpan, DO otomatis masuk ke antrean <strong>Menunggu Invoice (Admin Trading)</strong>.</p></div>' +
+          '<div class="field"><label>No. DO Odoo <span style="color:#b91c1c">*</span> <span style="font-weight:400;color:var(--text-muted);font-size:0.73rem">(bisa lebih dari 1 DO Odoo)</span></label>' +
+          doBuildOdooEditorHtml("dsOdooRows", odooListNow, false) +
+          '<p style="font-size:0.74rem;color:var(--text-muted);margin:0.35rem 0 0">Setelah disimpan, DO otomatis masuk ke antrean <strong>Menunggu Invoice (Admin Trading)</strong>.</p></div>' +
           '<div class="field"><label>Catatan packing gudang (opsional)</label>' +
           '<input id="dsPackNote" placeholder="Mis. 10 karton siap di loading dock" /></div>';
         try { bindAllThousandInputs(); } catch (eB1) {}
         doLoadStageStockPanel(doId, d.delivery_lines || [], false);
-        setTimeout(function() { if ($("dsOdooNo")) $("dsOdooNo").focus(); }, 80);
+        setTimeout(function() {
+          var firstOdoo = document.querySelector("#dsOdooRows .do-odoo-item");
+          if (firstOdoo) firstOdoo.focus();
+        }, 80);
 
       } else if (mode === "bets_fix") {
         if (titleEl) titleEl.textContent = "Koreksi Nomor Bets & Qty (Gudang)";
@@ -33241,17 +33620,22 @@ function fillOperatorList(selectedEmail) {
         var isShippedOrDone = (curSt === "shipped" || curSt === "delivered");
         var isPickedNow = doIsPicked(d, meta);
         var optsC = [];
+        optsC.push({
+          val: "edit_odoo",
+          title: "Tambah / Ubah Daftar No. DO Odoo",
+          desc: "Tambah atau perbaiki No. DO Odoo (bisa lebih dari 1 DO Odoo per pengiriman)."
+        });
         if (!isShippedOrDone) {
           optsC.push({
             val: "adjust_qty_bets",
             title: "Koreksi Item / Qty & No. Bets Aktual",
             desc: "Ubah produk, qty, atau split No. Bets sebelum barang berangkat (otomatis sinkron ke Instruksi Kirim)."
           });
-          if (odooNow || meta.invUrl) {
+          if (odooListNow.length || hasInvNow) {
             optsC.push({
               val: "reset_odoo",
               title: "Batalkan No. DO Odoo (Kembali ke Isi DO Odoo)",
-              desc: "Kosongkan No. DO Odoo" + (meta.invUrl ? " & hapus link Invoice sementara" : "") + " agar Gudang bisa input ulang DO Odoo."
+              desc: "Kosongkan No. DO Odoo" + (hasInvNow ? " & hapus link Invoice sementara" : "") + " agar Gudang bisa input ulang DO Odoo."
             });
           }
           if (isPickedNow) {
@@ -33277,7 +33661,7 @@ function fillOperatorList(selectedEmail) {
           optsC.push({
             val: "cancel_dispatch",
             title: "Batalkan Berangkat Kirim (Kembalikan ke Ready & Balik Stok FG)",
-            desc: "Batalkan keberangkatan, kembalikan status DO ke Ready (" + (meta.invUrl ? "Siap Berangkat" : "Menunggu Invoice") + "), dan balik seluruh potongan stok FG."
+            desc: "Batalkan keberangkatan, kembalikan status DO ke Ready (" + (hasInvNow ? "Siap Berangkat" : "Menunggu Invoice") + "), dan balik seluruh potongan stok FG."
           });
         }
         var defCorrect = optsC.length ? optsC[0].val : "";
@@ -33294,12 +33678,17 @@ function fillOperatorList(selectedEmail) {
           '</div>' +
           '<div style="margin-bottom:0.55rem">' + optHtml + '</div>' +
           '<div id="dsCorrectStockWarn" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:8px;padding:0.55rem 0.7rem;font-size:0.76rem;margin-bottom:0.65rem"></div>' +
+          '<div id="dsCorrectOdooWrap" style="display:none;margin-bottom:0.7rem">' +
+            '<div class="field" style="margin-bottom:0"><label>Daftar No. DO Odoo <span style="color:#b91c1c">*</span></label>' +
+              doBuildOdooEditorHtml("dsCorrectOdooRows", odooListNow, false) +
+            '</div>' +
+          '</div>' +
           '<div id="dsCorrectEditorWrap" style="display:none;margin-bottom:0.7rem">' +
             '<div id="dsBetsEditor">' + _doBuildBetsEditorInner(d, meta, true) + '</div>' +
             '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.25rem;font-size:0.75rem" onclick="doAddBetsProdCard(\'dsBetsEditor\')">+ Tambah Produk Pengganti</button>' +
           '</div>' +
           '<div class="field" style="margin-bottom:0"><label>Alasan Koreksi Admin <span style="color:#b91c1c">*</span></label>' +
-          '<input id="dsCorrectReason" placeholder="Contoh: salah qty kirim / salah No. DO Odoo / batal muat ekspedisi" autocomplete="off" /></div>';
+          '<input id="dsCorrectReason" placeholder="Contoh: salah qty kirim / tambah No. DO Odoo / batal muat ekspedisi" autocomplete="off" /></div>';
         try { bindAllThousandInputs(); } catch (eBc) {}
         onDoCorrectModeChange();
         setTimeout(function() { if ($("dsCorrectReason")) $("dsCorrectReason").focus(); }, 80);
@@ -33340,28 +33729,38 @@ function fillOperatorList(selectedEmail) {
           '<input id="dsResubmitNote" placeholder="Mis. prioritas pagi / sudah konfirmasi customer" /></div>';
 
       } else if (mode === "invoice") {
-        if (titleEl) titleEl.textContent = "Kirim PDF Invoice ke Gudang";
-        btnEl.textContent = "Simpan & Kirim Invoice";
+        if (titleEl) titleEl.textContent = "Kelola & Kirim PDF Invoice ke Gudang";
+        btnEl.textContent = "Simpan & Kirim Semua Invoice";
         btnEl.style.cssText = "";
+        var initInvs = invListNow.length ? invListNow : [{}];
+        var odooSummaryHtml = odooListNow.length
+          ? ('<div class="do-odoo-chips">' + odooListNow.map(function(o) { return '<span class="do-odoo-chip">' + esc(o) + '</span>'; }).join("") + '</div>')
+          : '<strong>—</strong>';
         bodyEl.innerHTML =
-          '<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:0.55rem 0.75rem;border-radius:8px;font-size:0.78rem;margin-bottom:0.75rem">No. DO Odoo: <strong>' + esc(odooNow || "—") + '</strong></div>' +
-          '<div class="field"><label>Upload File PDF Invoice (Google Drive) <span style="color:#b91c1c">*</span></label>' +
-          '<input type="file" id="dsInvFile" accept="application/pdf,.pdf,image/*" />' +
-          '<div id="dsInvStatus" style="font-size:0.74rem;color:#047857;margin-top:0.25rem">' + (meta.invUrl ? ('Sudah ada PDF: ' + esc(meta.invName || meta.invUrl)) : '') + '</div></div>' +
-          '<div class="field"><label>No. Invoice Odoo (opsional)</label>' +
-          '<input id="dsInvNo" value="' + esc(meta.invNo || "") + '" placeholder="Mis. INV/2026/00412" /></div>' +
-          '<div class="field"><label>Atau Link PDF Invoice Manual (opsional jika tanpa upload)</label>' +
-          '<input id="dsInvUrl" value="' + esc(meta.invUrl || "") + '" placeholder="https://drive.google.com/..." /></div>';
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;padding:0.55rem 0.75rem;border-radius:8px;font-size:0.78rem;margin-bottom:0.75rem">' +
+            '<div style="font-weight:700;color:#475569;margin-bottom:0.2rem">No. DO Odoo (' + odooListNow.length + ')</div>' +
+            odooSummaryHtml +
+          '</div>' +
+          '<div id="dsInvRowsWrap">' +
+            initInvs.map(function(iv, idx) { return doBuildInvCardHtml(idx, iv); }).join("") +
+          '</div>' +
+          '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;border:1px dashed #94a3b8;color:#0f172a;font-weight:600" onclick="doAddInvCard()">+ Tambah Invoice / File PDF Lainnya</button>';
 
       } else if (mode === "dispatch" || mode === "dispatch_emergency") {
-        var isEmergDefault = (mode === "dispatch_emergency") || !meta.invUrl;
-        if (titleEl) titleEl.textContent = !meta.invUrl ? "Berangkat Kirim (Opsi Darurat)" : "Berangkat Kirim (Gudang)";
+        var isEmergDefault = (mode === "dispatch_emergency") || !hasInvNow;
+        if (titleEl) titleEl.textContent = !hasInvNow ? "Berangkat Kirim (Opsi Darurat)" : "Berangkat Kirim (Gudang)";
         btnEl.textContent = "Konfirmasi Berangkat";
         btnEl.style.cssText = "";
-        var invBox = meta.invUrl
-          ? '<div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:0.6rem 0.75rem;border-radius:8px;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem">' +
-              '<div style="font-size:0.8rem;color:#065f46"><strong>PDF Invoice Siap:</strong> ' + esc(meta.invNo || meta.invName || "PDF Terlampir") + '</div>' +
-              '<a href="' + esc(meta.invUrl) + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none">🖨 Cetak / Lihat</a></div>'
+        var invBox = hasInvNow
+          ? '<div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:0.6rem 0.75rem;border-radius:8px;margin-bottom:0.75rem">' +
+              '<div style="font-size:0.8rem;font-weight:700;color:#065f46;margin-bottom:0.4rem">PDF Invoice Siap (' + invListNow.length + '):</div>' +
+              invListNow.map(function(iv, iIdx) {
+                var ivTitle = (iv.no ? ("Inv " + iv.no) : (invListNow.length > 1 ? ("PDF Inv #" + (iIdx + 1)) : (iv.name || "PDF Terlampir"))) + (iv.note ? (" · " + iv.note) : "");
+                return '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.28rem 0;' + (iIdx > 0 ? 'border-top:1px dashed #a7f3d0;margin-top:0.2rem;padding-top:0.35rem' : '') + '">' +
+                  '<div style="font-size:0.79rem;color:#065f46;font-weight:600">' + esc(ivTitle) + '</div>' +
+                  '<a href="' + esc(iv.url) + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="text-decoration:none;flex-shrink:0">🖨 Cetak / Lihat</a></div>';
+              }).join("") +
+            '</div>'
           : '<div style="background:#fffbeb;border:1px solid #fde68a;padding:0.65rem 0.75rem;border-radius:8px;margin-bottom:0.75rem">' +
               '<div style="font-size:0.8rem;font-weight:700;color:#92400e;margin-bottom:0.35rem">⚠ PDF Invoice dari Admin Trading belum masuk</div>' +
               '<label style="display:flex;align-items:flex-start;gap:0.45rem;font-size:0.78rem;color:#78350f;cursor:pointer">' +
@@ -33376,7 +33775,9 @@ function fillOperatorList(selectedEmail) {
           invBox +
           '<div id="dsStockPanel" style="margin-bottom:0.75rem;font-size:0.75rem;color:#64748b">Memeriksa saldo stok FG…</div>' +
           _doBetsSummaryBox(d, meta, true) +
-          '<div class="field"><label>No. DO Odoo</label><input id="dsDispatchOdoo" value="' + esc(odooNow) + '" placeholder="WH/OUT/..." /></div>' +
+          '<div class="field"><label>No. DO Odoo <span style="font-weight:400;color:var(--text-muted);font-size:0.73rem">(bisa lebih dari 1 DO)</span></label>' +
+            doBuildOdooEditorHtml("dsDispatchOdooRows", odooListNow, false) +
+          '</div>' +
           '<div class="field"><label>Metode Pengiriman</label>' +
             '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">' +
               '<label style="display:flex;align-items:center;gap:0.4rem;border:1px solid #cbd5e1;border-radius:8px;padding:0.45rem 0.65rem;cursor:pointer;font-size:0.82rem"><input type="radio" name="dsMethod" value="ekspedisi"' + (curMethod === "ekspedisi" ? " checked" : "") + ' style="width:auto" onchange="onDsMethodChange()"> Ekspedisi / Kurir</label>' +
@@ -33429,8 +33830,7 @@ function fillOperatorList(selectedEmail) {
         if (!d || !d.delivery_id) return false;
         var st = String(d.status || "").toLowerCase();
         if (st === "cancelled" || st === "draft") return false;
-        var m = doParseTags(d.notes);
-        return !m.invUrl;
+        return true;
       });
       if (!need.length) return;
       var needMap = {};
@@ -33448,20 +33848,41 @@ function fillOperatorList(selectedEmail) {
           if (!did || !needMap[did] || invByDo[did]) return;
           var ad = lg.after_data || {};
           if (typeof ad === "string") { try { ad = JSON.parse(ad); } catch (eP) { ad = {}; } }
-          if (ad && ad.inv_url) {
+          var items = [];
+          if (ad && Array.isArray(ad.inv_list) && ad.inv_list.length) {
+            items = ad.inv_list.filter(function(x) { return x && String(x.url || "").trim(); });
+          } else if (ad && ad.inv_url) {
+            items = [{
+              no: ad.inv_no || "",
+              url: ad.inv_url,
+              name: ad.inv_name || "Invoice.pdf",
+              note: "",
+              at: ad.inv_at || lg.created_at || "",
+              by: ad.inv_by || lg.user_email || ""
+            }];
+          }
+          if (items.length) {
             invByDo[did] = {
-              INV_URL: ad.inv_url,
-              INV_NAME: ad.inv_name || "Invoice.pdf",
-              INV_NO: ad.inv_no || "",
-              INV_AT: ad.inv_at || lg.created_at || "",
-              INV_BY: ad.inv_by || lg.user_email || ""
+              items: items,
+              at: ad.inv_at || lg.created_at || "",
+              by: ad.inv_by || lg.user_email || "",
+              createdAt: lg.created_at || ""
             };
           }
         });
         list.forEach(function(d) {
           var hit = d && invByDo[d.delivery_id];
           if (!hit) return;
-          d.notes = doWriteTags(d.notes || "", hit);
+          var mCur = doParseTags(d.notes);
+          if (!doGetOdooList(d, mCur).length) return;
+          var curAt = Math.max(doParseIso(mCur.invAt), doParseIso(mCur.gudangFixAt), doParseIso(mCur.odooAt));
+          var hitAt = doParseIso(hit.at || hit.createdAt);
+          var shouldApply = !mCur.invUrl
+            ? (hitAt === 0 || curAt === 0 || hitAt >= curAt)
+            : (hitAt > 0 && hitAt >= curAt);
+          if (shouldApply) {
+            d.notes = doWriteTags(d.notes || "", doBuildInvTagUpdates(hit.items, hit.by, hit.at));
+          }
         });
       } catch (e) { console.warn("_mergeDeliveryInvFallback", e); }
     }
@@ -33580,12 +34001,21 @@ function fillOperatorList(selectedEmail) {
           toast("Barang ditandai sudah Picked" + (wantPickBetsFix ? " (+ koreksi bets)" : "") + " → lanjut Isi DO Odoo");
 
         } else if (mode === "odoo") {
-          var odooNo = (($("dsOdooNo") && $("dsOdooNo").value) || "").trim();
+          var odooList = doCollectOdooRows("dsOdooRows");
           var packNote = (($("dsPackNote") && $("dsPackNote").value) || "").trim();
-          if (!odooNo) { toast("Isi No. DO Odoo dulu", true); if ($("dsOdooNo")) $("dsOdooNo").focus(); return; }
-          var newNotes = d.notes || "";
+          if (!odooList.length) {
+            toast("Isi minimal 1 No. DO Odoo", true);
+            var firstO = document.querySelector("#dsOdooRows .do-odoo-item");
+            if (firstO) firstO.focus();
+            return;
+          }
+          var odooNo = doFormatOdooString(odooList);
+          var newNotes = String(d.notes || "").replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
           if (packNote) newNotes = (newNotes ? newNotes + " · " : "") + packNote;
-          var odooTags = { ODOO_AT: nowIso };
+          var odooTags = {
+            ODOO_AT: nowIso,
+            DO_ODOO_LIST: doEncodeOdooListTag(odooList)
+          };
           if (!ctx.meta.pickedAt) {
             odooTags.PICKED_AT = nowIso;
             odooTags.PICKED_BY = (currentUser && currentUser.email) || "";
@@ -33605,7 +34035,7 @@ function fillOperatorList(selectedEmail) {
           }, (newNotes ? newNotes + " · " : "") + "DO Odoo: " + odooNo);
           if (err) return toast(err.message, true);
           if (shipId) await _syncShipRequestFromDo(d.notes, "picked");
-          toast("DO Odoo disimpan" + (wantBetsFix ? " (+ koreksi bets)" : "") + " → masuk antrean Menunggu Invoice Trading");
+          toast((odooList.length > 1 ? (odooList.length + " DO Odoo") : "DO Odoo") + " disimpan" + (wantBetsFix ? " (+ koreksi bets)" : "") + " → masuk antrean Menunggu Invoice Trading");
 
         } else if (mode === "bets_fix") {
           var bfNotes = await _applyGudangBetsFix(d.notes || "");
@@ -33657,29 +34087,54 @@ function fillOperatorList(selectedEmail) {
           toast("Diajukan kirim ulang ke Gudang (" + newDate + ")");
 
         } else if (mode === "invoice") {
-          var fEl = $("dsInvFile");
-          var file = fEl && fEl.files && fEl.files[0];
-          var invUrl = (($("dsInvUrl") && $("dsInvUrl").value) || "").trim();
-          var invName = ctx.meta.invName || "";
-          var invNo = (($("dsInvNo") && $("dsInvNo").value) || "").trim();
-          if (file) {
-            if ($("dsInvStatus")) $("dsInvStatus").textContent = "Mengupload PDF ke Google Drive…";
-            toast("Mengupload PDF Invoice ke Google Drive…");
-            if (typeof otUploadOneToDrive !== "function") throw new Error("Uploader Google Drive tidak tersedia");
-            var up = await otUploadOneToDrive(file, "delivery_invoice", doId);
-            invUrl = (up && (up.url || up.webViewLink || up.link || (up.id ? ("https://drive.google.com/file/d/" + up.id + "/view") : ""))) || "";
-            invName = (up && up.name) || file.name || "Invoice.pdf";
-          }
-          if (!invUrl) { toast("Upload PDF Invoice atau isi link PDF terlebih dahulu", true); return; }
-          var nextSt = (d.status === "shipped" || d.status === "delivered") ? d.status : "ready";
+          var invCards = Array.from(document.querySelectorAll("#dsInvRowsWrap .do-inv-card"));
           var actorEm = (currentUser && currentUser.email) || "";
-          var iNotes = doWriteTags(d.notes, {
-            INV_URL: invUrl,
-            INV_NAME: invName || "Invoice.pdf",
-            INV_NO: invNo,
-            INV_AT: nowIso,
-            INV_BY: actorEm
-          });
+          var invItems = [];
+          for (var ci = 0; ci < invCards.length; ci++) {
+            var cardEl = invCards[ci];
+            var fEl = cardEl.querySelector(".ds-inv-file");
+            var file = fEl && fEl.files && fEl.files[0];
+            var invUrl = ((cardEl.querySelector(".ds-inv-url") && cardEl.querySelector(".ds-inv-url").value) || "").trim();
+            var invName = ((cardEl.querySelector(".ds-inv-name") && cardEl.querySelector(".ds-inv-name").value) || "").trim();
+            var invNo = ((cardEl.querySelector(".ds-inv-no") && cardEl.querySelector(".ds-inv-no").value) || "").trim();
+            var invNote = ((cardEl.querySelector(".ds-inv-note") && cardEl.querySelector(".ds-inv-note").value) || "").trim();
+            var cardAt = (cardEl.getAttribute("data-inv-at") || "").trim();
+            var cardBy = (cardEl.getAttribute("data-inv-by") || "").trim();
+            var stEl = cardEl.querySelector(".ds-inv-status");
+            if (!file && !invUrl && !invNo && !invNote) continue;
+            if (file) {
+              if (stEl) stEl.textContent = "Mengupload PDF ke Google Drive…";
+              toast("Mengupload Invoice #" + (ci + 1) + " ke Google Drive…");
+              if (typeof otUploadOneToDrive !== "function") throw new Error("Uploader Google Drive tidak tersedia");
+              var up = await otUploadOneToDrive(file, "delivery_invoice", doId + "_" + (ci + 1));
+              invUrl = (up && (up.url || up.webViewLink || up.link || (up.id ? ("https://drive.google.com/file/d/" + up.id + "/view") : ""))) || "";
+              invName = (up && up.name) || file.name || "Invoice.pdf";
+              if (cardEl.querySelector(".ds-inv-url")) cardEl.querySelector(".ds-inv-url").value = invUrl;
+              if (cardEl.querySelector(".ds-inv-name")) cardEl.querySelector(".ds-inv-name").value = invName;
+              cardAt = nowIso;
+              cardBy = actorEm;
+            }
+            if (!invUrl) {
+              toast("Invoice #" + (ci + 1) + ": Upload file PDF atau isi link PDF terlebih dahulu", true);
+              if (fEl) fEl.focus();
+              return;
+            }
+            invItems.push({
+              no: invNo,
+              url: invUrl,
+              name: invName || "Invoice.pdf",
+              note: invNote,
+              at: cardAt || nowIso,
+              by: cardBy || actorEm
+            });
+          }
+          if (!invItems.length) {
+            toast("Minimal 1 file PDF Invoice harus diisi", true);
+            return;
+          }
+          var nextSt = (d.status === "shipped" || d.status === "delivered") ? d.status : "ready";
+          var tagUpdatesInv = doBuildInvTagUpdates(invItems, actorEm, nowIso);
+          var iNotes = doWriteTags(d.notes, tagUpdatesInv);
           var errI = await _updateDeliveriesSafe(doId, {
             status: nextSt,
             notes: iNotes,
@@ -33689,6 +34144,7 @@ function fillOperatorList(selectedEmail) {
           if (errI) {
             // Jika UPDATE deliveries ditolak RLS untuk role Trading, simpan ke audit_logs agar DO tetap lanjut ke Siap Berangkat
             try {
+              var allInvNos = invItems.map(function(x) { return x.no; }).filter(Boolean).join(", ");
               var auditRes = await sb.from("audit_logs").insert({
                 created_at: nowIso,
                 user_email: actorEm,
@@ -33697,24 +34153,25 @@ function fillOperatorList(selectedEmail) {
                 module: "delivery_invoice",
                 action: "upload_invoice",
                 ref_id: doId,
-                summary: "Upload PDF Invoice DO " + doId + (invNo ? (" · " + invNo) : ""),
+                summary: "Upload " + invItems.length + " PDF Invoice DO " + doId + (allInvNos ? (" · " + allInvNos) : ""),
                 after_data: {
                   delivery_id: doId,
-                  inv_url: invUrl,
-                  inv_name: invName || "Invoice.pdf",
-                  inv_no: invNo,
+                  inv_url: invItems[0].url,
+                  inv_name: tagUpdatesInv.INV_NAME || "Invoice.pdf",
+                  inv_no: allInvNos,
                   inv_at: nowIso,
-                  inv_by: actorEm
+                  inv_by: actorEm,
+                  inv_list: invItems
                 }
               });
               if (!auditRes.error) savedViaFallback = true;
             } catch (eFb) { console.warn("delivery_invoice fallback", eFb); }
             if (!savedViaFallback) return toast(errI.message, true);
           }
-          toast("PDF Invoice dikirim ke Gudang — status DO naik ke Siap Berangkat");
+          toast((invItems.length > 1 ? (invItems.length + " PDF Invoice") : "PDF Invoice") + " dikirim ke Gudang" + (nextSt === "ready" ? " — status DO naik ke Siap Berangkat" : ""));
 
         } else if (mode === "dispatch" || mode === "dispatch_emergency") {
-          var hasInv = !!(ctx.meta && ctx.meta.invUrl);
+          var hasInv = doGetInvoices(d, ctx.meta).length > 0;
           var isEmerg = !hasInv && !!($("dsEmergCheck") && $("dsEmergCheck").checked);
           var emergReason = (($("dsEmergReason") && $("dsEmergReason").value) || "").trim();
           if (!hasInv && !isEmerg) {
@@ -33726,12 +34183,15 @@ function fillOperatorList(selectedEmail) {
             if ($("dsEmergReason")) $("dsEmergReason").focus();
             return;
           }
-          var dispOdoo = (($("dsDispatchOdoo") && $("dsDispatchOdoo").value) || "").trim() || String(d.no_do_odoo || ctx.meta.doOdooNote || "").trim();
-          if (!dispOdoo) {
+          var dispOdooList = doCollectOdooRows("dsDispatchOdooRows");
+          if (!dispOdooList.length) dispOdooList = doGetOdooList(d, ctx.meta);
+          if (!dispOdooList.length) {
             toast("Isi No. DO Odoo terlebih dahulu", true);
-            if ($("dsDispatchOdoo")) $("dsDispatchOdoo").focus();
+            var firstDoDisp = document.querySelector("#dsDispatchOdooRows .do-odoo-item");
+            if (firstDoDisp) firstDoDisp.focus();
             return;
           }
+          var dispOdoo = doFormatOdooString(dispOdooList);
 
           // Cek saldo stok FG sebelum memotong out_delivery
           var bypassReason = "";
@@ -33768,7 +34228,9 @@ function fillOperatorList(selectedEmail) {
           var mRad = document.querySelector('input[name="dsMethod"]:checked');
           var method = mRad ? mRad.value : "ekspedisi";
           var courier = (($("dsCourier") && $("dsCourier").value) || "").trim();
-          var dispNotes = doWriteTags(d.notes, {
+          var dispCleanBase = String(d.notes || "").replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
+          var dispNotes = doWriteTags(dispCleanBase, {
+            DO_ODOO_LIST: doEncodeOdooListTag(dispOdooList),
             METHOD: method,
             COURIER: courier,
             SHIP_AT: nowIso,
@@ -33871,11 +34333,30 @@ function fillOperatorList(selectedEmail) {
             } catch (eDlC) {}
           }
 
-          if (cMode === "reset_odoo") {
+          if (cMode === "edit_odoo") {
+            var corrOdooList = doCollectOdooRows("dsCorrectOdooRows");
+            if (!corrOdooList.length) {
+              toast("Isi minimal 1 No. DO Odoo", true);
+              var firstCorrO = document.querySelector("#dsCorrectOdooRows .do-odoo-item");
+              if (firstCorrO) firstCorrO.focus();
+              return;
+            }
+            var corrOdooStr = doFormatOdooString(corrOdooList);
+            var eoNotes = String(d.notes || "").replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
+            eoNotes = doWriteTags(eoNotes, Object.assign({ DO_ODOO_LIST: doEncodeOdooListTag(corrOdooList) }, fixTagsBase));
+            var errEo = await _updateDeliveriesSafe(doId, {
+              no_do_odoo: corrOdooStr,
+              notes: eoNotes,
+              updated_at: nowIso
+            }, (eoNotes ? eoNotes + " · " : "") + "DO Odoo: " + corrOdooStr);
+            if (errEo) return toast(errEo.message, true);
+            toast("Daftar No. DO Odoo (" + corrOdooList.length + ") berhasil diperbarui");
+
+          } else if (cMode === "reset_odoo") {
             var okO = await appConfirm("Batalkan No. DO Odoo pada " + doId + " dan kembalikan ke tahap Isi DO Odoo?\n\nAlasan: " + cReason, "Konfirmasi Koreksi DO Odoo", { danger: true, yesText: "Ya, Reset DO Odoo", noText: "Batal" });
             if (!okO) return;
-            var roNotes = doWriteTags(d.notes, Object.assign({ ODOO_AT: "", INV_URL: "", INV_NAME: "", INV_NO: "", INV_AT: "", INV_BY: "" }, fixTagsBase));
-            roNotes = roNotes.replace(/\s*·?\s*DO Odoo:\s*[^\s·\[]+/ig, "").trim();
+            var roNotes = doWriteTags(d.notes, Object.assign({ DO_ODOO_LIST: "", ODOO_AT: "", INV_LIST: "", INV_URL: "", INV_NAME: "", INV_NO: "", INV_AT: "", INV_BY: "" }, fixTagsBase));
+            roNotes = roNotes.replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
             var errRo = await _updateDeliveriesSafe(doId, {
               status: "ready",
               no_do_odoo: null,
@@ -33888,8 +34369,8 @@ function fillOperatorList(selectedEmail) {
           } else if (cMode === "reset_picked") {
             var okP = await appConfirm("Batalkan status Picked pada " + doId + " dan kembalikan ke antrian awal Gudang?\n\nAlasan: " + cReason, "Konfirmasi Batal Picked", { danger: true, yesText: "Ya, Batalkan Picked", noText: "Batal" });
             if (!okP) return;
-            var rpNotes = doWriteTags(d.notes, Object.assign({ PICKED_AT: "", PICKED_BY: "", ODOO_AT: "", INV_URL: "", INV_NAME: "", INV_NO: "", INV_AT: "", INV_BY: "" }, fixTagsBase));
-            rpNotes = rpNotes.replace(/\s*·?\s*DO Odoo:\s*[^\s·\[]+/ig, "").trim();
+            var rpNotes = doWriteTags(d.notes, Object.assign({ DO_ODOO_LIST: "", PICKED_AT: "", PICKED_BY: "", ODOO_AT: "", INV_LIST: "", INV_URL: "", INV_NAME: "", INV_NO: "", INV_AT: "", INV_BY: "" }, fixTagsBase));
+            rpNotes = rpNotes.replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
             var errRp = await _updateDeliveriesSafe(doId, {
               status: "draft",
               no_do_odoo: null,
@@ -34126,6 +34607,7 @@ function fillOperatorList(selectedEmail) {
       if ($("doAddLineBtn")) $("doAddLineBtn").style.display = "";
       if ($("doEditLockWarn")) { $("doEditLockWarn").style.display = "none"; $("doEditLockWarn").textContent = ""; }
       if ($("doOdooNo")) $("doOdooNo").value = "";
+      if ($("doOdooRowsWrap")) $("doOdooRowsWrap").innerHTML = doBuildOdooRowHtml("", false);
       if ($("doShipRef")) $("doShipRef").value = "";
       await fillDoSoSelect(doId ? "" : "");
       if (doId) {
@@ -34138,7 +34620,12 @@ function fillOperatorList(selectedEmail) {
           window.__doEditRawNotes = d.notes || "";
           $("doNotes").value = doParseTags(d.notes).cleanNotes || "";
           $("doCustomer").value = d.customer_name || "";
-          if ($("doOdooNo")) $("doOdooNo").value = d.no_do_odoo || "";
+          var editOdooList = doGetOdooList(d);
+          if ($("doOdooNo")) $("doOdooNo").value = doFormatOdooString(editOdooList);
+          if ($("doOdooRowsWrap")) {
+            var oArr = editOdooList.length ? editOdooList : [""];
+            $("doOdooRowsWrap").innerHTML = oArr.map(function(o) { return doBuildOdooRowHtml(o, false); }).join("");
+          }
           await fillDoSoSelect(d.order_id || "");
           var { data: lines } = await sb.from("delivery_lines").select("*").eq("delivery_id", doId);
           window.__doEditPrevLines = lines || [];
@@ -34232,17 +34719,24 @@ function fillOperatorList(selectedEmail) {
       var st = wasAlreadyOut ? prevStEdit : ($("doStatus").value || "draft");
       var reqDoStage = (st === "shipped" || st === "delivered") ? "full" : "prepare";
       if (typeof aclRequireStage === "function" && !aclRequireStage("delivery", reqDoStage, (st === "shipped" || st === "delivered") ? "Kirim / Selesaikan DO" : "Simpan Draft DO")) return;
-      var no_do_odoo = (($("doOdooNo") && $("doOdooNo").value) || "").trim();
+      var odooArrEdit = doCollectOdooRows("doOdooRowsWrap");
+      if (!odooArrEdit.length && $("doOdooNo") && $("doOdooNo").value) {
+        odooArrEdit = doSplitOdooNos($("doOdooNo").value);
+      }
+      var no_do_odoo = doFormatOdooString(odooArrEdit);
+      if ($("doOdooNo")) $("doOdooNo").value = no_do_odoo;
       if ((st === "shipped" || st === "delivered") && !no_do_odoo) {
-        toast("Status shipped wajib isi No. DO Odoo — atau pakai tombol Kirim di daftar", true);
-        if ($("doOdooNo")) $("doOdooNo").focus();
+        toast("Status shipped wajib isi minimal 1 No. DO Odoo — atau pakai tombol Kirim di daftar", true);
+        var firstEdO = document.querySelector("#doOdooRowsWrap .do-odoo-item");
+        if (firstEdO) firstEdO.focus();
         return;
       }
-      var rawNotes = ($("doNotes").value || "").trim();
+      var rawNotes = ($("doNotes").value || "").trim().replace(/\s*·?\s*DO Odoo:\s*[^·\[]+/ig, "").trim();
       if (!isNew && window.__doEditRawNotes) {
         var prevTags = String(window.__doEditRawNotes).match(/\[[A-Z0-9_]+:[^\]]*\]/g);
         if (prevTags && prevTags.length) rawNotes = (rawNotes ? rawNotes + " " : "") + prevTags.join(" ");
       }
+      rawNotes = doWriteTags(rawNotes, { DO_ODOO_LIST: doEncodeOdooListTag(odooArrEdit) });
       var lines = [];
       if (wasAlreadyOut && Array.isArray(window.__doEditPrevLines) && window.__doEditPrevLines.length) {
         lines = window.__doEditPrevLines.map(function(l) {
@@ -62889,12 +63383,18 @@ function closeOtModal() {
           var doHits = [];
           (deliveryList || []).concat(extra.dos || []).forEach(function(d) {
             if (!d || !d.delivery_id || doMap[d.delivery_id]) return;
-            var blob = [d.delivery_id, d.no_do_odoo, d.no_so, d.customer_name, d.notes].join(" ").toLowerCase();
+            var metaGs = typeof doParseTags === "function" ? doParseTags(d.notes) : {};
+            var docBlob = typeof doDocSearchBlob === "function" ? doDocSearchBlob(d, metaGs) : "";
+            var blob = [d.delivery_id, d.no_do_odoo, d.no_so, d.customer_name, docBlob, d.notes].join(" ").toLowerCase();
             if (blob.indexOf(qLow) < 0) return;
             doMap[d.delivery_id] = true;
+            var oListGs = typeof doGetOdooList === "function" ? doGetOdooList(d, metaGs) : [];
+            var invListGs = typeof doGetInvoices === "function" ? doGetInvoices(d, metaGs) : [];
+            var titleOdoo = oListGs.length ? oListGs.join(", ") : (d.no_do_odoo || d.delivery_id);
+            var invSub = invListGs.length ? (" · Inv: " + invListGs.map(function(iv) { return iv.no || "PDF"; }).join(", ")) : "";
             doHits.push({
-              title: (d.no_do_odoo || d.delivery_id) + " · " + (d.customer_name || "—"),
-              sub: (d.no_so ? "SO: " + d.no_so + " · " : "") + "Tgl " + String(d.delivery_date || "").slice(0, 10) + " · " + (d.status || ""),
+              title: titleOdoo + " · " + (d.customer_name || "—"),
+              sub: (d.no_so ? "SO: " + d.no_so + " · " : "") + "Tgl " + String(d.delivery_date || "").slice(0, 10) + " · " + (d.status || "") + invSub,
               badge: "DO",
               action: function() { goPage("delivery"); openDeliveryModal(d.delivery_id); }
             });
@@ -63271,7 +63771,12 @@ function closeOtModal() {
         ? dos.map(function(d) {
             var meta = typeof doParseTags === "function" ? doParseTags(d.notes) : {};
             var qSum = (d.delivery_lines || []).reduce(function(a, l) { return a + (Number(l.qty) || 0); }, 0);
-            return '<strong>' + esc(d.no_do_odoo || d.delivery_id) + '</strong> · ' + esc(d.status || "-") + ' · Qty ' + formatNum(qSum) +
+            var oList = typeof doGetOdooList === "function" ? doGetOdooList(d, meta) : [];
+            var invList = typeof doGetInvoices === "function" ? doGetInvoices(d, meta) : [];
+            var oLabel = oList.length ? oList.join(", ") : (d.no_do_odoo || d.delivery_id);
+            var invSummary = invList.length ? (' · Inv: <b>' + esc(invList.map(function(iv) { return iv.no || iv.name || "PDF"; }).join(", ")) + '</b>') : '';
+            return '<strong>' + esc(oLabel) + '</strong> · ' + esc(d.status || "-") + ' · Qty ' + formatNum(qSum) +
+              invSummary +
               (meta.ekspedisi ? ' · ' + esc(meta.ekspedisi) : '') +
               (meta.resi ? ' · Resi: <b>' + esc(meta.resi) + '</b>' : '');
           }).join('<br>')
@@ -70133,8 +70638,11 @@ function closeOtModal() {
             <option value="cancelled">cancelled</option>
           </select>
         </div>
-        <div class="field"><label>No. DO Odoo <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem">(opsional saat Ready)</span></label>
-          <input id="doOdooNo" placeholder="Opsional saat Ready · diisi 1x saat Kirim" autocomplete="off" />
+        <div class="field">
+          <label>No. DO Odoo <span style="font-weight:400;color:var(--text-muted);font-size:0.75rem">(bisa lebih dari 1 DO · opsional saat Ready)</span></label>
+          <input type="hidden" id="doOdooNo" />
+          <div id="doOdooRowsWrap" class="do-multi-list"></div>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-top:0.35rem;font-size:0.75rem" onclick="doAddOdooRow('doOdooRowsWrap','')">+ Tambah No. DO Odoo</button>
         </div>
         <div class="field"><label>Catatan</label><input id="doNotes" /></div>
         <div style="font-weight:700;margin:0.75rem 0 0.35rem;font-size:0.84rem;color:#0f172a">Baris produk (FG)</div>
