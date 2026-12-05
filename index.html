@@ -10791,6 +10791,698 @@
       body.sale-printing #salePrintModal .sheet-handle { display: none !important; }
       body.sale-printing #salePrintModal .acc-print-sheet { border: none !important; padding: 0 !important; }
     }
+
+    /* ===== Account Settings, RBAC ACL & Multi-Level Approval UI ===== */
+    .acl-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 960px) {
+      .acl-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .acl-kpi-strip { grid-template-columns: 1fr; }
+    }
+    .acl-kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .acl-kpi .k {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .acl-kpi .v {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .acl-kpi .s {
+      font-size: 0.74rem;
+      color: #64748b;
+    }
+
+    /* Segmented Tabs (Page & Modal) */
+    .acl-tab-bar,
+    .acl-modal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .acl-tab-bar::-webkit-scrollbar,
+    .acl-modal-tabs::-webkit-scrollbar { display: none; }
+    .acl-tab-bar {
+      margin-bottom: 0.9rem;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .acl-modal-tabs {
+      margin-bottom: 1.05rem;
+      width: 100%;
+    }
+    .acl-tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .acl-modal-tabs .acl-tab-btn {
+      flex: 1 1 0;
+    }
+    .acl-tab-btn:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .acl-tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .acl-tab-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .acl-tab-btn.active .acl-tab-count.is-chain {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    .acl-tab-btn.active .acl-tab-count.is-preset {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .acl-tab-btn.active .acl-tab-count.is-custom {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    /* Account Badges & Stage Chips */
+    .acl-badge-preset,
+    .acl-badge-custom {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .acl-badge-preset {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .acl-badge-custom {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #6b21a8;
+    }
+    .acl-stage-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.16rem 0.46rem;
+      border-radius: 5px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      line-height: 1.25;
+    }
+    .acl-stage-chip.is-full {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .acl-stage-chip.is-limit {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .acl-stage-chip.is-off {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Account Modal Layout Helpers */
+    .acc-modal-head-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .acc-section-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+    .acc-section-box:last-child {
+      margin-bottom: 0;
+    }
+    .acc-section-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .acc-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .acc-section-sub {
+      font-size: 0.73rem;
+      color: #64748b;
+    }
+    .acc-quick-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.68rem 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Approval Chain Flow & Tier Cards */
+    .acl-chain-flow {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .acl-chain-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+    .acl-chain-node.is-final {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .acl-chain-arrow {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      user-select: none;
+    }
+    .acl-tier-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 0.78rem 0.85rem;
+      margin-bottom: 0.55rem;
+      transition: border-color 0.15s ease;
+    }
+    .acl-tier-card:hover {
+      border-color: #cbd5e1;
+    }
+    .acl-tier-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1.15rem;
+    }
+    .acl-tier-grid {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(145px, 1fr) minmax(200px, 1.45fr) minmax(135px, 0.85fr);
+      gap: 0.55rem;
+      align-items: end;
+    }
+    .acl-tier-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      min-width: 0;
+    }
+    .acl-tier-field > span {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .acl-tier-actions {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      flex-shrink: 0;
+      margin-top: 1.12rem;
+    }
+    .acl-tier-actions .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .acl-tier-actions .btn-icon:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    .acl-tier-actions .btn-icon.is-danger {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .acl-tier-actions .btn-icon.is-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+    @media (max-width: 680px) {
+      .acl-tier-card {
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+      .acl-tier-num { margin-top: 0; }
+      .acl-tier-grid {
+        flex-basis: 100%;
+        order: 3;
+        grid-template-columns: 1fr;
+      }
+      .acl-tier-actions {
+        margin-left: auto;
+        margin-top: 0;
+      }
+    }
+
+    /* Tab 3: ACL Mode Picker, Quick Actions & Menu Matrix */
+    .acl-mode-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    @media (max-width: 600px) {
+      .acl-mode-cards { grid-template-columns: 1fr; }
+    }
+    .acl-mode-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.68rem 0.82rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .acl-mode-card:hover {
+      border-color: #94a3b8;
+    }
+    .acl-mode-card input[type="radio"] {
+      margin-top: 0.15rem;
+      accent-color: #059669;
+      flex-shrink: 0;
+    }
+    .acl-mode-card.is-selected-role {
+      border-color: #059669;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 1px #059669;
+    }
+    .acl-mode-card.is-selected-custom {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      box-shadow: 0 0 0 1px #7c3aed;
+    }
+    .acl-mode-card.is-selected-custom input[type="radio"] {
+      accent-color: #7c3aed;
+    }
+    .acl-mode-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .acl-mode-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 0.16rem;
+      line-height: 1.35;
+    }
+    .acl-toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .acl-filter-bar {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.3fr) minmax(150px, 0.9fr) minmax(150px, 0.9fr);
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    @media (max-width: 680px) {
+      .acl-filter-bar { grid-template-columns: 1fr; }
+    }
+    .acl-matrix-scroll {
+      max-height: min(46vh, 430px);
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .acl-group-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .acl-group-card:last-child {
+      margin-bottom: 0;
+    }
+    .acl-group-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.55rem 0.85rem;
+    }
+    .acl-group-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .acl-group-cnt {
+      font-size: 0.71rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 5px;
+    }
+    .acl-group-acts {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+    .acl-grp-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 0.22rem 0.52rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .acl-grp-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .acl-grp-btn.is-full:hover {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .acl-grp-btn.is-off:hover {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #991b1b;
+    }
+
+    .acl-menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 0.85rem;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.12s ease;
+    }
+    .acl-menu-row:last-child {
+      border-bottom: none;
+    }
+    .acl-menu-row:hover {
+      background: #f8fafc;
+    }
+    .acl-menu-row.is-disabled {
+      background: #fafafa;
+    }
+    .acl-menu-row.is-modified {
+      background: #faf5ff;
+    }
+    .acl-menu-row.is-disabled .acl-menu-name {
+      color: #64748b;
+    }
+    .acl-menu-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .acl-switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .acl-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .acl-switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+    .acl-switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .acl-switch input:checked + .acl-switch-slider {
+      background: #059669;
+    }
+    .acl-switch input:checked + .acl-switch-slider::before {
+      transform: translateX(16px);
+    }
+    .acl-switch input:focus-visible + .acl-switch-slider {
+      outline: 2px solid #059669;
+      outline-offset: 2px;
+    }
+    .acl-menu-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .acl-menu-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .acl-menu-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .acl-diff-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #ddd6fe;
+    }
+    .acl-menu-desc {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 0.14rem;
+      line-height: 1.35;
+    }
+    .acl-stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.22rem;
+      flex-shrink: 0;
+      min-width: 230px;
+      max-width: 270px;
+    }
+    #accountModal .acl-stage-sel {
+      width: 100%;
+      padding: 0.38rem 0.6rem !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+    .acl-stage-level-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748b;
+    }
+    .acl-stage-level-tag.is-full { color: #059669; }
+    .acl-stage-level-tag.is-limit { color: #b45309; }
+    .acl-stage-level-tag.is-off { color: #dc2626; }
+
+    @media (max-width: 680px) {
+      .acl-menu-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+      }
+      .acl-stage-col {
+        max-width: none;
+        min-width: 0;
+        align-items: stretch;
+        padding-left: 2.9rem;
+      }
+      .acl-stage-level-tag {
+        text-align: left;
+      }
+    }
+
+    /* Matrix & Page Banner */
+    .acl-map-table td {
+      vertical-align: top;
+    }
+    .acl-limit-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 11px;
+      padding: 0.6rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.8rem;
+      color: #78350f;
+    }
+    #accountModal .modal.modal-sheet {
+      max-width: 860px;
+      width: 96%;
+    }
+    #accountModal .sheet-head {
+      padding: 0.95rem 1.35rem 0.85rem !important;
+    }
+    #accountModal .sheet-body {
+      padding: 1rem 1.35rem 1.15rem !important;
+      background: #f8fafc !important;
+    }
     </style>
 </head>
 <body>
@@ -11609,9 +12301,7 @@
               <p>Atur menu apa saja yang boleh dibuka masing-masing akun, batas maksimal proses di tiap menu, dan rantai persetujuan berjenjang (Level 1 &rarr; Level 2 &rarr; Level 3 &rarr; Admin Final).</p>
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
-              <button class="btn btn-ghost" type="button" onclick="setAccountPageTab('matrix')">Peta Batas Menu</button>
-              <button class="btn btn-ghost" type="button" onclick="setAccountPageTab('hierarchy')">Hirarki Approval</button>
-              <button class="btn btn-primary" type="button" onclick="loadAccounts()">Refresh</button>
+              <button class="btn btn-primary" type="button" onclick="loadAccounts()">Refresh Data</button>
             </div>
           </div>
           <div id="accOrgSqlBanner" class="card" style="display:none;margin-bottom:0.75rem;background:#fffbeb;border:1px solid #fde68a">
@@ -16217,111 +16907,164 @@
     </div>
   </div>
   <div id="accountModal" class="modal-bg">
-    <div class="modal modal-sheet" style="max-width:780px;width:96%">
+    <div class="modal modal-sheet" style="max-width:860px;width:96%">
       <div class="sheet-handle"></div>
-      <div class="sheet-head" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
-        <div>
+      <div class="sheet-head">
+        <div style="min-width:0">
           <h2 id="accModalTitle">Setting Akun, Hak Akses &amp; Approval Berjenjang</h2>
-          <p id="accModalSub" style="font-size:0.75rem;color:var(--text-muted);margin:0.15rem 0 0">Atur role, rantai persetujuan berjenjang, dan batas proses per menu khusus akun ini.</p>
+          <p id="accModalSub">Atur profil, rantai persetujuan berjenjang, dan batas proses per menu khusus akun ini.</p>
         </div>
-        <div id="accModalAclModeBadge"></div>
+        <div class="acc-modal-head-right">
+          <div id="accModalAclModeBadge"></div>
+          <button type="button" class="ot-close-x" onclick="closeAccountModal()" aria-label="Tutup">&times;</button>
+        </div>
       </div>
       <div class="sheet-body">
-        <div id="accNewSignupNote" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.78rem;line-height:1.4;margin-bottom:0.65rem"></div>
+        <div id="accNewSignupNote" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:0.6rem 0.8rem;font-size:0.78rem;line-height:1.4;margin-bottom:0.85rem"></div>
         <input type="hidden" id="accEditId" />
 
         <div class="acl-modal-tabs" id="accModalTabs">
           <button type="button" class="acl-tab-btn active" data-accmtab="profile" onclick="accSwitchModalTab('profile')">1. Profil &amp; Organisasi</button>
-          <button type="button" class="acl-tab-btn" data-accmtab="approval" onclick="accSwitchModalTab('approval')">2. Approval Berjenjang <span class="badge-st" id="accModalChainBadge" style="background:#e0e7ff;color:#3730a3">0</span></button>
-          <button type="button" class="acl-tab-btn" data-accmtab="acl" onclick="accSwitchModalTab('acl')">3. Hak Menu &amp; Batas Proses <span class="badge-st" id="accModalMenuBadge" style="background:#ecfdf5;color:#065f46">Preset</span></button>
+          <button type="button" class="acl-tab-btn" data-accmtab="approval" onclick="accSwitchModalTab('approval')">2. Approval Berjenjang <span class="acl-tab-count is-chain" id="accModalChainBadge">0</span></button>
+          <button type="button" class="acl-tab-btn" data-accmtab="acl" onclick="accSwitchModalTab('acl')">3. Hak Menu &amp; Batas Proses <span class="acl-tab-count is-preset" id="accModalMenuBadge">Preset</span></button>
         </div>
 
         <div id="accModalPaneProfile">
-          <div class="att-form-row">
-            <div class="field" style="margin:0"><label>Email</label><input id="accEditEmail" disabled /></div>
-            <div class="field" style="margin:0"><label>Nama lengkap</label><input id="accEditName" placeholder="Nama" /></div>
-          </div>
-          <div class="att-form-row" style="margin-top:0.55rem">
-            <div class="field" style="margin:0"><label>Role Baseline (Preset Awal Menu)</label>
-              <select id="accEditRole" onchange="accOnRoleSelectChange()">
-                <option value="operator">operator</option>
-                <option value="karyawan">karyawan (Non-Produksi)</option>
-                <option value="korlap">korlap</option>
-                <option value="ppic">ppic</option>
-                <option value="marketing">marketing</option>
-                <option value="trading">trading (CV Trading)</option>
-                <option value="purchasing">purchasing</option>
-                <option value="gudang">gudang</option>
-                <option value="qc">qc</option>
-                <option value="admin">admin</option>
-              </select>
+          <div class="acc-section-box">
+            <div class="acc-section-hd">
+              <div>
+                <div class="acc-section-title">Identitas &amp; Role Akun</div>
+                <div class="acc-section-sub">Menentukan identitas login dan preset hak menu bawaan role.</div>
+              </div>
+              <span id="accRoleBaselineSummary" class="acl-stage-chip"></span>
             </div>
-            <div class="field" style="margin:0"><label>Status Akun</label>
-              <select id="accEditActive">
-                <option value="true">Aktif</option>
-                <option value="false">Nonaktif</option>
-              </select>
+            <div class="att-form-row">
+              <div class="field" style="margin:0"><label>Email Akun</label><input id="accEditEmail" disabled /></div>
+              <div class="field" style="margin:0"><label>Nama Lengkap</label><input id="accEditName" placeholder="Nama lengkap karyawan" /></div>
+            </div>
+            <div class="att-form-row" style="margin-top:0.65rem;margin-bottom:0">
+              <div class="field" style="margin:0"><label>Role Baseline (Preset Awal Menu)</label>
+                <select id="accEditRole" onchange="accOnRoleSelectChange()">
+                  <option value="operator">operator</option>
+                  <option value="karyawan">karyawan (Non-Produksi)</option>
+                  <option value="korlap">korlap</option>
+                  <option value="ppic">ppic</option>
+                  <option value="marketing">marketing</option>
+                  <option value="trading">trading (CV Trading)</option>
+                  <option value="purchasing">purchasing</option>
+                  <option value="gudang">gudang</option>
+                  <option value="qc">qc</option>
+                  <option value="admin">admin</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0"><label>Status Akun</label>
+                <select id="accEditActive">
+                  <option value="true">Aktif (Boleh Login)</option>
+                  <option value="false">Nonaktif (Diblokir)</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="att-form-row" style="margin-top:0.55rem">
-            <div class="field" style="margin:0">
-              <label>Perusahaan / Lokasi</label>
-              <select id="accEditCompany" onchange="accOnCompanyChange()"></select>
+
+          <div class="acc-section-box">
+            <div class="acc-section-hd">
+              <div>
+                <div class="acc-section-title">Penempatan Organisasi &amp; Atasan Langsung</div>
+                <div class="acc-section-sub">Divisi menentukan default atasan tahap 1 untuk absensi, revisi &amp; persetujuan tim.</div>
+              </div>
             </div>
-            <div class="field" style="margin:0">
-              <label>Divisi</label>
-              <select id="accEditDivision" onchange="accOnDivisionChange()"></select>
+            <div class="att-form-row">
+              <div class="field" style="margin:0">
+                <label>Perusahaan / Lokasi</label>
+                <select id="accEditCompany" onchange="accOnCompanyChange()"></select>
+              </div>
+              <div class="field" style="margin:0">
+                <label>Divisi</label>
+                <select id="accEditDivision" onchange="accOnDivisionChange()"></select>
+              </div>
+            </div>
+            <div class="field" id="accEditDivCustomWrap" style="display:none;margin-top:0.6rem;margin-bottom:0">
+              <label>Nama Divisi Baru</label>
+              <input id="accEditDivisionCustom" placeholder="Contoh: Marketing, SDM, Legal…" />
+            </div>
+            <div class="field" style="margin-top:0.65rem;margin-bottom:0">
+              <label>Atasan Langsung / Level 1 Default</label>
+              <select id="accEditSupervisor" onchange="accOnPrimarySupervisorChange()"></select>
+              <p id="accEditSupHint" style="font-size:0.72rem;color:#64748b;margin:0.3rem 0 0"></p>
             </div>
           </div>
-          <div class="field" id="accEditDivCustomWrap" style="display:none;margin-top:0.45rem">
-            <label>Nama Divisi Baru</label>
-            <input id="accEditDivisionCustom" placeholder="Contoh: Marketing, SDM, Legal…" />
-          </div>
-          <div class="field" style="margin-top:0.55rem">
-            <label>Atasan Langsung / Level 1 Default</label>
-            <select id="accEditSupervisor" onchange="accOnPrimarySupervisorChange()"></select>
-            <p id="accEditSupHint" style="font-size:0.72rem;color:var(--text-muted);margin:0.25rem 0 0"></p>
+
+          <div class="acc-quick-links">
+            <div style="font-size:0.75rem;color:#475569">Lanjutkan pengaturan rantai ACC berjenjang atau buka/tutup menu khusus akun ini:</div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="accSwitchModalTab('approval')">Atur Approval Berjenjang &rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="accSwitchModalTab('acl')">Atur Menu &amp; Batas Proses &rarr;</button>
+            </div>
           </div>
         </div>
 
         <div id="accModalPaneApproval" hidden>
-          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.75rem;margin-bottom:0.7rem">
-            <div style="font-size:0.74rem;font-weight:700;color:#334155;margin-bottom:0.35rem">Pratinjau Alur Approval Berjenjang Akun Ini:</div>
+          <div class="acc-section-box">
+            <div class="acc-section-hd" style="margin-bottom:0.55rem">
+              <div>
+                <div class="acc-section-title">Pratinjau Alur Approval Berjenjang</div>
+                <div class="acc-section-sub">Alur berjalan berurutan dari kiri ke kanan sebelum ACC Final Admin / Direktur.</div>
+              </div>
+            </div>
             <div id="accModalChainPreview" class="acl-chain-flow"></div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem">
-            <div style="font-size:0.77rem;color:var(--text-muted)">Urutan persetujuan berjenjang sebelum <strong>Admin / Direktur Final</strong>:</div>
-            <button type="button" class="btn btn-sm btn-primary" onclick="accAddModalApprovalTier()">+ Tambah Jenjang</button>
-          </div>
-          <div id="accModalChainList"></div>
-          <div style="font-size:0.73rem;color:var(--text-muted);background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:0.45rem 0.65rem;margin-top:0.5rem">
-            <strong>Info:</strong> Jenjang Level 1 otomatis disinkronkan sebagai Atasan Langsung. Jika akun punya Level 2 atau Level 3, setelah Level 1 ACC maka pengajuan otomatis lanjut ke Level 2 sebelum Admin Final.
+
+          <div class="acc-section-box">
+            <div class="acc-section-hd">
+              <div>
+                <div class="acc-section-title">Daftar Jenjang Persetujuan (Maks. 4 Level)</div>
+                <div class="acc-section-sub">Level 1 otomatis disinkronkan dengan kolom Atasan Langsung di Tab Profil.</div>
+              </div>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="accSyncDivSupervisorToChain()">Ikuti Atasan Divisi</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="accResetChainToAdminOnly()">Langsung Admin</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="accAddModalApprovalTier()">+ Tambah Jenjang</button>
+              </div>
+            </div>
+            <div id="accModalChainList"></div>
+            <div style="font-size:0.73rem;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:0.5rem 0.7rem;margin-top:0.65rem;line-height:1.4">
+              <strong>Cara Kerja:</strong> Setelah Level 1 menyetujui pengajuan, sistem otomatis meneruskan ke Level 2, Level 3, hingga berakhir di Admin Final. Kosongkan daftar jika pengajuan langsung masuk ke Admin Final.
+            </div>
           </div>
         </div>
 
         <div id="accModalPaneAcl" hidden>
-          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:0.6rem 0.75rem;margin-bottom:0.65rem">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap">
-              <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center">
-                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;font-weight:700;cursor:pointer">
-                  <input type="radio" name="accAclMode" value="role" onchange="accOnAclModeChange()" /> Ikuti Preset Role
-                </label>
-                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;font-weight:700;cursor:pointer;color:#6b21a8">
-                  <input type="radio" name="accAclMode" value="custom" onchange="accOnAclModeChange()" /> Kustomisasi Per Akun
-                </label>
-              </div>
+          <div class="acc-section-box" style="margin-bottom:0.75rem">
+            <div class="acl-mode-cards">
+              <label class="acl-mode-card" id="accAclCardRole">
+                <input type="radio" name="accAclMode" value="role" onchange="accOnAclModeChange()" />
+                <div>
+                  <div class="acl-mode-title">Ikuti Preset Role</div>
+                  <div class="acl-mode-sub">Otomatis mengikuti standar hak menu &amp; batas proses milik role akun.</div>
+                </div>
+              </label>
+              <label class="acl-mode-card" id="accAclCardCustom">
+                <input type="radio" name="accAclMode" value="custom" onchange="accOnAclModeChange()" />
+                <div>
+                  <div class="acl-mode-title" style="color:#6b21a8">Kustomisasi Per Akun</div>
+                  <div class="acl-mode-sub">Bebas membuka/mengunci menu tertentu dan membatasi tahap proses maksimal.</div>
+                </div>
+              </label>
+            </div>
+            <div class="acl-toolbar-row">
+              <div id="accAclModeDesc" style="font-size:0.74rem;color:#475569;flex:1;min-width:220px"></div>
               <div style="display:flex;gap:0.35rem;flex-wrap:wrap">
                 <button type="button" class="btn btn-ghost btn-sm" id="btnAccApplyPreset" onclick="accApplyRolePresetToDraft()">Salin Preset Role</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAccMinimalMenus" onclick="accBulkSetMenusDraft('minimal')">Hanya Beranda &amp; Absen</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btnAccAllowAllView" onclick="accBulkSetMenusDraft('view')">Semua: Lihat Saja</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="btnAccAllowAllFull" onclick="accBulkSetMenusDraft('full')">Semua: Penuh</button>
               </div>
             </div>
-            <div id="accAclModeDesc" style="font-size:0.73rem;color:var(--text-muted);margin-top:0.35rem"></div>
           </div>
 
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem">
-            <input type="search" id="accAclMenuSearch" placeholder="Cari nama menu atau tahap proses..." oninput="accRenderModalAclMatrix()" style="flex:1;min-width:180px;border:1px solid var(--border);border-radius:8px;padding:0.42rem 0.65rem;font-size:0.8rem" />
-            <select id="accAclGroupFilter" onchange="accRenderModalAclMatrix()" style="border:1px solid var(--border);border-radius:8px;padding:0.42rem 0.6rem;font-size:0.8rem">
+          <div class="acl-filter-bar">
+            <input type="search" id="accAclMenuSearch" placeholder="Cari nama menu atau tahap proses…" oninput="accRenderModalAclMatrix()" />
+            <select id="accAclGroupFilter" onchange="accRenderModalAclMatrix()">
               <option value="">Semua Grup Menu</option>
               <option value="Ringkasan & Rencana">Ringkasan &amp; Rencana</option>
               <option value="Produksi & Lapangan">Produksi &amp; Lapangan</option>
@@ -16331,12 +17074,18 @@
               <option value="Master Data">Master Data</option>
               <option value="Sistem & Akun">Sistem &amp; Akun</option>
             </select>
+            <select id="accAclStatusFilter" onchange="accRenderModalAclMatrix()">
+              <option value="">Semua Status Menu</option>
+              <option value="allowed">Hanya Menu Terbuka</option>
+              <option value="disabled">Hanya Menu Terkunci</option>
+              <option value="modified">Hanya Beda dari Preset</option>
+            </select>
           </div>
-          <div id="accModalAclMatrix" style="max-height:360px;overflow-y:auto;padding-right:0.15rem"></div>
+          <div id="accModalAclMatrix" class="acl-matrix-scroll"></div>
         </div>
       </div>
       <div class="sheet-foot" style="justify-content:space-between;flex-wrap:wrap">
-        <div style="font-size:0.73rem;color:var(--text-muted)" id="accModalFooterSummary"></div>
+        <div style="font-size:0.75rem;color:#475569;font-weight:500" id="accModalFooterSummary"></div>
         <div style="display:flex;gap:0.45rem">
           <button class="btn btn-ghost" type="button" onclick="closeAccountModal()">Batal</button>
           <button class="btn btn-primary" type="button" id="btnSaveAccount">Simpan Pengaturan Akun</button>
@@ -44200,22 +44949,39 @@ function fillOperatorList(selectedEmail) {
       var ch = (accModalDraftAcl.approval_chain || []).filter(function(t) { return t && t.approver_email; });
       if ($("accModalChainBadge")) $("accModalChainBadge").textContent = ch.length ? (ch.length + " Level") : "Admin";
       var isCustom = accModalDraftAcl.mode === "custom";
+      var role = ($("accEditRole") && $("accEditRole").value) || "operator";
+      var preset = ACL_ROLE_PRESETS[role] || ACL_ROLE_PRESETS.operator;
       var openCnt = ACL_MENU_CATALOG.filter(function(m) {
         return accModalDraftAcl.menus[m.page] && accModalDraftAcl.menus[m.page].allowed;
       }).length;
+      var presetOpenCnt = ACL_MENU_CATALOG.filter(function(m) {
+        return preset[m.page] && preset[m.page].allowed;
+      }).length;
+      var diffCnt = ACL_MENU_CATALOG.filter(function(m) {
+        var cur = accModalDraftAcl.menus[m.page] || { allowed: false, max_stage: m.stages[0].key };
+        var pre = preset[m.page] || { allowed: false, max_stage: m.stages[0].key };
+        return (!!cur.allowed !== !!pre.allowed) || (cur.allowed && cur.max_stage !== pre.max_stage);
+      }).length;
+
+      if ($("accRoleBaselineSummary")) {
+        $("accRoleBaselineSummary").textContent = "Preset " + role + ": " + presetOpenCnt + "/" + ACL_MENU_CATALOG.length + " menu";
+      }
       if ($("accModalMenuBadge")) {
-        $("accModalMenuBadge").textContent = isCustom ? ("Kustom (" + openCnt + ")") : "Preset";
-        $("accModalMenuBadge").style.background = isCustom ? "#f3e8ff" : "#ecfdf5";
-        $("accModalMenuBadge").style.color = isCustom ? "#6b21a8" : "#065f46";
+        $("accModalMenuBadge").textContent = isCustom ? ("Kustom " + openCnt) : "Preset";
+        $("accModalMenuBadge").className = "acl-tab-count " + (isCustom ? "is-custom" : "is-preset");
+        $("accModalMenuBadge").removeAttribute("style");
       }
       if ($("accModalAclModeBadge")) {
         $("accModalAclModeBadge").innerHTML = isCustom
           ? '<span class="acl-badge-custom">Hak Menu Kustom</span>'
           : '<span class="acl-badge-preset">Ikuti Preset Role</span>';
       }
+      if ($("accAclCardRole")) $("accAclCardRole").classList.toggle("is-selected-role", !isCustom);
+      if ($("accAclCardCustom")) $("accAclCardCustom").classList.toggle("is-selected-custom", isCustom);
       if ($("accModalFooterSummary")) {
         $("accModalFooterSummary").textContent =
-          (isCustom ? "Mode Kustom: " : "Preset Role: ") + openCnt + "/" + ACL_MENU_CATALOG.length + " menu aktif · " +
+          (isCustom ? ("Mode Kustom (" + diffCnt + " diubah dari preset) · ") : ("Preset " + role + " · ")) +
+          openCnt + "/" + ACL_MENU_CATALOG.length + " menu aktif · " +
           (ch.length ? (ch.length + " jenjang approval") : "Langsung Admin Final");
       }
     }
@@ -44236,6 +45002,32 @@ function fillOperatorList(selectedEmail) {
       accModalDraftAcl.approval_chain = ch;
       accRenderModalChain();
       accUpdateModalBadges();
+    }
+
+    function accSyncDivSupervisorToChain() {
+      var comp = ($("accEditCompany") && $("accEditCompany").value) || "";
+      var divSel = ($("accEditDivision") && $("accEditDivision").value) || "";
+      var editEm = String(($("accEditEmail") && $("accEditEmail").value) || "").trim().toLowerCase();
+      var divs = (typeof attGetDivisionsForCompany === "function") ? attGetDivisionsForCompany(comp) : [];
+      var match = divs.find(function(d) { return d && d.name && d.name.toLowerCase() === divSel.toLowerCase(); });
+      if (!match || !match.supervisor_email) {
+        return toast("Divisi yang dipilih belum memiliki atasan default.", true);
+      }
+      var supLower = String(match.supervisor_email).trim().toLowerCase();
+      if (supLower === editEm) {
+        return toast("Akun ini sendiri tercatat sebagai kepala divisi — tidak bisa menjadi atasan diri sendiri.", true);
+      }
+      if ($("accEditSupervisor")) $("accEditSupervisor").value = supLower;
+      accOnPrimarySupervisorChange();
+      toast("Level 1 disamakan ke atasan divisi (" + supLower + ")");
+    }
+
+    function accResetChainToAdminOnly() {
+      accModalDraftAcl.approval_chain = [];
+      if ($("accEditSupervisor")) $("accEditSupervisor").value = "";
+      accRenderModalChain();
+      accUpdateModalBadges();
+      toast("Alur approval diatur langsung ke Admin Final");
     }
 
     function accBuildApproverOptionsHtml(selectedEmail, excludeEmail) {
@@ -44271,7 +45063,7 @@ function fillOperatorList(selectedEmail) {
       }
       if (!listEl) return;
       if (!chain.length) {
-        listEl.innerHTML = '<div style="padding:0.85rem;text-align:center;color:var(--text-muted);border:1px dashed var(--border);border-radius:10px;font-size:0.8rem">Belum ada jenjang approval sebelum Admin. Klik <b>+ Tambah Jenjang</b> untuk mengatur atasan Level 1, Level 2, atau Level 3.</div>';
+        listEl.innerHTML = '<div style="padding:1rem;text-align:center;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;font-size:0.8rem">Belum ada jenjang atasan — semua pengajuan akun ini <b>langsung masuk Admin Final</b>. Klik <b>+ Tambah Jenjang</b> untuk menambah Level 1–4.</div>';
         accUpdateModalBadges();
         return;
       }
@@ -44279,22 +45071,31 @@ function fillOperatorList(selectedEmail) {
         var defaultLabels = ["Atasan Langsung / Korlap", "Manager Divisi / Head", "Order Trading / HR / Direktur", "Verifikator Tambahan"];
         return '<div class="acl-tier-card">' +
           '<div class="acl-tier-num">L' + (idx + 1) + '</div>' +
-          '<div style="flex:1;min-width:210px;display:grid;grid-template-columns:1fr 1.2fr 130px;gap:0.45rem;align-items:center">' +
-            '<input type="text" value="' + esc(t.label || defaultLabels[idx] || ("Level " + (idx + 1))) + '" placeholder="Jabatan jenjang (mis. Manager)" oninput="accOnTierFieldChange(' + idx + ',\'label\',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.55rem;font-size:0.79rem" />' +
-            '<select onchange="accOnTierFieldChange(' + idx + ',\'approver_email\',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.55rem;font-size:0.79rem">' +
-              accBuildApproverOptionsHtml(t.approver_email, exEm) +
-            '</select>' +
-            '<select onchange="accOnTierFieldChange(' + idx + ',\'module_scope\',this.value)" style="border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.5rem;font-size:0.76rem" title="Berlaku untuk modul apa saja">' +
-              '<option value="all"' + ((t.module_scope || "all") === "all" ? ' selected' : '') + '>Semua Modul</option>' +
-              '<option value="attendance"' + (t.module_scope === "attendance" ? ' selected' : '') + '>Absensi &amp; Ijin</option>' +
-              '<option value="revisions"' + (t.module_scope === "revisions" ? ' selected' : '') + '>Revisi Target</option>' +
-              '<option value="orders"' + (t.module_scope === "orders" ? ' selected' : '') + '>Sales &amp; Invoice</option>' +
-            '</select>' +
+          '<div class="acl-tier-grid">' +
+            '<label class="acl-tier-field">' +
+              '<span>Jabatan / Peran Tahap ' + (idx + 1) + '</span>' +
+              '<input type="text" value="' + esc(t.label || defaultLabels[idx] || ("Level " + (idx + 1))) + '" placeholder="Mis. Manager Divisi" oninput="accOnTierFieldChange(' + idx + ',\'label\',this.value)" />' +
+            '</label>' +
+            '<label class="acl-tier-field">' +
+              '<span>Akun Approver</span>' +
+              '<select onchange="accOnTierFieldChange(' + idx + ',\'approver_email\',this.value)">' +
+                accBuildApproverOptionsHtml(t.approver_email, exEm) +
+              '</select>' +
+            '</label>' +
+            '<label class="acl-tier-field">' +
+              '<span>Cakupan Modul</span>' +
+              '<select onchange="accOnTierFieldChange(' + idx + ',\'module_scope\',this.value)" title="Berlaku untuk modul apa saja">' +
+                '<option value="all"' + ((t.module_scope || "all") === "all" ? ' selected' : '') + '>Semua Modul</option>' +
+                '<option value="attendance"' + (t.module_scope === "attendance" ? ' selected' : '') + '>Absensi &amp; Ijin</option>' +
+                '<option value="revisions"' + (t.module_scope === "revisions" ? ' selected' : '') + '>Revisi Target</option>' +
+                '<option value="orders"' + (t.module_scope === "orders" ? ' selected' : '') + '>Sales &amp; Invoice</option>' +
+              '</select>' +
+            '</label>' +
           '</div>' +
-          '<div style="display:flex;gap:0.25rem">' +
-            (idx > 0 ? '<button type="button" class="btn btn-ghost btn-sm" title="Naikkan jenjang" onclick="accMoveModalApprovalTier(' + idx + ',-1)">&uarr;</button>' : '') +
-            (idx < chain.length - 1 ? '<button type="button" class="btn btn-ghost btn-sm" title="Turunkan jenjang" onclick="accMoveModalApprovalTier(' + idx + ',1)">&darr;</button>' : '') +
-            '<button type="button" class="btn btn-ghost btn-sm" style="color:#dc2626" title="Hapus jenjang" onclick="accRemoveModalApprovalTier(' + idx + ')">&times;</button>' +
+          '<div class="acl-tier-actions">' +
+            (idx > 0 ? '<button type="button" class="btn-icon" title="Naikkan jenjang" onclick="accMoveModalApprovalTier(' + idx + ',-1)">&uarr;</button>' : '') +
+            (idx < chain.length - 1 ? '<button type="button" class="btn-icon" title="Turunkan jenjang" onclick="accMoveModalApprovalTier(' + idx + ',1)">&darr;</button>' : '') +
+            '<button type="button" class="btn-icon is-danger" title="Hapus jenjang" onclick="accRemoveModalApprovalTier(' + idx + ')">&times;</button>' +
           '</div>' +
         '</div>';
       }).join("");
@@ -44396,10 +45197,42 @@ function fillOperatorList(selectedEmail) {
       if (radio) radio.checked = true;
       ACL_MENU_CATALOG.forEach(function(m) {
         var topKey = m.stages[m.stages.length - 1].key;
+        if (target === "minimal") {
+          if (m.page === "home") {
+            accModalDraftAcl.menus[m.page] = { allowed: true, max_stage: m.stages[0].key };
+          } else if (m.page === "absences") {
+            accModalDraftAcl.menus[m.page] = { allowed: true, max_stage: "request" };
+          } else {
+            accModalDraftAcl.menus[m.page] = { allowed: false, max_stage: m.stages[0].key };
+          }
+          return;
+        }
         accModalDraftAcl.menus[m.page] = {
           allowed: true,
           max_stage: target === "full" ? topKey : m.stages[0].key
         };
+      });
+      accRenderModalAclMatrix();
+      accUpdateModalBadges();
+    }
+
+    function accSetGroupMenusDraft(groupEnc, target) {
+      var groupName = decodeURIComponent(groupEnc || "");
+      if (!groupName) return;
+      accModalDraftAcl.mode = "custom";
+      var radio = document.querySelector('input[name="accAclMode"][value="custom"]');
+      if (radio) radio.checked = true;
+      ACL_MENU_CATALOG.forEach(function(m) {
+        if (m.group !== groupName) return;
+        var topKey = m.stages[m.stages.length - 1].key;
+        if (target === "off") {
+          accModalDraftAcl.menus[m.page] = { allowed: false, max_stage: m.stages[0].key };
+        } else {
+          accModalDraftAcl.menus[m.page] = {
+            allowed: true,
+            max_stage: target === "full" ? topKey : m.stages[0].key
+          };
+        }
       });
       accRenderModalAclMatrix();
       accUpdateModalBadges();
@@ -44411,7 +45244,8 @@ function fillOperatorList(selectedEmail) {
         var radio = document.querySelector('input[name="accAclMode"][value="custom"]');
         if (radio) radio.checked = true;
       }
-      var cur = accModalDraftAcl.menus[page] || { allowed: false, max_stage: "view" };
+      var def = ACL_MENU_BY_PAGE[page];
+      var cur = accModalDraftAcl.menus[page] || { allowed: false, max_stage: (def && def.stages[0].key) || "view" };
       cur.allowed = !!checked;
       accModalDraftAcl.menus[page] = cur;
       accRenderModalAclMatrix();
@@ -44434,10 +45268,11 @@ function fillOperatorList(selectedEmail) {
       var descEl = $("accAclModeDesc");
       var mode = accModalDraftAcl.mode === "custom" ? "custom" : "role";
       var role = ($("accEditRole") && $("accEditRole").value) || "operator";
+      var preset = ACL_ROLE_PRESETS[role] || ACL_ROLE_PRESETS.operator;
       if (descEl) {
         descEl.innerHTML = mode === "custom"
-          ? '<span style="color:#6b21a8;font-weight:600">Mode Kustom Aktif:</span> Centang menu mana saja yang boleh dibuka akun ini, lalu pilih batas proses maksimal tiap menu.'
-          : 'Saat ini mengikuti <b>Preset Role "' + esc(role) + '"</b>. Mengubah centang atau batas proses otomatis mengaktifkan Mode Kustom khusus akun ini.';
+          ? '<span style="color:#6b21a8;font-weight:700">Mode Kustom Aktif:</span> Aktifkan switch menu yang boleh dibuka, lalu atur batas proses maksimal di sebelah kanan.'
+          : 'Saat ini mengikuti <b>Preset Role "' + esc(role) + '"</b>. Mengubah switch atau batas tahap otomatis mengaktifkan Mode Kustom.';
       }
       var rPreset = document.querySelector('input[name="accAclMode"][value="role"]');
       var rCustom = document.querySelector('input[name="accAclMode"][value="custom"]');
@@ -44447,11 +45282,19 @@ function fillOperatorList(selectedEmail) {
       if (!box) return;
       var q = (($("accAclMenuSearch") && $("accAclMenuSearch").value) || "").toLowerCase().trim();
       var gf = ($("accAclGroupFilter") && $("accAclGroupFilter").value) || "";
+      var sf = ($("accAclStatusFilter") && $("accAclStatusFilter").value) || "";
 
       var groupsOrder = [];
       var byGroup = {};
       ACL_MENU_CATALOG.forEach(function(m) {
         if (gf && m.group !== gf) return;
+        var entry = (accModalDraftAcl.menus && accModalDraftAcl.menus[m.page]) || { allowed: false, max_stage: m.stages[0].key };
+        var pre = preset[m.page] || { allowed: false, max_stage: m.stages[0].key };
+        var isOn = !!entry.allowed;
+        var isDiff = (!!entry.allowed !== !!pre.allowed) || (entry.allowed && entry.max_stage !== pre.max_stage);
+        if (sf === "allowed" && !isOn) return;
+        if (sf === "disabled" && isOn) return;
+        if (sf === "modified" && !isDiff) return;
         if (q) {
           var hay = (m.label + " " + m.page + " " + m.group + " " + m.stages.map(function(s) { return s.label + " " + (s.desc || ""); }).join(" ")).toLowerCase();
           if (hay.indexOf(q) < 0) return;
@@ -44464,33 +45307,66 @@ function fillOperatorList(selectedEmail) {
       });
 
       if (!groupsOrder.length) {
-        box.innerHTML = '<div style="padding:1rem;text-align:center;color:var(--text-muted);font-size:0.8rem">Tidak ada menu yang cocok dengan filter pencarian.</div>';
+        box.innerHTML = '<div style="padding:1.25rem;text-align:center;color:#64748b;background:#ffffff;border:1px dashed #cbd5e1;border-radius:10px;font-size:0.8rem">Tidak ada menu yang cocok dengan filter saat ini.</div>';
         accUpdateModalBadges();
         return;
       }
 
       box.innerHTML = groupsOrder.map(function(gName) {
         var items = byGroup[gName];
+        var gEnc = encodeURIComponent(gName).replace(/'/g, "%27");
         var rowsHtml = items.map(function(m) {
           var entry = (accModalDraftAcl.menus && accModalDraftAcl.menus[m.page]) || { allowed: false, max_stage: m.stages[0].key };
+          var pre = preset[m.page] || { allowed: false, max_stage: m.stages[0].key };
           var isOn = !!entry.allowed;
-          var stDef = m.stages.find(function(s) { return s.key === entry.max_stage; }) || m.stages[0];
+          var isDiff = (mode === "custom") && ((!!entry.allowed !== !!pre.allowed) || (entry.allowed && entry.max_stage !== pre.max_stage));
+          var stIdx = m.stages.findIndex(function(s) { return s.key === entry.max_stage; });
+          if (stIdx < 0) stIdx = 0;
+          var stDef = m.stages[stIdx];
+          var isFullStage = isOn && (stIdx >= m.stages.length - 1);
           var optsHtml = m.stages.map(function(s) {
             return '<option value="' + esc(s.key) + '"' + (s.key === stDef.key ? ' selected' : '') + '>' + esc(s.label) + '</option>';
           }).join("");
-          return '<div class="acl-menu-row' + (isOn ? '' : ' is-disabled') + '">' +
+          var levelTagHtml = !isOn
+            ? '<span class="acl-stage-level-tag is-off">Menu Terkunci</span>'
+            : (isFullStage
+                ? '<span class="acl-stage-level-tag is-full">Akses Penuh (' + (stIdx + 1) + '/' + m.stages.length + ')</span>'
+                : '<span class="acl-stage-level-tag is-limit">Dibatasi Tahap ' + (stIdx + 1) + '/' + m.stages.length + '</span>');
+          return '<div class="acl-menu-row' + (isOn ? (isDiff ? ' is-modified' : '') : ' is-disabled') + '">' +
             '<label class="acl-menu-toggle">' +
-              '<input type="checkbox" ' + (isOn ? 'checked ' : '') + 'onchange="accToggleModalMenuAllowed(\'' + esc(m.page) + '\',this.checked)" />' +
-              '<div><div>' + esc(m.label) + '</div><div class="acl-menu-desc">' + esc(isOn ? (stDef.desc || m.page) : 'Menu disembunyikan & diblokir untuk akun ini') + '</div></div>' +
+              '<span class="acl-switch">' +
+                '<input type="checkbox" ' + (isOn ? 'checked ' : '') + 'onchange="accToggleModalMenuAllowed(\'' + esc(m.page) + '\',this.checked)" />' +
+                '<span class="acl-switch-slider"></span>' +
+              '</span>' +
+              '<div class="acl-menu-info">' +
+                '<div class="acl-menu-title-line">' +
+                  '<span class="acl-menu-name">' + esc(m.label) + '</span>' +
+                  (isDiff ? '<span class="acl-diff-tag">Diubah</span>' : '') +
+                '</div>' +
+                '<div class="acl-menu-desc">' + esc(isOn ? (stDef.desc || m.page) : 'Menu disembunyikan & diblokir untuk akun ini') + '</div>' +
+              '</div>' +
             '</label>' +
-            '<select class="acl-stage-sel" onchange="accChangeModalMenuStage(\'' + esc(m.page) + '\',this.value)"' + (isOn ? '' : ' style="opacity:0.55"') + '>' +
-              optsHtml +
-            '</select>' +
+            '<div class="acl-stage-col">' +
+              '<select class="acl-stage-sel" onchange="accChangeModalMenuStage(\'' + esc(m.page) + '\',this.value)"' + (isOn ? '' : ' style="opacity:0.55"') + '>' +
+                optsHtml +
+              '</select>' +
+              levelTagHtml +
+            '</div>' +
           '</div>';
         }).join("");
         var openInGrp = items.filter(function(m) { return accModalDraftAcl.menus[m.page] && accModalDraftAcl.menus[m.page].allowed; }).length;
         return '<div class="acl-group-card">' +
-          '<div class="acl-group-hd"><span>' + esc(gName) + '</span><span>' + openInGrp + '/' + items.length + ' aktif</span></div>' +
+          '<div class="acl-group-hd">' +
+            '<div class="acl-group-title">' +
+              '<span>' + esc(gName) + '</span>' +
+              '<span class="acl-group-cnt">' + openInGrp + '/' + items.length + ' aktif</span>' +
+            '</div>' +
+            '<div class="acl-group-acts">' +
+              '<button type="button" class="acl-grp-btn is-full" onclick="accSetGroupMenusDraft(\'' + gEnc + '\',\'full\')">Buka Penuh</button>' +
+              '<button type="button" class="acl-grp-btn" onclick="accSetGroupMenusDraft(\'' + gEnc + '\',\'view\')">Lihat Saja</button>' +
+              '<button type="button" class="acl-grp-btn is-off" onclick="accSetGroupMenusDraft(\'' + gEnc + '\',\'off\')">Kunci Grup</button>' +
+            '</div>' +
+          '</div>' +
           rowsHtml +
         '</div>';
       }).join("");
@@ -44537,6 +45413,7 @@ function fillOperatorList(selectedEmail) {
       }
       if ($("accAclMenuSearch")) $("accAclMenuSearch").value = "";
       if ($("accAclGroupFilter")) $("accAclGroupFilter").value = "";
+      if ($("accAclStatusFilter")) $("accAclStatusFilter").value = "";
       if ($("accModalTitle")) $("accModalTitle").textContent = "Setting Akun: " + (a.name || a.email || "");
 
       var hint = $("accEditSupHint");
