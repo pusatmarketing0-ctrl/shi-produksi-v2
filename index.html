@@ -51,30 +51,30 @@
 
     :root {
       --green: #0d9f6e;
-      --green-mid: #12b981;
-      --green-light: rgba(16, 185, 129, 0.12);
-      --green-soft: rgba(16, 185, 129, 0.22);
-      --green-ring: rgba(16, 185, 129, 0.28);
-      --text: #0f1f18;
-      --text-muted: #4a6358;
-      --text-dim: #7a9186;
-      --border: rgba(255, 255, 255, 0.45);
-      --border-strong: rgba(255, 255, 255, 0.65);
-      --card: rgba(255, 255, 255, 0.55);
-      --card-solid: rgba(255, 255, 255, 0.72);
-      --bg: #e8f0ec;
-      --glass: rgba(255, 255, 255, 0.48);
-      --glass-strong: rgba(255, 255, 255, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-blur: 18px;
+      --green-mid: #10b981;
+      --green-light: rgba(13, 159, 110, 0.1);
+      --green-soft: rgba(13, 159, 110, 0.2);
+      --green-ring: rgba(13, 159, 110, 0.22);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --card: #ffffff;
+      --card-solid: #ffffff;
+      --bg: #f5f7f6;
+      --glass: rgba(255, 255, 255, 0.88);
+      --glass-strong: #ffffff;
+      --glass-border: #e2e8f0;
+      --glass-blur: 10px;
       --danger: #e11d48;
-      --danger-bg: rgba(255, 228, 230, 0.75);
+      --danger-bg: #fff1f2;
       --font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --shadow-sm: 0 2px 8px rgba(15, 40, 30, 0.04);
-      --shadow: 0 8px 32px rgba(15, 40, 30, 0.08);
-      --shadow-lg: 0 20px 60px rgba(15, 40, 30, 0.14);
-      --radius: 18px;
-      --radius-sm: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
       --sidebar-w: 248px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,12 +82,7 @@
     body { overscroll-behavior-y: contain; }
     body {
       font-family: var(--font); color: var(--text);
-      background:
-        radial-gradient(1200px 600px at 10% -10%, rgba(16, 185, 129, 0.22), transparent 55%),
-        radial-gradient(900px 500px at 95% 10%, rgba(59, 130, 246, 0.12), transparent 50%),
-        radial-gradient(800px 400px at 50% 100%, rgba(16, 185, 129, 0.1), transparent 45%),
-        linear-gradient(160deg, #e9f3ee 0%, #eef2f7 45%, #e8eef5 100%);
-      background-attachment: fixed;
+      background: #f5f7f6;
       -webkit-font-smoothing: antialiased; line-height: 1.5; font-size: 14px;
       min-height: 100%;
     }
@@ -11483,6 +11478,224 @@
       padding: 1rem 1.35rem 1.15rem !important;
       background: #f8fafc !important;
     }
+
+    /* ===== Enterprise Crisp UI Polish Layer ===== */
+    html[data-company-theme="greensafa"] body { background: #f5f7f5 !important; }
+    html[data-company-theme="sdm"] body { background: #f5f7fa !important; }
+
+    @media (min-width: 900px) {
+      .main {
+        padding: 1.35rem 1.65rem 2.75rem;
+        max-width: 1440px;
+      }
+    }
+
+    /* Calm ERP surfaces & crisp input/card borders */
+    .card, .kpi, .table-wrap, .odoo-op-card {
+      background: #ffffff;
+      border-color: #e2e8f0;
+      border-radius: 12px;
+    }
+    .field input, .field select, .field textarea,
+    .toolbar input[type="search"], .toolbar input[type="date"], .toolbar select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .field input:hover, .field select:hover, .field textarea:hover,
+    .toolbar input:hover, .toolbar select:hover {
+      border-color: #94a3b8;
+    }
+
+    /* Tabular numbers & sticky table headers */
+    td, .kpi .value, .odoo-op-val, .pg-info, .num-input {
+      font-variant-numeric: tabular-nums;
+    }
+    .table-wrap thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Consistent unified page header */
+    .page-head {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .page-head h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .page-head p {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* Modal polish: crisp radius & sticky actions */
+    .modal {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .modal.modal-sheet .sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .modal.modal-sheet .sheet-foot {
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Stop continuous distracting infinite animations in sidebar & mobile nav */
+    .sidebar .nav-item .nav-ico svg,
+    .sidebar .nav-item .nav-ico svg *,
+    .sidebar .nav-item.active .nav-ico,
+    .mobile-nav button.active .mnav-ico,
+    .mobile-nav button.active::after {
+      animation: none !important;
+    }
+    .sidebar .nav-item {
+      border-radius: 8px;
+      padding: 0.56rem 0.78rem;
+      font-size: 0.84rem;
+    }
+    .sidebar .nav-item.active {
+      background: var(--green-light) !important;
+      color: var(--brand-deep, #065f46) !important;
+      box-shadow: inset 3px 0 0 var(--green) !important;
+    }
+    .odoo-tab-badge.is-alert,
+    .nav-badge.is-alert {
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+      border: 1px solid #fecaca !important;
+      box-shadow: none !important;
+    }
+
+    /* Sidebar quick menu filter */
+    .sidebar-search-wrap {
+      padding: 0 0.1rem 0.55rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid #f1f5f9;
+      transition: opacity 0.15s ease;
+    }
+    .sidebar-search-wrap input {
+      width: 100%;
+      padding: 0.44rem 0.68rem;
+      font-size: 0.78rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .sidebar-search-wrap input:focus {
+      background: #ffffff;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+    .layout.sidebar-collapsed .sidebar-search-wrap {
+      display: none !important;
+    }
+    .sidebar-search-empty {
+      padding: 0.75rem 0.65rem;
+      font-size: 0.76rem;
+      color: #64748b;
+      text-align: center;
+      display: none;
+    }
+
+    /* DO table clean bets expander & action menu */
+    .bets-more-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .bets-more-btn:hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .bets-extra-wrap[hidden] { display: none !important; }
+    .bets-extra-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.24rem;
+    }
+    .do-act-wrap {
+      flex-wrap: nowrap;
+      gap: 0.3rem;
+    }
+    .do-more-btn {
+      min-width: 30px;
+      padding: 0.34rem 0.5rem !important;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: #475569 !important;
+      border-color: #cbd5e1 !important;
+    }
+    .do-more-btn:hover {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    .do-act-float-menu {
+      position: fixed;
+      z-index: 250000;
+      min-width: 185px;
+      max-width: 240px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+      padding: 0.32rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .do-act-float-menu.show { display: flex; }
+    .do-act-float-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .do-act-float-item:hover { background: #f1f5f9; }
+    .do-act-float-item.is-danger { color: #b91c1c; }
+    .do-act-float-item.is-danger:hover { background: #fef2f2; }
+    .do-act-float-item.is-warn { color: #b45309; }
+    .do-act-float-item.is-warn:hover { background: #fffbeb; }
     </style>
 </head>
 <body>
@@ -11707,6 +11920,10 @@
     </header>
     <div class="layout">
       <aside class="sidebar">
+        <div class="sidebar-search-wrap" id="sidebarSearchWrap">
+          <input type="search" id="sidebarMenuSearch" placeholder="Cari menu cepat…" aria-label="Cari menu" autocomplete="off" oninput="filterSidebarMenus(this.value)" onkeydown="if(event.key==='Escape'){this.value='';filterSidebarMenus('');this.blur();}" />
+        </div>
+        <div class="sidebar-search-empty" id="sidebarSearchEmpty">Menu tidak ditemukan</div>
         <div class="nav-label" data-nav-group="planning">Ringkasan &amp; Rencana</div>
         <button class="nav-item active" data-page="home" data-roles="all" data-tip="Beranda"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#059669" d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><rect x="10" y="14" width="4" height="6" fill="#fff" rx="0.6"/></svg></span><span class="nav-txt">Beranda</span></button>
         <button class="nav-item" data-page="operasional" data-roles="admin,ppic,korlap,marketing,purchasing,gudang,qc,trading" data-tip="Jadwal Bulanan (Grid)"><span class="nav-ico"><svg viewBox="0 0 24 24"><rect class="anim-pulse" x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="#2563eb"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="#60a5fa"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="#60a5fa"/><rect class="anim-pulse" x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="#2563eb"/></svg></span><span class="nav-txt">Jadwal Bulanan (Grid)</span></button>
@@ -23316,6 +23533,43 @@ function fillOperatorList(selectedEmail) {
       syncMobileNavActive(page, tab || null);
     }
 
+    function filterSidebarMenus(rawQuery) {
+      var q = String(rawQuery || "").trim().toLowerCase();
+      var anyShown = false;
+      document.querySelectorAll(".sidebar .nav-item[data-roles]").forEach(function(el) {
+        var dp = el.getAttribute("data-page") || "";
+        var ok = roleAllowed(el.getAttribute("data-roles"), dp);
+        if (!ok) {
+          el.style.display = "none";
+          return;
+        }
+        if (!q) {
+          el.style.display = "";
+          anyShown = true;
+          return;
+        }
+        var label = ((el.querySelector(".nav-txt") && el.querySelector(".nav-txt").textContent) || el.getAttribute("data-tip") || dp).toLowerCase();
+        var match = label.indexOf(q) >= 0 || dp.toLowerCase().indexOf(q) >= 0;
+        el.style.display = match ? "" : "none";
+        if (match) anyShown = true;
+      });
+      document.querySelectorAll(".sidebar .nav-label[data-nav-group]").forEach(function(lbl) {
+        var hasVisible = false;
+        var cur = lbl.nextElementSibling;
+        while (cur && !cur.classList.contains("nav-label")) {
+          if (cur.classList.contains("nav-item") && cur.style.display !== "none") {
+            hasVisible = true;
+            break;
+          }
+          cur = cur.nextElementSibling;
+        }
+        lbl.classList.toggle("nav-group-empty", !hasVisible);
+        lbl.style.display = hasVisible ? "" : "none";
+      });
+      var emptyEl = $("sidebarSearchEmpty");
+      if (emptyEl) emptyEl.style.display = (q && !anyShown) ? "block" : "none";
+    }
+
     function applyRoleUI() {
       const role = currentRole();
       try {
@@ -23330,19 +23584,24 @@ function fillOperatorList(selectedEmail) {
         el.style.display = ok ? "" : "none";
       });
       // Sembunyikan otomatis header grup sidebar yang tidak punya item terlihat untuk akun aktif
-      document.querySelectorAll(".sidebar .nav-label[data-nav-group]").forEach(function(lbl) {
-        var hasVisible = false;
-        var cur = lbl.nextElementSibling;
-        while (cur && !cur.classList.contains("nav-label")) {
-          if (cur.classList.contains("nav-item") && cur.style.display !== "none") {
-            hasVisible = true;
-            break;
+      if (typeof filterSidebarMenus === "function") {
+        var curQ = ($("sidebarMenuSearch") && $("sidebarMenuSearch").value) || "";
+        filterSidebarMenus(curQ);
+      } else {
+        document.querySelectorAll(".sidebar .nav-label[data-nav-group]").forEach(function(lbl) {
+          var hasVisible = false;
+          var cur = lbl.nextElementSibling;
+          while (cur && !cur.classList.contains("nav-label")) {
+            if (cur.classList.contains("nav-item") && cur.style.display !== "none") {
+              hasVisible = true;
+              break;
+            }
+            cur = cur.nextElementSibling;
           }
-          cur = cur.nextElementSibling;
-        }
-        lbl.classList.toggle("nav-group-empty", !hasVisible);
-        lbl.style.display = hasVisible ? "" : "none";
-      });
+          lbl.classList.toggle("nav-group-empty", !hasVisible);
+          lbl.style.display = hasVisible ? "" : "none";
+        });
+      }
       const homeTitle = $("homeStatusTitle");
       const homeText = $("homeStatusText");
       try { buildMobileNav(); } catch (eMn) { console.warn(eMn); }
@@ -32986,6 +33245,27 @@ function fillOperatorList(selectedEmail) {
       if (!item || !item.bets || !item.bets.length) return "";
       return item.bets.map(function(b) { return b.no + " (" + formatNum(b.qty) + ")"; }).join("; ");
     }
+    function doToggleBetsExpand(btn) {
+      if (!btn || !btn.parentNode) return;
+      var wrap = btn.parentNode.querySelector(".bets-extra-wrap");
+      if (!wrap) return;
+      var open = wrap.hasAttribute("hidden");
+      if (open) {
+        wrap.removeAttribute("hidden");
+        btn.textContent = "Ringkas";
+      } else {
+        wrap.setAttribute("hidden", "");
+        btn.textContent = btn.getAttribute("data-more-label") || "+Lainnya";
+      }
+    }
+    function _doBuildBetsChipsHtml(chipsArr) {
+      if (chipsArr.length <= 2) return chipsArr.join("");
+      var moreCnt = chipsArr.length - 2;
+      var moreLbl = "+" + moreCnt + " bets lagi";
+      return chipsArr.slice(0, 2).join("") +
+        '<span class="bets-extra-wrap" hidden>' + chipsArr.slice(2).join("") + '</span>' +
+        '<button type="button" class="bets-more-btn" data-more-label="' + esc(moreLbl) + '" onclick="doToggleBetsExpand(this)">' + esc(moreLbl) + "</button>";
+    }
     function doRenderBetsPills(meta, productId, showMissingHint) {
       meta = meta || {};
       var act = doBetsFindItem(meta.betsAct, productId);
@@ -32994,9 +33274,9 @@ function fillOperatorList(selectedEmail) {
         return (it && it.bets ? it.bets : []).map(function(b) { return b.no + ":" + Number(b.qty); }).join("|");
       };
       if (act && act.bets && act.bets.length) {
-        var chipsAct = act.bets.map(function(b) {
+        var chipsAct = _doBuildBetsChipsHtml(act.bets.map(function(b) {
           return '<span class="bets-chip is-act">Bets Aktual: <strong>' + esc(b.no) + '</strong> · ' + formatNum(b.qty) + '</span>';
-        }).join("");
+        }));
         var diffNote = "";
         if (mkt && sig(act) !== sig(mkt)) {
           var mktTxt = mkt.bets.map(function(b) { return b.no + " (" + formatNum(b.qty) + ")"; }).join(", ");
@@ -33007,9 +33287,9 @@ function fillOperatorList(selectedEmail) {
         return '<div class="bets-chips">' + chipsAct + '</div>' + diffNote;
       }
       if (mkt && mkt.bets && mkt.bets.length) {
-        var chipsMkt = mkt.bets.map(function(b) {
+        var chipsMkt = _doBuildBetsChipsHtml(mkt.bets.map(function(b) {
           return '<span class="bets-chip">Bets <strong>' + esc(b.no) + '</strong> · ' + formatNum(b.qty) + '</span>';
-        }).join("");
+        }));
         return '<div class="bets-chips">' + chipsMkt + '</div>';
       }
       if (showMissingHint) {
@@ -33807,64 +34087,98 @@ function fillOperatorList(selectedEmail) {
           detailLines.push('<div style="color:#0369a1">Koreksi Gudang: ' + esc(meta.gudangFixNote) + "</div>");
         }
 
-        // Kolom Aksi sesuai giliran tim & sub-tahap (Picked -> Isi DO Odoo -> Invoice -> Kirim -> Selesai)
-        var acts = "";
+        // Kolom Aksi sesuai giliran tim & sub-tahap (1 aksi utama + menu '...' untuk aksi sekunder)
+        var actItems = [];
+        var addAct = function(label, fnCall, kind, tone) {
+          actItems.push({ label: label, fnCall: fnCall, kind: kind || "secondary", tone: tone || "" });
+        };
         if (stg === "perlu_gudang") {
           if (isGudang) {
             if (!picked) {
-              acts += "<button type='button' class='btn-odoo-teal' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"picked\")'>Siapkan (Picked)</button>";
+              addAct("Siapkan (Picked)", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'picked')", "primary", "teal");
             } else {
-              acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"odoo\")'>Isi DO Odoo</button>";
-              acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"bets_fix\")'>Koreksi Bets &amp; Qty</button>";
+              addAct("Isi DO Odoo", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'odoo')", "primary", "green");
+              addAct("Koreksi Bets & Qty", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'bets_fix')", "secondary");
             }
-            acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#b91c1c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"reject\")'>Tolak</button>";
+            addAct("Tolak DO", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'reject')", "secondary", "danger");
           }
         } else if (stg === "butuh_invoice") {
           if (isTrading) {
-            acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kirim PDF Inv</button>";
+            addAct("Kirim PDF Inv", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", "primary", "green");
           }
           if (isGudang) {
-            acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"bets_fix\")'>Koreksi Bets &amp; Qty</button>";
-            acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#b45309;border-color:#fcd34d' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"dispatch_emergency\")'>Kirim Darurat</button>";
+            addAct("Koreksi Bets & Qty", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'bets_fix')", "secondary");
+            addAct("Kirim Darurat", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'dispatch_emergency')", "secondary", "warn");
           }
         } else if (stg === "siap_berangkat") {
           if (isGudang) {
-            acts += "<button type='button' class='btn-odoo-teal' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"dispatch\")'>Berangkat Kirim</button>";
-            acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"bets_fix\")'>Koreksi Bets &amp; Qty</button>";
+            addAct("Berangkat Kirim", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'dispatch')", "primary", "teal");
+            addAct("Koreksi Bets & Qty", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'bets_fix')", "secondary");
           }
           if (isTrading) {
-            acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv" + (invList.length ? (" (" + invList.length + ")") : "") + "</button>";
+            addAct("Kelola / + Inv" + (invList.length ? (" (" + invList.length + ")") : ""), "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", isGudang ? "secondary" : "primary", "green");
           }
         } else if (stg === "dikirim") {
           if (isGudang) {
-            var finLabel = meta.method === "ekspedisi" ? "Input Resi &amp; Selesai" : "Sampai Customer";
-            acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"finish\")'>" + finLabel + "</button>";
+            var finLabel = meta.method === "ekspedisi" ? "Input Resi & Selesai" : "Sampai Customer";
+            addAct(finLabel, "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'finish')", "primary", "green");
           }
           if (isTrading) {
             if (!invList.length) {
-              acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+              addAct("Upload Inv Susulan", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", isGudang ? "secondary" : "primary", "danger");
             } else {
-              acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv (" + invList.length + ")</button>";
+              addAct("Kelola / + Inv (" + invList.length + ")", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", "secondary");
             }
           }
         } else if (stg === "ditolak") {
           if (isMkt) {
-            acts += "<button type='button' class='btn-odoo' style='padding:0.32rem 0.7rem;font-size:0.75rem' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"resubmit\")'>Ajukan Kirim Ulang</button>";
+            addAct("Ajukan Kirim Ulang", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'resubmit')", "primary", "green");
           }
         } else if (stg === "selesai") {
           if (isTrading) {
             if (!invList.length) {
-              acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#be123c' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Upload Inv Susulan</button>";
+              addAct("Upload Inv Susulan", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", "primary", "danger");
             } else {
-              acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"invoice\")'>Kelola / + Inv (" + invList.length + ")</button>";
+              addAct("Kelola / + Inv (" + invList.length + ")", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'invoice')", "secondary");
             }
           }
         }
         if (role === "admin" && ((stg === "perlu_gudang" && picked) || stg === "butuh_invoice" || stg === "siap_berangkat" || stg === "dikirim" || stg === "selesai")) {
-          acts += "<button type='button' class='btn btn-ghost btn-sm' style='color:#b45309;border-color:#fcd34d' onclick='openDoStageModal(" + JSON.stringify(d.delivery_id) + ",\"gudang_correct\")'>Koreksi DO</button>";
+          addAct("Koreksi DO", "openDoStageModal(" + JSON.stringify(d.delivery_id) + ",'gudang_correct')", "secondary", "warn");
         }
         if (role === "admin" || (role === "gudang" && stg !== "selesai" && stg !== "ditolak")) {
-          acts += "<button type='button' class='btn btn-ghost btn-sm' onclick='openDeliveryModal(" + JSON.stringify(d.delivery_id) + ")'>Edit</button>";
+          addAct("Edit Data DO", "openDeliveryModal(" + JSON.stringify(d.delivery_id) + ")", "secondary");
+        }
+
+        var actsDesktop = "";
+        var actsMobile = actItems.map(function(it) {
+          var cls = it.kind === "primary"
+            ? (it.tone === "teal" ? "btn-odoo-teal" : "btn-odoo")
+            : "btn btn-ghost btn-sm";
+          var stInline = it.kind === "primary"
+            ? "padding:0.34rem 0.72rem;font-size:0.75rem"
+            : (it.tone === "danger" ? "color:#b91c1c" : (it.tone === "warn" ? "color:#b45309;border-color:#fcd34d" : ""));
+          return '<button type="button" class="' + cls + '"' + (stInline ? ' style="' + stInline + '"' : '') + ' onclick="' + esc(it.fnCall) + '">' + esc(it.label) + '</button>';
+        }).join("");
+        if (actItems.length) {
+          var primIdx = actItems.findIndex(function(it) { return it.kind === "primary"; });
+          if (primIdx < 0) primIdx = 0;
+          var prim = actItems[primIdx];
+          var rest = actItems.filter(function(_, i) { return i !== primIdx; });
+          var pCls = prim.kind === "primary"
+            ? (prim.tone === "teal" ? "btn-odoo-teal" : "btn-odoo")
+            : "btn btn-ghost btn-sm";
+          var pSt = prim.kind === "primary"
+            ? "padding:0.34rem 0.75rem;font-size:0.75rem"
+            : (prim.tone === "danger" ? "color:#b91c1c" : (prim.tone === "warn" ? "color:#b45309;border-color:#fcd34d" : ""));
+          actsDesktop += '<button type="button" class="' + pCls + '"' + (pSt ? ' style="' + pSt + '"' : '') + ' onclick="' + esc(prim.fnCall) + '">' + esc(prim.label) + '</button>';
+          if (rest.length === 1 && prim.kind !== "primary") {
+            var r0 = rest[0];
+            var rSt = r0.tone === "danger" ? "color:#b91c1c" : (r0.tone === "warn" ? "color:#b45309;border-color:#fcd34d" : "");
+            actsDesktop += '<button type="button" class="btn btn-ghost btn-sm"' + (rSt ? ' style="' + rSt + '"' : '') + ' onclick="' + esc(r0.fnCall) + '">' + esc(r0.label) + '</button>';
+          } else if (rest.length > 0) {
+            actsDesktop += '<button type="button" class="btn btn-ghost btn-sm do-more-btn" data-do-acts="' + esc(JSON.stringify(rest)) + '" onclick="toggleDoActMenu(event, this)" title="Aksi lainnya" aria-haspopup="true">&#8943;</button>';
+          }
         }
 
         var rowStyle = (hlId && d.delivery_id === hlId) ? " style='background:#ecfdf5'" : (sla.late ? " style='background:#fffafa'" : "");
@@ -33886,7 +34200,7 @@ function fillOperatorList(selectedEmail) {
             '</div>' +
             (cleanNote ? '<div style="font-size:0.74rem;color:#475569;margin-bottom:0.45rem">' + esc(cleanNote) + '</div>' : '') +
             '<div style="margin-bottom:0.25rem">' + timelineHtml + '</div>' +
-            (acts ? '<div class="m-card-odoo-acts">' + acts + '</div>' : '') +
+            (actsMobile ? '<div class="m-card-odoo-acts">' + actsMobile + '</div>' : '') +
           '</div>'
         );
         return "<tr" + rowStyle + ">" +
@@ -33896,13 +34210,72 @@ function fillOperatorList(selectedEmail) {
           "<td style='min-width:14.5rem;max-width:20rem;white-space:normal'>" + prodHtml + "</td>" +
           "<td style='min-width:10rem'>" + odooLine + invLine + "</td>" +
           "<td>" + timelineHtml + "</td>" +
-          "<td style='text-align:right;white-space:nowrap'><div class='do-act-wrap'>" + (acts || "<span style='color:#94a3b8;font-size:0.75rem'>—</span>") + "</div></td>" +
+          "<td style='text-align:right;white-space:nowrap'><div class='do-act-wrap'>" + (actsDesktop || "<span style='color:#94a3b8;font-size:0.75rem'>—</span>") + "</div></td>" +
           "</tr>";
       }).join("");
       if (cardsEl) cardsEl.innerHTML = cardRows.join("");
       if (hlId) {
         setTimeout(function() { if (window.__highlightDoId === hlId) window.__highlightDoId = ""; }, 4000);
       }
+    }
+
+    var __doActMenuTrigger = null;
+    function closeDoActMenu() {
+      var m = document.getElementById("doActFloatMenu");
+      if (m) m.classList.remove("show");
+      __doActMenuTrigger = null;
+    }
+    function toggleDoActMenu(ev, btn) {
+      if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+      var m = document.getElementById("doActFloatMenu");
+      if (!m) {
+        m = document.createElement("div");
+        m.id = "doActFloatMenu";
+        m.className = "do-act-float-menu";
+        m.setAttribute("role", "menu");
+        document.body.appendChild(m);
+        document.addEventListener("click", function(e) {
+          if (m.classList.contains("show") && !m.contains(e.target) && e.target !== __doActMenuTrigger) {
+            closeDoActMenu();
+          }
+        });
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape") closeDoActMenu();
+        });
+        window.addEventListener("scroll", closeDoActMenu, true);
+        window.addEventListener("resize", closeDoActMenu);
+      }
+      if (m.classList.contains("show") && __doActMenuTrigger === btn) {
+        closeDoActMenu();
+        return;
+      }
+      var raw = btn && btn.getAttribute("data-do-acts");
+      var items = [];
+      try { items = raw ? JSON.parse(raw) : []; } catch (eJ) { items = []; }
+      if (!items.length) { closeDoActMenu(); return; }
+      m.innerHTML = items.map(function(it, idx) {
+        var toneCls = it.tone === "danger" ? " is-danger" : (it.tone === "warn" ? " is-warn" : "");
+        return '<button type="button" class="do-act-float-item' + toneCls + '" data-idx="' + idx + '">' + esc(it.label) + '</button>';
+      }).join("");
+      m.querySelectorAll(".do-act-float-item").forEach(function(el) {
+        el.onclick = function() {
+          var idx = Number(el.getAttribute("data-idx"));
+          var item = items[idx];
+          closeDoActMenu();
+          if (item && item.fnCall) {
+            try { (new Function(item.fnCall))(); } catch (eFn) { console.error(eFn); }
+          }
+        };
+      });
+      var r = btn.getBoundingClientRect();
+      m.classList.add("show");
+      var mw = m.offsetWidth || 195;
+      var mh = m.offsetHeight || 120;
+      var left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw));
+      var top = (r.bottom + 6 + mh <= window.innerHeight - 8) ? (r.bottom + 6) : Math.max(8, r.top - mh - 6);
+      m.style.left = left + "px";
+      m.style.top = top + "px";
+      __doActMenuTrigger = btn;
     }
 
     /** Buka modal ajukan kirim ulang langsung dari baris Instruksi Kirim (by ship_id) */
@@ -52741,6 +53114,8 @@ function closeOtModal() {
           });
           sidebar.addEventListener("mouseleave", function() {
             if (isMobile()) return;
+            var sInp = document.getElementById("sidebarMenuSearch");
+            if (sInp && (document.activeElement === sInp || String(sInp.value || "").trim())) return;
             if (leaveTimer) clearTimeout(leaveTimer);
             leaveTimer = setTimeout(function() { apply(true); }, 220);
           });
@@ -52752,6 +53127,8 @@ function closeOtModal() {
           sidebar.addEventListener("click", function(e) {
             var item = e.target.closest(".nav-item");
             if (!item) return;
+            var sInp = document.getElementById("sidebarMenuSearch");
+            if (sInp && sInp.value) { sInp.value = ""; if (typeof filterSidebarMenus === "function") filterSidebarMenus(""); }
             setTimeout(function() { apply(true); }, 160);
           });
         }
