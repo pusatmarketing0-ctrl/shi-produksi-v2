@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shi-produksi-v2-20261217-amaliyah-p1c';
+const CACHE_NAME = 'shi-produksi-v2-20261217-amaliyah-p2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
