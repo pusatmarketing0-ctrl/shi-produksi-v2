@@ -12794,6 +12794,109 @@
         color-scheme: light !important;
       }
     }
+
+    /* ===== MODUL AMALIYAH HARIAN (FASE 1) ===== */
+    .amal-head-actions { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+    .amal-sql-banner { margin-bottom:0.85rem; border-color:#f59e0b; background:#fffbeb; }
+    .amal-sql-head { display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+    .amal-sql-head h3 { margin:0; font-size:0.9rem; color:#92400e; }
+    .amal-sql-head p { margin:0.2rem 0 0; font-size:0.78rem; color:#78350f; }
+    .amal-sql-btns { display:flex; gap:0.4rem; flex-shrink:0; }
+
+    .amal-top-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:0.85rem; margin-bottom:0.85rem; align-items:stretch; }
+    @media (max-width: 960px) { .amal-top-grid { grid-template-columns:1fr; } }
+
+    .amal-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.75rem; }
+    .amal-card-head h3 { margin:0; font-size:0.98rem; }
+    .amal-kicker { font-size:0.78rem; font-weight:700; color:var(--green); }
+    .amal-subline { font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem; }
+
+    .amal-arabic { font-size:1.25rem; line-height:1.9; text-align:right; color:var(--text); padding:0.65rem 0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:0.65rem; }
+    .amal-hadith-text { font-size:0.86rem; line-height:1.6; color:var(--text); margin:0 0 0.45rem; }
+    .amal-hadith-src { font-size:0.76rem; font-weight:600; color:var(--text-muted); }
+
+    .amal-prayer-controls { display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap; }
+    .amal-prayer-controls select { padding:0.32rem 0.55rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--card); color:var(--text); font-size:0.78rem; }
+    .amal-prayer-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:0.45rem; }
+    @media (max-width: 640px) { .amal-prayer-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+    .amal-prayer-cell { border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.55rem 0.35rem; text-align:center; background:var(--bg); display:flex; flex-direction:column; gap:0.15rem; }
+    .amal-prayer-cell.is-past { opacity:0.68; }
+    .amal-prayer-cell.is-next { background:var(--green); border-color:var(--green); color:#ffffff; }
+    .amal-prayer-name { font-size:0.71rem; font-weight:600; opacity:0.9; }
+    .amal-prayer-time { font-size:0.94rem; font-weight:700; }
+    .amal-prayer-tag { font-size:0.64rem; font-weight:600; opacity:0.92; }
+    .amal-next-prayer { margin-top:0.65rem; padding:0.55rem 0.75rem; border-radius:var(--radius-sm); background:var(--green-light); border:1px solid var(--green-soft); font-size:0.8rem; color:var(--text); }
+
+    .amal-check-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.6rem; }
+    .amal-check-head h3 { margin:0; font-size:1rem; }
+    .amal-score-readout { text-align:right; display:flex; flex-direction:column; align-items:flex-end; }
+    .amal-score-readout strong { font-size:1.05rem; color:var(--green); }
+    .amal-score-readout span { font-size:0.73rem; color:var(--text-muted); }
+    .amal-score-readout span.is-saving { color:var(--green); font-weight:600; }
+
+    .amal-progress-track { width:100%; height:8px; background:var(--bg); border:1px solid var(--border); border-radius:999px; overflow:hidden; margin-bottom:0.85rem; }
+    .amal-progress-track.is-mini { height:6px; margin:0.45rem 0 0; }
+    .amal-progress-fill { height:100%; background:var(--green); transition:width 0.2s ease; }
+
+    .amal-items-list { display:flex; flex-direction:column; gap:0.6rem; }
+    .amal-item-row { border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.75rem 0.85rem; background:var(--card); transition:border-color 0.15s ease, background 0.15s ease; }
+    .amal-item-row.is-done { border-color:rgba(13,159,110,0.45); background:rgba(13,159,110,0.04); }
+    .amal-item-top { display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.5rem; }
+    .amal-item-title-wrap { display:flex; align-items:center; gap:0.6rem; min-width:0; }
+    .amal-item-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+    .amal-item-title { font-size:0.9rem; font-weight:700; color:var(--text); }
+    .amal-item-desc { font-size:0.75rem; color:var(--text-muted); }
+    .amal-toggle-btn { padding:0.42rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--card); color:var(--text); font-size:0.78rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.15s ease; }
+    .amal-toggle-btn:hover { border-color:var(--green); color:var(--green); }
+    .amal-toggle-btn.is-done { background:var(--green); border-color:var(--green); color:#ffffff; }
+    .amal-toggle-btn.is-done:hover { filter:brightness(0.95); color:#ffffff; }
+    .amal-note-input { width:100%; padding:0.45rem 0.65rem; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg); color:var(--text); font-size:0.8rem; resize:vertical; min-height:36px; }
+    .amal-note-input:focus { outline:none; border-color:var(--green); background:var(--card); }
+
+    .amal-riwayat-toolbar { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.85rem; }
+    .amal-riwayat-toolbar h3 { margin:0; font-size:1rem; }
+    .amal-riwayat-filters { display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; }
+    .amal-riwayat-filters input[type="month"] { padding:0.35rem 0.6rem; border:1px solid var(--border-strong); border-radius:var(--radius-sm); background:var(--card); color:var(--text); font-size:0.8rem; }
+    .amal-seg { display:inline-flex; padding:2px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); gap:2px; }
+    .amal-seg-btn { border:none; background:transparent; color:var(--text-muted); font-size:0.76rem; font-weight:600; padding:0.32rem 0.65rem; border-radius:6px; cursor:pointer; white-space:nowrap; }
+    .amal-seg-btn.active { background:var(--card); color:var(--text); box-shadow:var(--shadow-sm); }
+
+    .amal-riwayat-list { display:flex; flex-direction:column; gap:0.55rem; }
+    .amal-rw-day { border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.7rem 0.85rem; background:var(--card); }
+    .amal-rw-day.is-today { border-color:rgba(13,159,110,0.45); }
+    .amal-rw-day-head { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem; }
+    .amal-rw-day-title { display:flex; align-items:baseline; gap:0.45rem; flex-wrap:wrap; }
+    .amal-rw-day-title strong { font-size:0.86rem; color:var(--text); }
+    .amal-rw-meta { font-size:0.74rem; color:var(--text-muted); }
+    .amal-rw-score { font-size:0.76rem; font-weight:700; color:var(--text-muted); }
+    .amal-rw-score.is-full { color:var(--green); }
+    .amal-rw-chips { display:flex; gap:0.4rem; flex-wrap:wrap; }
+    .amal-rw-chip { padding:0.32rem 0.65rem; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg); color:var(--text-muted); font-size:0.76rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.12s ease; }
+    .amal-rw-chip:hover { border-color:var(--green); color:var(--text); }
+    .amal-rw-chip.is-on { background:var(--green-light); border-color:rgba(13,159,110,0.45); color:var(--green); }
+    .amal-empty { padding:1.75rem 1rem; text-align:center; color:var(--text-muted); font-size:0.84rem; border:1px dashed var(--border); border-radius:var(--radius-sm); }
+
+    .amal-home-widget { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; flex-wrap:wrap; padding:0.75rem 0.95rem; }
+    .amal-home-left { flex:1; min-width:220px; }
+    .amal-home-kicker { font-size:0.72rem; font-weight:600; color:var(--text-muted); margin-bottom:0.15rem; }
+    .amal-home-title { font-size:0.86rem; color:var(--text); }
+    .amal-home-prayer { color:var(--text-muted); font-size:0.8rem; }
+    .amal-home-actions { flex-shrink:0; }
+
+    html[data-ui-theme="dark"] .amal-sql-banner { background:rgba(245,158,11,0.12); border-color:rgba(245,158,11,0.35); }
+    html[data-ui-theme="dark"] .amal-sql-head h3 { color:#fcd34d; }
+    html[data-ui-theme="dark"] .amal-sql-head p { color:#fde68a; }
+    html[data-ui-theme="dark"] .amal-arabic,
+    html[data-ui-theme="dark"] .amal-prayer-cell,
+    html[data-ui-theme="dark"] .amal-note-input,
+    html[data-ui-theme="dark"] .amal-rw-chip,
+    html[data-ui-theme="dark"] .amal-seg { background:#111922; border-color:#263244; color:#e2e8f0; }
+    html[data-ui-theme="dark"] .amal-prayer-cell.is-next { background:#0d9f6e; border-color:#0d9f6e; color:#ffffff; }
+    html[data-ui-theme="dark"] .amal-item-row.is-done { background:rgba(16,185,129,0.09); border-color:rgba(52,211,153,0.4); }
+    html[data-ui-theme="dark"] .amal-toggle-btn { background:#182230; border-color:#2c3a4f; color:#e2e8f0; }
+    html[data-ui-theme="dark"] .amal-toggle-btn.is-done { background:#0d9f6e; border-color:#0d9f6e; color:#ffffff; }
+    html[data-ui-theme="dark"] .amal-rw-chip.is-on { background:rgba(16,185,129,0.16); border-color:rgba(52,211,153,0.45); color:#6ee7b7; }
+    html[data-ui-theme="dark"] .amal-seg-btn.active { background:#1d2836; color:#f8fafc; }
     </style>
 </head>
 <body>
@@ -13044,6 +13147,7 @@
         <button class="nav-item" data-page="wip" data-roles="admin,ppic,korlap" data-tip="Stok WIP"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-bounce"><path fill="#8b5cf6" d="m4 8 8-4 8 4v8l-8 4-8-4z"/><path stroke="#fff" stroke-width="1.4" fill="none" d="m4 8 8 4 8-4M12 12v8"/></svg></span><span class="nav-txt">Stok WIP</span></button>
         <button class="nav-item" data-page="revisions" data-roles="admin,ppic,korlap,operator" data-tip="Revisi Target"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-wiggle"><path fill="#f59e0b" d="M16 4.2 19.8 8 8 19.8 3.5 21l1.2-4.5z"/></svg></span><span class="nav-txt">Revisi Target</span><span class="nav-badge" id="navRevBadge" style="display:none">0</span></button>
         <button class="nav-item" data-page="absences" data-roles="all" data-tip="Absensi &amp; Ijin"><span class="nav-ico"><svg viewBox="0 0 24 24" class="anim-wiggle"><rect x="4" y="6" width="16" height="14" rx="2.5" fill="#14b8a6"/><path stroke="#fff" stroke-width="1.6" d="M4 10.5h16"/><circle cx="12" cy="15" r="1.5" fill="#fff"/></svg></span><span class="nav-txt">Absensi &amp; Ijin</span></button>
+        <button class="nav-item" data-page="amaliyah" data-roles="all" data-tip="Amaliyah Harian"><span class="nav-ico"><svg viewBox="0 0 24 24"><path fill="#0d9f6e" d="M12 3a8.5 8.5 0 1 0 8.5 9.8A6.5 6.5 0 0 1 12 3z"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fbbf24"/></svg></span><span class="nav-txt">Amaliyah Harian</span></button>
         <button class="nav-item" data-page="ranking" data-roles="admin,ppic,korlap" data-tip="Ranking Operator"><span class="nav-ico"><svg viewBox="0 0 24 24"><rect class="anim-grow" x="5" y="12" width="3.5" height="8" rx="1" fill="#34d399"/><rect class="anim-grow" x="10.2" y="6" width="3.5" height="14" rx="1" fill="#059669"/><rect class="anim-grow" x="15.5" y="9" width="3.5" height="11" rx="1" fill="#6ee7b7"/></svg></span><span class="nav-txt">Ranking Operator</span></button>
         <button class="nav-item" data-page="kendala" data-roles="admin,ppic,korlap" data-tip="Analisis Kendala"><span class="nav-ico"><svg viewBox="0 0 24 24"><path fill="#f59e0b" d="M12 3 3 19h18L12 3z"/><rect x="11" y="9" width="2" height="5" rx="0.5" fill="#fff"/><circle cx="12" cy="16.5" r="1.1" fill="#fff"/></svg></span><span class="nav-txt">Analisis Kendala</span></button>
 
@@ -13402,6 +13506,7 @@
           <!-- Karyawan (Non-Produksi) home -->
           <div id="homeKaryawan" style="display:none">
             <div id="attHomeWidgetKaryawan" class="att-quick-bar" style="display:none"></div>
+            <div id="amaliyahHomeCardHost" style="display:none;margin-bottom:0.85rem"></div>
             <div id="karTeamBanner" class="kar-team-banner">
               <div>
                 <div style="font-weight:800;font-size:0.9rem" id="karTeamTitle">Persetujuan Tim (Atasan)</div>
@@ -15117,6 +15222,8 @@
             </div>
           </div>
         </section>
+
+        <section id="page-amaliyah" class="page" hidden></section>
 
 
         <section id="page-improvements" class="page" hidden>
@@ -17280,6 +17387,7 @@
     <symbol id="ico-fg" viewBox="0 0 24 24"><path fill="#f59e0b" d="M4 8.5 12 4l8 4.5v9L12 22 4 17.5z"/><path fill="#fbbf24" d="M12 12.5 20 8.5 12 4 4 8.5z"/><path stroke="#fff" stroke-width="1.8" fill="none" d="M12 12.5V22"/><circle cx="12" cy="10" r="2.2" fill="#fff"/><path stroke="#f59e0b" stroke-width="1.4" fill="none" d="m10.7 10 0.9 0.9 1.7-1.7"/></symbol>
     <symbol id="ico-report" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="#059669"/><path stroke="#fff" stroke-width="2" fill="none" d="m8.5 12.5 2.4 2.4 4.6-5"/></symbol>
     <symbol id="ico-leave" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2.5" fill="#14b8a6"/><path stroke="#fff" stroke-width="1.6" d="M4 10.5h16"/><circle cx="12" cy="15" r="1.5" fill="#fff"/></symbol>
+    <symbol id="ico-amaliyah" viewBox="0 0 24 24"><path fill="#0d9f6e" d="M12 3a8.5 8.5 0 1 0 8.5 9.8A6.5 6.5 0 0 1 12 3z"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fbbf24"/></symbol>
     <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="#2563eb"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="#60a5fa"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="#60a5fa"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="#2563eb"/></symbol>
     <symbol id="ico-plan" viewBox="0 0 24 24"><path fill="#d97706" d="M7 4h10v16l-5-2.8L7 20z"/><path stroke="#fff" stroke-width="1.6" fill="none" d="M10 9h4M10 13h4"/></symbol>
     <symbol id="ico-so" viewBox="0 0 24 24"><path fill="#0ea5e9" d="M6 7h14l-1.6 9H7.6z"/><circle cx="9" cy="19.5" r="1.4" fill="#0369a1"/><circle cx="17" cy="19.5" r="1.4" fill="#0369a1"/></symbol>
@@ -23535,6 +23643,15 @@ function fillOperatorList(selectedEmail) {
         ]
       },
       {
+        page: "amaliyah", group: "Produksi & Lapangan", label: "Amaliyah Harian", ico: "ico-amaliyah",
+        default_roles: "all",
+        stages: [
+          { key: "view", order: 1, label: "1. Checklist Harian, Jadwal Sholat & Riwayat", desc: "Catat 5 amaliyah harian & lengkapi riwayat pribadi" },
+          { key: "tier1", order: 2, label: "2. Pantau Divisi (Atasan / Korlap)", desc: "Monitoring progres divisi & izin kajian (Fase 2)" },
+          { key: "full", order: 99, label: "3. Rekap Lintas Divisi & Tanya Ustad", desc: "Monitoring seluruh divisi, export & jawab Tanya Ustad (Fase 2)" }
+        ]
+      },
+      {
         page: "ranking", group: "Produksi & Lapangan", label: "Ranking Operator", ico: "ico-rank",
         default_roles: "admin,ppic,korlap",
         stages: [
@@ -23764,12 +23881,12 @@ function fillOperatorList(selectedEmail) {
         if (r === "admin") {
           maxStage = topStage;
         } else if (r === "operator") {
-          if (m.page === "home") maxStage = "view";
+          if (m.page === "home" || m.page === "amaliyah") maxStage = "view";
           else if (m.page === "absences" || m.page === "revisions") maxStage = "request";
           else if (m.page === "reports" || m.page === "improvements") maxStage = "submit";
           else maxStage = "view";
         } else if (r === "karyawan") {
-          if (m.page === "home") maxStage = "view";
+          if (m.page === "home" || m.page === "amaliyah") maxStage = "view";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
           else maxStage = "view";
@@ -23778,7 +23895,7 @@ function fillOperatorList(selectedEmail) {
           else if (m.page === "accounting") maxStage = "draft_invoice";
           else if (m.page === "order-trading") maxStage = "draft";
           else if (m.page === "delivery") maxStage = "view";
-          else if (m.page === "operasional" || m.page === "plans" || m.page === "customers") maxStage = "view";
+          else if (m.page === "operasional" || m.page === "plans" || m.page === "customers" || m.page === "amaliyah") maxStage = "view";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
         } else if (r === "trading") {
@@ -23788,30 +23905,34 @@ function fillOperatorList(selectedEmail) {
           else if (m.page === "delivery") maxStage = "invoice_attach";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
+          else if (m.page === "amaliyah") maxStage = "view";
         } else if (r === "purchasing") {
           if (m.page === "accounting") maxStage = "vendor_bill";
           else if (m.page === "purchasing") maxStage = "order_po";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
+          else if (m.page === "amaliyah") maxStage = "view";
         } else if (r === "gudang") {
           if (m.page === "gudang") maxStage = "full";
           else if (m.page === "delivery") maxStage = "full";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
+          else if (m.page === "amaliyah") maxStage = "view";
         } else if (r === "qc") {
           if (m.page === "qc") maxStage = "full";
           else if (m.page === "absences") maxStage = "request";
           else if (m.page === "improvements") maxStage = "submit";
+          else if (m.page === "amaliyah") maxStage = "view";
         } else if (r === "korlap") {
           if (m.page === "revisions") maxStage = "tier1";
           else if (m.page === "plans") maxStage = "assign";
           else if (m.page === "orders") maxStage = "view";
-          else if (m.page === "absences") maxStage = "tier1";
+          else if (m.page === "absences" || m.page === "amaliyah") maxStage = "tier1";
           else if (m.page === "improvements") maxStage = "submit";
         } else if (r === "ppic") {
           if (m.page === "accounting") maxStage = "view";
           else if (m.page === "accounts") maxStage = "view";
-          else if (m.page === "absences") maxStage = "tier1";
+          else if (m.page === "absences" || m.page === "amaliyah") maxStage = "tier1";
         }
         menus[m.page] = { allowed: true, max_stage: maxStage };
       });
@@ -24234,6 +24355,7 @@ function fillOperatorList(selectedEmail) {
             { page: "home", label: "Beranda & grade", ico: "ico-home" },
             { page: "reports", label: "Laporan saya", ico: "ico-report" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "revisions", label: "Revisi target", ico: "ico-edit" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
@@ -24243,12 +24365,14 @@ function fillOperatorList(selectedEmail) {
         tabs: [
           { page: "home", label: "Home", ico: "ico-home" },
           { page: "absences", label: "Absensi", ico: "ico-leave" },
+          { page: "amaliyah", label: "Amaliyah", ico: "ico-amaliyah" },
           { page: "improvements", label: "Usulan", ico: "ico-idea" }
         ],
         more: [
           { group: "Menu Karyawan", items: [
             { page: "home", label: "Beranda & Absen", ico: "ico-home" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24274,6 +24398,7 @@ function fillOperatorList(selectedEmail) {
             { page: "vendors", label: "Vendor / Supplier", ico: "ico-truck" },
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24303,6 +24428,7 @@ function fillOperatorList(selectedEmail) {
             { page: "customers", label: "Customer", ico: "ico-user" },
             { page: "export-data", label: "Export Data", ico: "ico-out" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24325,6 +24451,7 @@ function fillOperatorList(selectedEmail) {
           { group: "Operasional & Usulan", items: [
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24347,6 +24474,7 @@ function fillOperatorList(selectedEmail) {
             { page: "ranking", label: "Ranking operator", ico: "ico-rank" },
             { page: "kendala", label: "Analisis Kendala", ico: "ico-report" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "revisions", label: "Revisi target", ico: "ico-edit" }
           ]},
           { group: "Penjualan & Pengiriman", items: [
@@ -24394,6 +24522,7 @@ function fillOperatorList(selectedEmail) {
             { page: "hpp-calc", label: "Kalkulator HPP", ico: "ico-ot" },
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24411,6 +24540,7 @@ function fillOperatorList(selectedEmail) {
             { page: "qc", label: "Riwayat QC", ico: "ico-report", tab: "riwayat" },
             { page: "operasional", label: "Grid operasional", ico: "ico-grid" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "improvements", label: "Ide & Improvement", ico: "ico-idea" }
           ]}
         ]
@@ -24433,6 +24563,7 @@ function fillOperatorList(selectedEmail) {
             { page: "ranking", label: "Ranking operator", ico: "ico-rank" },
             { page: "kendala", label: "Analisis Kendala", ico: "ico-report" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "revisions", label: "Revisi target", ico: "ico-edit" }
           ]},
           { group: "Order, Bahan & Master", items: [
@@ -24464,6 +24595,7 @@ function fillOperatorList(selectedEmail) {
             { page: "ranking", label: "Ranking operator", ico: "ico-rank" },
             { page: "kendala", label: "Analisis Kendala", ico: "ico-report" },
             { page: "absences", label: "Absensi & Ijin", ico: "ico-leave" },
+            { page: "amaliyah", label: "Amaliyah Harian", ico: "ico-amaliyah" },
             { page: "revisions", label: "Revisi Target", ico: "ico-edit" }
           ]},
           { group: "Penjualan & Pengiriman", items: [
@@ -33359,6 +33491,7 @@ function fillOperatorList(selectedEmail) {
       "page-marketing": ["ship_requests", "ship_request_lines", "fg_korlap_reports", "reports", "orders", "audit_logs"],
       "page-wip": ["wip_stock"],
       "page-absences": ["absences", "attendance_logs", "attendance_settings", "audit_logs"],
+      "page-amaliyah": ["amaliyah_logs", "audit_logs"],
       "page-revisions": ["plan_revision_requests", "plans"],
       "page-accounting": ["orders", "order_trading", "purchase_orders", "deliveries", "audit_logs"]
     };
@@ -33446,6 +33579,7 @@ function fillOperatorList(selectedEmail) {
           }
           else if (pid === "page-wip") loadWipStock();
           else if (pid === "page-absences") { if (typeof loadAttendancePage === "function") loadAttendancePage(true); else loadAbsences(); }
+          else if (pid === "page-amaliyah") { if (typeof window.amaliyahOnOpenPage === "function") window.amaliyahOnOpenPage(true); }
           else if (pid === "page-revisions") { if (typeof loadRevisions === "function") loadRevisions(); }
           else if (pid === "page-accounting") { if (typeof loadAccountingPage === "function") loadAccountingPage(true); }
         } catch (e3) { console.warn("refreshLive", reason, e3); }
@@ -52043,6 +52177,16 @@ var id = await newPickId();
           try { if (typeof attUpdateUiPermissions === "function") attUpdateUiPermissions(); } catch (e2) {}
         }
       }
+      if (page === "amaliyah") {
+        ensureAmaliyahModule().then(function() {
+          if (typeof window.amaliyahOnOpenPage === "function") {
+            window.amaliyahOnOpenPage(_shouldFetch("amaliyah", 15000));
+          }
+        }).catch(function(eAm) {
+          console.warn("amaliyah module load error:", eAm);
+          toast("Gagal memuat modul Amaliyah Harian", true);
+        });
+      }
       if (page === "revisions" && _shouldFetch("revisions", 20000)) { try { loadRevisionRequests(); } catch (eR) {} }
       if (page === "audit" && _shouldFetch("audit", 30000)) { try { loadAuditLogs(); } catch (eA) {} }
       if (page === "fg-korlap" && _shouldFetch("fg-korlap", 20000)) { try { loadFgKorlap(); } catch (eF) {} }
@@ -59020,6 +59164,13 @@ function closeOtModal() {
           attEnsureProfiles()
         ]);
         await loadAttendanceHomeWidget();
+        try {
+          ensureAmaliyahModule().then(function() {
+            if (typeof window.amaliyahRenderHomeWidget === "function") {
+              window.amaliyahRenderHomeWidget(true);
+            }
+          }).catch(function() {});
+        } catch (eAmHome) {}
         var wp = attWibParts();
         var monthPrefix = wp.ymd.slice(0, 7);
         var monthStart = monthPrefix + "-01";
@@ -62299,6 +62450,30 @@ function closeOtModal() {
         if (attActiveTab === "admin") await loadAttendanceAdmin();
         if (attActiveTab === "settings") attRenderSettingsForm();
       }
+    }
+
+    var _amaliyahModulePromise = null;
+    function ensureAmaliyahModule() {
+      if (typeof window.amaliyahOnOpenPage === "function") {
+        return Promise.resolve(true);
+      }
+      if (_amaliyahModulePromise) return _amaliyahModulePromise;
+      _amaliyahModulePromise = new Promise(function(resolve, reject) {
+        var existing = document.getElementById("amaliyahModuleScript");
+        if (existing) {
+          existing.addEventListener("load", function() { resolve(true); }, { once: true });
+          existing.addEventListener("error", function(err) { _amaliyahModulePromise = null; reject(err); }, { once: true });
+          return;
+        }
+        var s = document.createElement("script");
+        s.id = "amaliyahModuleScript";
+        s.src = "./amaliyah-module.js?v=20261217-1";
+        s.async = true;
+        s.onload = function() { resolve(true); };
+        s.onerror = function(err) { _amaliyahModulePromise = null; reject(err); };
+        document.head.appendChild(s);
+      });
+      return _amaliyahModulePromise;
     }
 
     // ===== KALKULATOR & ARSIP SIMULASI HPP PRODUK =====
