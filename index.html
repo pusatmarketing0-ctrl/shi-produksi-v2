@@ -20856,15 +20856,22 @@
       if (!sb) return;
       var range = getFilterDateRange("planFilterDateFrom", "planFilterDateTo", "planFilterDate");
       var from = range.from, to = range.to;
-      const { data, error } = await sb.from("plans")
-        .select("*")
-        .gte("plan_date", from)
-        .lte("plan_date", to)
-        .order("plan_date")
-        .order("shift")
-        .order("product_id");
+      const { data, error } = await sbFetchAll_(function() {
+        return sb.from("plans")
+          .select("*")
+          .gte("plan_date", from)
+          .lte("plan_date", to)
+          .order("plan_date")
+          .order("plan_id");
+      }, { maxRows: 20000 });
       if (error) { toast(error.message, true); return; }
-      plans = data || [];
+      plans = (data || []).sort(function(a, b) {
+        var da = String(a.plan_date || ""), db = String(b.plan_date || "");
+        if (da !== db) return da < db ? -1 : 1;
+        var sa = String(a.shift || ""), sb2 = String(b.shift || "");
+        if (sa !== sb2) return sa < sb2 ? -1 : 1;
+        return String(a.product_id || "").localeCompare(String(b.product_id || ""));
+      });
       renderPlans();
       if (from === todayStr() && to === todayStr() && $("kpiPlans")) $("kpiPlans").textContent = formatNum(plans.length);
     }
@@ -21135,14 +21142,18 @@
         var chunk = 80;
         for (var i = 0; i < orderIds.length; i += chunk) {
           var ids = orderIds.slice(i, i + chunk);
-          var { data: p1 } = await sb.from("plans").select("plan_id,order_id,no_so,product_id,machine_id,target_qty,plan_date,shift").in("order_id", ids).limit(3000);
-          if (p1) plans = plans.concat(p1);
+          var rP1 = await sbFetchAll_(function() {
+            return sb.from("plans").select("plan_id,order_id,no_so,product_id,machine_id,target_qty,plan_date,shift").in("order_id", ids).order("plan_id");
+          }, { maxRows: 10000 });
+          if (rP1.data) plans = plans.concat(rP1.data);
         }
         // juga by no_so jika order_id kosong di plan
         for (var j = 0; j < noSos.length; j += chunk) {
           var ns = noSos.slice(j, j + chunk);
-          var { data: p2 } = await sb.from("plans").select("plan_id,order_id,no_so,product_id,machine_id,target_qty,plan_date,shift").in("no_so", ns).limit(3000);
-          if (p2) plans = plans.concat(p2);
+          var rP2 = await sbFetchAll_(function() {
+            return sb.from("plans").select("plan_id,order_id,no_so,product_id,machine_id,target_qty,plan_date,shift").in("no_so", ns).order("plan_id");
+          }, { maxRows: 10000 });
+          if (rP2.data) plans = plans.concat(rP2.data);
         }
         // dedupe plans
         var planMap = {};
@@ -21154,8 +21165,10 @@
         for (var k = 0; k < planIds.length; k += 120) {
           var chunkIds = planIds.slice(k, k + 120);
           if (!chunkIds.length) break;
-          var { data: reps } = await sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunkIds).limit(8000);
-          (reps || []).forEach(function(r) {
+          var rReps = await sbFetchAll_(function() {
+            return sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunkIds).order("report_id");
+          }, { maxRows: 10000 });
+          (rReps.data || []).forEach(function(r) {
             actByPlan[r.plan_id] = (actByPlan[r.plan_id] || 0) + (Number(r.actual_qty) || 0);
           });
         }
@@ -21166,11 +21179,14 @@
             return String(p.plan_date || "").slice(0, 10) >= FG_KORLAP_CUTOFF_DATE;
           });
           if (hasPostCutoff) {
-            var { data: fgRows } = await sb.from("fg_korlap_reports")
-              .select("report_date,product_id,no_so,order_id,shift,output_qty,bets")
-              .gte("report_date", FG_KORLAP_CUTOFF_DATE)
-              .limit(5000);
-            fgkIdx = fgkIndexRows(fgRows || []);
+            var rFgRows = await sbFetchAll_(function() {
+              return sb.from("fg_korlap_reports")
+                .select("id,report_date,product_id,no_so,order_id,shift,output_qty,bets")
+                .gte("report_date", FG_KORLAP_CUTOFF_DATE)
+                .order("report_date")
+                .order("id");
+            }, { maxRows: 10000 });
+            fgkIdx = fgkIndexRows(rFgRows.data || []);
           }
         } catch (eKl) { console.warn("enrich fg_korlap_reports", eKl); }
 
@@ -23573,6 +23589,24 @@ function fillOperatorList(selectedEmail) {
       return all;
     }
 
+    /** Smart paginasi: hanya 1 request jika hasil < 1000 baris (hemat log ingestion Supabase) */
+    async function sbFetchAll_(buildQuery, opts) {
+      opts = opts || {};
+      var size = Math.min(Math.max(Number(opts.pageSize) || 1000, 100), 1000);
+      var maxRows = Number(opts.maxRows) || 20000;
+      var all = [];
+      var offset = 0;
+      while (offset < maxRows) {
+        var res = await buildQuery().range(offset, offset + size - 1);
+        if (res && res.error) return { data: null, error: res.error };
+        var batch = (res && res.data) || [];
+        all = all.concat(batch);
+        if (batch.length < size) break;
+        offset += size;
+      }
+      return { data: all, error: null };
+    }
+
     async function loadProducts() {
       products = await fetchAllRows("products", "product_id");
       renderProducts();
@@ -25795,16 +25829,22 @@ function fillOperatorList(selectedEmail) {
       const email = (currentUser && currentUser.email) || "";
       const onlyMine = (currentRole() === "operator");
 
-      // plans in date range
-      let q = sb.from("plans").select("*").gte("plan_date", from).lte("plan_date", to).in("status", ["open","in_progress","draft","done"]);
-      if (onlyMine && email) {
-        q = q.eq("assigned_operator", email);
-      } else if (!isStaffRole() && email) {
-        q = q.eq("assigned_operator", email);
-      }
-      const { data: plans, error: e1 } = await q.order("shift");
-      if (e1) { toast(e1.message, true); return; }
-      reportPlans = plans || [];
+      // plans in date range (paginasi smart: 1 request bila < 1000 baris)
+      const pRes = await sbFetchAll_(function() {
+        let q = sb.from("plans").select("*").gte("plan_date", from).lte("plan_date", to).in("status", ["open","in_progress","draft","done"]);
+        if (onlyMine && email) {
+          q = q.eq("assigned_operator", email);
+        } else if (!isStaffRole() && email) {
+          q = q.eq("assigned_operator", email);
+        }
+        return q.order("plan_date").order("plan_id");
+      }, { maxRows: 20000 });
+      if (pRes.error) { toast(pRes.error.message, true); return; }
+      reportPlans = (pRes.data || []).sort(function(a, b) {
+        var sa = String(a.shift || ""), sb2 = String(b.shift || "");
+        if (sa !== sb2) return sa < sb2 ? -1 : 1;
+        return String(a.plan_date || "").localeCompare(String(b.plan_date || ""));
+      });
       // double-filter di client (jaga-jaga data bocor / operator beda casing)
       if (onlyMine && email) {
         reportPlans = reportPlans.filter(function(p) { return isOwnPlan_(p, email); });
@@ -25812,33 +25852,56 @@ function fillOperatorList(selectedEmail) {
       reportPlanMap = {};
       reportPlans.forEach(p => { reportPlanMap[p.plan_id] = p; });
 
-      // reports: hanya dari plan milik operator (bukan seluruh hari)
-      const planIds = reportPlans.map(p => p.plan_id);
-      let reports = [];
-      if (planIds.length) {
-        const { data: rdata, error: e2 } = await sb.from("reports").select("*").in("plan_id", planIds.slice(0, 200)).order("created_at", { ascending: false });
-        if (e2) toast(e2.message, true);
-        else reports = rdata || [];
-      }
-      // staff: juga ambil reports by date; operator: JANGAN (supaya tidak tarik plan orang lain)
+      // reports: staff ambil sekali per tanggal (+ hanya cek plan yg belum ketemu → hemat log ingestion)
+      const planIds = reportPlans.map(p => p.plan_id).filter(Boolean);
+      const byId = {};
       if (!onlyMine) {
-        const { data: r2 } = await sb.from("reports").select("*").gte("report_date", from).lte("report_date", to).order("created_at", { ascending: false });
-        const byId = {};
-        (reports || []).concat(r2 || []).forEach(r => { byId[r.report_id] = r; });
-        reportRows = Object.values(byId);
+        const rDateRes = await sbFetchAll_(function() {
+          return sb.from("reports").select("*").gte("report_date", from).lte("report_date", to).order("report_date").order("report_id");
+        }, { maxRows: 20000 });
+        if (rDateRes.error) toast(rDateRes.error.message, true);
+        const repPlanSet = {};
+        (rDateRes.data || []).forEach(r => {
+          if (!r) return;
+          byId[r.report_id] = r;
+          if (r.plan_id) repPlanSet[String(r.plan_id)] = true;
+        });
+        const missingRepPlanIds = planIds.filter(function(pid) { return !repPlanSet[String(pid)]; });
+        for (let mi = 0; mi < missingRepPlanIds.length; mi += 120) {
+          const mChunk = missingRepPlanIds.slice(mi, mi + 120);
+          const { data: rExtra, error: eEx } = await sb.from("reports").select("*").in("plan_id", mChunk).order("created_at", { ascending: false });
+          if (eEx) toast(eEx.message, true);
+          else (rExtra || []).forEach(r => { if (r) byId[r.report_id] = r; });
+        }
+        reportRows = Object.values(byId).sort(function(a, b) {
+          return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+        });
       } else {
-        reportRows = reports || [];
+        // operator: hanya ambil reports dari plan milik operator (chunked, tanpa potong 200)
+        for (let pi = 0; pi < planIds.length; pi += 120) {
+          const pChunk = planIds.slice(pi, pi + 120);
+          const { data: rdata, error: e2 } = await sb.from("reports").select("*").in("plan_id", pChunk).order("created_at", { ascending: false });
+          if (e2) toast(e2.message, true);
+          else (rdata || []).forEach(r => { if (r) byId[r.report_id] = r; });
+        }
+        reportRows = Object.values(byId).sort(function(a, b) {
+          return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+        });
       }
       // pastikan plan map lengkap untuk TARGET ADJ — hanya staff yang boleh tambah plan orang lain
       if (!onlyMine) {
         try {
           var missingPids = [];
+          var seenMp = {};
           reportRows.forEach(function(r) {
-            if (r.plan_id && !reportPlanMap[r.plan_id]) missingPids.push(r.plan_id);
+            if (r.plan_id && !reportPlanMap[r.plan_id] && !seenMp[r.plan_id]) {
+              seenMp[r.plan_id] = true;
+              missingPids.push(r.plan_id);
+            }
           });
-          missingPids = missingPids.filter(function(v, i, a) { return a.indexOf(v) === i; }).slice(0, 100);
-          if (missingPids.length) {
-            var { data: extraPl } = await sb.from("plans").select("*").in("plan_id", missingPids);
+          for (var mp = 0; mp < missingPids.length; mp += 120) {
+            var mpChunk = missingPids.slice(mp, mp + 120);
+            var { data: extraPl } = await sb.from("plans").select("*").in("plan_id", mpChunk);
             (extraPl || []).forEach(function(p) {
               reportPlanMap[p.plan_id] = p;
               if (!reportPlans.find(function(x) { return x.plan_id === p.plan_id; })) reportPlans.push(p);
@@ -27543,18 +27606,7 @@ function fillOperatorList(selectedEmail) {
       return 0;
     }
     async function rankFetchAll_(buildQuery, pageSize) {
-      var size = pageSize || 1000;
-      var all = [];
-      var offset = 0;
-      while (offset < 50000) {
-        var res = await buildQuery().range(offset, offset + size - 1);
-        if (res && res.error) return { data: null, error: res.error };
-        var batch = (res && res.data) || [];
-        all = all.concat(batch);
-        if (batch.length < size) break;
-        offset += size;
-      }
-      return { data: all, error: null };
+      return sbFetchAll_(buildQuery, { pageSize: pageSize || 1000, maxRows: 50000 });
     }
     async function loadRanking() {
       if (!sb) return;
@@ -30977,22 +31029,28 @@ function fillOperatorList(selectedEmail) {
         for (var oi = 0; oi < orderIds.length; oi += 60) {
           var chunk = orderIds.slice(oi, oi + 60);
           if (!chunk.length) break;
-          var rOrd = await sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
-            .in("order_id", chunk).lte("plan_date", end).limit(5000);
+          var rOrd = await sbFetchAll_(function() {
+            return sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
+              .in("order_id", chunk).lte("plan_date", end).order("plan_id");
+          }, { maxRows: 10000 });
           pushPlans(rOrd.data);
         }
         for (var si = 0; si < noSos.length; si += 60) {
           var chunkS = noSos.slice(si, si + 60);
           if (!chunkS.length) break;
-          var rNoSo = await sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
-            .in("no_so", chunkS).lte("plan_date", end).limit(5000);
+          var rNoSo = await sbFetchAll_(function() {
+            return sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
+              .in("no_so", chunkS).lte("plan_date", end).order("plan_id");
+          }, { maxRows: 10000 });
           pushPlans(rNoSo.data);
         }
         for (var pi = 0; pi < productIds.length; pi += 40) {
           var chunkP = productIds.slice(pi, pi + 40);
           if (!chunkP.length) break;
-          var rProd = await sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
-            .in("product_id", chunkP).lte("plan_date", end).limit(5000);
+          var rProd = await sbFetchAll_(function() {
+            return sb.from("plans").select("plan_id,product_id,order_id,no_so,machine_id,plan_date,shift")
+              .in("product_id", chunkP).lte("plan_date", end).order("plan_id");
+          }, { maxRows: 10000 });
           pushPlans(rProd.data);
         }
         var planById = {};
@@ -31006,7 +31064,9 @@ function fillOperatorList(selectedEmail) {
         for (var ri = 0; ri < lifePlanIds.length; ri += 100) {
           var chunkR = lifePlanIds.slice(ri, ri + 100);
           if (!chunkR.length) break;
-          var rr = await sb.from("reports").select("plan_id,actual_qty,report_date").in("plan_id", chunkR);
+          var rr = await sbFetchAll_(function() {
+            return sb.from("reports").select("plan_id,actual_qty,report_date").in("plan_id", chunkR).order("report_id");
+          }, { maxRows: 10000 });
           (rr.data || []).forEach(function(r) {
             var rd = r.report_date ? String(r.report_date).slice(0, 10) : "";
             var q = Number(r.actual_qty) || 0;
@@ -45243,10 +45303,13 @@ function fillOperatorList(selectedEmail) {
       const uniq = Array.from(new Set(dates.filter(Boolean)));
       for (let i = 0; i < uniq.length; i += 10) {
         const chunk = uniq.slice(i, i + 10);
-        const { data } = await sb.from("plans").select("plan_date,shift,product_id,machine_id,assigned_operator,no_so,order_id,status")
-          .in("plan_date", chunk)
-          .not("status", "eq", "cancelled")
-          .limit(3000);
+        const { data } = await sbFetchAll_(function() {
+          return sb.from("plans").select("plan_date,shift,product_id,machine_id,assigned_operator,no_so,order_id,status")
+            .in("plan_date", chunk)
+            .not("status", "eq", "cancelled")
+            .order("plan_date")
+            .order("plan_id");
+        }, { maxRows: 10000 });
         (data || []).forEach(function(p) {
           set.add(planDupKey(p));
         });
@@ -49034,11 +49097,13 @@ function fillOperatorList(selectedEmail) {
         // ambil plan per batch produk (lebih akurat + lebih banyak data)
         for (var bi = 0; bi < needProducts.length; bi += 40) {
           var slice = needProducts.slice(bi, bi + 40);
-          var { data: plBatch } = await sb.from("plans")
-            .select("plan_id,product_id,no_so,order_id,machine_id")
-            .in("product_id", slice)
-            .limit(1500);
-          if (plBatch) allPlans = allPlans.concat(plBatch);
+          var rPlBatch = await sbFetchAll_(function() {
+            return sb.from("plans")
+              .select("plan_id,product_id,no_so,order_id,machine_id")
+              .in("product_id", slice)
+              .order("plan_id");
+          }, { maxRows: 10000 });
+          if (rPlBatch.data) allPlans = allPlans.concat(rPlBatch.data);
         }
         // hanya plan FG
         var fgPlans = (allPlans || []).filter(function(p) {
@@ -49051,10 +49116,12 @@ function fillOperatorList(selectedEmail) {
           planIds.push(p.plan_id);
         });
         // reports per chunk plan_id
-        for (var ci = 0; ci < planIds.length; ci += 80) {
-          var chunk = planIds.slice(ci, ci + 80);
-          var { data: reps } = await sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunk).limit(3000);
-          (reps || []).forEach(function(r) {
+        for (var ci = 0; ci < planIds.length; ci += 100) {
+          var chunk = planIds.slice(ci, ci + 100);
+          var rSisaReps = await sbFetchAll_(function() {
+            return sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunk).order("report_id");
+          }, { maxRows: 10000 });
+          (rSisaReps.data || []).forEach(function(r) {
             var p = planMeta[r.plan_id];
             if (!p) return;
             var qty = Number(r.actual_qty) || 0;
@@ -49479,8 +49546,10 @@ function fillOperatorList(selectedEmail) {
       if ($("hdFgYestLabel")) $("hdFgYestLabel").textContent = yest;
       if ($("hdFgYestHint")) $("hdFgYestHint").textContent = "Tanggal " + yest;
       try {
-        var { data: pls } = await sb.from("plans").select("plan_id,product_id,machine_id,no_so,order_id,target_qty").eq("plan_date", yest).neq("status", "cancelled").limit(2000);
-        var fgPlans = (pls || []).filter(function(p) { return isFgMachine(p.machine_id); });
+        var rPlsY = await sbFetchAll_(function() {
+          return sb.from("plans").select("plan_id,product_id,machine_id,no_so,order_id,target_qty").eq("plan_date", yest).neq("status", "cancelled").order("plan_id");
+        }, { maxRows: 10000 });
+        var fgPlans = (rPlsY.data || []).filter(function(p) { return isFgMachine(p.machine_id); });
         if (!fgPlans.length) {
           if ($("hdFgYestQty")) $("hdFgYestQty").textContent = "0";
           if ($("hdFgYestSku")) $("hdFgYestSku").textContent = "0";
@@ -49491,19 +49560,13 @@ function fillOperatorList(selectedEmail) {
         var ids = fgPlans.map(function(p) { return p.plan_id; });
         for (var i = 0; i < ids.length; i += 100) {
           var chunk = ids.slice(i, i + 100);
-          var { data: reps } = await sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunk);
-          (reps || []).forEach(function(r) {
+          var rRepsY = await sbFetchAll_(function() {
+            return sb.from("reports").select("plan_id,actual_qty").in("plan_id", chunk).order("report_id");
+          }, { maxRows: 10000 });
+          (rRepsY.data || []).forEach(function(r) {
             actBy[r.plan_id] = (actBy[r.plan_id] || 0) + (Number(r.actual_qty) || 0);
           });
         }
-        // juga by report_date
-        try {
-          var { data: r2 } = await sb.from("reports").select("plan_id,actual_qty").eq("report_date", yest).limit(3000);
-          (r2 || []).forEach(function(r) {
-            if (actBy[r.plan_id] == null) actBy[r.plan_id] = 0;
-            // jangan double-count jika sudah dari plan_id — hanya tambah jika belum
-          });
-        } catch (eR) {}
         var byProd = {};
         fgPlans.forEach(function(p) {
           var act = Number(actBy[p.plan_id]) || 0;
@@ -49514,11 +49577,13 @@ function fillOperatorList(selectedEmail) {
         });
         // output korlap hari yang sama
         try {
-          var { data: kl } = await sb.from("fg_korlap_reports")
-            .select("product_id,no_so,output_qty,bets")
-            .eq("report_date", yest)
-            .limit(2000);
-          (kl || []).forEach(function(r) {
+          var rKlY = await sbFetchAll_(function() {
+            return sb.from("fg_korlap_reports")
+              .select("id,product_id,no_so,output_qty,bets")
+              .eq("report_date", yest)
+              .order("id");
+          }, { maxRows: 10000 });
+          (rKlY.data || []).forEach(function(r) {
             var pid = String(r.product_id || "");
             if (!pid || !byProd[pid]) return;
             var out = 0;
@@ -52156,12 +52221,15 @@ var id = await newPickId();
       var shiftFilter = ($("fgkShift") && $("fgkShift").value) || "";
       if ($("fgkBody")) $("fgkBody").innerHTML = '<tr><td colspan="9" class="empty">Memuat…</td></tr>';
       try {
-        var { data: pls, error } = await sb.from("plans")
-          .select("plan_id,product_id,machine_id,no_so,order_id,target_qty,unit,status,shift")
-          .eq("plan_date", d)
-          .neq("status", "cancelled")
-          .limit(3000);
-        if (error) throw error;
+        var rFgkPls = await sbFetchAll_(function() {
+          return sb.from("plans")
+            .select("plan_id,product_id,machine_id,no_so,order_id,target_qty,unit,status,shift")
+            .eq("plan_date", d)
+            .neq("status", "cancelled")
+            .order("plan_id");
+        }, { maxRows: 10000 });
+        if (rFgkPls.error) throw rFgkPls.error;
+        var pls = rFgkPls.data || [];
         var fgPlans = (pls || []).filter(function(p) { return isFgMachine(p.machine_id); });
         if (shiftFilter) {
           fgPlans = fgPlans.filter(function(p) { return String(p.shift || "1") === String(shiftFilter); });
@@ -52205,9 +52273,12 @@ var id = await newPickId();
         });
         var saved = {};
         try {
-          var q = sb.from("fg_korlap_reports").select("*").eq("report_date", d).limit(2000);
-          if (shiftFilter) q = q.eq("shift", shiftFilter);
-          var { data: fgRows, error: eFg } = await q;
+          var fgkRes = await sbFetchAll_(function() {
+            var q = sb.from("fg_korlap_reports").select("*").eq("report_date", d);
+            if (shiftFilter) q = q.eq("shift", shiftFilter);
+            return q.order("id");
+          }, { maxRows: 10000 });
+          var fgRows = fgkRes.data, eFg = fgkRes.error;
           if (eFg) {
             console.warn("fg_korlap_reports", eFg);
             if ($("fgkBody")) {
@@ -55370,7 +55441,7 @@ function closeOtModal() {
         };
       }
     }
-    var APP_BUILD_TAG = "2026.12.23-ranking-avg100";
+    var APP_BUILD_TAG = "2026.12.23-plan-pagination";
     window.addEventListener("gmp-quota-exceeded", function() {
       var b = $("gmpQuotaBanner");
       if (b) b.style.display = "block";
@@ -55645,13 +55716,16 @@ function closeOtModal() {
       // 1) Fetch FG plans in range
       var plansList = [];
       try {
-        var { data: pls } = await sb.from("plans")
-          .select("plan_id,plan_date,product_id,machine_id,no_so,order_id,target_qty,unit,status,shift,assigned_operator")
-          .gte("plan_date", fromDate)
-          .lte("plan_date", toDate)
-          .neq("status", "cancelled")
-          .limit(3000);
-        plansList = (pls || []).filter(function(p) { return isFgMachine(p.machine_id); });
+        var rHoPls = await sbFetchAll_(function() {
+          return sb.from("plans")
+            .select("plan_id,plan_date,product_id,machine_id,no_so,order_id,target_qty,unit,status,shift,assigned_operator")
+            .gte("plan_date", fromDate)
+            .lte("plan_date", toDate)
+            .neq("status", "cancelled")
+            .order("plan_date")
+            .order("plan_id");
+        }, { maxRows: 15000 });
+        plansList = (rHoPls.data || []).filter(function(p) { return isFgMachine(p.machine_id); });
       } catch (eP) { console.warn("fgHo plans", eP); }
 
       // 2) Fetch OP reports for those plans
@@ -55660,10 +55734,13 @@ function closeOtModal() {
       for (var i = 0; i < planIds.length; i += 100) {
         try {
           var chunk = planIds.slice(i, i + 100);
-          var { data: reps } = await sb.from("reports")
-            .select("plan_id,actual_qty,notes,reported_by,report_date")
-            .in("plan_id", chunk);
-          (reps || []).forEach(function(r) {
+          var rHoReps = await sbFetchAll_(function() {
+            return sb.from("reports")
+              .select("plan_id,actual_qty,notes,reported_by,report_date")
+              .in("plan_id", chunk)
+              .order("report_id");
+          }, { maxRows: 10000 });
+          (rHoReps.data || []).forEach(function(r) {
             if (!repByPlan[r.plan_id]) repByPlan[r.plan_id] = [];
             repByPlan[r.plan_id].push(r);
           });
@@ -55673,12 +55750,15 @@ function closeOtModal() {
       // 3) Fetch Korlap reports in range
       var klRows = [];
       try {
-        var { data: fgr } = await sb.from("fg_korlap_reports")
-          .select("*")
-          .gte("report_date", fromDate)
-          .lte("report_date", toDate)
-          .limit(1500);
-        klRows = fgr || [];
+        var rHoKl = await sbFetchAll_(function() {
+          return sb.from("fg_korlap_reports")
+            .select("*")
+            .gte("report_date", fromDate)
+            .lte("report_date", toDate)
+            .order("report_date")
+            .order("id");
+        }, { maxRows: 10000 });
+        klRows = rHoKl.data || [];
       } catch (eK) { console.warn("fgHo korlap", eK); }
 
       // 4) Fetch handover logs
