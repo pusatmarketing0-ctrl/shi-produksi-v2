@@ -16031,17 +16031,17 @@
 
         <section id="page-ranking" class="page" hidden>
           <div class="page-head">
-            <div><h1>Ranking operator</h1><p>Berdasarkan actual vs target adj laporan.</p></div>
+            <div><h1>Ranking operator</h1><p>Rata-rata pencapaian per plan (maks. 100% per plan) — adil lintas satuan gr, kg, &amp; pcs.</p></div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
               <input type="date" id="rankFrom" />
               <input type="date" id="rankTo" />
               <button class="btn btn-primary" type="button" onclick="loadRanking()">Hitung</button>
-              <p style="font-size:0.72rem;color:var(--text-muted);margin:0.35rem 0 0;width:100%">Shift = <b>375 menit</b>. Plan yang belum dilapor dihitung actual 0 (menurunkan %).</p>
+              <p style="font-size:0.72rem;color:var(--text-muted);margin:0.35rem 0 0;width:100%">Shift = <b>375 menit</b>. Tiap plan berbobot sama (maks. <b>100%</b>). Plan yang belum dilapor dihitung <b>0%</b>.</p>
             </div>
           </div>
           <div class="table-wrap desk-only-table">
             <table>
-              <thead><tr><th>#</th><th>Operator</th><th>Plan</th><th>Actual</th><th>Target adj</th><th>%</th><th>Grade</th></tr></thead>
+              <thead><tr><th>#</th><th>Operator</th><th>Plan</th><th>Actual</th><th>Target adj</th><th>Rata² %</th><th>Grade</th></tr></thead>
               <tbody id="rankBody"></tbody>
             </table>
           </div>
@@ -27505,6 +27505,14 @@ function fillOperatorList(selectedEmail) {
       if (pct >= 80) return { name: "Pejuang", icon: "💪" };
       return { name: "Tunas", icon: "🌱" };
     }
+    function calcPlanPctCapped(actual, target) {
+      var t = Number(target) || 0;
+      var a = Number(actual) || 0;
+      if (t <= 0) return null;
+      var raw = (a / t) * 100;
+      if (!isFinite(raw) || raw < 0) return 0;
+      return Math.min(100, raw);
+    }
     function reportEffectiveTarget(r, planById) {
       var plan = null;
       if (planById && r && r.plan_id) plan = planById[r.plan_id];
@@ -27671,7 +27679,7 @@ function fillOperatorList(selectedEmail) {
         var clean = String(rawEmail || "").trim();
         if (!clean || clean === "-" || clean.toLowerCase() === "null") return null;
         var key = clean.toLowerCase();
-        if (!by[key]) by[key] = { email: clean, actual: 0, target: 0, n: 0, reported: 0, missed: 0, details: [] };
+        if (!by[key]) by[key] = { email: clean, actual: 0, target: 0, n: 0, reported: 0, missed: 0, pctSum: 0, pctCount: 0, details: [] };
         return by[key];
       }
       reps.forEach(r => {
@@ -27681,18 +27689,27 @@ function fillOperatorList(selectedEmail) {
         const bucket = getOpBucket(em);
         if (!bucket) return;
         if (pid) reportedPlanIds[pid] = true;
+        var actVal = Number(r.actual_qty) || 0;
         var tAdj = reportEffectiveTarget(r, planById);
-        bucket.actual += Number(r.actual_qty) || 0;
+        var planPct = calcPlanPctCapped(actVal, tAdj);
+        var rawPct = tAdj > 0 ? Math.round(((actVal / tAdj) * 100) * 10) / 10 : null;
+        bucket.actual += actVal;
         bucket.target += tAdj;
         bucket.n += 1;
         bucket.reported += 1;
+        if (planPct !== null) {
+          bucket.pctSum += planPct;
+          bucket.pctCount += 1;
+        }
         bucket.details.push({
           kind: "reported",
           report_id: r.report_id,
           plan_id: r.plan_id || "",
           report_date: r.report_date || (plMeta && plMeta.plan_date) || "",
-          actual: Number(r.actual_qty) || 0,
+          actual: actVal,
           target: tAdj,
+          pct: planPct !== null ? Math.round(planPct * 10) / 10 : null,
+          pct_raw: rawPct,
           product_id: (plMeta && plMeta.product_id) || "",
           machine_id: (plMeta && plMeta.machine_id) || "",
           shift: (plMeta && plMeta.shift) || "",
@@ -27700,7 +27717,7 @@ function fillOperatorList(selectedEmail) {
         });
       });
       // Plan yang sudah lewat / sampai hari ini, ada operator, belum ada laporan
-      // → actual 0, target = target plan (menurunkan rata-rata)
+      // → actual 0, dihitung 0% pada rata-rata per plan (menurunkan nilai)
       try {
         (openPlans || []).forEach(function(pl) {
           if (!pl || !pl.plan_id) return;
@@ -27712,12 +27729,16 @@ function fillOperatorList(selectedEmail) {
           bucket.target += tgt;
           bucket.n += 1;
           bucket.missed = (bucket.missed || 0) + 1;
+          bucket.pctSum += 0;
+          bucket.pctCount += 1;
           bucket.details.push({
             kind: "missed",
             plan_id: pl.plan_id || "",
             report_date: pl.plan_date || "",
             actual: 0,
             target: tgt,
+            pct: 0,
+            pct_raw: 0,
             product_id: pl.product_id || "",
             machine_id: pl.machine_id || "",
             shift: pl.shift || "",
@@ -27758,9 +27779,9 @@ function fillOperatorList(selectedEmail) {
         } catch (eMeta) { console.warn(eMeta); }
       } catch (eM) { console.warn("ranking miss plans", eM); }
       const list = Object.values(by).map(x => {
-        const pct = x.target > 0 ? (x.actual / x.target) * 100 : 0;
+        const pct = x.pctCount > 0 ? (x.pctSum / x.pctCount) : 0;
         return Object.assign(x, { pct: Math.round(pct * 10) / 10, grade: opGrade(pct) });
-      }).sort((a,b) => b.pct - a.pct);
+      }).sort((a,b) => (b.pct - a.pct) || (b.n - a.n));
       const body = $("rankBody");
       if (!body) return;
       if (!list.length) {
@@ -27847,9 +27868,14 @@ function fillOperatorList(selectedEmail) {
                   '</div>' +
                 '</div>' + st +
               '</div>' +
-              '<div style="display:flex;gap:1rem;margin-top:0.4rem;font-size:0.78rem">' +
+              '<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.4rem;font-size:0.78rem">' +
                 '<span>Actual <strong>' + formatNum(d.actual) + '</strong></span>' +
                 '<span>Target <strong>' + formatNum(d.target) + '</strong></span>' +
+                (d.pct !== null && d.pct !== undefined
+                  ? ('<span>Capaian <strong>' + formatNum(d.pct, 1) + '%</strong>' +
+                    (d.pct_raw !== null && d.pct_raw > 100 ? (' <span style="font-size:0.7rem;color:var(--text-muted)">(asli ' + formatNum(d.pct_raw, 1) + '%)</span>') : '') +
+                    '</span>')
+                  : '') +
               '</div></div>';
           }).join("") +
           '</div></div>';
@@ -27864,13 +27890,13 @@ function fillOperatorList(selectedEmail) {
         '<div style="margin-top:0.25rem"><span class="grade-pill">' + esc((x.grade && x.grade.name) || "") + '</span></div></div></div>' +
         '<div class="kpi-row" style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">' +
         '<div class="card" style="padding:0.75rem"><div style="font-size:0.7rem;color:var(--text-muted)">Periode</div><strong>' + esc(range.from || "") + ' → ' + esc(range.to || "") + '</strong></div>' +
-        '<div class="card" style="padding:0.75rem"><div style="font-size:0.7rem;color:var(--text-muted)">Pencapaian</div><strong style="font-size:1.2rem">' + formatNum(x.pct, 1) + '%</strong></div>' +
+        '<div class="card" style="padding:0.75rem"><div style="font-size:0.7rem;color:var(--text-muted)">Rata-rata pencapaian</div><strong style="font-size:1.2rem">' + formatNum(x.pct, 1) + '%</strong><div style="font-size:0.68rem;color:var(--text-muted)">Maks. 100% per plan (' + formatNum(x.pctCount || x.n) + ' plan)</div></div>' +
         '<div class="card" style="padding:0.75rem"><div style="font-size:0.7rem;color:var(--text-muted)">Jumlah laporan</div><strong>' + formatNum(x.reported || x.n) + '</strong>' +
           ((x.missed) ? '<div style="font-size:0.68rem;color:#b45309">Belum lapor: ' + formatNum(x.missed) + '</div>' : '') + '</div>' +
         '<div class="card" style="padding:0.75rem"><div style="font-size:0.7rem;color:var(--text-muted)">Actual / Target adj</div><strong>' + formatNum(x.actual) + ' / ' + formatNum(x.target) + '</strong></div>' +
         '</div>' +
         detailHtml +
-        '<p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem">Grade: 95%+ Pionir · 90–94% Penggerak · 80–89% Pejuang · &lt;80% Tunas</p>';
+        '<p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem">Rata-rata % per plan (dibatasi maks. 100%/plan). Grade: 95%+ Pionir · 90–94% Penggerak · 80–89% Pejuang · &lt;80% Tunas</p>';
       if ($("rankDetailBody")) $("rankDetailBody").innerHTML = html;
       if ($("rankDetailModal")) {
         $("rankDetailModal").classList.add("show");
@@ -44780,7 +44806,7 @@ function fillOperatorList(selectedEmail) {
       if ($("opTarget")) $("opTarget").textContent = formatNum(target);
       if ($("opActual")) $("opActual").textContent = formatNum(actual);
       if ($("opNg")) $("opNg").textContent = formatNum(ng);
-      // Grade MTD (bulan ini) — termasuk plan belum dilapor (actual 0)
+      // Grade MTD (bulan ini) — rata-rata per plan (maks. 100%/plan, belum lapor = 0%)
       try {
         const from = today.slice(0, 8) + "01";
         const { data: mtdReps } = await sb.from("reports").select("actual_qty,target_qty,target_adj,reported_by,report_date,plan_id")
@@ -44788,12 +44814,16 @@ function fillOperatorList(selectedEmail) {
           .gte("report_date", from)
           .lte("report_date", today)
           .limit(500);
-        let ma = 0, mt = 0;
+        let pctSum = 0, pctCount = 0;
         var donePlans = {};
         (mtdReps || []).forEach(function(r) {
-          ma += Number(r.actual_qty) || 0;
-          mt += reportEffectiveTarget(r);
           if (r.plan_id) donePlans[String(r.plan_id)] = true;
+          var eff = reportEffectiveTarget(r);
+          var pVal = typeof calcPlanPctCapped === "function" ? calcPlanPctCapped(r.actual_qty, eff) : (eff > 0 ? Math.min(100, ((Number(r.actual_qty) || 0) / eff) * 100) : null);
+          if (pVal !== null) {
+            pctSum += pVal;
+            pctCount += 1;
+          }
         });
         try {
           var { data: myPlans } = await sb.from("plans").select("plan_id,target_qty,status")
@@ -44805,15 +44835,15 @@ function fillOperatorList(selectedEmail) {
           (myPlans || []).forEach(function(pl) {
             if (donePlans[String(pl.plan_id)]) return;
             var tgt = getPlanEvalTarget(pl) || Number(pl.target_qty) || 0;
-            if (tgt > 0) mt += tgt;
+            if (tgt > 0) pctCount += 1;
           });
         } catch (eMiss) {}
-        const mp = mt > 0 ? Math.round((ma / mt) * 1000) / 10 : 0;
+        const mp = pctCount > 0 ? Math.round((pctSum / pctCount) * 10) / 10 : 0;
         const g = (typeof opGrade === "function") ? opGrade(mp) : { name: "Tunas", icon: "🌱" };
         if ($("opGradeIcon")) $("opGradeIcon").textContent = g.icon || "🌱";
         if ($("opGradeName")) $("opGradeName").textContent = g.name || "Tunas";
-        if ($("opGradePct")) $("opGradePct").textContent = mt > 0 ? (mp + "%") : "—";
-        if ($("opGradeSub")) $("opGradeSub").textContent = "Grade MTD · " + formatNum(ma) + " / " + formatNum(mt) + " (plan belum lapor = 0) · basis shift 375 mnt · 95%+ Pionir";
+        if ($("opGradePct")) $("opGradePct").textContent = pctCount > 0 ? (formatNum(mp, 1) + "%") : "—";
+        if ($("opGradeSub")) $("opGradeSub").textContent = "Grade MTD · rata-rata " + pctCount + " plan (maks. 100%/plan, belum lapor = 0%) · basis shift 375 mnt · 95%+ Pionir";
       } catch (eG) { console.warn(eG); }
       if ($("opDt")) $("opDt").textContent = formatNum(dt);
 
@@ -55340,7 +55370,7 @@ function closeOtModal() {
         };
       }
     }
-    var APP_BUILD_TAG = "2026.12.23-ranking-fix";
+    var APP_BUILD_TAG = "2026.12.23-ranking-avg100";
     window.addEventListener("gmp-quota-exceeded", function() {
       var b = $("gmpQuotaBanner");
       if (b) b.style.display = "block";
