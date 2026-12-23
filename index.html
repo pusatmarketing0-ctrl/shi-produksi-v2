@@ -27534,83 +27534,185 @@ function fillOperatorList(selectedEmail) {
       if (storedT > 0) return storedT;
       return 0;
     }
+    async function rankFetchAll_(buildQuery, pageSize) {
+      var size = pageSize || 1000;
+      var all = [];
+      var offset = 0;
+      while (offset < 50000) {
+        var res = await buildQuery().range(offset, offset + size - 1);
+        if (res && res.error) return { data: null, error: res.error };
+        var batch = (res && res.data) || [];
+        all = all.concat(batch);
+        if (batch.length < size) break;
+        offset += size;
+      }
+      return { data: all, error: null };
+    }
     async function loadRanking() {
       if (!sb) return;
       const from = ($("rankFrom") && $("rankFrom").value) || (todayStr().slice(0, 8) + "01");
       const to = ($("rankTo") && $("rankTo").value) || todayStr();
       if ($("rankFrom") && !$("rankFrom").value) $("rankFrom").value = from;
       if ($("rankTo") && !$("rankTo").value) $("rankTo").value = to;
-      const { data: reps, error } = await sb.from("reports").select("*").gte("report_date", from).lte("report_date", to).limit(2000);
-      if (error) return toast(error.message, true);
-      // fallback target dari plans jika report.target_qty/adj kosong / 0
+      // Paginasi .range() agar tidak terpotong batas default 1.000 baris Supabase/PostgREST
+      const repRes = await rankFetchAll_(function() {
+        return sb.from("reports").select("*")
+          .gte("report_date", from)
+          .lte("report_date", to)
+          .order("report_date", { ascending: true })
+          .order("report_id", { ascending: true });
+      }, 1000);
+      if (repRes.error) return toast(repRes.error.message, true);
+      var openPlans = [];
+      var openPlansOk = false;
+      try {
+        var opRes = await rankFetchAll_(function() {
+          return sb.from("plans")
+            .select("plan_id,plan_date,target_qty,eval_target,assigned_operator,status,product_id,machine_id,shift,no_so")
+            .gte("plan_date", from)
+            .lte("plan_date", to)
+            .in("status", ["open", "in_progress", "done", "draft"])
+            .order("plan_date", { ascending: true })
+            .order("plan_id", { ascending: true });
+        }, 1000);
+        if (opRes.error) {
+          opRes = await rankFetchAll_(function() {
+            return sb.from("plans")
+              .select("plan_id,plan_date,target_qty,assigned_operator,status,product_id,machine_id,shift,no_so")
+              .gte("plan_date", from)
+              .lte("plan_date", to)
+              .in("status", ["open", "in_progress", "done", "draft"])
+              .order("plan_date", { ascending: true })
+              .order("plan_id", { ascending: true });
+          }, 1000);
+        }
+        if (!opRes.error) {
+          openPlans = opRes.data || [];
+          openPlansOk = true;
+        } else {
+          console.warn("ranking openPlans", opRes.error);
+        }
+      } catch (eOp) { console.warn("ranking openPlans", eOp); }
+
+      // Seed planById dari openPlans agar target & metadata langsung tersedia
       var planById = {};
+      (openPlans || []).forEach(function(p) {
+        if (p && p.plan_id) planById[String(p.plan_id)] = p;
+      });
+
+      // Deduplikasi reports berdasarkan report_id / plan_id (ambil terbaru)
+      var repByKey = {};
+      var repPlanSet = {};
+      function addRepRow(r) {
+        if (!r) return;
+        var pid = r.plan_id ? String(r.plan_id) : "";
+        var key = pid ? ("p:" + pid) : ("r:" + String(r.report_id || Math.random()));
+        var prev = repByKey[key];
+        if (!prev) {
+          repByKey[key] = r;
+        } else {
+          var tPrev = Date.parse(prev.updated_at || prev.created_at || "") || 0;
+          var tCur = Date.parse(r.updated_at || r.created_at || "") || 0;
+          if (tCur >= tPrev) repByKey[key] = r;
+        }
+        if (pid) repPlanSet[pid] = true;
+      }
+      (repRes.data || []).forEach(addRepRow);
+
+      // Pastikan plan di rentang ini yang belum ketemu laporan dicek ulang berdasarkan plan_id
+      // (mengantisipasi laporan yang report_date-nya berbeda / kosong)
+      if (openPlansOk && openPlans.length) {
+        try {
+          var missingRepPids = [];
+          var seenMiss = {};
+          openPlans.forEach(function(pl) {
+            if (!pl || !pl.plan_id) return;
+            var pid = String(pl.plan_id);
+            if (!repPlanSet[pid] && !seenMiss[pid]) {
+              seenMiss[pid] = true;
+              missingRepPids.push(pl.plan_id);
+            }
+          });
+          for (var mi = 0; mi < missingRepPids.length; mi += 100) {
+            var mChunk = missingRepPids.slice(mi, mi + 100);
+            var { data: extraReps } = await sb.from("reports").select("*").in("plan_id", mChunk);
+            (extraReps || []).forEach(addRepRow);
+          }
+        } catch (eEx) { console.warn("ranking extra reports", eEx); }
+      }
+
+      const reps = Object.values(repByKey);
+
+      // fallback target dari plans jika report.target_qty/adj kosong / 0 dan belum ada di planById
       try {
         var pids = [];
-        (reps || []).forEach(function(r) {
-          if (r.plan_id && !(Number(r.target_adj) > 0) && !(Number(r.target_qty) > 0)) pids.push(r.plan_id);
-        });
-        pids = pids.filter(function(v, i, a) { return a.indexOf(v) === i; }).slice(0, 200);
-        if (pids.length) {
-          var { data: pls, error: ePls } = await sb.from("plans").select("plan_id,target_qty,eval_target,machine_id").in("plan_id", pids);
-          if (ePls) {
-            ({ data: pls } = await sb.from("plans").select("plan_id,target_qty,machine_id").in("plan_id", pids));
+        var seenPid = {};
+        reps.forEach(function(r) {
+          if (!r || !r.plan_id) return;
+          var pid = String(r.plan_id);
+          if (!planById[pid] && !(Number(r.target_adj) > 0) && !(Number(r.target_qty) > 0) && !seenPid[pid]) {
+            seenPid[pid] = true;
+            pids.push(r.plan_id);
           }
-          (pls || []).forEach(function(p) { planById[p.plan_id] = p; });
+        });
+        for (var pi = 0; pi < pids.length; pi += 100) {
+          var pChunk = pids.slice(pi, pi + 100);
+          var { data: pls, error: ePls } = await sb.from("plans").select("plan_id,target_qty,eval_target,machine_id,product_id,shift,no_so,plan_date").in("plan_id", pChunk);
+          if (ePls) {
+            ({ data: pls } = await sb.from("plans").select("plan_id,target_qty,machine_id,product_id,shift,no_so,plan_date").in("plan_id", pChunk));
+          }
+          (pls || []).forEach(function(p) { if (p && p.plan_id) planById[String(p.plan_id)] = p; });
         }
       } catch (eP) { console.warn(eP); }
+
       const by = {};
       const reportedPlanIds = {};
-      (reps || []).forEach(r => {
-        const em = r.reported_by || "";
-        if (!em) return;
-        if (r.plan_id) reportedPlanIds[String(r.plan_id)] = true;
-        if (!by[em]) by[em] = { email: em, actual: 0, target: 0, n: 0, reported: 0, missed: 0, details: [] };
+      function getOpBucket(rawEmail) {
+        var clean = String(rawEmail || "").trim();
+        if (!clean || clean === "-" || clean.toLowerCase() === "null") return null;
+        var key = clean.toLowerCase();
+        if (!by[key]) by[key] = { email: clean, actual: 0, target: 0, n: 0, reported: 0, missed: 0, details: [] };
+        return by[key];
+      }
+      reps.forEach(r => {
+        const pid = r.plan_id ? String(r.plan_id) : "";
+        const plMeta = pid ? planById[pid] : null;
+        const em = String(r.reported_by || (plMeta && plMeta.assigned_operator) || "").trim();
+        const bucket = getOpBucket(em);
+        if (!bucket) return;
+        if (pid) reportedPlanIds[pid] = true;
         var tAdj = reportEffectiveTarget(r, planById);
-        by[em].actual += Number(r.actual_qty) || 0;
-        by[em].target += tAdj;
-        by[em].n += 1;
-        by[em].reported += 1;
-        by[em].details.push({
+        bucket.actual += Number(r.actual_qty) || 0;
+        bucket.target += tAdj;
+        bucket.n += 1;
+        bucket.reported += 1;
+        bucket.details.push({
           kind: "reported",
           report_id: r.report_id,
           plan_id: r.plan_id || "",
-          report_date: r.report_date || "",
+          report_date: r.report_date || (plMeta && plMeta.plan_date) || "",
           actual: Number(r.actual_qty) || 0,
           target: tAdj,
-          product_id: "",
-          machine_id: "",
-          shift: "",
-          no_so: ""
+          product_id: (plMeta && plMeta.product_id) || "",
+          machine_id: (plMeta && plMeta.machine_id) || "",
+          shift: (plMeta && plMeta.shift) || "",
+          no_so: (plMeta && plMeta.no_so) || ""
         });
       });
       // Plan yang sudah lewat / sampai hari ini, ada operator, belum ada laporan
       // → actual 0, target = target plan (menurunkan rata-rata)
       try {
-        var { data: openPlans, error: errOpenP } = await sb.from("plans")
-          .select("plan_id,plan_date,target_qty,eval_target,assigned_operator,status,product_id,machine_id,shift,no_so")
-          .gte("plan_date", from)
-          .lte("plan_date", to)
-          .in("status", ["open", "in_progress", "done", "draft"])
-          .limit(3000);
-        if (errOpenP) {
-          ({ data: openPlans } = await sb.from("plans")
-            .select("plan_id,plan_date,target_qty,assigned_operator,status,product_id,machine_id,shift,no_so")
-            .gte("plan_date", from)
-            .lte("plan_date", to)
-            .in("status", ["open", "in_progress", "done", "draft"])
-            .limit(3000));
-        }
         (openPlans || []).forEach(function(pl) {
+          if (!pl || !pl.plan_id) return;
           if (reportedPlanIds[String(pl.plan_id)]) return;
-          var em = String(pl.assigned_operator || "").trim();
-          if (!em || em === "-" || em.toLowerCase() === "null") return;
+          const bucket = getOpBucket(pl.assigned_operator);
+          if (!bucket) return;
           var tgt = getPlanEvalTarget(pl) || Number(pl.target_qty) || 0;
           if (tgt <= 0) return;
-          if (!by[em]) by[em] = { email: em, actual: 0, target: 0, n: 0, reported: 0, missed: 0, details: [] };
-          by[em].target += tgt;
-          by[em].n += 1;
-          by[em].missed = (by[em].missed || 0) + 1;
-          by[em].details.push({
+          bucket.target += tgt;
+          bucket.n += 1;
+          bucket.missed = (bucket.missed || 0) + 1;
+          bucket.details.push({
             kind: "missed",
             plan_id: pl.plan_id || "",
             report_date: pl.plan_date || "",
@@ -27625,22 +27727,26 @@ function fillOperatorList(selectedEmail) {
         // enrich details with plan product/machine/shift
         try {
           var needP = [];
-          Object.keys(by).forEach(function(em) {
-            (by[em].details || []).forEach(function(d) {
-              if (d.plan_id && (!d.product_id || !d.shift || !d.machine_id)) needP.push(d.plan_id);
+          var seenNeed = {};
+          Object.keys(by).forEach(function(k) {
+            (by[k].details || []).forEach(function(d) {
+              if (!d.plan_id) return;
+              var pid = String(d.plan_id);
+              if ((!d.product_id || !d.shift || !d.machine_id) && !planById[pid] && !seenNeed[pid]) {
+                seenNeed[pid] = true;
+                needP.push(d.plan_id);
+              }
             });
           });
-          needP = needP.filter(function(v, i, a) { return a.indexOf(v) === i; });
-          var meta = {};
           for (var bi = 0; bi < needP.length; bi += 100) {
             var chunk = needP.slice(bi, bi + 100);
             var { data: pm } = await sb.from("plans").select("plan_id,product_id,machine_id,shift,no_so,plan_date").in("plan_id", chunk);
-            (pm || []).forEach(function(p) { meta[p.plan_id] = p; });
+            (pm || []).forEach(function(p) { if (p && p.plan_id) planById[String(p.plan_id)] = p; });
           }
-          Object.keys(by).forEach(function(em) {
-            (by[em].details || []).forEach(function(d) {
-              if (d.plan_id && meta[d.plan_id]) {
-                var p = meta[d.plan_id];
+          Object.keys(by).forEach(function(k) {
+            (by[k].details || []).forEach(function(d) {
+              var p = d.plan_id ? planById[String(d.plan_id)] : null;
+              if (p) {
                 d.product_id = p.product_id || d.product_id;
                 d.machine_id = p.machine_id || d.machine_id;
                 d.shift = p.shift || d.shift;
@@ -55234,7 +55340,7 @@ function closeOtModal() {
         };
       }
     }
-    var APP_BUILD_TAG = "2026.12.23-laporan-tgl";
+    var APP_BUILD_TAG = "2026.12.23-ranking-fix";
     window.addEventListener("gmp-quota-exceeded", function() {
       var b = $("gmpQuotaBanner");
       if (b) b.style.display = "block";
