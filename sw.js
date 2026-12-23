@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shi-produksi-v2-20261223-ranking-fix';
+const CACHE_NAME = 'shi-produksi-v2-20261223-ranking-avg100';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
